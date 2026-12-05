@@ -404,11 +404,11 @@ for _ in range(planned_count):
         1
     )
 
-modes = get_modes(
-    area,
-    r["Category"],
-    r.get("Priority_Tier", "Tier 2")
-)
+    modes = get_modes(
+        area,
+        r["Category"],
+        r.get("Priority_Tier", "Tier 2")
+    )
 
 for sensor, mode in modes:
 
