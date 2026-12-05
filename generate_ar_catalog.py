@@ -100,9 +100,62 @@ TRIGGER_TEMPLATES = {
 # SENSOR SELECTION
 # ============================================================
 
+def choose_triggered_sensor(
+    area,
+    trigger,
+    category,
+    subcategory
+):
+
+    # Eventi militari
+    if trigger in [
+        "Military Escalation",
+        "Missile Launch",
+        "Naval Deployment"
+    ]:
+
+        if area < 1000:
+            return "SAR", "SPOTLIGHT"
+
+        return "SAR", "STRIPMAP"
+
+    # Eventi infrastrutturali
+    if trigger in [
+        "Cable Cut",
+        "Oil Spill",
+        "Port Disruption"
+    ]:
+
+        if area < 100:
+            return "EO", "EO_VHR"
+
+        return "SAR", "STRIPMAP"
+
+    # Eventi naturali
+    if trigger in [
+        "Flood",
+        "Cyclone"
+    ]:
+
+        return "SAR", "SCANSAR"
+
+    if trigger in [
+        "Earthquake",
+        "Volcano",
+        "Wildfire"
+    ]:
+
+        if area < 1000:
+            return "EO", "EO_VHR"
+
+        return "SAR", "STRIPMAP"
+
+    return "SAR", "STRIPMAP"
+
+
 def choose_sensor(area):
 
-    if area < 100:
+    if area < 1000:
 
         if random.random() < 0.5:
             return "EO", "EO_VHR"
@@ -536,8 +589,12 @@ for _ in range(triggered_count):
         r["AOI_Area_km2"]
     )
 
-    sensor, mode = choose_sensor(area)
-
+    sensor, mode = choose_triggered_sensor(
+        area,
+        trigger,
+        r["Category"],
+        r["Subcategory"]
+    )
     rows.append({
 
         "AR_ID":
