@@ -1,0 +1,72 @@
+Profile_ID,Category,Subcategory,AR_Mode,Window_Min_Hours,Window_Nominal_Hours,Window_Max_Hours,Distribution
+AW001,Arctic & High North,Arctic Logistics Hub,Planned,48,72,96,Triangular
+AW002,Arctic & High North,Arctic Maritime Region,Planned,48,72,96,Triangular
+AW003,Arctic & High North,Arctic Operational Area,Planned,48,72,96,Triangular
+AW004,Arctic & High North,LNG Terminal,Planned,48,72,96,Triangular
+AW005,Arctic & High North,Offshore Oil Terminal,Planned,48,72,96,Triangular
+AW006,Disaster Monitoring,Cyclone Risk Area,Planned,4,12,24,Triangular
+AW007,Disaster Monitoring,Flood Risk Area,Planned,4,12,24,Triangular
+AW008,Disaster Monitoring,Hurricane Risk Area,Planned,4,12,24,Triangular
+AW009,Disaster Monitoring,Seismic & Tsunami Risk Area,Planned,4,12,24,Triangular
+AW010,Disaster Monitoring,Seismic Risk Area,Planned,4,12,24,Triangular
+AW011,Disaster Monitoring,Volcanic Risk Area,Planned,4,12,24,Triangular
+AW012,Disaster Monitoring,Wildfire Risk Area,Planned,4,12,24,Triangular
+AW013,Energy,FSRU LNG Terminal,Planned,12,24,48,Triangular
+AW014,Energy,Industrial Energy Complex,Planned,12,24,48,Triangular
+AW015,Energy,LNG Infrastructure,Planned,12,24,48,Triangular
+AW016,Energy,LNG Production Complex,Planned,12,24,48,Triangular
+AW017,Energy,LNG Terminal,Planned,12,24,48,Triangular
+AW018,Energy,Offshore Energy Area,Planned,12,24,48,Triangular
+AW019,Energy,Offshore Gas Basin,Planned,12,24,48,Triangular
+AW020,Energy,Offshore Gas Field,Planned,12,24,48,Triangular
+AW021,Energy,Oil Export Terminal,Planned,12,24,48,Triangular
+AW022,Energy,Oil Processing Facility,Planned,12,24,48,Triangular
+AW023,Energy,Refinery,Planned,12,24,48,Triangular
+AW024,Energy,Storage & Export Hub,Planned,12,24,48,Triangular
+AW025,Intelligence,Militarized Reef,Planned,4,8,12,Triangular
+AW026,Intelligence,Military Region,Planned,4,8,12,Triangular
+AW027,Intelligence,Strategic Island,Planned,4,8,12,Triangular
+AW028,Intelligence,Strategic Island Group,Planned,4,8,12,Triangular
+AW029,Intelligence,Strategic Monitoring Area,Planned,4,8,12,Triangular
+AW030,Intelligence,Strategic Naval Area,Planned,4,8,12,Triangular
+AW031,Maritime,Arctic Chokepoint,Planned,4,8,12,Triangular
+AW032,Maritime,Arctic Operational Area,Planned,24,48,72,Triangular
+AW033,Maritime,Chokepoint,Planned,4,8,12,Triangular
+AW034,Maritime,Coastal Maritime Region,Planned,24,48,72,Triangular
+AW035,Maritime,Maritime Security Area,Planned,24,48,72,Triangular
+AW036,Maritime,Oceanic Chokepoint,Planned,4,8,12,Triangular
+AW037,Maritime,Offshore Economic Region,Planned,24,48,72,Triangular
+AW038,Maritime,Operational Maritime Area,Planned,24,48,72,Triangular
+AW039,Maritime,Shipping Corridor,Planned,24,48,96,Triangular
+AW040,Maritime,Strategic Cable Corridor,Planned,24,48,96,Triangular
+AW041,Maritime,Strategic Maritime Area,Planned,4,8,12,Triangular
+AW042,Military,Air Base,Planned,4,8,12,Triangular
+AW043,Military,Air Base Military,Planned,4,8,12,Triangular
+AW044,Military,Air Force,Planned,4,8,12,Triangular
+AW045,Military,Air Transport Base,Planned,4,8,12,Triangular
+AW046,Military,Allied Air Base,Planned,4,8,12,Triangular
+AW047,Military,Anti-ballistic missile testing range,Planned,4,8,12,Triangular
+AW048,Military,Arctic Air Base,Planned,4,8,12,Triangular
+AW049,Military,Army,Planned,4,8,12,Triangular
+AW050,Military,Combined arms,Planned,4,8,12,Triangular
+AW051,Military,Fighter Air Base,Planned,4,8,12,Triangular
+AW052,Military,Naval Aviation Base,Planned,4,8,12,Triangular
+AW053,Military,Naval Base,Planned,4,8,12,Triangular
+AW054,Military,Navy,Planned,4,8,12,Triangular
+AW055,Military,PLA Navy(Access Right),Planned,4,8,12,Triangular
+AW056,Military,Russian Aerospace Defence Forces,Planned,4,8,12,Triangular
+AW057,Military,Russian early warning radars,Planned,4,8,12,Triangular
+AW058,Military,Spaceport,Planned,4,8,12,Triangular
+AW059,Military,Strategic Air Base,Planned,4,8,12,Triangular
+AW060,Military,Strategic Aviation Base,Planned,4,8,12,Triangular
+AW061,Military,Strategic Bomber Base,Planned,4,8,12,Triangular
+AW062,Military,Submarine Base,Planned,4,8,12,Triangular
+AW063,Military,Tactical Air Base,Planned,4,8,12,Triangular
+AW064,Military,Task Force,Planned,4,8,12,Triangular
+AW065,Military,military air base,Planned,4,8,12,Triangular
+AW066,Ports & Logistics,Commercial Port,Planned,4,8,12,Triangular
+AW067,Ports & Logistics,Industrial & Energy Port,Planned,4,8,12,Triangular
+AW068,Ports & Logistics,Strategic Commercial Port,Planned,4,8,12,Triangular
+AW069,Ports & Logistics,Transshipment Port,Planned,4,8,12,Triangular
+AW070,Telecom,Cable Landing Station,Planned,4,8,12,Triangular
+AW071,Telecom,Strategic Cable Corridor,Planned,4,8,12,Triangular
