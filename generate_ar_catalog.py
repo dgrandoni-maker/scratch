@@ -103,11 +103,12 @@ TRIGGER_TEMPLATES = {
 def choose_sensor(area):
 
     if area < 100:
-        return "EO", "EO_VHR"
 
-    if area < 100:
+        if random.random() < 0.70:
+            return "EO", "EO_VHR"
+
         return "SAR", "SPOTLIGHT"
-
+        
     if area < 10000:
         return "SAR", "STRIPMAP"
 
