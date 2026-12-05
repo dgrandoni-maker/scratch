@@ -6,6 +6,8 @@ from pathlib import Path
 from datetime import datetime, timedelta
 
 import pandas as pd
+from xml.sax.saxutils import escape
+import xml.etree.ElementTree as ET
 
 # ============================================================
 # CONFIG
@@ -428,7 +430,9 @@ with open(
         )
 
         f.write(
-            f"<description>{row['AOI_Name']}</description>\n"
+            f"<description>"
+            f"{escape(str(row['AOI_Name']))}"
+            f"</description>\n"
         )
 
         f.write(
@@ -449,7 +453,8 @@ with open(
         )
 
     f.write("</Document></kml>")
-
+    ET.parse(OUTPUT_KML)
+    print("KML validation: PASS")
 # ============================================================
 # REPORT
 # ============================================================
