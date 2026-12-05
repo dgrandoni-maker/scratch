@@ -4,9 +4,47 @@ import math
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 import pandas as pd
 
+def validate_outputs(csv_path, kml_path):
+    csv_path = Path(csv_path)
+    kml_path = Path(kml_path)
+
+    for path in (csv_path, kml_path):
+        if not path.is_file():
+            raise FileNotFoundError(path)
+
+        if path.stat().st_size == 0:
+            raise ValueError(f"Empty file: {path}")
+
+    df = pd.read_csv(csv_path)
+
+    tree = ET.parse(kml_path)
+
+    ns = {
+        "kml": "http://www.opengis.net/kml/2.2"
+    }
+
+    placemarks = tree.findall(
+        ".//kml:Placemark", ns
+    )
+
+    if len(df) != len(placemarks):
+        raise ValueError(
+            "CSV/KML record count mismatch"
+        )
+
+    if df["AOI_ID"].isna().any():
+        raise ValueError("Missing AOI IDs")
+
+    if df["AOI_ID"].duplicated().any():
+        raise ValueError("Duplicate AOI IDs")
+
+    print("Output validation: PASS")
+    print(f"CSV records: {len(df)}")
+    print(f"KML placemarks: {len(placemarks)}")
 # ============================================================
 # PATHS
 # ============================================================
@@ -301,11 +339,13 @@ with open(
         f.write("<Placemark>\n")
 
         f.write(
-            f"<name>{row['AOI_ID']}</name>\n"
+            f"<name>{escape(str(row['AOI_ID']))}</name>\n"
         )
-
+        
         f.write(
-            f"<description>{row['AOI_Name']}</description>\n"
+            f"<description>"
+            f"{escape(str(row['AOI_Name']))}"
+            f"</description>\n"
         )
 
         f.write(
@@ -339,3 +379,4 @@ print(
 print(
     f"Extended AOI count : {len(extended)}"
 )
+validate_outputs(OUTPUT_CSV, OUTPUT_KML)
