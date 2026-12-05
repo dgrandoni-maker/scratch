@@ -3,1806 +3,1810 @@
 <Document>
 <Placemark>
 <name>AR-000001</name>
-<description>Wanaka</description>
-<Point><coordinates>169.19999988,-44.65999937,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000002</name>
-<description>Luzon Transit Zone</description>
-<Point><coordinates>122.25,18.97349022,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000003</name>
-<description>Pevek Port</description>
-<Point><coordinates>170.313,69.70099733,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000004</name>
-<description>Santa Cruz Mountains</description>
-<Point><coordinates>-122.12000005,37.1499995,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000005</name>
-<description>Northern Sea Route East</description>
-<Point><coordinates>148.3222903,73.42656184,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000006</name>
-<description>Yancheng Air Base</description>
-<Point><coordinates>120.20333,33.42611,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000007</name>
-<description>Xijiao Air Base</description>
-<Point><coordinates>116.25667,39.95861,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000008</name>
-<description>Lisbon Landing Station</description>
-<Point><coordinates>-9.1393,38.7223,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000009</name>
-<description>Bandar Abbas Naval Area</description>
-<Point><coordinates>56.267,27.18299969,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000010</name>
-<description>Yunnanyi Airport</description>
-<Point><coordinates>100.73417,25.44361,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000011</name>
-<description>Santa Barbara Ventura</description>
-<Point><coordinates>-119.22,34.47999967,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000012</name>
-<description>Gonggar Air Base</description>
-<Point><coordinates>90.91222,29.29806,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000013</name>
-<description>Dongta Air Base</description>
-<Point><coordinates>123.49639,41.78417,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000014</name>
-<description>Gorgon LNG</description>
-<Point><coordinates>115.39,-20.6699999,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000015</name>
-<description>Harbin-Ping Fan Tien Air Base</description>
-<Point><coordinates>126.66083,45.59889,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000016</name>
-<description>Yeysk Air Base</description>
-<Point><coordinates>38.21,46.67999917,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000017</name>
-<description>Palma LNG</description>
-<Point><coordinates>40.47,-10.76999995,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000018</name>
-<description>Port of Tianjin</description>
-<Point><coordinates>117.833,38.96699943,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000019</name>
-<description>Wangcun Air Base</description>
-<Point><coordinates>113.12639,36.24889,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000020</name>
-<description>Jeddah Islamic Port</description>
-<Point><coordinates>39.1667,21.46669977,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000021</name>
-<description>Antakya north</description>
-<Point><coordinates>36.26,36.34999965,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000022</name>
-<description>Shantou Waisha Air Base</description>
-<Point><coordinates>116.76222,23.42694,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000023</name>
-<description>Savasleyka air base</description>
-<Point><coordinates>42.298475829414315,55.44354955587496,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000024</name>
-<description>Gulf of Oman</description>
-<Point><coordinates>58.5,24.24393164,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000025</name>
-<description>Elbistan</description>
-<Point><coordinates>37.19999991,38.2999995,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000026</name>
-<description>Subi Reef Air Base</description>
-<Point><coordinates>114.06722,10.91361,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000027</name>
-<description>Elbistan</description>
-<Point><coordinates>37.19999991,38.2999995,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000028</name>
-<description>Pudong Air Base</description>
-<Point><coordinates>121.79333,31.145,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000029</name>
-<description>Soyo LNG</description>
-<Point><coordinates>12.37,-6.12999997,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000030</name>
-<description>Kara Gate</description>
-<Point><coordinates>58.5,70.48936098,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000031</name>
-<description>Subi Reef</description>
-<Point><coordinates>114.1,10.9299999,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000032</name>
-<description>Qiqihar Air Base</description>
-<Point><coordinates>123.91833,47.23972,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000033</name>
-<description>Drake Passage</description>
-<Point><coordinates>-66.0,-55.91214461,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000034</name>
-<description>Wuxu Air Base</description>
-<Point><coordinates>108.17556,22.60833,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000035</name>
-<description>Lesser Tunb</description>
-<Point><coordinates>55.14,26.2399997,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000036</name>
-<description>Gulf of Oman</description>
-<Point><coordinates>58.5,24.24393164,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000037</name>
-<description>Slamet</description>
-<Point><coordinates>109.21,-7.23999993,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000038</name>
-<description>Khmeimim Air Base</description>
-<Point><coordinates>35.945,35.411,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000039</name>
-<description>Malan Air Base</description>
-<Point><coordinates>87.18,42.18,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000040</name>
-<description>Ukrainka air base</description>
-<Point><coordinates>128.44307490654512,51.171672355874954,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000041</name>
-<description>Odesa Strategic Area</description>
-<Point><coordinates>30.5,46.49724139,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000042</name>
-<description>Bering Strait</description>
-<Point><coordinates>-168.5,65.99133557,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000043</name>
-<description>Port of Shanghai</description>
-<Point><coordinates>121.49,31.22999961,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000044</name>
-<description>Cape Town Landing Station</description>
-<Point><coordinates>18.42405,-33.9249,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000045</name>
-<description>Diablo Range</description>
-<Point><coordinates>-121.50000005,37.3699995,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000046</name>
-<description>Port of Busan</description>
-<Point><coordinates>129.04,35.09999953,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000047</name>
-<description>Malta Landing Station</description>
-<Point><coordinates>14.3501,35.9524,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000048</name>
-<description>Sevastopol Naval Base</description>
-<Point><coordinates>33.53,44.60779925,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000049</name>
-<description>Jianqiao Air Base</description>
-<Point><coordinates>120.24083,30.33528,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000050</name>
-<description>Tangshan Air Base</description>
-<Point><coordinates>118.00278,39.71778,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000051</name>
-<description>Madaripur Shariatpur</description>
-<Point><coordinates>90.13000003,22.95999977,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000052</name>
-<description>Sukkur</description>
-<Point><coordinates>68.85,27.69999975,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000053</name>
-<description>San Diego backcountry</description>
-<Point><coordinates>-116.7,32.88999969,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000054</name>
-<description>Fuzhou Air Base</description>
-<Point><coordinates>119.31278,26.00389,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000055</name>
-<description>Guadeloupe</description>
-<Point><coordinates>-61.55,16.19999985,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000056</name>
-<description>Chandpur Meghna</description>
-<Point><coordinates>90.65,23.21999979,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000057</name>
-<description>Novorossiysk Naval Base</description>
-<Point><coordinates>37.769,44.72299924,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000058</name>
-<description>Santa Barbara Ventura</description>
-<Point><coordinates>-119.22,34.47999967,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000059</name>
-<description>Gate LNG Rotterdam</description>
-<Point><coordinates>4.05,51.95499953,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000060</name>
-<description>Merapi</description>
-<Point><coordinates>110.45,-7.53999993,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000061</name>
-<description>Rajanpur</description>
-<Point><coordinates>70.32,29.09999974,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000062</name>
-<description>Baltimor air base</description>
-<Point><coordinates>39.143244361757404,51.623195255874954,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000063</name>
-<description>Fiery Cross Reef</description>
-<Point><coordinates>112.89,9.55999991,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000064</name>
-<description>Mahuiling Air Base</description>
-<Point><coordinates>115.80167,29.47694,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000065</name>
-<description>Shenyang Beiling Air Base</description>
-<Point><coordinates>123.43944,41.87028,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000066</name>
-<description>Browse Basin</description>
-<Point><coordinates>123.5,-14.49531507,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000067</name>
-<description>Varandey Oil Terminal</description>
-<Point><coordinates>59.3,69.14999741,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000068</name>
-<description>Port of Shenzhen</description>
-<Point><coordinates>114.12,22.54999976,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000069</name>
-<description>Alexandria Landing Station</description>
-<Point><coordinates>29.9187,31.2001,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000070</name>
-<description>Kant (air base)</description>
-<Point><coordinates>74.846,42.853,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000071</name>
-<description>Keflavik Defence Area</description>
-<Point><coordinates>-22.6056,63.98499806,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000072</name>
-<description>Adriatic LNG</description>
-<Point><coordinates>12.5,45.07999966,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000073</name>
-<description>Gaoqi Air Base</description>
-<Point><coordinates>118.11667,24.53333,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000074</name>
-<description>Antakya north</description>
-<Point><coordinates>36.26,36.34999965,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000075</name>
-<description>Lesser Tunb</description>
-<Point><coordinates>55.14,26.2399997,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000076</name>
-<description>Shuimen Air Base</description>
-<Point><coordinates>120.0775,26.94167,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000077</name>
-<description>Darwin Air Base</description>
-<Point><coordinates>130.876,-12.41399988,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000078</name>
-<description>Chenggu Air Base</description>
-<Point><coordinates>107.20389,33.13417,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000079</name>
-<description>Djibouti Cable Landing</description>
-<Point><coordinates>43.14805,11.59505,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000080</name>
-<description>Luhe-Ma'an Air Base</description>
-<Point><coordinates>118.79417,32.37778,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000081</name>
-<description>Shek Kong Air Base</description>
-<Point><coordinates>114.08028,22.43667,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000082</name>
-<description>Dadu Manchar Lake</description>
-<Point><coordinates>67.72,26.54999976,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000083</name>
-<description>Kara Gate</description>
-<Point><coordinates>58.5,70.48936098,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000084</name>
-<description>Mischief Reef</description>
-<Point><coordinates>115.53,9.91999991,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000085</name>
-<description>Sunda Strait</description>
-<Point><coordinates>105.8,-5.89972056,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000086</name>
-<description>Wanaka</description>
-<Point><coordinates>169.19999988,-44.65999937,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000087</name>
-<description>Monchegorsk air base</description>
-<Point><coordinates>32.99904798372558,67.99378125587495,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000088</name>
-<description>Fiery Cross Reef</description>
-<Point><coordinates>112.88667,9.54667,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000089</name>
-<description>Yeysk Air Base</description>
-<Point><coordinates>38.21,46.67999917,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000090</name>
-<description>Lake County Mendocino Complex</description>
-<Point><coordinates>-122.70000001,38.54999947,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000091</name>
-<description>Qizhou Air Base</description>
-<Point><coordinates>112.96861,38.59806,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000092</name>
-<description>Shuimen Air Base</description>
-<Point><coordinates>120.0775,26.94167,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000093</name>
-<description>North Field</description>
-<Point><coordinates>52.0,26.24958643,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000094</name>
-<description>Gorgon LNG</description>
-<Point><coordinates>115.39,-20.6699999,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000095</name>
-<description>Sendai Natori plain</description>
-<Point><coordinates>140.85,38.14999963,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000096</name>
-<description>Port of Los Angeles</description>
-<Point><coordinates>-118.27,33.73999956,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000097</name>
-<description>South China Sea South</description>
-<Point><coordinates>112.94942773,5.97662601,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000098</name>
-<description>Shangqiu Air Base</description>
-<Point><coordinates>115.45944,34.44944,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000099</name>
-<description>Port of Guangzhou</description>
-<Point><coordinates>113.26,23.12999975,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000100</name>
-<description>Bosphorus</description>
-<Point><coordinates>29.075,41.09984526,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000101</name>
-<description>South China Sea Central</description>
-<Point><coordinates>112.5,11.49749199,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000102</name>
 <description>Zapadnaya Litsa Submarine Base</description>
 <Point><coordinates>32.417,69.43829737,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000103</name>
-<description>Yanbu Commercial Port</description>
-<Point><coordinates>38.061,24.08799973,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000104</name>
-<description>7th Krasnodar base</description>
-<Point><coordinates>40.624,43.101,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000105</name>
-<description>Bohol</description>
-<Point><coordinates>124.14999999,9.8499999,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000106</name>
-<description>Chukchi Sea Monitoring Area</description>
-<Point><coordinates>-168.0,69.44841565,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000107</name>
-<description>Kamaishi Ofunato coast</description>
-<Point><coordinates>141.8,39.16999964,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000108</name>
-<description>Shenyang Beiling Air Base</description>
-<Point><coordinates>123.43944,41.87028,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000109</name>
-<description>Yulin Naval Base</description>
-<Point><coordinates>109.5292,18.22529981,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000110</name>
-<description>Sirajganj Jamuna</description>
-<Point><coordinates>89.71,24.22999977,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000111</name>
-<description>Guadeloupe</description>
-<Point><coordinates>-61.55,16.19999985,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000112</name>
-<description>King Abdulaziz Naval Base</description>
-<Point><coordinates>49.69,26.97999969,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000113</name>
-<description>Huairen Air Base</description>
-<Point><coordinates>113.14472,39.7175,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000114</name>
-<description>Anqing Air Base</description>
-<Point><coordinates>117.05,30.58333,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000115</name>
-<description>Khor al-Amaya</description>
-<Point><coordinates>48.81,29.77999964,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000116</name>
-<description>Agung</description>
-<Point><coordinates>115.51,-8.33999992,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000117</name>
-<description>Huxian Air Base</description>
-<Point><coordinates>108.59972,34.15306,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000118</name>
-<description>Bohol</description>
-<Point><coordinates>124.14999999,9.8499999,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000119</name>
-<description>Shangqiu Air Base</description>
-<Point><coordinates>115.45944,34.44944,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000120</name>
-<description>Hami Air Base</description>
-<Point><coordinates>93.66861,42.84167,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000121</name>
-<description>Ras Laffan LNG</description>
-<Point><coordinates>51.5444,25.89149987,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000122</name>
-<description>Papandayan</description>
-<Point><coordinates>107.64,-7.31999993,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000123</name>
-<description>Ras Laffan LNG</description>
-<Point><coordinates>51.5444,25.89149987,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000124</name>
-<description>Li Chia Tsun Air Base</description>
-<Point><coordinates>110.32028,25.19389,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000125</name>
-<description>Russian 4th Military Base</description>
-<Point><coordinates>43.922,42.39,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000126</name>
-<description>Miyako coast</description>
-<Point><coordinates>141.98,39.69999963,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000127</name>
-<description>Drake Passage</description>
-<Point><coordinates>-66.0,-55.91214461,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000128</name>
-<description>Shuofang Air Base</description>
-<Point><coordinates>120.43056,31.49722,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000129</name>
-<description>Port of Singapore</description>
-<Point><coordinates>103.84,1.25999999,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000130</name>
-<description>Shaykovka</description>
-<Point><coordinates>34.36599831408806,54.22953545587495,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000131</name>
-<description>Dardanelles</description>
-<Point><coordinates>26.4,40.19979623,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000132</name>
-<description>Greenland East Coast Corridor</description>
-<Point><coordinates>-20.03886763,72.74472612,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000133</name>
-<description>Tiyas Military Airbase</description>
-<Point><coordinates>37.629722,34.5225,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000134</name>
-<description>Port of Durban</description>
-<Point><coordinates>31.0245,-29.87319964,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000135</name>
-<description>Anqing Air Base</description>
-<Point><coordinates>117.05,30.58333,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000136</name>
-<description>Pengshen Air Base</description>
-<Point><coordinates>103.851225,30.2647778,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000137</name>
-<description>Dominica</description>
-<Point><coordinates>-61.35,15.41999986,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000138</name>
-<description>Jakarta Landing Station</description>
-<Point><coordinates>106.8456,-6.2088,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000139</name>
-<description>Shuofang Air Base</description>
-<Point><coordinates>120.43056,31.49722,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000140</name>
-<description>Dadu Manchar Lake</description>
-<Point><coordinates>67.72,26.54999976,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000141</name>
-<description>Kant (air base)</description>
-<Point><coordinates>74.846,42.853,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000142</name>
-<description>Singapore Cable Hub</description>
-<Point><coordinates>103.85005,1.29005,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000143</name>
-<description>Forcados Terminal</description>
-<Point><coordinates>5.35,5.35999995,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000144</name>
-<description>Novorossiysk Naval Base</description>
-<Point><coordinates>37.769,44.72299924,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000145</name>
-<description>Northern Sea Route West</description>
-<Point><coordinates>44.95057805,73.35279373,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000146</name>
-<description>Illapel</description>
-<Point><coordinates>-71.18,-31.6299997,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000147</name>
-<description>Al Udeid Air Base</description>
-<Point><coordinates>51.3186,25.11859972,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000148</name>
-<description>Swinoujscie LNG</description>
-<Point><coordinates>14.28,53.91499949,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000149</name>
-<description>Jiaxing Air Base</description>
-<Point><coordinates>120.67417,30.70556,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000150</name>
-<description>Jianggezhuang Submarine Base</description>
-<Point><coordinates>120.5758,36.1107995,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000151</name>
-<description>Sabetta LNG</description>
-<Point><coordinates>72.0725,71.27329705,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000152</name>
-<description>Taganrog Central</description>
-<Point><coordinates>38.84151349067274,47.24897155587496,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000153</name>
-<description>Sylhet Surma</description>
-<Point><coordinates>91.85,24.65999978,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000154</name>
-<description>Port of Busan</description>
-<Point><coordinates>129.04,35.09999953,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000155</name>
-<description>Huxian Air Base</description>
-<Point><coordinates>108.59972,34.15306,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000156</name>
-<description>South China Sea Central</description>
-<Point><coordinates>112.5,11.49749199,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000157</name>
-<description>Jubail Refinery</description>
-<Point><coordinates>49.65,27.01999969,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000158</name>
-<description>Iceland GIUK Gateway</description>
-<Point><coordinates>-17.5,63.99015499,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000159</name>
-<description>Tianyang Air Base</description>
-<Point><coordinates>106.96083,23.71972,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000160</name>
-<description>Mina Abdullah</description>
-<Point><coordinates>48.16,29.03299965,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000161</name>
-<description>Baikonur Cosmodrome</description>
-<Point><coordinates>63.305,45.964,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000162</name>
-<description>Suez Canal</description>
-<Point><coordinates>32.35,30.5482757,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000163</name>
-<description>Panama Canal Region – Gulf of Panama</description>
-<Point><coordinates>-79.23654061,8.14962122,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000164</name>
-<description>Hailang Air Base</description>
-<Point><coordinates>129.56917,44.52472,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000165</name>
-<description>HMAS Stirling</description>
-<Point><coordinates>115.68,-32.23999959,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000166</name>
-<description>Shaodong Air Base</description>
-<Point><coordinates>111.67028,27.22639,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000167</name>
-<description>Strait of Hormuz</description>
-<Point><coordinates>56.2,26.29987641,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000168</name>
-<description>Westport Buller</description>
-<Point><coordinates>171.51999991,-41.79999941,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000169</name>
-<description>Port of Rio de Janeiro</description>
-<Point><coordinates>-43.18,-22.89199975,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000170</name>
-<description>Yanbu Refinery</description>
-<Point><coordinates>38.061,24.08799973,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000171</name>
-<description>Wensu Air Base</description>
-<Point><coordinates>80.28944,41.26306,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000172</name>
-<description>Lingshui Air Base</description>
-<Point><coordinates>110.039,18.50499981,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000173</name>
-<description>Jizan Energy Hub</description>
-<Point><coordinates>42.55,16.89996595,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000174</name>
-<description>Military headquarters</description>
-<Point><coordinates>-66.151389,11.79819,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000175</name>
-<description>Chaoyangchuan Air Base</description>
-<Point><coordinates>129.45083,42.88278,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000176</name>
-<description>Ream Naval Base</description>
-<Point><coordinates>103.609,10.5034,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000177</name>
-<description>Fiery Cross Reef</description>
-<Point><coordinates>112.89,9.55999991,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000178</name>
-<description>Gate LNG Rotterdam</description>
-<Point><coordinates>4.05,51.95499953,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000179</name>
-<description>Soyo LNG</description>
-<Point><coordinates>12.37,-6.12999997,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000180</name>
-<description>Zhangye Southeast Air Base</description>
-<Point><coordinates>100.675,38.80222,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000181</name>
-<description>Unnamed Military Base</description>
-<Point><coordinates>112.8875,9.545833,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000182</name>
-<description>Cagayan northern Luzon</description>
-<Point><coordinates>121.85,17.99999983,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000183</name>
-<description>Arkhangelsk Port</description>
-<Point><coordinates>40.5,64.532998,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000184</name>
-<description>Gate LNG Rotterdam</description>
-<Point><coordinates>4.05,51.95499953,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000185</name>
-<description>Balkhash Radar Station</description>
-<Point><coordinates>74.53,46.603,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000186</name>
-<description>Bonny LNG</description>
-<Point><coordinates>7.17,4.42999998,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000187</name>
-<description>Barcelona Landing Hub</description>
-<Point><coordinates>2.1734,41.3851,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000188</name>
-<description>Kashi Air Base</description>
-<Point><coordinates>76.02,39.5425,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000189</name>
-<description>Iceland GIUK Gateway</description>
-<Point><coordinates>-17.5,63.99015499,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000190</name>
-<description>Mahuiling Air Base</description>
-<Point><coordinates>115.80167,29.47694,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000191</name>
-<description>Unnamed Military Base</description>
-<Point><coordinates>114.084722,10.923611,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000192</name>
-<description>Harbin-Ping Fan Tien Air Base</description>
-<Point><coordinates>126.66083,45.59889,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000193</name>
-<description>Hailang Air Base</description>
-<Point><coordinates>129.56917,44.52472,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000194</name>
-<description>Liangping Air Base</description>
-<Point><coordinates>107.78611,30.67944,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000195</name>
-<description>King Abdulaziz Naval Base</description>
-<Point><coordinates>49.69,26.97999969,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000196</name>
-<description>Port of Mombasa</description>
-<Point><coordinates>39.85,-4.06669996,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000197</name>
-<description>Genoa Landing Hub</description>
-<Point><coordinates>8.94635,44.4056,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000198</name>
-<description>North Atlantic Subsea Infrastructure Corridor</description>
-<Point><coordinates>-19.86908774,54.90773716,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000199</name>
-<description>Olenya air base</description>
-<Point><coordinates>33.43520187500823,68.15605835587495,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000200</name>
-<description>Miyako coast</description>
-<Point><coordinates>141.98,39.69999963,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000201</name>
-<description>Military Base</description>
-<Point><coordinates>74.9128,37.4381,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000202</name>
-<description>Yulin Naval Base</description>
-<Point><coordinates>109.5292,18.22529981,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000203</name>
-<description>Abu Musa Island</description>
-<Point><coordinates>55.033,25.87499971,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000204</name>
-<description>Balkhash Radar Station</description>
-<Point><coordinates>74.53,46.603,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000205</name>
-<description>Jianqiao Air Base</description>
-<Point><coordinates>120.24083,30.33528,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000206</name>
-<description>Dudinka Port</description>
-<Point><coordinates>86.177,69.40499737,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000207</name>
-<description>Severomorsk-3</description>
-<Point><coordinates>33.72211945718503,68.89188155587496,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000208</name>
-<description>Swinoujscie LNG</description>
-<Point><coordinates>14.28,53.91499949,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000209</name>
-<description>Hachinohe Kuji coast</description>
-<Point><coordinates>141.60000008,40.29999958,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000210</name>
-<description>Valdivia</description>
-<Point><coordinates>-73.22,-39.81999963,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000211</name>
-<description>Malatya</description>
-<Point><coordinates>38.2999999,38.39999956,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000212</name>
-<description>Valparaiso San Antonio</description>
-<Point><coordinates>-71.6,-33.2799997,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000213</name>
-<description>Singapore Cable Hub</description>
-<Point><coordinates>103.85005,1.29005,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000214</name>
-<description>Taganrog Central</description>
-<Point><coordinates>38.84151349067274,47.24897155587496,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000215</name>
-<description>Donbas Military Area</description>
-<Point><coordinates>38.0,48.24575739,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000216</name>
-<description>Zhangzhou Air Base</description>
-<Point><coordinates>117.655,24.56199973,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000217</name>
-<description>Port of Rio de Janeiro</description>
-<Point><coordinates>-43.18,-22.89199975,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000218</name>
-<description>Semeru</description>
-<Point><coordinates>112.92000001,-8.10999989,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000219</name>
-<description>Ukrainka air base</description>
-<Point><coordinates>128.44307490654512,51.171672355874954,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000220</name>
-<description>Port of Mombasa</description>
-<Point><coordinates>39.85,-4.06669996,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000221</name>
-<description>Qizhou Air Base</description>
-<Point><coordinates>112.96861,38.59806,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000222</name>
-<description>Port of Gioia Tauro</description>
-<Point><coordinates>15.9,38.42999944,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000223</name>
-<description>Westport Buller</description>
-<Point><coordinates>171.51999991,-41.79999941,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000224</name>
-<description>Kinmen</description>
-<Point><coordinates>118.285,24.36997223,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000225</name>
-<description>Forcados Terminal</description>
-<Point><coordinates>5.35,5.35999995,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000226</name>
-<description>Khmeimim Air Base</description>
-<Point><coordinates>35.945,35.411,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000227</name>
-<description>Severomorsk Naval Complex</description>
-<Point><coordinates>33.416,69.06799743,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000228</name>
-<description>Millerovo air base</description>
-<Point><coordinates>40.28865963068573,48.95496415587495,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000229</name>
-<description>Anak Krakatau</description>
-<Point><coordinates>105.42,-6.09999994,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000230</name>
-<description>Faridpur Padma</description>
-<Point><coordinates>89.84000006,23.58999975,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000231</name>
-<description>Santa Barbara Ventura</description>
-<Point><coordinates>-119.22,34.47999967,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000232</name>
-<description>Port of Los Angeles</description>
-<Point><coordinates>-118.27,33.73999956,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000233</name>
-<description>Greymouth</description>
-<Point><coordinates>171.29999991,-42.3199994,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000234</name>
-<description>Hailang Air Base</description>
-<Point><coordinates>129.56917,44.52472,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000235</name>
-<description>Haiti Les Cayes</description>
-<Point><coordinates>-73.75000002,18.24999982,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000236</name>
-<description>Changi Naval Base</description>
-<Point><coordinates>104.02,1.38999999,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000237</name>
-<description>Dudinka Port</description>
-<Point><coordinates>86.177,69.40499737,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000238</name>
-<description>Port of Rio de Janeiro</description>
-<Point><coordinates>-43.18,-22.89199975,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000239</name>
-<description>Chaoyangchuan Air Base</description>
-<Point><coordinates>129.45083,42.88278,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000240</name>
-<description>Chifeng Air Base</description>
-<Point><coordinates>118.84083,42.15972,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000241</name>
-<description>Russian naval facility in Tartus</description>
-<Point><coordinates>35.874,34.915,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000242</name>
-<description>Revithoussa LNG</description>
-<Point><coordinates>23.588,37.96199976,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000243</name>
-<description>Suixi Air Base</description>
-<Point><coordinates>110.2,21.39599977,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000244</name>
-<description>Monchegorsk air base</description>
-<Point><coordinates>32.99904798372558,67.99378125587495,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000245</name>
-<description>South China Sea Central</description>
-<Point><coordinates>112.5,11.49749199,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000246</name>
-<description>Qionglai Air Base</description>
-<Point><coordinates>103.46528,30.49028,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000247</name>
-<description>Duqm Strategic Port</description>
-<Point><coordinates>57.7,19.6499998,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000248</name>
-<description>Wanaka</description>
-<Point><coordinates>169.19999988,-44.65999937,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000249</name>
-<description>Port of Durban</description>
-<Point><coordinates>31.0245,-29.87319964,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000250</name>
-<description>Shaoguan Air Base</description>
-<Point><coordinates>113.42083,24.97861,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000251</name>
-<description>Zhangye Southeast Air Base</description>
-<Point><coordinates>100.675,38.80222,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000252</name>
-<description>Concepcion Talcahuano</description>
-<Point><coordinates>-73.05,-36.77999965,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000253</name>
-<description>Al Udeid Air Base</description>
-<Point><coordinates>51.3186,25.11859972,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000254</name>
-<description>Hailang Air Base</description>
-<Point><coordinates>129.56917,44.52472,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000255</name>
-<description>Taiwan Strait</description>
-<Point><coordinates>119.9,23.84534254,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000256</name>
-<description>Sary Shagan</description>
-<Point><coordinates>72.866,46.383,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000257</name>
-<description>Longtian Air Base</description>
-<Point><coordinates>119.46,25.57299971,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000258</name>
-<description>Djibouti Cable Landing</description>
-<Point><coordinates>43.14805,11.59505,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000259</name>
-<description>Benguet Cordillera</description>
-<Point><coordinates>120.65,16.49999985,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000260</name>
-<description>Fujairah Cable Hub</description>
-<Point><coordinates>56.36005,25.11005,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000261</name>
-<description>Prince Sultan Air Base</description>
-<Point><coordinates>47.5805,24.06269974,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000262</name>
-<description>Al Udeid Air Base</description>
-<Point><coordinates>51.3186,25.11859972,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000263</name>
-<description>Yanbu Industrial Area</description>
-<Point><coordinates>38.0,24.04994,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000264</name>
-<description>Zhangye Southeast Air Base</description>
-<Point><coordinates>100.675,38.80222,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000265</name>
-<description>Tianyang Air Base</description>
-<Point><coordinates>106.96083,23.71972,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000266</name>
-<description>Russian naval facility in Tartus</description>
-<Point><coordinates>35.874,34.915,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000267</name>
-<description>Darwin LNG</description>
-<Point><coordinates>130.85,-12.47999994,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000268</name>
-<description>Northern Sea Route East</description>
-<Point><coordinates>148.3222903,73.42656184,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000269</name>
-<description>Vileyka VLF transmitter</description>
-<Point><coordinates>26.778,54.4636,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000270</name>
-<description>Li Chia Tsun Air Base</description>
-<Point><coordinates>110.32028,25.19389,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000271</name>
-<description>Krk LNG</description>
-<Point><coordinates>14.57,45.02999966,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000272</name>
-<description>Jiaxing Air Base</description>
-<Point><coordinates>120.67417,30.70556,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000273</name>
-<description>Vileyka VLF transmitter</description>
-<Point><coordinates>26.778,54.4636,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000274</name>
-<description>Huangtianba Air Base</description>
-<Point><coordinates>103.94944,30.70333,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000275</name>
-<description>Guadeloupe</description>
-<Point><coordinates>-61.55,16.19999985,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000276</name>
-<description>Military Base</description>
-<Point><coordinates>74.9128,37.4381,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000277</name>
-<description>Baikonur Cosmodrome</description>
-<Point><coordinates>63.305,45.964,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000278</name>
-<description>Nanyuan Air Base</description>
-<Point><coordinates>116.38639,39.78083,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000279</name>
-<description>Iwaki coast</description>
-<Point><coordinates>140.90000009,37.03999958,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000280</name>
-<description>Bandar Abbas Naval Area</description>
-<Point><coordinates>56.267,27.18299969,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000281</name>
-<description>Severomorsk-3</description>
-<Point><coordinates>33.72211945718503,68.89188155587496,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000282</name>
-<description>North Atlantic Subsea Infrastructure Corridor</description>
-<Point><coordinates>-19.86908774,54.90773716,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000283</name>
-<description>Dunkirk LNG</description>
-<Point><coordinates>2.23,51.03999955,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000284</name>
-<description>Zhangye Southeast Air Base</description>
-<Point><coordinates>100.675,38.80222,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000285</name>
-<description>Mahuiling Air Base</description>
-<Point><coordinates>115.80167,29.47694,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000286</name>
-<description>Baishiyi Air Base</description>
-<Point><coordinates>106.35917,29.49583,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000287</name>
-<description>Millerovo air base</description>
-<Point><coordinates>40.28865963068573,48.95496415587495,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000288</name>
-<description>Engels-2</description>
-<Point><coordinates>46.20002793917293,51.48540295587495,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000289</name>
-<description>Liancheng Air Base</description>
-<Point><coordinates>116.74611,25.67639,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000290</name>
-<description>Tsushima Strait</description>
-<Point><coordinates>129.55,34.49271866,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000291</name>
-<description>Shenyang Beiling Air Base</description>
-<Point><coordinates>123.43944,41.87028,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000292</name>
-<description>Krk LNG</description>
-<Point><coordinates>14.57,45.02999966,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000293</name>
-<description>Chinese PLA Support Base</description>
-<Point><coordinates>43.0602,11.5915,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000294</name>
-<description>Jamaica south coast</description>
-<Point><coordinates>-77.25,17.96999983,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000295</name>
-<description>Xingning Air Base</description>
-<Point><coordinates>115.75722,24.14972,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000296</name>
-<description>Russian 102nd Military Base</description>
-<Point><coordinates>43.825,40.79,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000297</name>
-<description>Zhangye Southeast Air Base</description>
-<Point><coordinates>100.675,38.80222,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000298</name>
-<description>Jubail Refinery</description>
-<Point><coordinates>49.65,27.01999969,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000299</name>
-<description>Malatya</description>
-<Point><coordinates>38.2999999,38.39999956,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000300</name>
+<name>AR-000002</name>
+<description>Zapadnaya Litsa Submarine Base</description>
+<Point><coordinates>32.417,69.43829737,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000003</name>
 <description>Unnamed Military Base</description>
 <Point><coordinates>112.339722,16.834444,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000301</name>
-<description>Military Base</description>
-<Point><coordinates>74.9128,37.4381,0</coordinates></Point></Placemark>
+<name>AR-000004</name>
+<description>Baishiyi Air Base</description>
+<Point><coordinates>106.35917,29.49583,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000302</name>
-<description>Brunsbuttel LNG</description>
-<Point><coordinates>9.14,53.88999949,0</coordinates></Point></Placemark>
+<name>AR-000005</name>
+<description>Sirajganj Jamuna</description>
+<Point><coordinates>89.71,24.22999977,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000303</name>
-<description>Bahrain Fifth Fleet</description>
-<Point><coordinates>50.607,26.2299997,0</coordinates></Point></Placemark>
+<name>AR-000006</name>
+<description>Port of Bremerhaven</description>
+<Point><coordinates>8.58,53.53999885,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000304</name>
-<description>Abqaiq</description>
-<Point><coordinates>49.668,25.93499971,0</coordinates></Point></Placemark>
+<name>AR-000007</name>
+<description>Port of Guangzhou</description>
+<Point><coordinates>113.26,23.12999975,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000305</name>
-<description>Nicaragua Puerto Cabezas coast</description>
-<Point><coordinates>-83.45,13.99999987,0</coordinates></Point></Placemark>
+<name>AR-000008</name>
+<description>Dudinka Port</description>
+<Point><coordinates>86.177,69.40499737,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000306</name>
-<description>Dongta Air Base</description>
-<Point><coordinates>123.49639,41.78417,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000307</name>
-<description>Russian 102nd Military Base</description>
-<Point><coordinates>43.825,40.79,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000308</name>
-<description>Port of Shanghai</description>
-<Point><coordinates>121.49,31.22999961,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000309</name>
-<description>Savasleyka air base</description>
-<Point><coordinates>42.298475829414315,55.44354955587496,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000310</name>
-<description>Soma coastal plain</description>
-<Point><coordinates>141.0,37.69999964,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000311</name>
-<description>Browse Basin</description>
-<Point><coordinates>123.5,-14.49531507,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000312</name>
-<description>Rajshahi Padma</description>
-<Point><coordinates>88.62000004,24.31999977,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000313</name>
-<description>Kaliningrad Military Region</description>
-<Point><coordinates>20.5,54.74850974,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000314</name>
-<description>Port of Mombasa</description>
-<Point><coordinates>39.85,-4.06669996,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000315</name>
-<description>Shigatse Air Base</description>
-<Point><coordinates>89.285,29.35222,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000316</name>
-<description>Port of Shenzhen</description>
-<Point><coordinates>114.12,22.54999976,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000317</name>
-<description>Franz Josef</description>
-<Point><coordinates>170.17999999,-43.38999937,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000318</name>
-<description>Dadu Manchar Lake</description>
-<Point><coordinates>67.72,26.54999976,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000319</name>
-<description>Strait of Hormuz</description>
-<Point><coordinates>56.2,26.29987641,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000320</name>
-<description>Merapi</description>
-<Point><coordinates>110.45,-7.53999993,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000321</name>
-<description>Merapi</description>
-<Point><coordinates>110.45,-7.53999993,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000322</name>
-<description>Malan Air Base</description>
-<Point><coordinates>87.18,42.18,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000323</name>
-<description>Haast</description>
-<Point><coordinates>169.14999999,-43.89999936,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000324</name>
-<description>Northern Sea Route West</description>
-<Point><coordinates>44.95057805,73.35279373,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000325</name>
-<description>Zhangjiakou Air Base</description>
-<Point><coordinates>114.93167,40.73944,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000326</name>
-<description>Browse Basin</description>
-<Point><coordinates>123.5,-14.49531507,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000327</name>
-<description>Chandpur Meghna</description>
-<Point><coordinates>90.65,23.21999979,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000328</name>
-<description>Gulf of St. Lawrence</description>
-<Point><coordinates>-60.90334153,48.27828792,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000329</name>
-<description>Odesa Strategic Area</description>
-<Point><coordinates>30.5,46.49724139,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000330</name>
-<description>Jacobabad</description>
-<Point><coordinates>68.4,28.30999973,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000331</name>
-<description>Jacobabad</description>
-<Point><coordinates>68.4,28.30999973,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000332</name>
-<description>Shaoguan Air Base</description>
-<Point><coordinates>113.42083,24.97861,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000333</name>
-<description>Port of Qingdao</description>
-<Point><coordinates>120.316,36.0499995,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000334</name>
-<description>Olenya Air Base</description>
-<Point><coordinates>33.463,68.14299756,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000335</name>
-<description>Fiery Cross Reef</description>
-<Point><coordinates>112.89,9.55999991,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000336</name>
-<description>Taipingsi Air Base</description>
-<Point><coordinates>104.01417,30.60167,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000337</name>
-<description>Wensu Air Base</description>
-<Point><coordinates>80.28944,41.26306,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000338</name>
-<description>Iwaki coast</description>
-<Point><coordinates>140.90000009,37.03999958,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000339</name>
-<description>Domna air base</description>
-<Point><coordinates>113.1227403415439,51.917524655874956,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000340</name>
-<description>Port of Piraeus</description>
-<Point><coordinates>23.631,37.94199946,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000341</name>
+<name>AR-000009</name>
 <description>Malta Landing Station</description>
 <Point><coordinates>14.3501,35.9524,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000342</name>
-<description>Adiyaman</description>
-<Point><coordinates>38.2799999,37.75999956,0</coordinates></Point></Placemark>
+<name>AR-000010</name>
+<description>Pengshen Air Base</description>
+<Point><coordinates>103.851225,30.2647778,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000343</name>
-<description>Port of Djibouti</description>
-<Point><coordinates>43.1392,11.60529989,0</coordinates></Point></Placemark>
+<name>AR-000011</name>
+<description>Shantou Waisha Air Base</description>
+<Point><coordinates>116.76222,23.42694,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000344</name>
+<name>AR-000012</name>
+<description>Yancheng Air Base</description>
+<Point><coordinates>120.20333,33.42611,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000013</name>
+<description>Kesennuma Minamisanriku</description>
+<Point><coordinates>141.57,38.72999962,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000014</name>
+<description>Pluto LNG</description>
+<Point><coordinates>116.75,-20.7299999,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000015</name>
 <description>Subi Reef Air Base</description>
 <Point><coordinates>114.06722,10.91361,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000345</name>
-<description>Yulin Naval Base</description>
-<Point><coordinates>109.5292,18.22529981,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000346</name>
-<description>Weihai Air Base</description>
-<Point><coordinates>122.22889,37.18694,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000347</name>
-<description>Morozovsk Air Base</description>
-<Point><coordinates>41.831,48.3109991,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000348</name>
-<description>Jamaica south coast</description>
-<Point><coordinates>-77.25,17.96999983,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000349</name>
-<description>Ertaizi Air Base</description>
-<Point><coordinates>126.39417,44.00222,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000350</name>
-<description>Harbin-Ping Fan Tien Air Base</description>
-<Point><coordinates>126.66083,45.59889,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000351</name>
-<description>Prince Sultan Air Base</description>
-<Point><coordinates>47.5805,24.06269974,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000352</name>
-<description>Cagayan northern Luzon</description>
-<Point><coordinates>121.85,17.99999983,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000353</name>
-<description>Iquique</description>
-<Point><coordinates>-70.1,-20.23999981,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000354</name>
-<description>Illapel</description>
-<Point><coordinates>-71.18,-31.6299997,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000355</name>
-<description>Anak Krakatau</description>
-<Point><coordinates>105.42,-6.09999994,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000356</name>
-<description>Arkhangelsk Port</description>
-<Point><coordinates>40.5,64.532998,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000357</name>
-<description>Morozovsk air base</description>
-<Point><coordinates>41.783488253751166,48.32236925587495,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000358</name>
-<description>Tsushima Strait</description>
-<Point><coordinates>129.55,34.49271866,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000359</name>
-<description>Shenyang Beiling Air Base</description>
-<Point><coordinates>123.43944,41.87028,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000360</name>
-<description>Bab-el-Mandeb</description>
-<Point><coordinates>43.35,12.54954186,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000361</name>
-<description>Haast</description>
-<Point><coordinates>169.14999999,-43.89999936,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000362</name>
-<description>Lantian Air Base</description>
-<Point><coordinates>105.3925,28.8525,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000363</name>
-<description>Duqm Strategic Port</description>
-<Point><coordinates>57.7,19.6499998,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000364</name>
-<description>Wugong Air Base</description>
-<Point><coordinates>108.26583,34.27583,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000365</name>
-<description>Savasleyka air base</description>
-<Point><coordinates>42.298475829414315,55.44354955587496,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000366</name>
-<description>Balkhash Radar Station</description>
-<Point><coordinates>74.53,46.603,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000367</name>
-<description>Port of Montevideo</description>
-<Point><coordinates>-56.21,-34.89999953,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000368</name>
-<description>Korla Air Base</description>
-<Point><coordinates>86.14167,41.615,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000369</name>
-<description>Malatya</description>
-<Point><coordinates>38.2999999,38.39999956,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000370</name>
-<description>Unnamed Military Base</description>
-<Point><coordinates>112.8875,9.545833,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000371</name>
-<description>Guadeloupe</description>
-<Point><coordinates>-61.55,16.19999985,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000372</name>
-<description>Shaoguan Air Base</description>
-<Point><coordinates>113.42083,24.97861,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000373</name>
-<description>Ras Laffan LNG</description>
-<Point><coordinates>51.5444,25.89149987,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000374</name>
-<description>Luzon Transit Zone</description>
-<Point><coordinates>122.25,18.97349022,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000375</name>
-<description>Port of Durban</description>
-<Point><coordinates>31.0245,-29.87319964,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000376</name>
-<description>Polyarny Naval Area</description>
-<Point><coordinates>33.447,69.19799741,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000377</name>
-<description>Soma coastal plain</description>
-<Point><coordinates>141.0,37.69999964,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000378</name>
-<description>Fujairah Strategic Hub</description>
-<Point><coordinates>56.36,25.10999972,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000379</name>
-<description>East China Sea Surveillance Area</description>
-<Point><coordinates>125.0,29.44788066,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000380</name>
-<description>Gulf of Guinea – Bight of Benin</description>
-<Point><coordinates>3.53083789,5.71271226,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000381</name>
-<description>Ras Tanura</description>
-<Point><coordinates>50.0528,26.70639969,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000382</name>
-<description>Gonggar Air Base</description>
-<Point><coordinates>90.91222,29.29806,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000383</name>
-<description>Huangtianba Air Base</description>
-<Point><coordinates>103.94944,30.70333,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000384</name>
-<description>Xiangtang Air Base</description>
-<Point><coordinates>115.92444,28.42083,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000385</name>
-<description>Chkalovsk air base</description>
-<Point><coordinates>20.387469594966863,54.77132895587496,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000386</name>
-<description>Krymsk air base</description>
-<Point><coordinates>37.993652432797816,44.96429155587496,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000387</name>
-<description>Salish Sea – Vancouver Maritime Region</description>
-<Point><coordinates>-123.5535978,48.81701965,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000388</name>
-<description>Subi Reef</description>
-<Point><coordinates>114.1,10.9299999,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000389</name>
-<description>Gadzhiyevo SSBN Base</description>
-<Point><coordinates>33.3362,69.2550974,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000390</name>
-<description>Fujairah Strategic Hub</description>
-<Point><coordinates>56.36,25.10999972,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000391</name>
-<description>Gate LNG Rotterdam</description>
-<Point><coordinates>4.05,51.95499953,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000392</name>
-<description>Pluto LNG</description>
-<Point><coordinates>116.75,-20.7299999,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000393</name>
-<description>Chandpur Meghna</description>
-<Point><coordinates>90.65,23.21999979,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000394</name>
-<description>Rajshahi Padma</description>
-<Point><coordinates>88.62000004,24.31999977,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000395</name>
-<description>Soma coastal plain</description>
-<Point><coordinates>141.0,37.69999964,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000396</name>
-<description>Cape Town Landing Station</description>
-<Point><coordinates>18.42405,-33.9249,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000397</name>
-<description>Port of Los Angeles</description>
-<Point><coordinates>-118.27,33.73999956,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000398</name>
-<description>Gulf of Oman</description>
-<Point><coordinates>58.5,24.24393164,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000399</name>
-<description>Yunnanyi Airport</description>
-<Point><coordinates>100.73417,25.44361,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000400</name>
-<description>Chelyabinsk Shagol</description>
-<Point><coordinates>61.28928258467558,55.262297855874955,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000401</name>
-<description>Ningbo Naval Base</description>
-<Point><coordinates>121.661,29.78899964,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000402</name>
-<description>Jubail Refinery</description>
-<Point><coordinates>49.65,27.01999969,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000403</name>
-<description>Cape Town Landing Station</description>
-<Point><coordinates>18.42405,-33.9249,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000404</name>
-<description>7th Krasnodar base</description>
-<Point><coordinates>40.624,43.101,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000405</name>
-<description>Yunnanyi Airport</description>
-<Point><coordinates>100.73417,25.44361,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000406</name>
-<description>Drake Passage</description>
-<Point><coordinates>-66.0,-55.91214461,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000407</name>
-<description>Korla Air Base</description>
-<Point><coordinates>86.14167,41.615,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000408</name>
-<description>Unnamed Military Base</description>
-<Point><coordinates>114.084722,10.923611,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000409</name>
-<description>Yanbu Industrial Area</description>
-<Point><coordinates>38.0,24.04994,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000410</name>
-<description>Bandar Abbas Naval Area</description>
-<Point><coordinates>56.267,27.18299969,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000411</name>
-<description>Elbistan</description>
-<Point><coordinates>37.19999991,38.2999995,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000412</name>
-<description>Gorgon LNG</description>
-<Point><coordinates>115.39,-20.6699999,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000413</name>
-<description>Jeddah Islamic Port</description>
-<Point><coordinates>39.1667,21.46669977,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000414</name>
-<description>Malta Landing Station</description>
-<Point><coordinates>14.3501,35.9524,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000415</name>
-<description>Adiyaman</description>
-<Point><coordinates>38.2799999,37.75999956,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000416</name>
-<description>Hami Air Base</description>
-<Point><coordinates>93.66861,42.84167,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000417</name>
-<description>Malatya</description>
-<Point><coordinates>38.2999999,38.39999956,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000418</name>
-<description>Port of Tianjin</description>
-<Point><coordinates>117.833,38.96699943,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000419</name>
-<description>Yiwu Air Base</description>
-<Point><coordinates>120.03222,29.34472,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000420</name>
-<description>Port of Piraeus</description>
-<Point><coordinates>23.631,37.94199946,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000421</name>
-<description>Slamet</description>
-<Point><coordinates>109.21,-7.23999993,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000422</name>
-<description>Chinese PLA Support Base</description>
-<Point><coordinates>43.0602,11.5915,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000423</name>
-<description>Vileyka VLF transmitter</description>
-<Point><coordinates>26.778,54.4636,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000424</name>
-<description>Kahramanmaras</description>
-<Point><coordinates>36.92999995,37.57999951,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000425</name>
-<description>Bering Strait</description>
-<Point><coordinates>-168.5,65.99133557,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000426</name>
-<description>Kaliningrad Military Region</description>
-<Point><coordinates>20.5,54.74850974,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000427</name>
-<description>Yancheng Air Base</description>
-<Point><coordinates>120.20333,33.42611,0</coordinates></Point></Placemark>
-<Placemark>
-<name>AR-000428</name>
+<name>AR-000016</name>
+<description>Dunkirk LNG</description>
+<Point><coordinates>2.23,51.03999955,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000017</name>
+<description>Jining Air Base</description>
+<Point><coordinates>116.34639,35.29278,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000018</name>
+<description>Xingning Air Base</description>
+<Point><coordinates>115.75722,24.14972,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000019</name>
+<description>Sylhet Surma</description>
+<Point><coordinates>91.85,24.65999978,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000020</name>
+<description>Singapore Cable Hub</description>
+<Point><coordinates>103.85005,1.29005,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000021</name>
+<description>Baikonur Cosmodrome</description>
+<Point><coordinates>63.305,45.964,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000022</name>
+<description>Pudong Air Base</description>
+<Point><coordinates>121.79333,31.145,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000023</name>
+<description>Mischief Reef</description>
+<Point><coordinates>115.53,9.91999991,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000024</name>
+<description>Luqiao Air Base</description>
+<Point><coordinates>121.43333,28.56667,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000025</name>
+<description>Santa Barbara Ventura</description>
+<Point><coordinates>-119.22,34.47999967,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000026</name>
+<description>Olenya Air Base</description>
+<Point><coordinates>33.463,68.14299756,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000027</name>
+<description>Te Anau Fiordland</description>
+<Point><coordinates>167.69999988,-45.41999935,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000028</name>
+<description>Port of Guangzhou</description>
+<Point><coordinates>113.26,23.12999975,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000029</name>
+<description>Mischief Reef</description>
+<Point><coordinates>115.53,9.91999991,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000030</name>
+<description>Muzaffargarh</description>
+<Point><coordinates>71.18,30.07999973,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000031</name>
 <description>Rogachevo Air Base</description>
 <Point><coordinates>52.4783,71.61669699,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000429</name>
-<description>Khalifa Port</description>
-<Point><coordinates>54.65,24.81299972,0</coordinates></Point></Placemark>
+<name>AR-000032</name>
+<description>Port of Durban</description>
+<Point><coordinates>31.0245,-29.87319964,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000430</name>
-<description>Port of Valparaiso</description>
-<Point><coordinates>-71.62,-33.04499957,0</coordinates></Point></Placemark>
+<name>AR-000033</name>
+<description>Unnamed Military Base</description>
+<Point><coordinates>112.8875,9.545833,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000431</name>
-<description>Mina Salman Naval Area</description>
-<Point><coordinates>50.616,26.2229997,0</coordinates></Point></Placemark>
+<name>AR-000034</name>
+<description>Krk LNG</description>
+<Point><coordinates>14.57,45.02999966,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000432</name>
-<description>Suzhou Air Base</description>
-<Point><coordinates>120.40083,31.26306,0</coordinates></Point></Placemark>
+<name>AR-000035</name>
+<description>Huian Air Base</description>
+<Point><coordinates>118.807,25.02599972,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000433</name>
-<description>Suez Canal</description>
-<Point><coordinates>32.35,30.5482757,0</coordinates></Point></Placemark>
+<name>AR-000036</name>
+<description>Vileyka VLF transmitter</description>
+<Point><coordinates>26.778,54.4636,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000434</name>
-<description>Yancheng Air Base</description>
-<Point><coordinates>120.20333,33.42611,0</coordinates></Point></Placemark>
+<name>AR-000037</name>
+<description>Wuyishan Air Base</description>
+<Point><coordinates>118.00028,27.70083,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000435</name>
+<name>AR-000038</name>
+<description>Anqing Air Base</description>
+<Point><coordinates>117.05,30.58333,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000039</name>
+<description>Baishiyi Air Base</description>
+<Point><coordinates>106.35917,29.49583,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000040</name>
 <description>Greater Tunb</description>
 <Point><coordinates>55.3,26.2549997,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000436</name>
-<description>Djibouti Cable Landing</description>
-<Point><coordinates>43.14805,11.59505,0</coordinates></Point></Placemark>
+<name>AR-000041</name>
+<description>Mina Al Ahmadi</description>
+<Point><coordinates>48.13,29.07599965,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000437</name>
-<description>Pluto LNG</description>
-<Point><coordinates>116.75,-20.7299999,0</coordinates></Point></Placemark>
+<name>AR-000042</name>
+<description>Red Sea Cable Corridor</description>
+<Point><coordinates>37.67026237,22.08016503,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000438</name>
-<description>Valdivia</description>
-<Point><coordinates>-73.22,-39.81999963,0</coordinates></Point></Placemark>
+<name>AR-000043</name>
+<description>Severomorsk-1</description>
+<Point><coordinates>33.40578189274804,69.03615822587497,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000439</name>
-<description>Bohol</description>
-<Point><coordinates>124.14999999,9.8499999,0</coordinates></Point></Placemark>
+<name>AR-000044</name>
+<description>Gaoqi Air Base</description>
+<Point><coordinates>118.11667,24.53333,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000440</name>
-<description>Hailang Air Base</description>
-<Point><coordinates>129.56917,44.52472,0</coordinates></Point></Placemark>
+<name>AR-000045</name>
+<description>Zhangye Southeast Air Base</description>
+<Point><coordinates>100.675,38.80222,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000441</name>
-<description>Mahuiling Air Base</description>
-<Point><coordinates>115.80167,29.47694,0</coordinates></Point></Placemark>
+<name>AR-000046</name>
+<description>Unnamed Military Base</description>
+<Point><coordinates>112.8875,9.545833,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000442</name>
-<description>Eastern Samar</description>
-<Point><coordinates>125.65000002,11.07999988,0</coordinates></Point></Placemark>
+<name>AR-000047</name>
+<description>Port of Mombasa</description>
+<Point><coordinates>39.85,-4.06669996,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000443</name>
-<description>Gulf of Aqaba</description>
-<Point><coordinates>34.8,28.24602716,0</coordinates></Point></Placemark>
+<name>AR-000048</name>
+<description>Port of Djibouti</description>
+<Point><coordinates>43.1392,11.60529989,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000444</name>
+<name>AR-000049</name>
+<description>Malta Landing Station</description>
+<Point><coordinates>14.3501,35.9524,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000050</name>
+<description>Russian 102nd Military Base</description>
+<Point><coordinates>43.825,40.79,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000051</name>
+<description>Huangguoshu Air Base</description>
+<Point><coordinates>105.87389,26.26083,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000052</name>
+<description>Drake Passage</description>
+<Point><coordinates>-66.0,-55.91214461,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000053</name>
+<description>Escravos Terminal</description>
+<Point><coordinates>5.19,5.51999995,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000054</name>
+<description>Luqiao Air Base</description>
+<Point><coordinates>121.43333,28.56667,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000055</name>
+<description>Alexandria Landing Station</description>
+<Point><coordinates>29.9187,31.2001,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000056</name>
 <description>Papandayan</description>
 <Point><coordinates>107.64,-7.31999993,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000445</name>
-<description>Mengzi Air Base</description>
-<Point><coordinates>103.33444,23.39444,0</coordinates></Point></Placemark>
+<name>AR-000057</name>
+<description>Wugong Air Base</description>
+<Point><coordinates>108.26583,34.27583,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000446</name>
+<name>AR-000058</name>
+<description>Sukkur</description>
+<Point><coordinates>68.85,27.69999975,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000059</name>
+<description>Varandey Oil Terminal</description>
+<Point><coordinates>59.3,69.14999741,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000060</name>
+<description>Agung</description>
+<Point><coordinates>115.51,-8.33999992,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000061</name>
+<description>7th Krasnodar base</description>
+<Point><coordinates>40.624,43.101,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000062</name>
+<description>Zhangjiakou Air Base</description>
+<Point><coordinates>114.93167,40.73944,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000063</name>
+<description>Ream Naval Base</description>
+<Point><coordinates>103.609,10.5034,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000064</name>
+<description>Sirajganj Jamuna</description>
+<Point><coordinates>89.71,24.22999977,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000065</name>
+<description>Sevastopol Naval Base</description>
+<Point><coordinates>33.53,44.60779925,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000066</name>
+<description>Jebel Ali Port</description>
+<Point><coordinates>55.06,25.00999972,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000067</name>
+<description>Lishe Air Base</description>
+<Point><coordinates>121.4625,29.82639,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000068</name>
+<description>Pevek Port</description>
+<Point><coordinates>170.313,69.70099733,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000069</name>
+<description>Liancheng Air Base</description>
+<Point><coordinates>116.74611,25.67639,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000070</name>
+<description>South China Sea South</description>
+<Point><coordinates>112.94942773,5.97662601,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000071</name>
+<description>Panama Canal Region – Gulf of Panama</description>
+<Point><coordinates>-79.23654061,8.14962122,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000072</name>
+<description>Guangzhou East Air Base</description>
+<Point><coordinates>113.36917,23.16472,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000073</name>
+<description>Agung</description>
+<Point><coordinates>115.51,-8.33999992,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000074</name>
 <description>Illapel</description>
 <Point><coordinates>-71.18,-31.6299997,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000447</name>
-<description>Ishinomaki coast</description>
-<Point><coordinates>141.37,38.39999964,0</coordinates></Point></Placemark>
+<name>AR-000075</name>
+<description>Marinovka</description>
+<Point><coordinates>43.82533766113908,48.69685955587496,0</coordinates></Point></Placemark>
 <Placemark>
-<name>AR-000448</name>
+<name>AR-000076</name>
+<description>Adiyaman</description>
+<Point><coordinates>38.2799999,37.75999956,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000077</name>
+<description>Abu Musa Island</description>
+<Point><coordinates>55.033,25.87499971,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000078</name>
+<description>Wugong Air Base</description>
+<Point><coordinates>108.26583,34.27583,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000079</name>
+<description>Subi Reef Air Base</description>
+<Point><coordinates>114.06722,10.91361,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000080</name>
+<description>Amundsen Gulf</description>
+<Point><coordinates>-122.37779672,70.59003626,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000081</name>
+<description>Ozerne Air Base</description>
+<Point><coordinates>28.738,50.15899902,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000082</name>
+<description>Sary Shagan</description>
+<Point><coordinates>72.866,46.383,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000083</name>
+<description>Singapore Cable Hub</description>
+<Point><coordinates>103.85005,1.29005,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000084</name>
+<description>Lingshui Air Base</description>
+<Point><coordinates>110.039,18.50499981,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000085</name>
+<description>Lombok Strait</description>
+<Point><coordinates>116.0,-8.59920725,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000086</name>
+<description>Russian 102nd Military Base</description>
+<Point><coordinates>43.825,40.79,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000087</name>
+<description>Sydney Landing Station</description>
+<Point><coordinates>151.20935,-33.8688,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000088</name>
+<description>Meixian Air Base</description>
+<Point><coordinates>116.1,24.265,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000089</name>
+<description>Millerovo air base</description>
+<Point><coordinates>40.28865963068573,48.95496415587495,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000090</name>
+<description>Kamaishi Ofunato coast</description>
+<Point><coordinates>141.8,39.16999964,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000091</name>
+<description>Chenggu Air Base</description>
+<Point><coordinates>107.20389,33.13417,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000092</name>
+<description>Xingning Air Base</description>
+<Point><coordinates>115.7571,24.14977,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000093</name>
+<description>Gadzhiyevo SSBN Base</description>
+<Point><coordinates>33.3362,69.2550974,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000094</name>
+<description>Chinese PLA Support Base</description>
+<Point><coordinates>43.0602,11.5915,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000095</name>
+<description>Belaya air base</description>
+<Point><coordinates>103.56755130658182,52.919491555874956,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000096</name>
+<description>Osmaniye</description>
+<Point><coordinates>36.25,37.07999964,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000097</name>
+<description>Baikonur Cosmodrome</description>
+<Point><coordinates>63.305,45.964,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000098</name>
+<description>Meixian Air Base</description>
+<Point><coordinates>116.1,24.265,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000099</name>
+<description>Bohol</description>
+<Point><coordinates>124.14999999,9.8499999,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000100</name>
+<description>Bab-el-Mandeb</description>
+<Point><coordinates>43.35,12.54954186,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000101</name>
+<description>Sunda Strait</description>
+<Point><coordinates>105.8,-5.89972056,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000102</name>
+<description>Hyderabad</description>
+<Point><coordinates>68.35,25.38999977,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000103</name>
+<description>Liangping Air Base</description>
+<Point><coordinates>107.78611,30.67944,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000104</name>
+<description>Xingning Air Base</description>
+<Point><coordinates>115.75722,24.14972,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000105</name>
+<description>Luhe-Ma'an Air Base</description>
+<Point><coordinates>118.79417,32.37778,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000106</name>
+<description>Sary Shagan</description>
+<Point><coordinates>72.866,46.383,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000107</name>
+<description>Jeddah Cable Landing</description>
+<Point><coordinates>39.1925,21.4858,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000108</name>
+<description>Salish Sea – Vancouver Maritime Region</description>
+<Point><coordinates>-123.5535978,48.81701965,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000109</name>
+<description>Fiery Cross Reef</description>
+<Point><coordinates>112.89,9.55999991,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000110</name>
+<description>Bab-el-Mandeb</description>
+<Point><coordinates>43.35,12.54954186,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000111</name>
+<description>Dardanelles</description>
+<Point><coordinates>26.4,40.19979623,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000112</name>
+<description>Jebel Ali Port</description>
+<Point><coordinates>55.06,25.00999972,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000113</name>
+<description>Soyo LNG</description>
+<Point><coordinates>12.37,-6.12999997,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000114</name>
+<description>Qizhou Air Base</description>
+<Point><coordinates>112.96861,38.59806,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000115</name>
+<description>Hachinohe Kuji coast</description>
+<Point><coordinates>141.60000008,40.29999958,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000116</name>
+<description>Domna air base</description>
+<Point><coordinates>113.1227403415439,51.917524655874956,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000117</name>
+<description>Langtou Air Base</description>
+<Point><coordinates>124.28694,40.02556,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000118</name>
+<description>Santa Barbara Ventura</description>
+<Point><coordinates>-119.22,34.47999967,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000119</name>
+<description>Concepcion Talcahuano</description>
+<Point><coordinates>-73.05,-36.77999965,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000120</name>
+<description>Iceland GIUK Gateway</description>
+<Point><coordinates>-17.5,63.99015499,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000121</name>
+<description>Korla Air Base</description>
+<Point><coordinates>86.14167,41.615,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000122</name>
+<description>Zhanjiang Naval Base</description>
+<Point><coordinates>110.3946,21.20589978,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000123</name>
+<description>Jubail Refinery</description>
+<Point><coordinates>49.65,27.01999969,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000124</name>
+<description>Vilkitsky Strait</description>
+<Point><coordinates>103.0,77.68387945,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000125</name>
+<description>Darwin LNG</description>
+<Point><coordinates>130.85,-12.47999994,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000126</name>
+<description>Unnamed Military Base</description>
+<Point><coordinates>115.533333,9.9,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000127</name>
+<description>Shadi Air Base</description>
+<Point><coordinates>113.07,23.08333,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000128</name>
+<description>Fenghuangshan Air Base</description>
+<Point><coordinates>103.95028,30.70528,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000129</name>
+<description>Darwin Air Base</description>
+<Point><coordinates>130.876,-12.41399988,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000130</name>
+<description>Diablo Range</description>
+<Point><coordinates>-121.50000005,37.3699995,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000131</name>
+<description>Hetian Air Base</description>
+<Point><coordinates>79.86167,37.04,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000132</name>
+<description>Soltsy-2</description>
+<Point><coordinates>30.301174789778393,58.123494555874956,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000133</name>
+<description>Olenya Air Base</description>
+<Point><coordinates>33.463,68.14299756,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000134</name>
+<description>Port of Piraeus</description>
+<Point><coordinates>23.631,37.94199946,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000135</name>
+<description>Chkalovsk air base</description>
+<Point><coordinates>20.387469594966863,54.77132895587496,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000136</name>
+<description>Guangzhou East Air Base</description>
+<Point><coordinates>113.36917,23.16472,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000137</name>
+<description>Chinese PLA Support Base</description>
+<Point><coordinates>43.0602,11.5915,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000138</name>
+<description>Ertaizi Air Base</description>
+<Point><coordinates>126.39417,44.00222,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000139</name>
+<description>Olenya Air Base</description>
+<Point><coordinates>33.463,68.14299756,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000140</name>
+<description>Zhangjiakou Air Base</description>
+<Point><coordinates>114.93167,40.73944,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000141</name>
+<description>Korla Air Base</description>
+<Point><coordinates>86.14167,41.615,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000142</name>
+<description>Lintong Air Base</description>
+<Point><coordinates>109.11917,34.37611,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000143</name>
+<description>Alexandroupolis LNG</description>
+<Point><coordinates>25.88,40.84999973,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000144</name>
+<description>Shigatse Air Base</description>
+<Point><coordinates>89.285,29.35222,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000145</name>
+<description>Prince Sultan Air Base</description>
+<Point><coordinates>47.5805,24.06269974,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000146</name>
+<description>Eastern Samar</description>
+<Point><coordinates>125.65000002,11.07999988,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000147</name>
+<description>South China Sea South</description>
+<Point><coordinates>112.94942773,5.97662601,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000148</name>
+<description>Singapore Cable Hub</description>
+<Point><coordinates>103.85005,1.29005,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000149</name>
+<description>Bohai Security Area</description>
+<Point><coordinates>119.5,38.99045229,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000150</name>
+<description>Hainan Strategic Naval Area</description>
+<Point><coordinates>110.0,18.49172284,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000151</name>
+<description>Jining Air Base</description>
+<Point><coordinates>116.34639,35.29278,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000152</name>
+<description>Puerto Rico central</description>
+<Point><coordinates>-66.35,18.19999983,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000153</name>
+<description>Taihe Air Base</description>
+<Point><coordinates>114.73694,26.85722,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000154</name>
+<description>Xijiao Air Base</description>
+<Point><coordinates>116.25667,39.95861,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000155</name>
+<description>Zhangye Southeast Air Base</description>
+<Point><coordinates>100.675,38.80222,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000156</name>
+<description>Huangguoshu Air Base</description>
+<Point><coordinates>105.87389,26.26083,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000157</name>
+<description>Basra Oil Terminal</description>
+<Point><coordinates>48.798,29.72399964,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000158</name>
+<description>Gaoqi Air Base</description>
+<Point><coordinates>118.11667,24.53333,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000159</name>
+<description>Gaoqi Air Base</description>
+<Point><coordinates>118.11667,24.53333,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000160</name>
+<description>Revithoussa LNG</description>
+<Point><coordinates>23.588,37.96199976,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000161</name>
+<description>Gonggar Air Base</description>
+<Point><coordinates>90.91222,29.29806,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000162</name>
+<description>Bandar Abbas Naval Area</description>
+<Point><coordinates>56.267,27.18299969,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000163</name>
+<description>Kahramanmaras</description>
+<Point><coordinates>36.92999995,37.57999951,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000164</name>
+<description>Xingning Air Base</description>
+<Point><coordinates>115.7571,24.14977,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000165</name>
+<description>Penghu Islands</description>
+<Point><coordinates>119.55,23.49973773,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000166</name>
+<description>Baltimor air base</description>
+<Point><coordinates>39.143244361757404,51.623195255874954,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000167</name>
+<description>Vilkitsky Strait</description>
+<Point><coordinates>103.0,77.68387945,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000168</name>
+<description>Shuofang Air Base</description>
+<Point><coordinates>120.43056,31.49722,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000169</name>
+<description>Rogachevo Air Base</description>
+<Point><coordinates>52.4783,71.61669699,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000170</name>
+<description>Abu Musa Island</description>
+<Point><coordinates>55.033,25.87499971,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000171</name>
+<description>Shayrat Airbase</description>
+<Point><coordinates>36.908889,34.49,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000172</name>
+<description>Darwin LNG</description>
+<Point><coordinates>130.85,-12.47999994,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000173</name>
+<description>Port of Busan</description>
+<Point><coordinates>129.04,35.09999953,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000174</name>
+<description>Zapadnaya Litsa Submarine Base</description>
+<Point><coordinates>32.417,69.43829737,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000175</name>
+<description>Liancheng Air Base</description>
+<Point><coordinates>116.74611,25.67639,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000176</name>
+<description>Fujairah Cable Hub</description>
+<Point><coordinates>56.36005,25.11005,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000177</name>
+<description>Westport Buller</description>
+<Point><coordinates>171.51999991,-41.79999941,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000178</name>
+<description>Queenstown</description>
+<Point><coordinates>168.59999991,-45.09999935,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000179</name>
+<description>Rio Landing Station</description>
+<Point><coordinates>-43.1729,-22.90685,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000180</name>
+<description>Shantou Waisha Air Base</description>
+<Point><coordinates>116.76222,23.42694,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000181</name>
+<description>Yanbu Refinery</description>
+<Point><coordinates>38.061,24.08799973,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000182</name>
+<description>Russian forces in Moldova</description>
+<Point><coordinates>29.643,46.84,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000183</name>
+<description>Dafangshen Air Base</description>
+<Point><coordinates>125.1975,43.90667,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000184</name>
+<description>Port of Santos</description>
+<Point><coordinates>-46.293,-23.98199974,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000185</name>
+<description>Xingning Air Base</description>
+<Point><coordinates>115.7571,24.14977,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000186</name>
+<description>Dominican Republic east</description>
+<Point><coordinates>-68.75,18.63999982,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000187</name>
+<description>Zhangye Southeast Air Base</description>
+<Point><coordinates>100.675,38.80222,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000188</name>
+<description>Chinese Naval Intelligence Base</description>
+<Point><coordinates>93.3588,14.1463,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000189</name>
+<description>Wensu Air Base</description>
+<Point><coordinates>80.28944,41.26306,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000190</name>
+<description>Port of Montevideo</description>
+<Point><coordinates>-56.21,-34.89999953,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000191</name>
+<description>Dominica</description>
+<Point><coordinates>-61.35,15.41999986,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000192</name>
+<description>Prince Sultan Air Base</description>
+<Point><coordinates>47.5805,24.06269974,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000193</name>
+<description>Elazig</description>
+<Point><coordinates>39.2199999,38.67999955,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000194</name>
+<description>Weihai Air Base</description>
+<Point><coordinates>122.22889,37.18694,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000195</name>
+<description>Jakarta Landing Station</description>
+<Point><coordinates>106.8456,-6.2088,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000196</name>
+<description>Xiangtang Air Base</description>
+<Point><coordinates>115.92444,28.42083,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000197</name>
+<description>Chaoyangchuan Air Base</description>
+<Point><coordinates>129.45083,42.88278,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000198</name>
+<description>Makassar Strait</description>
+<Point><coordinates>118.25,-0.49904777,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000199</name>
+<description>Hantsavichy Radar Station</description>
+<Point><coordinates>26.481,52.857,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000200</name>
+<description>Rajshahi Padma</description>
+<Point><coordinates>88.62000004,24.31999977,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000201</name>
+<description>Monchegorsk air base</description>
+<Point><coordinates>32.99904798372558,67.99378125587495,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000202</name>
+<description>Shanhaiguan Air Base</description>
+<Point><coordinates>119.73056,39.96833,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000203</name>
+<description>Merapi</description>
+<Point><coordinates>110.45,-7.53999993,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000204</name>
+<description>Valparaiso San Antonio</description>
+<Point><coordinates>-71.6,-33.2799997,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000205</name>
+<description>Genoa Landing Hub</description>
+<Point><coordinates>8.94635,44.4056,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000206</name>
+<description>Haiti Les Cayes</description>
+<Point><coordinates>-73.75000002,18.24999982,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000207</name>
+<description>Gorgon LNG</description>
+<Point><coordinates>115.39,-20.6699999,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000208</name>
+<description>Kamaishi Ofunato coast</description>
+<Point><coordinates>141.8,39.16999964,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000209</name>
+<description>Sunda Strait</description>
+<Point><coordinates>105.8,-5.89972056,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000210</name>
+<description>Baikonur Cosmodrome</description>
+<Point><coordinates>63.305,45.964,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000211</name>
+<description>Lingshui Air Base</description>
+<Point><coordinates>110.039,18.50499981,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000212</name>
+<description>Qizhou Air Base</description>
+<Point><coordinates>112.96861,38.59806,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000213</name>
+<description>Kelud</description>
+<Point><coordinates>112.31,-7.92999992,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000214</name>
+<description>Dardanelles</description>
+<Point><coordinates>26.4,40.19979623,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000215</name>
+<description>Penghu Islands</description>
+<Point><coordinates>119.55,23.49973773,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000216</name>
+<description>Huangtianba Air Base</description>
+<Point><coordinates>103.94944,30.70333,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000217</name>
+<description>Jebel Ali Port</description>
+<Point><coordinates>55.06,25.00999972,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000218</name>
+<description>Port of Rio de Janeiro</description>
+<Point><coordinates>-43.18,-22.89199975,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000219</name>
+<description>Jamalpur Jamuna</description>
+<Point><coordinates>89.8,24.71999977,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000220</name>
+<description>Muzaffargarh</description>
+<Point><coordinates>71.18,30.07999973,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000221</name>
+<description>Barcelona Landing Hub</description>
+<Point><coordinates>2.1734,41.3851,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000222</name>
+<description>Chkalovsk air base</description>
+<Point><coordinates>20.387469594966863,54.77132895587496,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000223</name>
+<description>King Abdulaziz Naval Base</description>
+<Point><coordinates>49.69,26.97999969,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000224</name>
+<description>Baishiyi Air Base</description>
+<Point><coordinates>106.35917,29.49583,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000225</name>
+<description>Marseille Landing Station</description>
+<Point><coordinates>5.36985,43.29655,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000226</name>
+<description>Fiery Cross Reef</description>
+<Point><coordinates>112.89,9.55999991,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000227</name>
+<description>Adriatic LNG</description>
+<Point><coordinates>12.5,45.07999966,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000228</name>
+<description>Weihai Air Base</description>
+<Point><coordinates>122.22889,37.18694,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000229</name>
+<description>Chinese Naval Intelligence Base</description>
+<Point><coordinates>93.3588,14.1463,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000230</name>
+<description>Lintong Air Base</description>
+<Point><coordinates>109.11917,34.37611,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000231</name>
+<description>Gadzhiyevo SSBN Base</description>
+<Point><coordinates>33.3362,69.2550974,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000232</name>
+<description>Revithoussa LNG</description>
+<Point><coordinates>23.588,37.96199976,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000233</name>
+<description>Rogachevo Air Base</description>
+<Point><coordinates>52.4783,71.61669699,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000234</name>
+<description>Huxian Air Base</description>
+<Point><coordinates>108.59972,34.15306,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000235</name>
+<description>Unnamed Military Base</description>
+<Point><coordinates>112.8875,9.545833,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000236</name>
+<description>Anshan Air Base</description>
+<Point><coordinates>122.85389,41.10583,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000237</name>
+<description>Krymsk air base</description>
+<Point><coordinates>37.993652432797816,44.96429155587496,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000238</name>
+<description>Hudson Strait</description>
+<Point><coordinates>-72.22715063,62.59778763,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000239</name>
+<description>Rogachevo Air Base</description>
+<Point><coordinates>52.4783,71.61669699,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000240</name>
+<description>Sylhet Surma</description>
+<Point><coordinates>91.85,24.65999978,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000241</name>
+<description>Xingning Air Base</description>
+<Point><coordinates>115.7571,24.14977,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000242</name>
+<description>Wensu Air Base</description>
+<Point><coordinates>80.28944,41.26306,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000243</name>
+<description>Djibouti Cable Landing</description>
+<Point><coordinates>43.14805,11.59505,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000244</name>
+<description>Kaifeng Air Base</description>
+<Point><coordinates>114.33778,34.75333,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000245</name>
+<description>Mina Al Ahmadi</description>
+<Point><coordinates>48.13,29.07599965,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000246</name>
+<description>Kesennuma Minamisanriku</description>
+<Point><coordinates>141.57,38.72999962,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000247</name>
+<description>Shaoguan Air Base</description>
+<Point><coordinates>113.42083,24.97861,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000248</name>
+<description>Antofagasta</description>
+<Point><coordinates>-70.38,-23.64999978,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000249</name>
+<description>Hyderabad</description>
+<Point><coordinates>68.35,25.38999977,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000250</name>
+<description>Qiqihar Air Base</description>
+<Point><coordinates>123.91833,47.23972,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000251</name>
+<description>Wuhu Air Base</description>
+<Point><coordinates>118.40944,31.39083,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000252</name>
+<description>Taihe Air Base</description>
+<Point><coordinates>114.73694,26.85722,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000253</name>
+<description>Penghu Islands</description>
+<Point><coordinates>119.55,23.49973773,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000254</name>
+<description>Savasleyka air base</description>
+<Point><coordinates>42.298475829414315,55.44354955587496,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000255</name>
+<description>Khor al-Amaya</description>
+<Point><coordinates>48.81,29.77999964,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000256</name>
+<description>Sunda Strait</description>
+<Point><coordinates>105.8,-5.89972056,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000257</name>
+<description>Queenstown</description>
+<Point><coordinates>168.59999991,-45.09999935,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000258</name>
+<description>Bengbu Air Base</description>
+<Point><coordinates>117.32028,32.84778,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000259</name>
+<description>Port of Qingdao</description>
+<Point><coordinates>120.316,36.0499995,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000260</name>
+<description>Luzon Transit Zone</description>
+<Point><coordinates>122.25,18.97349022,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000261</name>
+<description>Port of Djibouti</description>
+<Point><coordinates>43.1392,11.60529989,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000262</name>
+<description>Weihai Air Base</description>
+<Point><coordinates>122.22889,37.18694,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000263</name>
+<description>Shuimen Air Base</description>
+<Point><coordinates>120.0775,26.94167,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000264</name>
+<description>Huian Air Base</description>
+<Point><coordinates>118.807,25.02599972,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000265</name>
+<description>Lantian Air Base</description>
+<Point><coordinates>105.3925,28.8525,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000266</name>
+<description>Ningbo Naval Base</description>
+<Point><coordinates>121.661,29.78899964,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000267</name>
+<description>Mozdok</description>
+<Point><coordinates>44.64378214292121,43.75449155587496,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000268</name>
+<description>Djibouti Cable Landing</description>
+<Point><coordinates>43.14805,11.59505,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000269</name>
+<description>Lantian Air Base</description>
+<Point><coordinates>105.3925,28.8525,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000270</name>
+<description>Lintong Air Base</description>
+<Point><coordinates>109.11917,34.37611,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000271</name>
+<description>Jamalpur Jamuna</description>
+<Point><coordinates>89.8,24.71999977,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000272</name>
+<description>Palma LNG</description>
+<Point><coordinates>40.47,-10.76999995,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000273</name>
+<description>HMAS Stirling</description>
+<Point><coordinates>115.68,-32.23999959,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000274</name>
+<description>Fiery Cross Reef</description>
+<Point><coordinates>112.88667,9.54667,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000275</name>
+<description>North Field</description>
+<Point><coordinates>52.0,26.24958643,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000276</name>
+<description>Wugong Air Base</description>
+<Point><coordinates>108.26583,34.27583,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000277</name>
+<description>Malta Landing Station</description>
+<Point><coordinates>14.3501,35.9524,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000278</name>
+<description>Dammam Port</description>
+<Point><coordinates>50.2,26.4999997,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000279</name>
+<description>Donbas Military Area</description>
+<Point><coordinates>38.0,48.24575739,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000280</name>
+<description>Falklands Maritime Area</description>
+<Point><coordinates>-59.0,-51.93329907,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000281</name>
+<description>Chandpur Meghna</description>
+<Point><coordinates>90.65,23.21999979,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000282</name>
+<description>Haiti Les Cayes</description>
+<Point><coordinates>-73.75000002,18.24999982,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000283</name>
+<description>San Diego backcountry</description>
+<Point><coordinates>-116.7,32.88999969,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000284</name>
+<description>Ras Tanura</description>
+<Point><coordinates>50.0528,26.70639969,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000285</name>
+<description>Chifeng Air Base</description>
+<Point><coordinates>118.84083,42.15972,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000286</name>
+<description>Port of Singapore</description>
+<Point><coordinates>103.84,1.25999999,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000287</name>
+<description>Eastern Samar</description>
+<Point><coordinates>125.65000002,11.07999988,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000288</name>
+<description>7th Krasnodar base</description>
+<Point><coordinates>40.624,43.101,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000289</name>
+<description>Agung</description>
+<Point><coordinates>115.51,-8.33999992,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000290</name>
+<description>Palermo Landing Station</description>
+<Point><coordinates>13.36155,38.11575,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000291</name>
+<description>Semeru</description>
+<Point><coordinates>112.92000001,-8.10999989,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000292</name>
+<description>Djibouti Cable Landing</description>
+<Point><coordinates>43.14805,11.59505,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000293</name>
+<description>Port of Piraeus</description>
+<Point><coordinates>23.631,37.94199946,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000294</name>
+<description>HMAS Stirling</description>
+<Point><coordinates>115.68,-32.23999959,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000295</name>
+<description>Nagurskoye Air Base</description>
+<Point><coordinates>47.6636,80.80319355,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000296</name>
+<description>Changsha Air Base</description>
+<Point><coordinates>112.9575,28.06917,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000297</name>
+<description>Langtou Air Base</description>
+<Point><coordinates>124.28694,40.02556,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000298</name>
+<description>Donbas Military Area</description>
+<Point><coordinates>38.0,48.24575739,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000299</name>
+<description>Zhangzhou Air Base</description>
+<Point><coordinates>117.655,24.56199973,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000300</name>
+<description>Djibouti Cable Landing</description>
+<Point><coordinates>43.14805,11.59505,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000301</name>
+<description>Fenghuangshan Air Base</description>
+<Point><coordinates>103.95028,30.70528,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000302</name>
+<description>Basra Oil Terminal</description>
+<Point><coordinates>48.798,29.72399964,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000303</name>
+<description>Browse Basin</description>
+<Point><coordinates>123.5,-14.49531507,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000304</name>
+<description>Vilkitsky Strait</description>
+<Point><coordinates>103.0,77.68387945,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000305</name>
+<description>Morozovsk air base</description>
+<Point><coordinates>41.783488253751166,48.32236925587495,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000306</name>
+<description>Lingshui Air Base</description>
+<Point><coordinates>110.039,18.50499981,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000307</name>
+<description>Miyako coast</description>
+<Point><coordinates>141.98,39.69999963,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000308</name>
+<description>Luqiao Air Base</description>
+<Point><coordinates>121.43333,28.56667,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000309</name>
+<description>Agung</description>
+<Point><coordinates>115.51,-8.33999992,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000310</name>
+<description>Meixian Air Base</description>
+<Point><coordinates>116.1,24.265,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000311</name>
+<description>Yiwu Air Base</description>
+<Point><coordinates>120.03222,29.34472,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000312</name>
+<description>Bengbu Air Base</description>
+<Point><coordinates>117.32028,32.84778,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000313</name>
+<description>Bab-el-Mandeb</description>
+<Point><coordinates>43.35,12.54954186,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000314</name>
+<description>Kishoreganj haor</description>
+<Point><coordinates>91.02,24.29999977,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000315</name>
+<description>Dongta Air Base</description>
+<Point><coordinates>123.49639,41.78417,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000316</name>
+<description>Dadu Manchar Lake</description>
+<Point><coordinates>67.72,26.54999976,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000317</name>
+<description>Lisbon Landing Station</description>
+<Point><coordinates>-9.1393,38.7223,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000318</name>
+<description>Shenyang Beiling Air Base</description>
+<Point><coordinates>123.43944,41.87028,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000319</name>
+<description>South China Sea Central</description>
+<Point><coordinates>112.5,11.49749199,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000320</name>
+<description>Port of Santos</description>
+<Point><coordinates>-46.293,-23.98199974,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000321</name>
+<description>Subi Reef Air Base</description>
+<Point><coordinates>114.06722,10.91361,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000322</name>
+<description>Pudong Air Base</description>
+<Point><coordinates>121.79333,31.145,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000323</name>
+<description>Soyo LNG</description>
+<Point><coordinates>12.37,-6.12999997,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000324</name>
+<description>Dyagilevo</description>
+<Point><coordinates>39.623123817941654,54.661687355874946,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000325</name>
+<description>Westport Buller</description>
+<Point><coordinates>171.51999991,-41.79999941,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000326</name>
+<description>Port of Valparaiso</description>
+<Point><coordinates>-71.62,-33.04499957,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000327</name>
+<description>Faridpur Padma</description>
+<Point><coordinates>89.84000006,23.58999975,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000328</name>
+<description>Shenyang Beiling Air Base</description>
+<Point><coordinates>123.43944,41.87028,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000329</name>
+<description>Liancheng Air Base</description>
+<Point><coordinates>116.74611,25.67639,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000330</name>
+<description>Yanbu Commercial Port</description>
+<Point><coordinates>38.061,24.08799973,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000331</name>
+<description>Faridpur Padma</description>
+<Point><coordinates>89.84000006,23.58999975,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000332</name>
+<description>Bengbu Air Base</description>
+<Point><coordinates>117.32028,32.84778,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000333</name>
+<description>Weihai Air Base</description>
+<Point><coordinates>122.22889,37.18694,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000334</name>
+<description>Rajanpur</description>
+<Point><coordinates>70.32,29.09999974,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000335</name>
+<description>Bering Strait</description>
+<Point><coordinates>-168.5,65.99133557,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000336</name>
+<description>Khor al-Amaya</description>
+<Point><coordinates>48.81,29.77999964,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000337</name>
+<description>Bengbu Air Base</description>
+<Point><coordinates>117.32028,32.84778,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000338</name>
+<description>Amundsen Gulf</description>
+<Point><coordinates>-122.37779672,70.59003626,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000339</name>
+<description>Greater Tunb</description>
+<Point><coordinates>55.3,26.2549997,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000340</name>
+<description>Zhangjiakou Air Base</description>
+<Point><coordinates>114.93167,40.73944,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000341</name>
+<description>Soma coastal plain</description>
+<Point><coordinates>141.0,37.69999964,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000342</name>
+<description>Jamaica south coast</description>
+<Point><coordinates>-77.25,17.96999983,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000343</name>
+<description>Ngari Gunsa Air Base</description>
+<Point><coordinates>80.05417,32.10417,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000344</name>
+<description>Tangshan Air Base</description>
+<Point><coordinates>118.00278,39.71778,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000345</name>
+<description>Marinovka</description>
+<Point><coordinates>43.82533766113908,48.69685955587496,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000346</name>
+<description>Port of Qingdao</description>
+<Point><coordinates>120.316,36.0499995,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000347</name>
+<description>Port of Piraeus</description>
+<Point><coordinates>23.631,37.94199946,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000348</name>
+<description>Shaoguan Air Base</description>
+<Point><coordinates>113.42083,24.97861,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000349</name>
+<description>Keflavik Defence Area</description>
+<Point><coordinates>-22.6056,63.98499806,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000350</name>
+<description>Xingning Air Base</description>
+<Point><coordinates>115.75722,24.14972,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000351</name>
+<description>Sierra Nevada Rim</description>
+<Point><coordinates>-119.95,37.89999947,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000352</name>
+<description>Malan Air Base</description>
+<Point><coordinates>87.18,42.18,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000353</name>
+<description>Shanhaiguan Air Base</description>
+<Point><coordinates>119.73056,39.96833,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000354</name>
+<description>Jiaxing Air Base</description>
+<Point><coordinates>120.67417,30.70556,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000355</name>
+<description>Swinoujscie LNG</description>
+<Point><coordinates>14.28,53.91499949,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000356</name>
+<description>Sendai Natori plain</description>
+<Point><coordinates>140.85,38.14999963,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000357</name>
+<description>Russian 4th Military Base</description>
+<Point><coordinates>43.922,42.39,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000358</name>
+<description>Bab-el-Mandeb</description>
+<Point><coordinates>43.35,12.54954186,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000359</name>
+<description>Rajanpur</description>
+<Point><coordinates>70.32,29.09999974,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000360</name>
+<description>Kaifeng Air Base</description>
+<Point><coordinates>114.33778,34.75333,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000361</name>
+<description>Lake County Mendocino Complex</description>
+<Point><coordinates>-122.70000001,38.54999947,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000362</name>
+<description>Longtian Air Base</description>
+<Point><coordinates>119.46,25.57299971,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000363</name>
+<description>Lishe Air Base</description>
+<Point><coordinates>121.4625,29.82639,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000364</name>
+<description>Chinese Naval Intelligence Base</description>
+<Point><coordinates>93.3588,14.1463,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000365</name>
+<description>Engels Air Base</description>
+<Point><coordinates>46.203,51.48299896,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000366</name>
+<description>Darwin Air Base</description>
+<Point><coordinates>130.876,-12.41399988,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000367</name>
 <description>Akhtubinsk air base</description>
 <Point><coordinates>46.241441184574214,48.313070155874954,0</coordinates></Point></Placemark>
 <Placemark>
+<name>AR-000368</name>
+<description>Chandpur Meghna</description>
+<Point><coordinates>90.65,23.21999979,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000369</name>
+<description>Malta Landing Station</description>
+<Point><coordinates>14.3501,35.9524,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000370</name>
+<description>Iquique</description>
+<Point><coordinates>-70.1,-20.23999981,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000371</name>
+<description>Haiti Les Cayes</description>
+<Point><coordinates>-73.75000002,18.24999982,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000372</name>
+<description>Russian 4th Military Base</description>
+<Point><coordinates>43.922,42.39,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000373</name>
+<description>Yeysk Air Base</description>
+<Point><coordinates>38.21,46.67999917,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000374</name>
+<description>Subi Reef Air Base</description>
+<Point><coordinates>114.06722,10.91361,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000375</name>
+<description>Shigatse Air Base</description>
+<Point><coordinates>89.285,29.35222,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000376</name>
+<description>Tsushima Strait</description>
+<Point><coordinates>129.55,34.49271866,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000377</name>
+<description>Dera Ghazi Khan</description>
+<Point><coordinates>70.55,29.97999973,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000378</name>
+<description>Qionglai Air Base</description>
+<Point><coordinates>103.46528,30.49028,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000379</name>
+<description>Khor al-Amaya</description>
+<Point><coordinates>48.81,29.77999964,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000380</name>
+<description>Crimema Intelligence Area</description>
+<Point><coordinates>34.0,45.24681022,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000381</name>
+<description>Unnamed Military Base</description>
+<Point><coordinates>115.533333,9.9,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000382</name>
+<description>Sirajganj Jamuna</description>
+<Point><coordinates>89.71,24.22999977,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000383</name>
+<description>Taihe Air Base</description>
+<Point><coordinates>114.73694,26.85722,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000384</name>
+<description>Hami Air Base</description>
+<Point><coordinates>93.66861,42.84167,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000385</name>
+<description>South China Sea North</description>
+<Point><coordinates>114.5,18.99602093,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000386</name>
+<description>Mina Salman Naval Area</description>
+<Point><coordinates>50.616,26.2229997,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000387</name>
+<description>Cape Town Landing Station</description>
+<Point><coordinates>18.42405,-33.9249,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000388</name>
+<description>Zhangzhou Air Base</description>
+<Point><coordinates>117.655,24.56199973,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000389</name>
+<description>King Abdulaziz Naval Base</description>
+<Point><coordinates>49.69,26.97999969,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000390</name>
+<description>Jeddah Cable Landing</description>
+<Point><coordinates>39.1925,21.4858,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000391</name>
+<description>Luhe-Ma'an Air Base</description>
+<Point><coordinates>118.79417,32.37778,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000392</name>
+<description>Yanbu Commercial Port</description>
+<Point><coordinates>38.061,24.08799973,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000393</name>
+<description>Ruwais Refinery</description>
+<Point><coordinates>52.73,24.11699973,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000394</name>
+<description>Baikonur Cosmodrome</description>
+<Point><coordinates>63.305,45.964,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000395</name>
+<description>Vileyka VLF transmitter</description>
+<Point><coordinates>26.778,54.4636,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000396</name>
+<description>Larkana</description>
+<Point><coordinates>68.1,27.44999974,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000397</name>
+<description>Hyderabad</description>
+<Point><coordinates>68.35,25.38999977,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000398</name>
+<description>Puerto Rico central</description>
+<Point><coordinates>-66.35,18.19999983,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000399</name>
+<description>Dera Ghazi Khan</description>
+<Point><coordinates>70.55,29.97999973,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000400</name>
+<description>Greater Tunb</description>
+<Point><coordinates>55.3,26.2549997,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000401</name>
+<description>Sierra Nevada Caldor</description>
+<Point><coordinates>-120.15000007,38.60999962,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000402</name>
+<description>Slamet</description>
+<Point><coordinates>109.21,-7.23999993,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000403</name>
+<description>Hokitika</description>
+<Point><coordinates>170.94999991,-42.84999939,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000404</name>
+<description>Gonggar Air Base</description>
+<Point><coordinates>90.91222,29.29806,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000405</name>
+<description>Chinese Naval Intelligence Base</description>
+<Point><coordinates>93.3588,14.1463,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000406</name>
+<description>Dardanelles</description>
+<Point><coordinates>26.4,40.19979623,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000407</name>
+<description>Darwin LNG</description>
+<Point><coordinates>130.85,-12.47999994,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000408</name>
+<description>Puerto Rico central</description>
+<Point><coordinates>-66.35,18.19999983,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000409</name>
+<description>Shenyang Beiling Air Base</description>
+<Point><coordinates>123.43944,41.87028,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000410</name>
+<description>Polyarny Naval Area</description>
+<Point><coordinates>33.447,69.19799741,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000411</name>
+<description>Catanduanes</description>
+<Point><coordinates>124.23000003,13.84999986,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000412</name>
+<description>Military Base</description>
+<Point><coordinates>74.9128,37.4381,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000413</name>
+<description>Lombok Strait</description>
+<Point><coordinates>116.0,-8.59920725,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000414</name>
+<description>Jeddah Cable Landing</description>
+<Point><coordinates>39.1925,21.4858,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000415</name>
+<description>Li Chia Tsun Air Base</description>
+<Point><coordinates>110.32028,25.19389,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000416</name>
+<description>Madagascar Channel</description>
+<Point><coordinates>41.76524181,-17.99298152,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000417</name>
+<description>Khalifa Port</description>
+<Point><coordinates>54.65,24.81299972,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000418</name>
+<description>Port of Rio de Janeiro</description>
+<Point><coordinates>-43.18,-22.89199975,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000419</name>
+<description>Haast</description>
+<Point><coordinates>169.14999999,-43.89999936,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000420</name>
+<description>Port of Shanghai</description>
+<Point><coordinates>121.49,31.22999961,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000421</name>
+<description>Starokostiantyniv Air Base</description>
+<Point><coordinates>27.684,49.75699904,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000422</name>
+<description>Anqing Air Base</description>
+<Point><coordinates>117.05,30.58333,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000423</name>
+<description>Bosphorus</description>
+<Point><coordinates>29.075,41.09984526,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000424</name>
+<description>Abu Musa Island</description>
+<Point><coordinates>55.033,25.87499971,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000425</name>
+<description>Port of Kaohsiung</description>
+<Point><coordinates>120.257,22.61699976,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000426</name>
+<description>Hokitika</description>
+<Point><coordinates>170.94999991,-42.84999939,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000427</name>
+<description>Southern North Sea Economic Area</description>
+<Point><coordinates>2.76014713,52.47906169,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000428</name>
+<description>Lintong Air Base</description>
+<Point><coordinates>109.11917,34.37611,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000429</name>
+<description>Luhe-Ma'an Air Base</description>
+<Point><coordinates>118.79417,32.37778,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000430</name>
+<description>Hantsavichy Radar Station</description>
+<Point><coordinates>26.481,52.857,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000431</name>
+<description>Crimema Intelligence Area</description>
+<Point><coordinates>34.0,45.24681022,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000432</name>
+<description>Port of Durban</description>
+<Point><coordinates>31.0245,-29.87319964,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000433</name>
+<description>Chenggu Air Base</description>
+<Point><coordinates>107.20389,33.13417,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000434</name>
+<description>Dongta Air Base</description>
+<Point><coordinates>123.49639,41.78417,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000435</name>
+<description>Severomorsk-1</description>
+<Point><coordinates>33.40578189274804,69.03615822587497,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000436</name>
+<description>Bengbu Air Base</description>
+<Point><coordinates>117.32028,32.84778,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000437</name>
+<description>Palermo Landing Station</description>
+<Point><coordinates>13.36155,38.11575,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000438</name>
+<description>Marseille Landing Station</description>
+<Point><coordinates>5.36985,43.29655,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000439</name>
+<description>Northern Sea Route East</description>
+<Point><coordinates>148.3222903,73.42656184,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000440</name>
+<description>Mozdok</description>
+<Point><coordinates>44.64378214292121,43.75449155587496,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000441</name>
+<description>Elbistan</description>
+<Point><coordinates>37.19999991,38.2999995,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000442</name>
+<description>Kinmen</description>
+<Point><coordinates>118.285,24.36997223,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000443</name>
+<description>Hainan Strategic Naval Area</description>
+<Point><coordinates>110.0,18.49172284,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000444</name>
+<description>Northern Sea Route West</description>
+<Point><coordinates>44.95057805,73.35279373,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000445</name>
+<description>Ngari Gunsa Air Base</description>
+<Point><coordinates>80.05417,32.10417,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000446</name>
+<description>Kant (air base)</description>
+<Point><coordinates>74.846,42.853,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000447</name>
+<description>Te Anau Fiordland</description>
+<Point><coordinates>167.69999988,-45.41999935,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000448</name>
+<description>Panama Canal Region – Gulf of Panama</description>
+<Point><coordinates>-79.23654061,8.14962122,0</coordinates></Point></Placemark>
+<Placemark>
 <name>AR-000449</name>
-<description>Yulin Naval Base</description>
-<Point><coordinates>109.5292,18.22529981,0</coordinates></Point></Placemark>
+<description>Huian Air Base</description>
+<Point><coordinates>118.807,25.02599972,0</coordinates></Point></Placemark>
 <Placemark>
 <name>AR-000450</name>
-<description>Arkhangelsk Port</description>
-<Point><coordinates>40.5,64.532998,0</coordinates></Point></Placemark>
+<description>Gulf of Oman</description>
+<Point><coordinates>58.5,24.24393164,0</coordinates></Point></Placemark>
 <Placemark>
 <name>AR-000451</name>
-<description>Iceland GIUK Gateway</description>
-<Point><coordinates>-17.5,63.99015499,0</coordinates></Point></Placemark>
+<description>Nicaragua Puerto Cabezas coast</description>
+<Point><coordinates>-83.45,13.99999987,0</coordinates></Point></Placemark>
+<Placemark>
+<name>AR-000452</name>
+<description>Dudinka Port</description>
+<Point><coordinates>86.177,69.40499737,0</coordinates></Point></Placemark>
 </Document></kml>
