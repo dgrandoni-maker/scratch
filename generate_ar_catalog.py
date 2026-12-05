@@ -26,7 +26,6 @@ random.seed(RANDOM_SEED)
 # ============================================================
 # PATHS
 # ============================================================
-from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
@@ -37,31 +36,15 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 INPUT_AOI = OUTPUT_DIR / "AOI_Master_UDM_Extended.csv"
 
-INPUT_AOI = OUTPUT_DIR / "AOI_Master_UDM_Extended.csv"
-
 OUTPUT_CSV = OUTPUT_DIR / "AR_Catalog_202701.csv"
-
 OUTPUT_XLSX = OUTPUT_DIR / "AR_Catalog_202701.xlsx"
-
 OUTPUT_KML = OUTPUT_DIR / "AR_Catalog_202701.kml"
-
 OUTPUT_REPORT = OUTPUT_DIR / "AR_Validation_Report.md"
 
-
-ROOT = Path(__file__).resolve().parent
-
-INPUT_AOI = ROOT / "output" / "AOI_Master_UDM_Extended.csv"
-OUTPUT_DIR = ROOT / "output"
-OUTPUT_DIR.mkdir(
-    parents=True,
-    exist_ok=True
-)
-
-OUTPUT_CSV = ROOT / "output" / "AR_Catalog_202701.csv"
-OUTPUT_XLSX = ROOT / "output" / "AR_Catalog_202701.xlsx"
-OUTPUT_KML = ROOT / "output" / "AR_Catalog_202701.kml"
-OUTPUT_REPORT = ROOT / "output" / "AR_Validation_Report.md"
-
+if not INPUT_AOI.is_file():
+    raise FileNotFoundError(
+        f"Input catalogue not found: {INPUT_AOI}"
+    )
 # ============================================================
 # SENSOR FOOTPRINT
 # ============================================================
