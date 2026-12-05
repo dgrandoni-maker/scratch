@@ -204,7 +204,17 @@ for _ in range(planned_count):
 
         "AOI_Name":
             r["AOI_Name"],
+        "Category":
+            r["Category"],
 
+        "Subcategory":
+            r["Subcategory"],
+
+        "Country":
+            r["Country"],
+
+        "Region":
+            r["Region"],
         "AR_Mode":
             "Planned",
 
@@ -301,7 +311,17 @@ for _ in range(triggered_count):
 
         "AOI_Name":
             r["AOI_Name"],
+        "Category":
+            r["Category"],
 
+        "Subcategory":
+            r["Subcategory"],
+
+        "Country":
+            r["Country"],
+
+        "Region":
+            r["Region"],
         "AR_Mode":
             "Triggered",
 
