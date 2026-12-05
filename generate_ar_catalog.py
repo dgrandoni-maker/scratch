@@ -1,0 +1,489 @@
+#!/usr/bin/env python3
+
+import math
+import random
+from pathlib import Path
+from datetime import datetime, timedelta
+
+import pandas as pd
+
+# ============================================================
+# CONFIG
+# ============================================================
+
+MONTH = "2027-01"
+
+TARGET_AR = 3000
+
+TRIGGER_PERCENT = 0.15
+
+TARGET_SCENES = 18000
+
+RANDOM_SEED = 42
+
+random.seed(RANDOM_SEED)
+
+# ============================================================
+# PATHS
+# ============================================================
+
+
+INPUT_AOI = OUTPUT_DIR / "AOI_Master_UDM_Extended.csv"
+
+OUTPUT_CSV = OUTPUT_DIR / "AR_Catalog_202701.csv"
+
+OUTPUT_XLSX = OUTPUT_DIR / "AR_Catalog_202701.xlsx"
+
+OUTPUT_KML = OUTPUT_DIR / "AR_Catalog_202701.kml"
+
+OUTPUT_REPORT = OUTPUT_DIR / "AR_Validation_Report.md"
+
+
+ROOT = Path(__file__).resolve().parent
+
+INPUT_AOI = ROOT / "output" / "AOI_Master_UDM_Extended.csv"
+OUTPUT_DIR = ROOT / "output"
+OUTPUT_DIR.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+OUTPUT_CSV = ROOT / "output" / "AR_Catalog_202701.csv"
+OUTPUT_XLSX = ROOT / "output" / "AR_Catalog_202701.xlsx"
+OUTPUT_KML = ROOT / "output" / "AR_Catalog_202701.kml"
+OUTPUT_REPORT = ROOT / "output" / "AR_Validation_Report.md"
+
+# ============================================================
+# SENSOR FOOTPRINT
+# ============================================================
+
+SCENE_AREA = {
+    "EO_VHR": 64,
+    "SPOTLIGHT": 100,
+    "STRIPMAP": 900,
+    "SCANSAR": 10000,
+}
+
+# ============================================================
+# TRIGGERS
+# ============================================================
+
+TRIGGERS = {
+    "Earthquake": 0.12,
+    "Flood": 0.18,
+    "Wildfire": 0.15,
+    "Cyclone": 0.10,
+    "Volcano": 0.05,
+    "Military Escalation": 0.10,
+    "Naval Deployment": 0.10,
+    "Missile Launch": 0.05,
+    "Cable Cut": 0.05,
+    "Oil Spill": 0.05,
+    "Port Disruption": 0.05,
+}
+
+TRIGGER_TEMPLATES = {
+
+    "Earthquake": (6, 2),
+    "Flood": (4, 12),
+    "Wildfire": (8, 6),
+    "Cyclone": (4, 12),
+    "Volcano": (6, 2),
+
+    "Military Escalation": (12, 1),
+    "Naval Deployment": (10, 2),
+    "Missile Launch": (8, 1),
+
+    "Cable Cut": (4, 4),
+    "Oil Spill": (5, 8),
+    "Port Disruption": (4, 3)
+
+}
+
+# ============================================================
+# SENSOR SELECTION
+# ============================================================
+
+def choose_sensor(area):
+
+    if area < 100:
+        return "EO", "EO_VHR"
+
+    if area < 1000:
+        return "SAR", "SPOTLIGHT"
+
+    if area < 10000:
+        return "SAR", "STRIPMAP"
+
+    return "SAR", "SCANSAR"
+
+# ============================================================
+# SCENES
+# ============================================================
+
+def scenes_per_revisit(area, mode):
+
+    return math.ceil(
+        area /
+        SCENE_AREA[mode]
+    )
+
+# ============================================================
+# RANDOM DATE
+# ============================================================
+
+def random_date():
+
+    start = datetime(2027, 1, 1)
+
+    end = datetime(2027, 1, 31)
+
+    delta = end - start
+
+    return (
+        start +
+        timedelta(
+            seconds=random.randint(
+                0,
+                int(delta.total_seconds())
+            )
+        )
+    )
+
+# ============================================================
+# LOAD AOI
+# ============================================================
+
+print("Loading AOI...")
+
+aoi = pd.read_csv(INPUT_AOI)
+
+# ============================================================
+# COUNTS
+# ============================================================
+
+triggered_count = int(
+    TARGET_AR *
+    TRIGGER_PERCENT
+)
+
+planned_count = (
+    TARGET_AR -
+    triggered_count
+)
+
+# ============================================================
+# BUILD PLANNED
+# ============================================================
+
+rows = []
+
+ar_counter = 1
+
+for _ in range(planned_count):
+
+    r = aoi.sample(1).iloc[0]
+
+    area = max(
+        float(r["AOI_Area_km2"]),
+        1
+    )
+
+    sensor, mode = choose_sensor(area)
+
+    revisit = random.randint(2, 8)
+
+    spr = scenes_per_revisit(
+        area,
+        mode
+    )
+
+    total = revisit * spr
+
+    rows.append({
+
+        "AR_ID":
+            f"AR-{ar_counter:06d}",
+
+        "AOI_ID":
+            r["AOI_ID"],
+
+        "AOI_Name":
+            r["AOI_Name"],
+
+        "AR_Mode":
+            "Planned",
+
+        "Trigger_Type":
+            "",
+
+        "Event_Time_UTC":
+            "",
+
+        "Submission_Time_UTC":
+            "",
+
+        "Submission_Latency_Min":
+            "",
+
+        "Priority":
+            r.get(
+                "Priority_Tier",
+                "Tier 2"
+            ),
+
+        "Sensor_Type":
+            sensor,
+
+        "Acquisition_Mode":
+            mode,
+
+        "Area_km2":
+            area,
+
+        "Scenes_Per_Revisit":
+            spr,
+
+        "Planned_Revisits":
+            revisit,
+
+        "Expected_Total_Scenes":
+            total,
+
+        "Monitoring_Plan":
+            "EVERY_48H",
+
+        "Status":
+            "Scheduled"
+
+    })
+
+    ar_counter += 1
+
+# ============================================================
+# BUILD TRIGGERED
+# ============================================================
+
+trigger_names = list(TRIGGERS.keys())
+trigger_weights = list(TRIGGERS.values())
+
+for _ in range(triggered_count):
+
+    r = aoi.sample(1).iloc[0]
+
+    trigger = random.choices(
+        trigger_names,
+        weights=trigger_weights,
+        k=1
+    )[0]
+
+    revisit, spr = \
+        TRIGGER_TEMPLATES[trigger]
+
+    event_time = random_date()
+
+    latency = random.randint(15, 720)
+
+    submission = (
+        event_time +
+        timedelta(
+            minutes=latency
+        )
+    )
+
+    area = float(
+        r["AOI_Area_km2"]
+    )
+
+    sensor, mode = choose_sensor(area)
+
+    rows.append({
+
+        "AR_ID":
+            f"AR-{ar_counter:06d}",
+
+        "AOI_ID":
+            r["AOI_ID"],
+
+        "AOI_Name":
+            r["AOI_Name"],
+
+        "AR_Mode":
+            "Triggered",
+
+        "Trigger_Type":
+            trigger,
+
+        "Event_Time_UTC":
+            event_time.isoformat(),
+
+        "Submission_Time_UTC":
+            submission.isoformat(),
+
+        "Submission_Latency_Min":
+            latency,
+
+        "Priority":
+            "Tier 1",
+
+        "Sensor_Type":
+            sensor,
+
+        "Acquisition_Mode":
+            mode,
+
+        "Area_km2":
+            area,
+
+        "Scenes_Per_Revisit":
+            spr,
+
+        "Planned_Revisits":
+            revisit,
+
+        "Expected_Total_Scenes":
+            revisit * spr,
+
+        "Monitoring_Plan":
+            "POST_EVENT_SERIES",
+
+        "Status":
+            "Scheduled"
+
+    })
+
+    ar_counter += 1
+
+# ============================================================
+# DATAFRAME
+# ============================================================
+
+df = pd.DataFrame(rows)
+
+# ============================================================
+# CALIBRATION
+# ============================================================
+
+total = df[
+    "Expected_Total_Scenes"
+].sum()
+
+factor = TARGET_SCENES / total
+
+df["Planned_Revisits"] = (
+    df["Planned_Revisits"] *
+    factor
+).round().clip(lower=1)
+
+df["Planned_Revisits"] = \
+    df["Planned_Revisits"].astype(int)
+
+df["Expected_Total_Scenes"] = (
+    df["Planned_Revisits"] *
+    df["Scenes_Per_Revisit"]
+)
+
+final_total = df[
+    "Expected_Total_Scenes"
+].sum()
+
+# ============================================================
+# SAVE CSV/XLSX
+# ============================================================
+
+df.to_csv(
+    OUTPUT_CSV,
+    sep=";",
+    index=False
+)
+
+df.to_excel(
+    OUTPUT_XLSX,
+    index=False
+)
+
+# ============================================================
+# KML
+# ============================================================
+
+with open(
+    OUTPUT_KML,
+    "w",
+    encoding="utf-8"
+) as f:
+
+    f.write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+    )
+
+    f.write(
+        '<kml xmlns="http://www.opengis.net/kml/2.2">\n'
+    )
+
+    f.write("<Document>\n")
+
+    for _, row in df.iterrows():
+
+        a = aoi[
+            aoi["AOI_ID"] ==
+            row["AOI_ID"]
+        ].iloc[0]
+
+        f.write("<Placemark>\n")
+
+        f.write(
+            f"<name>{row['AR_ID']}</name>\n"
+        )
+
+        f.write(
+            f"<description>{row['AOI_Name']}</description>\n"
+        )
+
+        f.write(
+            "<Point><coordinates>"
+        )
+
+        f.write(
+            f"{a['Longitude_dd']},"
+            f"{a['Latitude_dd']},0"
+        )
+
+        f.write(
+            "</coordinates></Point>"
+        )
+
+        f.write(
+            "</Placemark>\n"
+        )
+
+    f.write("</Document></kml>")
+
+# ============================================================
+# REPORT
+# ============================================================
+
+with open(
+    OUTPUT_REPORT,
+    "w"
+) as r:
+
+    r.write(
+        "# AR Validation Report\n\n"
+    )
+
+    r.write(
+        f"AR Count: {len(df)}\n\n"
+    )
+
+    r.write(
+        f"Total Scenes: "
+        f"{final_total}\n\n"
+    )
+
+    r.write(
+        f"Target: {TARGET_SCENES}\n"
+    )
+
+print("Done")
+print("AR:", len(df))
+print("Scenes:", final_total)
