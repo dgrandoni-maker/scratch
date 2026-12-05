@@ -63,6 +63,12 @@ jobs:
             output/**
             scratch/output/**
           if-no-files-found: warn
+
+      - name: Debug repository tree
+        run: |
+          pwd
+          echo "--- FILES ---"
+          find . -maxdepth 4 -type f | sort
       - name: Locate script
         id: locate
         run: |
