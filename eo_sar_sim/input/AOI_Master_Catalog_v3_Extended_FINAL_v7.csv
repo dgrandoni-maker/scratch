@@ -1,0 +1,197 @@
+AOI_ID,AOI_Name,Category,Subcategory,Country,Region,Latitude_dd,Longitude_dd,Min_Lat_dd,Max_Lat_dd,Min_Lon_dd,Max_Lon_dd,AOI_Area_km2,Priority_Tier,Verification_Status,Notes
+AOI001,Strait of Hormuz,Maritime,Chokepoint,International Waters,Gulf,26.32,56.25,25.50,27.10,55.00,57.40,45000,Tier 1,VERIFIED,Maritime chokepoint
+AOI002,Gulf of Oman,Maritime,Chokepoint,Oman / Iran,Arabian Sea,24.5,58.0,22.00,26.50,56.00,61.00,180000,Tier 1,VERIFIED,Maritime chokepoint
+AOI003,Bab-el-Mandeb,Maritime,Chokepoint,Djibouti / Yemen,Red Sea,12.58,43.42,11.70,13.40,42.50,44.20,25000,Tier 1,VERIFIED,Maritime chokepoint
+AOI004,Gulf of Aqaba,Maritime,Chokepoint,Egypt / Jordan / Saudi Arabia,Red Sea,28.0,34.75,27.00,29.50,34.00,35.60,18000,Tier 2,VERIFIED,Maritime chokepoint
+AOI005,Suez Canal,Maritime,Chokepoint,Egypt,Eastern Mediterranean,30.57,32.49,29.80,31.30,32.00,32.70,12000,Tier 1,VERIFIED,Maritime chokepoint
+AOI006,Bosphorus,Maritime,Chokepoint,Türkiye,Black Sea,41.1,29.05,40.9,41.3,28.9,29.25,3500,Tier 1,VERIFIED,Maritime chokepoint
+AOI007,Dardanelles,Maritime,Chokepoint,Türkiye,Aegean,40.19,26.4,39.9,40.5,26.0,26.8,5000,Tier 2,VERIFIED,Maritime chokepoint
+AOI008,Strait of Gibraltar,Maritime,Chokepoint,Spain / Morocco,Atlantic-Mediterranean,35.95,-5.6,35.5,36.3,-6.3,-4.8,12000,Tier 1,VERIFIED,Maritime chokepoint
+AOI009,Strait of Malacca,Maritime,Chokepoint,Malaysia / Indonesia / Singapore,Southeast Asia,3.0,101.5,1.0,6.5,98.0,104.5,250000,Tier 1,VERIFIED,Maritime chokepoint
+AOI010,Singapore Strait,Maritime,Chokepoint,Singapore,Southeast Asia,1.25,103.75,1.0,1.6,103.4,104.2,5000,Tier 1,VERIFIED,Maritime chokepoint
+AOI011,Sunda Strait,Maritime,Chokepoint,Indonesia,Southeast Asia,-5.9000,105.8500,-6.80,-5.00,105.00,106.60,18000,Tier 2,VERIFIED,Maritime chokepoint
+AOI012,Lombok Strait,Maritime,Chokepoint,Indonesia,Southeast Asia,-8.6000,116.0000,-9.80,-7.40,115.00,117.00,35000,Tier 2,VERIFIED,Maritime chokepoint
+AOI013,Makassar Strait,Maritime,Chokepoint,Indonesia,Southeast Asia,-1.0000,118.0000,-5.00,4.00,117.00,119.50,180000,Tier 2,VERIFIED,Maritime chokepoint
+AOI014,Luzon Strait,Maritime,Chokepoint,Taiwan / Philippines,Western Pacific,20.7000,121.9000,19.00,22.50,120.50,123.80,90000,Tier 1,VERIFIED,Maritime chokepoint
+AOI015,Taiwan Strait,Maritime,Chokepoint,Taiwan / China,Western Pacific,24.8111,119.9283,22.00,25.70,118.00,121.80,150000,Tier 1,VERIFIED,Maritime chokepoint
+AOI016,Tsushima Strait,Maritime,Chokepoint,Japan / South Korea,Sea of Japan,34.5000,129.5000,33.00,36.00,128.50,130.60,45000,Tier 2,VERIFIED,Maritime chokepoint
+AOI017,Bering Strait,Maritime,Chokepoint,USA / Russia,Arctic Gateway,65.9000,-168.8000,65.00,67.00,-170.50,-166.50,40000,Tier 1,VERIFIED,Maritime chokepoint
+AOI018,Kara Gate,Maritime,Arctic Chokepoint,Russia,Arctic,70.5000,58.5000,69.50,71.50,56.00,61.00,30000,Tier 2,VERIFIED,Arctic chokepoint
+AOI019,Vilkitsky Strait,Maritime,Arctic Chokepoint,Russia,Arctic,77.7000,103.0000,76.80,78.60,100.00,106.00,35000,Tier 2,VERIFIED,Arctic chokepoint
+AOI020,Drake Passage,Maritime,Oceanic Chokepoint,International Waters,Southern Ocean,-56.0000,-66.0000,-60.00,-52.00,-72.00,-60.00,400000,Tier 3,VERIFIED,Oceanic chokepoint
+AOI021,South China Sea North,Maritime,Operational Maritime Area,International Waters,Indo-Pacific,19,114,15,23,109,120,650000,Tier 1,OPERATIONAL,Monitoring area
+AOI022,South China Sea Central,Maritime,Operational Maritime Area,International Waters,Indo-Pacific,11.8,112.3,8,15,108,117,750000,Tier 1,OPERATIONAL,Monitoring area
+AOI023,South China Sea South,Maritime,Operational Maritime Area,International Waters,Indo-Pacific,8,113,4,12,108,118,700000,Tier 1,OPERATIONAL,Monitoring area
+AOI024,East China Sea Surveillance Area,Maritime,Operational Maritime Area,International Waters,East Asia,29.5,125,24,35,119,131,1200000,Tier 1,OPERATIONAL,Monitoring area
+AOI025,Luzon Transit Zone,Maritime,Operational Maritime Area,Philippines,Western Pacific,19.0000,122.0000,15.00,23.00,120.00,124.50,200000,Tier 1,OPERATIONAL,Transit monitoring area
+AOI026,Bashi Channel,Maritime,Operational Maritime Area,Taiwan / Philippines,Western Pacific,21.5000,121.0000,20.00,23.00,120.00,122.50,80000,Tier 1,OPERATIONAL,Transit monitoring area
+AOI027,Hainan Strategic Naval Area,Maritime,Operational Maritime Area,China,South China Sea,18.3000,109.8000,16.00,21.00,108.00,112.00,60000,Tier 1,OPERATIONAL,Strategic naval area
+AOI028,Northern Sea Route West,Maritime,Arctic Operational Area,Russia Arctic,High North,73.0000,50.0000,69.00,76.00,30.00,70.00,500000,Tier 1,OPERATIONAL,Arctic operational area
+AOI029,Northern Sea Route Central,Maritime,Arctic Operational Area,Russia Arctic,High North,75.0000,90.0000,72.00,78.00,70.00,110.00,600000,Tier 1,OPERATIONAL,Arctic operational area
+AOI030,Northern Sea Route East,Maritime,Arctic Operational Area,Russia Arctic,High North,72.5000,145.0000,69.00,76.00,120.00,170.00,900000,Tier 1,OPERATIONAL,Arctic operational area
+AOI031,Kara Sea Security Area,Maritime,Arctic Operational Area,Russia Arctic,High North,74.5000,73.0000,70.00,79.00,55.00,95.00,1000000,Tier 1,OPERATIONAL,Arctic operational area
+AOI032,Laptev Sea Monitoring Area,Maritime,Arctic Operational Area,Russia Arctic,High North,75.0000,125.0000,72.00,79.00,110.00,140.00,900000,Tier 1,OPERATIONAL,Arctic operational area
+AOI033,East Siberian Sea Monitoring Area,Maritime,Arctic Operational Area,Russia Arctic,High North,73.5000,155.0000,69.00,77.00,140.00,180.00,1100000,Tier 1,OPERATIONAL,Arctic operational area
+AOI034,Chukchi Sea Monitoring Area,Maritime,Arctic Operational Area,USA / Russia,High North,69.5000,-167.0000,66.00,73.00,-180.00,-156.00,900000,Tier 1,OPERATIONAL,Arctic operational area
+AOI035,Iceland GIUK Gateway,Maritime,Strategic Maritime Area,Iceland / North Atlantic,GIUK Gap,64.0000,-18.0000,60.00,68.00,-30.00,-5.00,650000,Tier 1,OPERATIONAL,Strategic maritime area
+AOI036,North Atlantic Subsea Infrastructure Corridor,Maritime,Strategic Cable Corridor,North Atlantic,GIUK-Transatlantic,57.0000,-20.0000,50.00,65.00,-35.00,-5.00,1200000,Tier 1,OPERATIONAL,Strategic cable corridor
+AOI037,Southern Indian Ocean Route,Maritime,Shipping Corridor,International Waters,Indian Ocean,-32.0000,75.0000,-40.00,-25.00,60.00,90.00,1500000,Tier 2,OPERATIONAL,Shipping corridor
+AOI038,South Atlantic Shipping Route,Maritime,Shipping Corridor,International Waters,South Atlantic,-35.0000,-20.0000,-45.00,-25.00,-40.00,0.00,1800000,Tier 2,OPERATIONAL,Shipping corridor
+AOI039,Falklands Maritime Area,Maritime,Maritime Security Area,Falkland Islands,South Atlantic,-52.0000,-59.0000,-56.00,-48.00,-65.00,-53.00,450000,Tier 2,OPERATIONAL,Maritime security area
+AOI040,Madagascar Channel,Maritime,Shipping Corridor,Mozambique / Madagascar,Western Indian Ocean,-18.7000,46.8000,-26.00,-12.00,40.00,50.00,1200000,Tier 2,OPERATIONAL,Shipping corridor
+AOI041,Ras Tanura,Energy,Oil Export Terminal,Saudi Arabia,Gulf,26.7064,50.0528,26.6929,26.7199,50.0393,50.0663,9,Tier 1,VERIFIED,Energy export terminal
+AOI042,Abqaiq,Energy,Oil Processing Facility,Saudi Arabia,Gulf,25.9350,49.6680,25.9215,25.9485,49.6545,49.6815,9,Tier 1,VERIFIED,Oil processing facility
+AOI043,Jubail Refinery,Energy,Refinery,Saudi Arabia,Gulf,27.0200,49.6500,27.0065,27.0335,49.6365,49.6635,9,Tier 1,VERIFIED,Refinery
+AOI044,Yanbu Refinery,Energy,Refinery,Saudi Arabia,Red Sea,24.0880,38.0610,24.0745,24.1015,38.0475,38.0745,9,Tier 1,VERIFIED,Refinery
+AOI045,Ruwais Refinery,Energy,Refinery,UAE,Gulf,24.1170,52.7300,24.1035,24.1305,52.7165,52.7435,9,Tier 1,VERIFIED,Refinery
+AOI046,Fujairah Strategic Hub,Energy,Storage & Export Hub,UAE,Gulf of Oman,25.1100,56.3600,25.0965,25.1235,56.3465,56.3735,9,Tier 1,VERIFIED,Storage and export hub
+AOI047,Ras Laffan LNG,Energy,LNG Terminal,Qatar,Gulf,25.8915,51.5444,25.8825,25.9005,51.5354,51.5534,4,Tier 1,VERIFIED,LNG terminal
+AOI048,North Field,Energy,Offshore Gas Field,Qatar,Gulf,26.3000,51.9000,25.5000,27.0000,51.0000,53.0000,5000,Tier 1,VERIFIED,Offshore gas field
+AOI049,Mina Al Ahmadi,Energy,Refinery,Kuwait,Gulf,29.0760,48.1300,29.0625,29.0895,48.1165,48.1435,9,Tier 1,VERIFIED,Refinery
+AOI050,Mina Abdullah,Energy,Refinery,Kuwait,Gulf,29.0330,48.1600,29.0195,29.0465,48.1465,48.1735,9,Tier 1,VERIFIED,Refinery
+AOI051,Basra Oil Terminal,Energy,Oil Export Terminal,Iraq,Gulf,29.7240,48.7980,29.7105,29.7375,48.7845,48.8115,9,Tier 1,VERIFIED,Oil export terminal
+AOI052,Khor al-Amaya,Energy,Oil Export Terminal,Iraq,Gulf,29.7800,48.8100,29.7665,29.7935,48.7965,48.8235,9,Tier 1,VERIFIED,Oil export terminal
+AOI053,Fujairah Offshore Storage Area,Energy,Offshore Energy Area,UAE,Gulf of Oman,25.0500,56.5000,24.80,25.30,56.20,56.80,2500,Tier 2,OPERATIONAL,Offshore storage area
+AOI054,Yanbu Industrial Area,Energy,Industrial Energy Complex,Saudi Arabia,Red Sea,24.0500,38.0000,23.80,24.30,37.70,38.30,1500,Tier 2,OPERATIONAL,Industrial energy complex
+AOI055,Jizan Energy Hub,Energy,Industrial Energy Complex,Saudi Arabia,Red Sea,16.9000,42.5500,16.65,17.15,42.25,42.85,1200,Tier 2,OPERATIONAL,Energy hub
+AOI056,Adriatic LNG,Energy,LNG Terminal,Italy,Adriatic Sea,45.0800,12.5000,45.0710,45.0890,12.4910,12.5090,4,Tier 2,VERIFIED,LNG terminal
+AOI057,Wilhelmshaven LNG,Energy,LNG Terminal,Germany,North Sea,53.5200,8.1200,53.5110,53.5290,8.1110,8.1290,4,Tier 2,VERIFIED,LNG terminal
+AOI058,Swinoujscie LNG,Energy,LNG Terminal,Poland,Baltic Sea,53.9150,14.2800,53.9060,53.9240,14.2710,14.2890,4,Tier 2,VERIFIED,LNG terminal
+AOI059,Gate LNG Rotterdam,Energy,LNG Terminal,Netherlands,North Sea,51.9550,4.0500,51.9460,51.9640,4.0410,4.0590,4,Tier 1,VERIFIED,LNG terminal
+AOI060,Dunkirk LNG,Energy,LNG Terminal,France,English Channel,51.0400,2.2300,51.0310,51.0490,2.2210,2.2390,4,Tier 2,VERIFIED,LNG terminal
+AOI061,Revithoussa LNG,Energy,LNG Terminal,Greece,Eastern Mediterranean,37.9620,23.5880,37.9530,37.9710,23.5790,23.5970,4,Tier 2,VERIFIED,LNG terminal
+AOI062,Malta LNG Area,Energy,LNG Infrastructure,Malta,Central Mediterranean,35.8200,14.5450,35.7900,35.8500,14.5000,14.5900,25,Tier 3,CHECKED,LNG area
+AOI063,Alexandroupolis LNG,Energy,FSRU LNG Terminal,Greece,Aegean Sea,40.8500,25.8800,40.8410,40.8590,25.8710,25.8890,4,Tier 2,VERIFIED,FSRU terminal
+AOI064,Krk LNG,Energy,LNG Terminal,Croatia,Adriatic Sea,45.0300,14.5700,45.0210,45.0390,14.5610,14.5790,4,Tier 2,VERIFIED,LNG terminal
+AOI065,Brunsbuttel LNG,Energy,LNG Terminal,Germany,Elbe Estuary,53.8900,9.1400,53.8810,53.8990,9.1310,9.1490,4,Tier 2,VERIFIED,LNG terminal
+AOI066,Bonny LNG,Energy,LNG Terminal,Nigeria,Gulf of Guinea,4.4300,7.1700,4.4210,4.4390,7.1610,7.1790,4,Tier 1,VERIFIED,LNG terminal
+AOI067,Escravos Terminal,Energy,Oil Export Terminal,Nigeria,Gulf of Guinea,5.5200,5.1900,5.5065,5.5335,5.1765,5.2035,9,Tier 1,VERIFIED,Oil terminal
+AOI068,Forcados Terminal,Energy,Oil Export Terminal,Nigeria,Gulf of Guinea,5.3600,5.3500,5.3465,5.3735,5.3365,5.3635,9,Tier 1,VERIFIED,Oil terminal
+AOI069,Soyo LNG,Energy,LNG Terminal,Angola,South Atlantic,-6.1300,12.3700,-6.1390,-6.1210,12.3610,12.3790,4,Tier 1,VERIFIED,LNG terminal
+AOI070,Palma LNG,Energy,LNG Terminal,Mozambique,Mozambique Channel,-10.7700,40.4700,-10.7790,-10.7610,40.4610,40.4790,4,Tier 1,VERIFIED,LNG terminal
+AOI071,Darwin LNG,Energy,LNG Terminal,Australia,Timor Sea,-12.4800,130.8500,-12.4890,-12.4710,130.8410,130.8590,4,Tier 1,VERIFIED,LNG terminal
+AOI072,Gorgon LNG,Energy,LNG Terminal,Australia,Northwest Australia,-20.6700,115.3900,-20.6790,-20.6610,115.3810,115.3990,4,Tier 1,VERIFIED,LNG terminal
+AOI073,Pluto LNG,Energy,LNG Terminal,Australia,Northwest Australia,-20.7300,116.7500,-20.7390,-20.7210,116.7410,116.7590,4,Tier 1,VERIFIED,LNG terminal
+AOI074,Browse Basin,Energy,Offshore Gas Basin,Australia,Timor Sea,-14.5000,123.0000,-17.00,-12.00,121.00,126.00,35000,Tier 1,VERIFIED,Gas basin
+AOI075,North West Shelf,Energy,LNG Production Complex,Australia,Northwest Australia,-19.6000,116.6000,-20.50,-18.50,115.50,117.50,5000,Tier 1,VERIFIED,Production complex
+AOI076,Engels Air Base,Military,Strategic Air Base,Russia,Volga,51.4830,46.2030,51.4695,51.4965,46.1895,46.2165,9,Tier 1,VERIFIED,Strategic air base
+AOI077,Morozovsk Air Base,Military,Tactical Air Base,Russia,Southern Military District,48.3110,41.8310,48.2975,48.3245,41.8175,41.8445,9,Tier 1,VERIFIED,Tactical air base
+AOI078,Yeysk Air Base,Military,Naval Aviation Base,Russia,Azov Sea,46.6800,38.2100,46.6665,46.6935,38.1965,38.2235,9,Tier 2,VERIFIED,Naval aviation
+AOI079,Belaya Air Base,Military,Strategic Bomber Base,Russia,Siberia,52.9160,103.5750,52.9025,52.9295,103.5615,103.5885,9,Tier 1,VERIFIED,Strategic bomber base
+AOI080,Olenya Air Base,Military,Strategic Aviation Base,Russia,Arctic,68.1430,33.4630,68.1295,68.1565,33.4495,33.4765,9,Tier 1,VERIFIED,Strategic aviation
+AOI081,Rogachevo Air Base,Military,Arctic Air Base,Russia,Novaya Zemlya,71.6167,52.4783,71.6032,71.6302,52.4648,52.4918,9,Tier 1,VERIFIED,Arctic air base
+AOI082,Nagurskoye Air Base,Military,Arctic Air Base,Russia,Franz Josef Land,80.8032,47.6636,80.7897,80.8167,47.6501,47.6771,9,Tier 1,VERIFIED,Arctic air base
+AOI083,Starokostiantyniv Air Base,Military,Tactical Air Base,Ukraine,Khmelnytskyi,49.7570,27.6840,49.7435,49.7705,27.6705,27.6975,9,Tier 1,VERIFIED,Tactical air base
+AOI084,Kulbakino Air Base,Military,Tactical Air Base,Ukraine,Mykolaiv,46.9160,32.0000,46.9025,46.9295,31.9865,32.0135,9,Tier 1,VERIFIED,Tactical air base
+AOI085,Ozerne Air Base,Military,Air Transport Base,Ukraine,Zhytomyr,50.1590,28.7380,50.1455,50.1725,28.7245,28.7515,9,Tier 1,VERIFIED,Transport base
+AOI086,Longtian Air Base,Military,Fighter Air Base,China,Fujian,25.5730,119.4600,25.5595,25.5865,119.4465,119.4735,9,Tier 1,VERIFIED,Fighter base
+AOI087,Huian Air Base,Military,Fighter Air Base,China,Fujian,25.0260,118.8070,25.0125,25.0395,118.7935,118.8205,9,Tier 1,VERIFIED,Fighter base
+AOI088,Suixi Air Base,Military,Naval Aviation Base,China,Guangdong,21.3960,110.2000,21.3825,21.4095,110.1865,110.2135,9,Tier 1,VERIFIED,Naval aviation
+AOI089,Zhangzhou Air Base,Military,Fighter Air Base,China,Fujian,24.5620,117.6550,24.5485,24.5755,117.6415,117.6685,9,Tier 1,VERIFIED,Fighter base
+AOI090,Lingshui Air Base,Military,Naval Aviation Base,China,Hainan,18.5050,110.0390,18.4915,18.5185,110.0255,110.0525,9,Tier 1,VERIFIED,Naval aviation
+AOI091,Al Udeid Air Base,Military,Strategic Air Base,Qatar,Gulf,25.1186,51.3186,25.1051,25.1321,51.3051,51.3321,9,Tier 1,VERIFIED,Strategic air base
+AOI092,Prince Sultan Air Base,Military,Strategic Air Base,Saudi Arabia,Riyadh Region,24.0627,47.5805,24.0492,24.0762,47.5670,47.5940,9,Tier 1,VERIFIED,Strategic air base
+AOI093,Andersen AFB,Military,Strategic Air Base,United States,Guam,13.5840,144.9300,13.5705,13.5975,144.9165,144.9435,9,Tier 1,VERIFIED,Strategic air base
+AOI094,Darwin Air Base,Military,Allied Air Base,Australia,Northern Territory,-12.4140,130.8760,-12.4275,-12.4005,130.8625,130.8895,9,Tier 2,VERIFIED,Allied air base
+AOI095,Keflavik Defence Area,Military,Strategic Air Base,Iceland,GIUK Gap,63.9850,-22.6056,63.9715,63.9985,-22.6191,-22.5921,9,Tier 1,VERIFIED,Strategic air base
+AOI096,Sevastopol Naval Base,Military,Naval Base,Crimea,Black Sea,44.6078,33.5300,44.5943,44.6213,33.5165,33.5435,9,Tier 1,VERIFIED,Naval base
+AOI097,Novorossiysk Naval Base,Military,Naval Base,Russia,Black Sea,44.7230,37.7690,44.7095,44.7365,37.7555,37.7825,9,Tier 1,VERIFIED,Naval base
+AOI098,Severomorsk Naval Complex,Military,Naval Base,Russia,Arctic,69.0680,33.4160,69.0545,69.0815,33.4025,33.4295,9,Tier 1,VERIFIED,Naval complex
+AOI099,Polyarny Naval Area,Military,Naval Base,Russia,Arctic,69.1980,33.4470,69.1845,69.2115,33.4335,33.4605,9,Tier 2,VERIFIED,Naval area
+AOI100,Gadzhiyevo SSBN Base,Military,Submarine Base,Russia,Arctic,69.2551,33.3362,69.2416,69.2686,33.3227,33.3497,9,Tier 1,VERIFIED,SSBN base
+AOI101,Zapadnaya Litsa Submarine Base,Military,Submarine Base,Russia,Arctic,69.4383,32.4170,69.4248,69.4518,32.4035,32.4305,9,Tier 1,VERIFIED,Submarine base
+AOI102,Yulin Naval Base,Military,Naval Base,China,Hainan,18.2253,109.5292,18.2118,18.2388,109.5157,109.5427,9,Tier 1,VERIFIED,Naval base
+AOI103,Jianggezhuang Submarine Base,Military,Submarine Base,China,Shandong,36.1108,120.5758,36.0973,36.1243,120.5623,120.5893,9,Tier 1,VERIFIED,Submarine base
+AOI104,Zhanjiang Naval Base,Military,Naval Base,China,Guangdong,21.2059,110.3946,21.1924,21.2194,110.3811,110.4081,9,Tier 1,VERIFIED,Naval base
+AOI105,Ningbo Naval Base,Military,Naval Base,China,East China Sea,29.7890,121.6610,29.7755,29.8025,121.6475,121.6745,9,Tier 1,VERIFIED,Naval base
+AOI106,Bahrain Fifth Fleet,Military,Naval Base,Bahrain,Gulf,26.2300,50.6070,26.2165,26.2435,50.5935,50.6205,9,Tier 1,VERIFIED,Fifth Fleet HQ
+AOI107,King Abdulaziz Naval Base,Military,Naval Base,Saudi Arabia,Gulf,26.9800,49.6900,26.9665,26.9935,49.6765,49.7035,9,Tier 1,VERIFIED,Naval base
+AOI108,Mina Salman Naval Area,Military,Naval Base,Bahrain,Gulf,26.2230,50.6160,26.2095,26.2365,50.6025,50.6295,9,Tier 2,VERIFIED,Logistics area
+AOI109,Changi Naval Base,Military,Naval Base,Singapore,Singapore Strait,1.3900,104.0200,1.3765,1.4035,104.0065,104.0335,9,Tier 1,VERIFIED,Naval base
+AOI110,HMAS Stirling,Military,Naval Base,Australia,Western Australia,-32.2400,115.6800,-32.2535,-32.2265,115.6665,115.6935,9,Tier 1,VERIFIED,HMAS Stirling
+AOI111,Kinmen,Intelligence,Strategic Island Group,Taiwan,Taiwan Strait,24.4400,118.3300,24.22,24.52,118.12,118.45,150,Tier 1,VERIFIED,Strategic island group
+AOI112,Matsu Islands,Intelligence,Strategic Island Group,Taiwan,Taiwan Strait,26.1511,119.9272,25.85,26.35,119.80,120.10,80,Tier 1,VERIFIED,Strategic island group
+AOI113,Penghu Islands,Intelligence,Strategic Island Group,Taiwan,Taiwan Strait,23.5675,119.5775,23.10,23.90,119.20,119.90,141,Tier 1,VERIFIED,Strategic island group
+AOI114,Fiery Cross Reef,Intelligence,Militarized Reef,South China Sea,Spratly Islands,9.5600,112.8900,9.5465,9.5735,112.8765,112.9035,9,Tier 1,VERIFIED,Militarized reef
+AOI115,Mischief Reef,Intelligence,Militarized Reef,South China Sea,Spratly Islands,9.9200,115.5300,9.9065,9.9335,115.5165,115.5435,9,Tier 1,VERIFIED,Militarized reef
+AOI116,Subi Reef,Intelligence,Militarized Reef,South China Sea,Spratly Islands,10.9300,114.1000,10.9165,10.9435,114.0865,114.1135,9,Tier 1,VERIFIED,Militarized reef
+AOI117,Bohai Security Area,Intelligence,Strategic Monitoring Area,China,Bohai Sea,39.0000,120.0000,37.00,41.00,117.00,122.00,90000,Tier 1,OPERATIONAL,Monitoring area
+AOI118,Eastern Theater Maritime Area,Intelligence,Strategic Monitoring Area,China,East China Sea,27.0000,122.0000,24.00,31.00,119.00,126.00,200000,Tier 1,OPERATIONAL,Monitoring area
+AOI119,Kaliningrad Military Region,Intelligence,Military Region,Russia,Baltic,54.7064,20.5110,54.00,55.50,19.00,22.00,22500,Tier 1,VERIFIED,Military region
+AOI120,Crimema Intelligence Area,Intelligence,Strategic Monitoring Area,Black Sea,Crimea,45.3000,34.1000,44.00,46.50,32.00,36.00,27000,Tier 1,OPERATIONAL,Monitoring area
+AOI121,Donbas Military Area,Intelligence,Strategic Monitoring Area,Ukraine,Donbas,48.0000,38.0000,47.00,49.50,36.00,40.00,35000,Tier 1,OPERATIONAL,Monitoring area
+AOI122,Odesa Strategic Area,Intelligence,Strategic Monitoring Area,Ukraine,Black Sea,46.4800,30.7200,45.50,47.50,29.00,32.00,20000,Tier 1,OPERATIONAL,Monitoring area
+AOI123,Bandar Abbas Naval Area,Intelligence,Strategic Naval Area,Iran,Gulf,27.1830,56.2670,27.1695,27.1965,56.2535,56.2805,50,Tier 1,VERIFIED,Strategic naval area
+AOI124,Abu Musa Island,Intelligence,Strategic Island,Gulf,Gulf,25.8750,55.0330,25.8615,25.8885,55.0195,55.0465,20,Tier 1,VERIFIED,Strategic island
+AOI125,Greater Tunb,Intelligence,Strategic Island,Gulf,Gulf,26.2550,55.3000,26.2415,26.2685,55.2865,55.3135,15,Tier 1,VERIFIED,Strategic island
+AOI126,Lesser Tunb,Intelligence,Strategic Island,Gulf,Gulf,26.2400,55.1400,26.2265,26.2535,55.1265,55.1535,10,Tier 1,VERIFIED,Strategic island
+AOI127,Marseille Landing Station,Telecom,Cable Landing Station,France,Mediterranean,43.2965,5.3698,43.2943,43.2988,5.3676,5.3721,0.25,Tier 1,VERIFIED,Cable landing station
+AOI128,Palermo Landing Station,Telecom,Cable Landing Station,Italy,Mediterranean,38.1157,13.3615,38.1135,38.1180,13.3593,13.3638,0.25,Tier 1,VERIFIED,Cable landing station
+AOI129,Malta Landing Station,Telecom,Cable Landing Station,Malta,Mediterranean,35.9524,14.3501,35.9501,35.9547,14.3478,14.3524,0.25,Tier 1,VERIFIED,Cable landing station
+AOI130,Lisbon Landing Station,Telecom,Cable Landing Station,Portugal,Atlantic,38.7223,-9.1393,38.7200,38.7246,-9.1416,-9.1370,0.25,Tier 2,VERIFIED,Cable landing station
+AOI131,Brest Landing Station,Telecom,Cable Landing Station,France,Atlantic,48.3904,-4.4861,48.3881,48.3927,-4.4884,-4.4838,0.25,Tier 2,VERIFIED,Cable landing station
+AOI132,Barcelona Landing Hub,Telecom,Cable Landing Station,Spain,Mediterranean,41.3851,2.1734,41.3829,41.3873,2.1711,2.1757,0.25,Tier 2,VERIFIED,Cable hub
+AOI133,Genoa Landing Hub,Telecom,Cable Landing Station,Italy,Mediterranean,44.4056,8.9463,44.4034,44.4078,8.9441,8.9486,0.25,Tier 2,VERIFIED,Cable hub
+AOI134,Alexandria Landing Station,Telecom,Cable Landing Station,Egypt,Eastern Mediterranean,31.2001,29.9187,31.1978,31.2024,29.9164,29.9210,0.25,Tier 1,VERIFIED,Cable landing station
+AOI135,Cyprus Landing Station,Telecom,Cable Landing Station,Cyprus,Eastern Mediterranean,34.9167,33.6333,34.9144,34.9190,33.6310,33.6356,0.25,Tier 2,VERIFIED,Cable landing station
+AOI136,Jeddah Cable Landing,Telecom,Cable Landing Station,Saudi Arabia,Red Sea,21.4858,39.1925,21.4835,21.4881,39.1902,39.1948,0.25,Tier 1,VERIFIED,Cable landing station
+AOI137,Djibouti Cable Landing,Telecom,Cable Landing Station,Djibouti,Bab-el-Mandeb,11.5950,43.1480,11.5928,11.5973,43.1458,43.1503,0.25,Tier 1,VERIFIED,Cable landing station
+AOI138,Fujairah Cable Hub,Telecom,Cable Landing Station,UAE,Gulf of Oman,25.1100,56.3600,25.1078,25.1123,56.3578,56.3623,0.25,Tier 1,VERIFIED,Cable hub
+AOI139,Singapore Cable Hub,Telecom,Cable Landing Station,Singapore,Singapore Strait,1.2900,103.8500,1.2878,1.2923,103.8478,103.8523,0.25,Tier 1,VERIFIED,Cable hub
+AOI140,Jakarta Landing Station,Telecom,Cable Landing Station,Indonesia,Java Sea,-6.2088,106.8456,-6.2111,-6.2065,106.8433,106.8479,0.25,Tier 2,VERIFIED,Cable landing station
+AOI141,Sydney Landing Station,Telecom,Cable Landing Station,Australia,Pacific,-33.8688,151.2093,-33.8710,-33.8666,151.2071,151.2116,0.25,Tier 2,VERIFIED,Cable landing station
+AOI142,Durban Landing Station,Telecom,Cable Landing Station,South Africa,Indian Ocean,-29.8587,31.0218,-29.8609,-29.8564,31.0195,31.0240,0.25,Tier 2,VERIFIED,Cable landing station
+AOI143,Cape Town Landing Station,Telecom,Cable Landing Station,South Africa,South Atlantic,-33.9249,18.4241,-33.9271,-33.9227,18.4218,18.4263,0.25,Tier 2,VERIFIED,Cable landing station
+AOI144,Rio Landing Station,Telecom,Cable Landing Station,Brazil,South Atlantic,-22.9068,-43.1729,-22.9091,-22.9046,-43.1751,-43.1707,0.25,Tier 2,VERIFIED,Cable landing station
+AOI145,Mediterranean Cable Corridor,Telecom,Strategic Cable Corridor,Mediterranean Basin,Mediterranean,35,18,30,40,5,30,1000000,Tier 1,OPERATIONAL,Cable corridor
+AOI146,Red Sea Cable Corridor,Telecom,Strategic Cable Corridor,Red Sea Basin,Red Sea,20,40,12,29,32,44,800000,Tier 1,OPERATIONAL,Cable corridor
+AOI147,Port of Rotterdam,Ports & Logistics,Strategic Commercial Port,Netherlands,North Sea,51.9550,4.1450,51.9415,51.9685,4.1315,4.1585,9,Tier 1,VERIFIED,Port and logistics hub
+AOI148,Port of Antwerp,Ports & Logistics,Strategic Commercial Port,Belgium,North Sea,51.2630,4.4000,51.2495,51.2765,4.3865,4.4135,9,Tier 1,VERIFIED,Port and logistics hub
+AOI149,Port of Hamburg,Ports & Logistics,Strategic Commercial Port,Germany,North Europe,53.5460,9.9660,53.5325,53.5595,9.9525,9.9795,9,Tier 1,VERIFIED,Port and logistics hub
+AOI150,Port of Bremerhaven,Ports & Logistics,Commercial Port,Germany,North Sea,53.5400,8.5800,53.5265,53.5535,8.5665,8.5935,9,Tier 2,VERIFIED,Port and logistics hub
+AOI151,Port of Piraeus,Ports & Logistics,Strategic Commercial Port,Greece,Eastern Mediterranean,37.9420,23.6310,37.9285,37.9555,23.6175,23.6445,9,Tier 1,VERIFIED,Port and logistics hub
+AOI152,Port of Gioia Tauro,Ports & Logistics,Transshipment Port,Italy,Central Mediterranean,38.4300,15.9000,38.4165,38.4435,15.8865,15.9135,9,Tier 2,VERIFIED,Port and logistics hub
+AOI153,Jebel Ali Port,Ports & Logistics,Strategic Commercial Port,United Arab Emirates,Gulf,25.0100,55.0600,24.9965,25.0235,55.0465,55.0735,9,Tier 1,VERIFIED,Port and logistics hub
+AOI154,Khalifa Port,Ports & Logistics,Strategic Commercial Port,United Arab Emirates,Gulf,24.8130,54.6500,24.7995,24.8265,54.6365,54.6635,9,Tier 1,VERIFIED,Port and logistics hub
+AOI155,Dammam Port,Ports & Logistics,Strategic Commercial Port,Saudi Arabia,Gulf,26.5000,50.2000,26.4865,26.5135,50.1865,50.2135,9,Tier 1,VERIFIED,Port and logistics hub
+AOI156,Duqm Strategic Port,Ports & Logistics,Strategic Commercial Port,Oman,Arabian Sea,19.6500,57.7000,19.6365,19.6635,57.6865,57.7135,9,Tier 1,VERIFIED,Port and logistics hub
+AOI157,Jeddah Islamic Port,Ports & Logistics,Strategic Commercial Port,Saudi Arabia,Red Sea,21.4667,39.1667,21.4532,21.4802,39.1532,39.1802,9,Tier 1,VERIFIED,Port and logistics hub
+AOI158,Yanbu Commercial Port,Ports & Logistics,Commercial Port,Saudi Arabia,Red Sea,24.0880,38.0610,24.0745,24.1015,38.0475,38.0745,9,Tier 2,VERIFIED,Port and logistics hub
+AOI159,Port of Singapore,Ports & Logistics,Strategic Commercial Port,Singapore,Singapore Strait,1.2600,103.8400,1.2465,1.2735,103.8265,103.8535,9,Tier 1,VERIFIED,Port and logistics hub
+AOI160,Port of Shanghai,Ports & Logistics,Strategic Commercial Port,China,East China Sea,31.2300,121.4900,31.2165,31.2435,121.4765,121.5035,9,Tier 1,VERIFIED,Port and logistics hub
+AOI161,Port of Ningbo-Zhoushan,Ports & Logistics,Strategic Commercial Port,China,East China Sea,29.9400,121.8500,29.9265,29.9535,121.8365,121.8635,9,Tier 1,VERIFIED,Port and logistics hub
+AOI162,Port of Shenzhen,Ports & Logistics,Strategic Commercial Port,China,South China Sea,22.5500,114.1200,22.5365,22.5635,114.1065,114.1335,9,Tier 1,VERIFIED,Port and logistics hub
+AOI163,Port of Guangzhou,Ports & Logistics,Strategic Commercial Port,China,South China Sea,23.1300,113.2600,23.1165,23.1435,113.2465,113.2735,9,Tier 1,VERIFIED,Port and logistics hub
+AOI164,Port of Qingdao,Ports & Logistics,Strategic Commercial Port,China,Yellow Sea,36.0500,120.3160,36.0365,36.0635,120.3025,120.3295,9,Tier 1,VERIFIED,Port and logistics hub
+AOI165,Port of Tianjin,Ports & Logistics,Strategic Commercial Port,China,Bohai Sea,38.9670,117.8330,38.9535,38.9805,117.8195,117.8465,9,Tier 1,VERIFIED,Port and logistics hub
+AOI166,Port of Busan,Ports & Logistics,Strategic Commercial Port,South Korea,Korea Strait,35.1000,129.0400,35.0865,35.1135,129.0265,129.0535,9,Tier 1,VERIFIED,Port and logistics hub
+AOI167,Port of Kaohsiung,Ports & Logistics,Strategic Commercial Port,Taiwan,Taiwan Strait,22.6170,120.2570,22.6035,22.6305,120.2435,120.2705,9,Tier 1,VERIFIED,Port and logistics hub
+AOI168,Port of Los Angeles,Ports & Logistics,Strategic Commercial Port,United States,Pacific Coast,33.7400,-118.2700,33.7265,33.7535,-118.2835,-118.2565,9,Tier 1,VERIFIED,Port and logistics hub
+AOI169,Port of Santos,Ports & Logistics,Strategic Commercial Port,Brazil,South Atlantic,-23.9820,-46.2930,-23.9955,-23.9685,-46.3065,-46.2795,9,Tier 1,VERIFIED,Port and logistics hub
+AOI170,Port of Acu,Ports & Logistics,Industrial & Energy Port,Brazil,South Atlantic,-21.8170,-41.0030,-21.8305,-21.8035,-41.0165,-40.9895,9,Tier 1,VERIFIED,Port and logistics hub
+AOI171,Port of Rio de Janeiro,Ports & Logistics,Commercial Port,Brazil,South Atlantic,-22.8920,-43.1800,-22.9055,-22.8785,-43.1935,-43.1665,9,Tier 2,VERIFIED,Port and logistics hub
+AOI172,Port of Montevideo,Ports & Logistics,Commercial Port,Uruguay,South Atlantic,-34.9000,-56.2100,-34.9135,-34.8865,-56.2235,-56.1965,9,Tier 2,VERIFIED,Port and logistics hub
+AOI173,Port of Valparaiso,Ports & Logistics,Commercial Port,Chile,Pacific Coast,-33.0450,-71.6200,-33.0585,-33.0315,-71.6335,-71.6065,9,Tier 2,VERIFIED,Port and logistics hub
+AOI174,Port of Durban,Ports & Logistics,Strategic Commercial Port,South Africa,Indian Ocean,-29.8732,31.0245,-29.8867,-29.8597,31.0110,31.0380,9,Tier 1,VERIFIED,Port and logistics hub
+AOI175,Port of Mombasa,Ports & Logistics,Strategic Commercial Port,Kenya,Indian Ocean,-4.0667,39.8500,-4.0802,-4.0532,39.8365,39.8635,9,Tier 1,VERIFIED,Port and logistics hub
+AOI176,Port of Djibouti,Ports & Logistics,Strategic Commercial Port,Djibouti,Bab-el-Mandeb,11.6053,43.1392,11.5918,11.6188,43.1257,43.1527,9,Tier 1,VERIFIED,Port and logistics hub
+AOI177,Eastern Turkey Earthquake Zone,Disaster Monitoring,Seismic Risk Area,Türkiye,Eastern Anatolia,38.2500,38.5000,36.00,40.50,36.00,42.00,200000,Tier 2,OPERATIONAL,Earthquake monitoring
+AOI178,Bangladesh Delta,Disaster Monitoring,Flood Risk Area,Bangladesh,Ganges–Brahmaputra Delta,23.5000,90.2500,21.00,25.00,88.00,92.50,150000,Tier 1,OPERATIONAL,Flood monitoring
+AOI179,California Wildfire Area,Disaster Monitoring,Wildfire Risk Area,United States,California,34.5000,-118.5000,32.00,39.00,-124.00,-114.00,420000,Tier 2,OPERATIONAL,Wildfire monitoring
+AOI180,Japan Pacific Coast,Disaster Monitoring,Seismic & Tsunami Risk Area,Japan,Pacific Coast,38.0000,142.0000,33.00,42.50,140.00,145.00,250000,Tier 1,OPERATIONAL,Tsunami monitoring
+AOI181,Philippines Typhoon Belt,Disaster Monitoring,Cyclone Risk Area,Philippines,Western Pacific,13.0000,123.0000,6.00,20.00,118.00,128.00,500000,Tier 1,OPERATIONAL,Typhoon monitoring
+AOI182,Indonesia Volcanic Belt,Disaster Monitoring,Volcanic Risk Area,Indonesia,Java–Lesser Sunda Arc,-7.5000,110.0000,-11.00,-5.00,105.00,117.00,450000,Tier 1,OPERATIONAL,Volcanic monitoring
+AOI183,Caribbean Hurricane Belt,Disaster Monitoring,Hurricane Risk Area,Caribbean Basin,Caribbean Sea,18.0000,-70.0000,10.00,25.00,-85.00,-60.00,1200000,Tier 1,OPERATIONAL,Hurricane monitoring
+AOI184,Chile Seismic Zone,Disaster Monitoring,Seismic Risk Area,Chile,Pacific Margin,-32.0000,-72.0000,-45.00,-18.00,-78.00,-66.00,900000,Tier 1,OPERATIONAL,Seismic monitoring
+AOI185,New Zealand Alpine Fault Corridor,Disaster Monitoring,Seismic Risk Area,New Zealand,South Island,-43.5000,169.0000,-47.00,-41.00,166.00,172.00,180000,Tier 2,OPERATIONAL,Fault monitoring
+AOI186,Pakistan Flood Plain,Disaster Monitoring,Flood Risk Area,Pakistan,Indus Basin,27.5000,68.5000,23.00,33.00,66.00,72.00,550000,Tier 1,OPERATIONAL,Flood monitoring
+AOI187,Arctic LNG-2,Arctic & High North,LNG Terminal,Russia,Gydan Peninsula,70.9978,73.8411,70.9843,71.0113,73.8276,73.8546,9,Tier 1,VERIFIED,Arctic LNG facility
+AOI188,Sabetta LNG,Arctic & High North,LNG Terminal,Russia,Yamal Peninsula,71.2733,72.0725,71.2598,71.2868,72.0590,72.0860,9,Tier 1,VERIFIED,LNG terminal
+AOI189,Murmansk Port,Arctic & High North,Arctic Logistics Hub,Russia,Kola Peninsula,68.9833,33.0500,68.9698,68.9968,33.0365,33.0635,9,Tier 1,VERIFIED,Arctic port
+AOI190,Arkhangelsk Port,Arctic & High North,Arctic Logistics Hub,Russia,White Sea,64.5330,40.5000,64.5195,64.5465,40.4865,40.5135,9,Tier 2,VERIFIED,Arctic port
+AOI191,Dudinka Port,Arctic & High North,Arctic Logistics Hub,Russia,Yenisei,69.4050,86.1770,69.3915,69.4185,86.1635,86.1905,9,Tier 2,VERIFIED,Arctic port
+AOI192,Tiksi Port,Arctic & High North,Arctic Logistics Hub,Russia,Laptev Sea,71.6360,128.8680,71.6225,71.6495,128.8545,128.8815,9,Tier 2,VERIFIED,Arctic port
+AOI193,Pevek Port,Arctic & High North,Arctic Logistics Hub,Russia,Chukotka,69.7010,170.3130,69.6875,69.7145,170.2995,170.3265,9,Tier 2,VERIFIED,Arctic port
+AOI194,Varandey Oil Terminal,Arctic & High North,Offshore Oil Terminal,Russia,Barents Sea,69.1500,59.3000,69.1365,69.1635,59.2865,59.3135,9,Tier 2,VERIFIED,Oil terminal
+AOI195,Greenland West Coast Corridor,Arctic & High North,Arctic Operational Area,Greenland,Davis Strait,69.0000,-53.0000,62.00,76.00,-60.00,-48.00,500000,Tier 2,OPERATIONAL,Operational area
+AOI196,Greenland East Coast Corridor,Arctic & High North,Arctic Operational Area,Greenland,Greenland Sea,72.0000,-22.0000,68.00,78.00,-30.00,-10.00,450000,Tier 2,OPERATIONAL,Operational area
