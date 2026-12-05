@@ -42,29 +42,12 @@ jobs:
           echo "Repository tree:"
           find . -maxdepth 4 -type f | sort
 
-      - name: Locate build script
-        id: locate
-        run: |
-          SCRIPT=$(find . -type f -name "build_extended_aoi.py" | head -n 1)
-
-          if [ -z "$SCRIPT" ]; then
-            echo "ERROR: build_extended_aoi.py not found"
-            exit 1
-          fi
-
-          echo "Found script: $SCRIPT"
-
-          echo "script_path=$SCRIPT" >> "$GITHUB_OUTPUT"
-
       - name: Create output folder
         run: |
           mkdir -p output
           mkdir -p scratch/output
-
-      - name: Run AOI builder
-        run: |
-          python "${{ steps.locate.outputs.script_path }}"
-
+        
+      
       - name: Verify outputs
         run: |
           echo "Generated files:"
@@ -80,7 +63,23 @@ jobs:
             output/**
             scratch/output/**
           if-no-files-found: warn
-
-      - name: Job summary
+      - name: Locate script
+        id: locate
         run: |
-          echo "AOI build completed"
+          SCRIPT=$(find . -type f -name "build_extended_aoi.py" | head -n 1)
+      
+          echo "SCRIPT=$SCRIPT"
+      
+          if [ -z "$SCRIPT" ]; then
+            echo "build_extended_aoi.py not found"
+            exit 1
+          fi
+      
+          echo "script_path=$SCRIPT" >> "$GITHUB_OUTPUT"
+      
+      - name: Run AOI builder
+        run: |
+          python "${{ steps.locate.outputs.script_path }}"
+            - name: Job summary
+              run: |
+                echo "AOI build completed"
