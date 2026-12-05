@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import math
+import os
 import pandas as pd
 import xml.etree.ElementTree as ET
 
@@ -11,14 +12,26 @@ import xml.etree.ElementTree as ET
 
 INPUT_CSV = "output/RU_Airbases.csv"
 
-OUTPUT_CSV = "output/RU_AOI.csv"
-OUTPUT_KML = "output/RU_AOI.kml"
+OUTPUT_DIR = "output"
+
+OUTPUT_CSV = f"{OUTPUT_DIR}/RU_AOI.csv"
+OUTPUT_KML = f"{OUTPUT_DIR}/RU_AOI.kml"
 
 AOI_HALF_SIZE_KM = 2.5
 
 
 # ============================================================
-# GEOMETRY
+# PREPARE OUTPUT DIRECTORY
+# ============================================================
+
+os.makedirs(
+    OUTPUT_DIR,
+    exist_ok=True
+)
+
+
+# ============================================================
+# GEOMETRY FUNCTIONS
 # ============================================================
 
 def km_to_lat(km):
@@ -36,33 +49,39 @@ def km_to_lon(km, latitude):
     )
 
 
-def build_square(lat, lon, half_size_km):
+def build_square(
+    latitude,
+    longitude,
+    half_size_km
+):
 
-    dlat = km_to_lat(half_size_km)
+    dlat = km_to_lat(
+        half_size_km
+    )
 
     dlon = km_to_lon(
         half_size_km,
-        lat
+        latitude
     )
 
     nw = (
-        lat + dlat,
-        lon - dlon
+        latitude + dlat,
+        longitude - dlon
     )
 
     ne = (
-        lat + dlat,
-        lon + dlon
+        latitude + dlat,
+        longitude + dlon
     )
 
     se = (
-        lat - dlat,
-        lon + dlon
+        latitude - dlat,
+        longitude + dlon
     )
 
     sw = (
-        lat - dlat,
-        lon - dlon
+        latitude - dlat,
+        longitude - dlon
     )
 
     return [
@@ -75,85 +94,28 @@ def build_square(lat, lon, half_size_km):
 
 
 # ============================================================
-# LOAD AIRBASES
+# LOAD INPUT CSV
 # ============================================================
+
+if not os.path.exists(INPUT_CSV):
+
+    raise FileNotFoundError(
+        f"Missing input file: {INPUT_CSV}"
+    )
 
 df = pd.read_csv(INPUT_CSV)
 
-records = []
+if len(df) == 0:
 
-
-# ============================================================
-# BUILD AOI
-# ============================================================
-
-for _, row in df.iterrows():
-
-    lat = float(row["Latitude"])
-    lon = float(row["Longitude"])
-
-    polygon = build_square(
-        lat,
-        lon,
-        AOI_HALF_SIZE_KM
+    raise RuntimeError(
+        "RU_Airbases.csv is empty"
     )
 
-    aoi_id = row["AOI_ID"]
-
-    records.append({
-
-        "AOI_ID":
-            aoi_id,
-
-        "Base_ID":
-            row["Base_ID"],
-
-        "Base_Name":
-            row["Base_Name"],
-
-        "Center_Lat":
-            lat,
-
-        "Center_Lon":
-            lon,
-
-        "AOI_Size_km":
-            AOI_HALF_SIZE_KM * 2,
-
-        "NW_Lat":
-            polygon[0][0],
-
-        "NW_Lon":
-            polygon[0][1],
-
-        "NE_Lat":
-            polygon[1][0],
-
-        "NE_Lon":
-            polygon[1][1],
-
-        "SE_Lat":
-            polygon[2][0],
-
-        "SE_Lon":
-            polygon[2][1],
-
-        "SW_Lat":
-            polygon[3][0],
-
-        "SW_Lon":
-            polygon[3][1]
-
-    })
-
 
 # ============================================================
-# SAVE CSV
+# BUILD AOI RECORDS
 # ============================================================
 
-aoi_df = pd.DataFrame(records)
+records = []
 
-aoi_df.to_csv(
-    OUTPUT_CSV,
-    index=False
-)
+for _, row in df.iterrows():
