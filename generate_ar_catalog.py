@@ -175,7 +175,7 @@ rows = []
 ar_counter = 1
 
 for _ in range(planned_count):
-
+submission = random_date()
     r = aoi.sample(1).iloc[0]
 
     area = max(
@@ -215,7 +215,7 @@ for _ in range(planned_count):
             "",
 
         "Submission_Time_UTC":
-            "",
+            submission.isoformat() + "Z",
 
         "Submission_Latency_Min":
             "",
