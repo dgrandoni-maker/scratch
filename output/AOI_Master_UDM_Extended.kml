@@ -1,0 +1,1636 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+<Placemark>
+<name>AOI001</name>
+<description>Strait of Hormuz</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>55.0,25.5,0 57.4,25.5,0 57.4,27.1,0 55.0,27.1,0 55.0,25.5,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI002</name>
+<description>Gulf of Oman</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>56.0,22.0,0 61.0,22.0,0 61.0,26.5,0 56.0,26.5,0 56.0,22.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI003</name>
+<description>Bab-el-Mandeb</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>42.5,11.7,0 44.2,11.7,0 44.2,13.4,0 42.5,13.4,0 42.5,11.7,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI004</name>
+<description>Gulf of Aqaba</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>34.0,27.0,0 35.6,27.0,0 35.6,29.5,0 34.0,29.5,0 34.0,27.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI005</name>
+<description>Suez Canal</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>32.0,29.8,0 32.7,29.8,0 32.7,31.3,0 32.0,31.3,0 32.0,29.8,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI006</name>
+<description>Bosphorus</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>28.9,40.9,0 29.25,40.9,0 29.25,41.3,0 28.9,41.3,0 28.9,40.9,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI007</name>
+<description>Dardanelles</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>26.0,39.9,0 26.8,39.9,0 26.8,40.5,0 26.0,40.5,0 26.0,39.9,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI008</name>
+<description>Strait of Gibraltar</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-6.3,35.5,0 -4.8,35.5,0 -4.8,36.3,0 -6.3,36.3,0 -6.3,35.5,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI009</name>
+<description>Strait of Malacca</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>98.0,1.0,0 104.5,1.0,0 104.5,6.5,0 98.0,6.5,0 98.0,1.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI010</name>
+<description>Singapore Strait</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>103.4,1.0,0 104.2,1.0,0 104.2,1.6,0 103.4,1.6,0 103.4,1.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI011</name>
+<description>Sunda Strait</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>105.0,-6.8,0 106.6,-6.8,0 106.6,-5.0,0 105.0,-5.0,0 105.0,-6.8,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI012</name>
+<description>Lombok Strait</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>115.0,-9.8,0 117.0,-9.8,0 117.0,-7.4,0 115.0,-7.4,0 115.0,-9.8,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI013</name>
+<description>Makassar Strait</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>117.0,-5.0,0 119.5,-5.0,0 119.5,4.0,0 117.0,4.0,0 117.0,-5.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI014</name>
+<description>Panama Canal Region – Gulf of Panama</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-80.4660131,7.4999301,0 -77.7603643,7.4999301,0 -77.7603643,9.0202249,0 -80.4660131,9.0202249,0 -80.4660131,7.4999301,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI015</name>
+<description>Taiwan Strait</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>118.0,22.0,0 121.8,22.0,0 121.8,25.7,0 118.0,25.7,0 118.0,22.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI016</name>
+<description>Tsushima Strait</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>128.5,33.0,0 130.6,33.0,0 130.6,36.0,0 128.5,36.0,0 128.5,33.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI017</name>
+<description>Bering Strait</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-170.5,65.0,0 -166.5,65.0,0 -166.5,67.0,0 -170.5,67.0,0 -170.5,65.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI018</name>
+<description>Kara Gate</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>56.0,69.5,0 61.0,69.5,0 61.0,71.5,0 56.0,71.5,0 56.0,69.5,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI019</name>
+<description>Vilkitsky Strait</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>100.0,76.8,0 106.0,76.8,0 106.0,78.6,0 100.0,78.6,0 100.0,76.8,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI020</name>
+<description>Drake Passage</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-72.0,-60.0,0 -60.0,-60.0,0 -60.0,-52.0,0 -72.0,-52.0,0 -72.0,-60.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI021</name>
+<description>South China Sea North</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>109.0,15.0,0 120.0,15.0,0 120.0,23.0,0 109.0,23.0,0 109.0,15.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI022</name>
+<description>South China Sea Central</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>108.0,8.0,0 117.0,8.0,0 117.0,15.0,0 108.0,15.0,0 108.0,8.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI023</name>
+<description>South China Sea South</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>107.98908399,4.0,0 118.0,4.0,0 118.0,7.97869562,0 107.98908399,7.97869562,0 107.98908399,4.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI024</name>
+<description>East China Sea Surveillance Area</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>119.0,24.0,0 131.0,24.0,0 131.0,35.0,0 119.0,35.0,0 119.0,24.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI025</name>
+<description>Luzon Transit Zone</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>120.0,15.0,0 124.5,15.0,0 124.5,23.0,0 120.0,23.0,0 120.0,15.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI026</name>
+<description>Salish Sea – Vancouver Maritime Region</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-125.2353218,47.1106906,0 -122.2421195,47.1106906,0 -122.2421195,50.3739798,0 -125.2353218,50.3739798,0 -125.2353218,47.1106906,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI027</name>
+<description>Hainan Strategic Naval Area</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>108.0,16.0,0 112.0,16.0,0 112.0,21.0,0 108.0,21.0,0 108.0,16.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI028</name>
+<description>Northern Sea Route West</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>30.0,69.0,0 63.24714516,69.0,0 63.24714516,77.86688712,0 30.0,77.86688712,0 30.0,69.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI029</name>
+<description>Northern Sea Route Central</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>59.01964957,68.86434716,0 119.1600847,68.86434716,0 119.1600847,78.0,0 59.01964957,78.0,0 59.01964957,68.86434716,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI030</name>
+<description>Northern Sea Route East</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>110.44497642,67.65921975,0 180.16834949,67.65921975,0 180.16834949,77.99470159,0 110.44497642,77.99470159,0 110.44497642,67.65921975,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI031</name>
+<description>Hudson Strait</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-80.9787725,60.2885426,0 -64.7269997,60.2885426,0 -64.7269997,64.830901,0 -80.9787725,64.830901,0 -80.9787725,60.2885426,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI032</name>
+<description>Amundsen Gulf</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-127.9761623,69.2409936,0 -117.1928153,69.2409936,0 -117.1928153,71.9730749,0 -127.9761623,71.9730749,0 -127.9761623,69.2409936,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI033</name>
+<description>Svalbard Maritime Region – Storfjorden</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>16.9768763,76.6159698,0 21.6531283,76.6159698,0 21.6531283,78.6363374,0 16.9768763,78.6363374,0 16.9768763,76.6159698,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI034</name>
+<description>Chukchi Sea Monitoring Area</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-180.0,66.0,0 -156.0,66.0,0 -156.0,73.0,0 -180.0,73.0,0 -180.0,66.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI035</name>
+<description>Iceland GIUK Gateway</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-30.0,60.0,0 -5.0,60.0,0 -5.0,68.0,0 -30.0,68.0,0 -30.0,60.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI036</name>
+<description>North Atlantic Subsea Infrastructure Corridor</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-35.17924375,50.0,0 -4.64028072,50.0,0 -4.64028072,59.74846105,0 -35.17924375,59.74846105,0 -35.17924375,50.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI037</name>
+<description>Gulf of Guinea – Bight of Benin</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>0.9473637,4.6530238,0 5.5833598,4.6530238,0 5.5833598,6.5977113,0 0.9473637,6.5977113,0 0.9473637,4.6530238,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI038</name>
+<description>Gulf of St. Lawrence</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-66.7045017,45.6216084,0 -54.7844799,45.6216084,0 -54.7844799,51.4784344,0 -66.7045017,51.4784344,0 -66.7045017,45.6216084,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI039</name>
+<description>Falklands Maritime Area</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-65.0,-56.0,0 -53.0,-56.0,0 -53.0,-48.0,0 -65.0,-48.0,0 -65.0,-56.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI040</name>
+<description>Madagascar Channel</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>34.00753321,-25.1780298,0 48.87421362,-25.1780298,0 48.87421362,-10.78732524,0 34.00753321,-10.78732524,0 34.00753321,-25.1780298,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI041</name>
+<description>Ras Tanura</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>50.0393,26.6929,0 50.0663,26.6929,0 50.0663,26.7199,0 50.0393,26.7199,0 50.0393,26.6929,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI042</name>
+<description>Abqaiq</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>49.6545,25.9215,0 49.6815,25.9215,0 49.6815,25.9485,0 49.6545,25.9485,0 49.6545,25.9215,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI043</name>
+<description>Jubail Refinery</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>49.6365,27.0065,0 49.6635,27.0065,0 49.6635,27.0335,0 49.6365,27.0335,0 49.6365,27.0065,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI044</name>
+<description>Yanbu Refinery</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>38.0475,24.0745,0 38.0745,24.0745,0 38.0745,24.1015,0 38.0475,24.1015,0 38.0475,24.0745,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI045</name>
+<description>Ruwais Refinery</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>52.7165,24.1035,0 52.7435,24.1035,0 52.7435,24.1305,0 52.7165,24.1305,0 52.7165,24.1035,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI046</name>
+<description>Fujairah Strategic Hub</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>56.3465,25.0965,0 56.3735,25.0965,0 56.3735,25.1235,0 56.3465,25.1235,0 56.3465,25.0965,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI047</name>
+<description>Ras Laffan LNG</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>51.5354,25.8825,0 51.5534,25.8825,0 51.5534,25.9005,0 51.5354,25.9005,0 51.5354,25.8825,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI048</name>
+<description>North Field</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>51.0,25.5,0 53.0,25.5,0 53.0,27.0,0 51.0,27.0,0 51.0,25.5,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI049</name>
+<description>Mina Al Ahmadi</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>48.1165,29.0625,0 48.1435,29.0625,0 48.1435,29.0895,0 48.1165,29.0895,0 48.1165,29.0625,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI050</name>
+<description>Mina Abdullah</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>48.1465,29.0195,0 48.1735,29.0195,0 48.1735,29.0465,0 48.1465,29.0465,0 48.1465,29.0195,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI051</name>
+<description>Basra Oil Terminal</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>48.7845,29.7105,0 48.8115,29.7105,0 48.8115,29.7375,0 48.7845,29.7375,0 48.7845,29.7105,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI052</name>
+<description>Khor al-Amaya</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>48.7965,29.7665,0 48.8235,29.7665,0 48.8235,29.7935,0 48.7965,29.7935,0 48.7965,29.7665,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI053</name>
+<description>Fujairah Offshore Storage Area</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>56.2,24.8,0 56.8,24.8,0 56.8,25.3,0 56.2,25.3,0 56.2,24.8,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI054</name>
+<description>Yanbu Industrial Area</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>37.7,23.8,0 38.3,23.8,0 38.3,24.3,0 37.7,24.3,0 37.7,23.8,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI055</name>
+<description>Jizan Energy Hub</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>42.25,16.65,0 42.85,16.65,0 42.85,17.15,0 42.25,17.15,0 42.25,16.65,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI056</name>
+<description>Adriatic LNG</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>12.491,45.071,0 12.509,45.071,0 12.509,45.089,0 12.491,45.089,0 12.491,45.071,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI057</name>
+<description>Wilhelmshaven LNG</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>8.111,53.511,0 8.129,53.511,0 8.129,53.529,0 8.111,53.529,0 8.111,53.511,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI058</name>
+<description>Swinoujscie LNG</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>14.271,53.906,0 14.289,53.906,0 14.289,53.924,0 14.271,53.924,0 14.271,53.906,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI059</name>
+<description>Gate LNG Rotterdam</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>4.041,51.946,0 4.059,51.946,0 4.059,51.964,0 4.041,51.964,0 4.041,51.946,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI060</name>
+<description>Dunkirk LNG</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>2.221,51.031,0 2.239,51.031,0 2.239,51.049,0 2.221,51.049,0 2.221,51.031,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI061</name>
+<description>Revithoussa LNG</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>23.579,37.953,0 23.597,37.953,0 23.597,37.971,0 23.579,37.971,0 23.579,37.953,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI062</name>
+<description>Malta LNG Area</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>14.5,35.79,0 14.59,35.79,0 14.59,35.85,0 14.5,35.85,0 14.5,35.79,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI063</name>
+<description>Alexandroupolis LNG</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>25.871,40.841,0 25.889,40.841,0 25.889,40.859,0 25.871,40.859,0 25.871,40.841,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI064</name>
+<description>Krk LNG</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>14.561,45.021,0 14.579,45.021,0 14.579,45.039,0 14.561,45.039,0 14.561,45.021,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI065</name>
+<description>Brunsbuttel LNG</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>9.131,53.881,0 9.149,53.881,0 9.149,53.899,0 9.131,53.899,0 9.131,53.881,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI066</name>
+<description>Bonny LNG</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>7.161,4.421,0 7.179,4.421,0 7.179,4.439,0 7.161,4.439,0 7.161,4.421,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI067</name>
+<description>Escravos Terminal</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>5.1765,5.5065,0 5.2035,5.5065,0 5.2035,5.5335,0 5.1765,5.5335,0 5.1765,5.5065,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI068</name>
+<description>Forcados Terminal</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>5.3365,5.3465,0 5.3635,5.3465,0 5.3635,5.3735,0 5.3365,5.3735,0 5.3365,5.3465,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI069</name>
+<description>Soyo LNG</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>12.361,-6.139,0 12.379,-6.139,0 12.379,-6.121,0 12.361,-6.121,0 12.361,-6.139,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI070</name>
+<description>Palma LNG</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>40.461,-10.779,0 40.479,-10.779,0 40.479,-10.761,0 40.461,-10.761,0 40.461,-10.779,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI071</name>
+<description>Darwin LNG</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>130.841,-12.489,0 130.859,-12.489,0 130.859,-12.471,0 130.841,-12.471,0 130.841,-12.489,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI072</name>
+<description>Gorgon LNG</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>115.381,-20.679,0 115.399,-20.679,0 115.399,-20.661,0 115.381,-20.661,0 115.381,-20.679,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI073</name>
+<description>Pluto LNG</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>116.741,-20.739,0 116.759,-20.739,0 116.759,-20.721,0 116.741,-20.721,0 116.741,-20.739,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI074</name>
+<description>Browse Basin</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>121.0,-17.0,0 126.0,-17.0,0 126.0,-12.0,0 121.0,-12.0,0 121.0,-17.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI075</name>
+<description>North West Shelf</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>115.5,-20.5,0 117.5,-20.5,0 117.5,-18.5,0 115.5,-18.5,0 115.5,-20.5,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI076</name>
+<description>Engels Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>46.1895,51.4695,0 46.2165,51.4695,0 46.2165,51.4965,0 46.1895,51.4965,0 46.1895,51.4695,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI077</name>
+<description>Morozovsk Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>41.8175,48.2975,0 41.8445,48.2975,0 41.8445,48.3245,0 41.8175,48.3245,0 41.8175,48.2975,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI078</name>
+<description>Yeysk Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>38.1965,46.6665,0 38.2235,46.6665,0 38.2235,46.6935,0 38.1965,46.6935,0 38.1965,46.6665,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI079</name>
+<description>Belaya Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>103.5615,52.9025,0 103.5885,52.9025,0 103.5885,52.9295,0 103.5615,52.9295,0 103.5615,52.9025,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI080</name>
+<description>Olenya Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>33.4495,68.1295,0 33.4765,68.1295,0 33.4765,68.1565,0 33.4495,68.1565,0 33.4495,68.1295,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI081</name>
+<description>Rogachevo Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>52.4648,71.6032,0 52.4918,71.6032,0 52.4918,71.6302,0 52.4648,71.6302,0 52.4648,71.6032,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI082</name>
+<description>Nagurskoye Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>47.6501,80.7897,0 47.6771,80.7897,0 47.6771,80.8167,0 47.6501,80.8167,0 47.6501,80.7897,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI083</name>
+<description>Starokostiantyniv Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>27.6705,49.7435,0 27.6975,49.7435,0 27.6975,49.7705,0 27.6705,49.7705,0 27.6705,49.7435,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI084</name>
+<description>Kulbakino Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>31.9865,46.9025,0 32.0135,46.9025,0 32.0135,46.9295,0 31.9865,46.9295,0 31.9865,46.9025,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI085</name>
+<description>Ozerne Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>28.7245,50.1455,0 28.7515,50.1455,0 28.7515,50.1725,0 28.7245,50.1725,0 28.7245,50.1455,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI086</name>
+<description>Longtian Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>119.4465,25.5595,0 119.4735,25.5595,0 119.4735,25.5865,0 119.4465,25.5865,0 119.4465,25.5595,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI087</name>
+<description>Huian Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>118.7935,25.0125,0 118.8205,25.0125,0 118.8205,25.0395,0 118.7935,25.0395,0 118.7935,25.0125,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI088</name>
+<description>Suixi Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>110.1865,21.3825,0 110.2135,21.3825,0 110.2135,21.4095,0 110.1865,21.4095,0 110.1865,21.3825,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI089</name>
+<description>Zhangzhou Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>117.6415,24.5485,0 117.6685,24.5485,0 117.6685,24.5755,0 117.6415,24.5755,0 117.6415,24.5485,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI090</name>
+<description>Lingshui Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>110.0255,18.4915,0 110.0525,18.4915,0 110.0525,18.5185,0 110.0255,18.5185,0 110.0255,18.4915,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI091</name>
+<description>Al Udeid Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>51.3051,25.1051,0 51.3321,25.1051,0 51.3321,25.1321,0 51.3051,25.1321,0 51.3051,25.1051,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI092</name>
+<description>Prince Sultan Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>47.567,24.0492,0 47.594,24.0492,0 47.594,24.0762,0 47.567,24.0762,0 47.567,24.0492,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI093</name>
+<description>Andersen AFB</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>144.9165,13.5705,0 144.9435,13.5705,0 144.9435,13.5975,0 144.9165,13.5975,0 144.9165,13.5705,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI094</name>
+<description>Darwin Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>130.8625,-12.4275,0 130.8895,-12.4275,0 130.8895,-12.4005,0 130.8625,-12.4005,0 130.8625,-12.4275,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI095</name>
+<description>Keflavik Defence Area</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-22.6191,63.9715,0 -22.5921,63.9715,0 -22.5921,63.9985,0 -22.6191,63.9985,0 -22.6191,63.9715,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI096</name>
+<description>Sevastopol Naval Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>33.5165,44.5943,0 33.5435,44.5943,0 33.5435,44.6213,0 33.5165,44.6213,0 33.5165,44.5943,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI097</name>
+<description>Novorossiysk Naval Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>37.7555,44.7095,0 37.7825,44.7095,0 37.7825,44.7365,0 37.7555,44.7365,0 37.7555,44.7095,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI098</name>
+<description>Severomorsk Naval Complex</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>33.4025,69.0545,0 33.4295,69.0545,0 33.4295,69.0815,0 33.4025,69.0815,0 33.4025,69.0545,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI099</name>
+<description>Polyarny Naval Area</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>33.4335,69.1845,0 33.4605,69.1845,0 33.4605,69.2115,0 33.4335,69.2115,0 33.4335,69.1845,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI100</name>
+<description>Gadzhiyevo SSBN Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>33.3227,69.2416,0 33.3497,69.2416,0 33.3497,69.2686,0 33.3227,69.2686,0 33.3227,69.2416,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI101</name>
+<description>Zapadnaya Litsa Submarine Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>32.4035,69.4248,0 32.4305,69.4248,0 32.4305,69.4518,0 32.4035,69.4518,0 32.4035,69.4248,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI102</name>
+<description>Yulin Naval Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>109.5157,18.2118,0 109.5427,18.2118,0 109.5427,18.2388,0 109.5157,18.2388,0 109.5157,18.2118,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI103</name>
+<description>Jianggezhuang Submarine Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>120.5623,36.0973,0 120.5893,36.0973,0 120.5893,36.1243,0 120.5623,36.1243,0 120.5623,36.0973,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI104</name>
+<description>Zhanjiang Naval Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>110.3811,21.1924,0 110.4081,21.1924,0 110.4081,21.2194,0 110.3811,21.2194,0 110.3811,21.1924,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI105</name>
+<description>Ningbo Naval Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>121.6475,29.7755,0 121.6745,29.7755,0 121.6745,29.8025,0 121.6475,29.8025,0 121.6475,29.7755,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI106</name>
+<description>Bahrain Fifth Fleet</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>50.5935,26.2165,0 50.6205,26.2165,0 50.6205,26.2435,0 50.5935,26.2435,0 50.5935,26.2165,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI107</name>
+<description>King Abdulaziz Naval Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>49.6765,26.9665,0 49.7035,26.9665,0 49.7035,26.9935,0 49.6765,26.9935,0 49.6765,26.9665,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI108</name>
+<description>Mina Salman Naval Area</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>50.6025,26.2095,0 50.6295,26.2095,0 50.6295,26.2365,0 50.6025,26.2365,0 50.6025,26.2095,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI109</name>
+<description>Changi Naval Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>104.0065,1.3765,0 104.0335,1.3765,0 104.0335,1.4035,0 104.0065,1.4035,0 104.0065,1.3765,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI110</name>
+<description>HMAS Stirling</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>115.6665,-32.2535,0 115.6935,-32.2535,0 115.6935,-32.2265,0 115.6665,-32.2265,0 115.6665,-32.2535,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI111</name>
+<description>Kinmen</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>118.12,24.22,0 118.45,24.22,0 118.45,24.52,0 118.12,24.52,0 118.12,24.22,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI112</name>
+<description>Matsu Islands</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>119.8,25.85,0 120.1,25.85,0 120.1,26.35,0 119.8,26.35,0 119.8,25.85,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI113</name>
+<description>Penghu Islands</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>119.2,23.1,0 119.9,23.1,0 119.9,23.9,0 119.2,23.9,0 119.2,23.1,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI114</name>
+<description>Fiery Cross Reef</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>112.8765,9.5465,0 112.9035,9.5465,0 112.9035,9.5735,0 112.8765,9.5735,0 112.8765,9.5465,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI115</name>
+<description>Mischief Reef</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>115.5165,9.9065,0 115.5435,9.9065,0 115.5435,9.9335,0 115.5165,9.9335,0 115.5165,9.9065,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI116</name>
+<description>Subi Reef</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>114.0865,10.9165,0 114.1135,10.9165,0 114.1135,10.9435,0 114.0865,10.9435,0 114.0865,10.9165,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI117</name>
+<description>Bohai Security Area</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>117.0,37.0,0 122.0,37.0,0 122.0,41.0,0 117.0,41.0,0 117.0,37.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI118</name>
+<description>Southern North Sea Economic Area</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>0.0456358,51.0,0 7.1973181,51.0,0 7.1973181,53.5,0 0.0456358,53.5,0 0.0456358,51.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI119</name>
+<description>Kaliningrad Military Region</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>19.0,54.0,0 22.0,54.0,0 22.0,55.5,0 19.0,55.5,0 19.0,54.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI120</name>
+<description>Crimema Intelligence Area</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>32.0,44.0,0 36.0,44.0,0 36.0,46.5,0 32.0,46.5,0 32.0,44.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI121</name>
+<description>Donbas Military Area</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>36.0,47.0,0 40.0,47.0,0 40.0,49.5,0 36.0,49.5,0 36.0,47.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI122</name>
+<description>Odesa Strategic Area</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>29.0,45.5,0 32.0,45.5,0 32.0,47.5,0 29.0,47.5,0 29.0,45.5,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI123</name>
+<description>Bandar Abbas Naval Area</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>56.2535,27.1695,0 56.2805,27.1695,0 56.2805,27.1965,0 56.2535,27.1965,0 56.2535,27.1695,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI124</name>
+<description>Abu Musa Island</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>55.0195,25.8615,0 55.0465,25.8615,0 55.0465,25.8885,0 55.0195,25.8885,0 55.0195,25.8615,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI125</name>
+<description>Greater Tunb</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>55.2865,26.2415,0 55.3135,26.2415,0 55.3135,26.2685,0 55.2865,26.2685,0 55.2865,26.2415,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI126</name>
+<description>Lesser Tunb</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>55.1265,26.2265,0 55.1535,26.2265,0 55.1535,26.2535,0 55.1265,26.2535,0 55.1265,26.2265,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI127</name>
+<description>Marseille Landing Station</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>5.3676,43.2943,0 5.3721,43.2943,0 5.3721,43.2988,0 5.3676,43.2988,0 5.3676,43.2943,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI128</name>
+<description>Palermo Landing Station</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>13.3593,38.1135,0 13.3638,38.1135,0 13.3638,38.118,0 13.3593,38.118,0 13.3593,38.1135,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI129</name>
+<description>Malta Landing Station</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>14.3478,35.9501,0 14.3524,35.9501,0 14.3524,35.9547,0 14.3478,35.9547,0 14.3478,35.9501,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI130</name>
+<description>Lisbon Landing Station</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-9.1416,38.72,0 -9.137,38.72,0 -9.137,38.7246,0 -9.1416,38.7246,0 -9.1416,38.72,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI131</name>
+<description>Brest Landing Station</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-4.4884,48.3881,0 -4.4838,48.3881,0 -4.4838,48.3927,0 -4.4884,48.3927,0 -4.4884,48.3881,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI132</name>
+<description>Barcelona Landing Hub</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>2.1711,41.3829,0 2.1757,41.3829,0 2.1757,41.3873,0 2.1711,41.3873,0 2.1711,41.3829,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI133</name>
+<description>Genoa Landing Hub</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>8.9441,44.4034,0 8.9486,44.4034,0 8.9486,44.4078,0 8.9441,44.4078,0 8.9441,44.4034,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI134</name>
+<description>Alexandria Landing Station</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>29.9164,31.1978,0 29.921,31.1978,0 29.921,31.2024,0 29.9164,31.2024,0 29.9164,31.1978,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI135</name>
+<description>Cyprus Landing Station</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>33.631,34.9144,0 33.6356,34.9144,0 33.6356,34.919,0 33.631,34.919,0 33.631,34.9144,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI136</name>
+<description>Jeddah Cable Landing</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>39.1902,21.4835,0 39.1948,21.4835,0 39.1948,21.4881,0 39.1902,21.4881,0 39.1902,21.4835,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI137</name>
+<description>Djibouti Cable Landing</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>43.1458,11.5928,0 43.1503,11.5928,0 43.1503,11.5973,0 43.1458,11.5973,0 43.1458,11.5928,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI138</name>
+<description>Fujairah Cable Hub</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>56.3578,25.1078,0 56.3623,25.1078,0 56.3623,25.1123,0 56.3578,25.1123,0 56.3578,25.1078,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI139</name>
+<description>Singapore Cable Hub</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>103.8478,1.2878,0 103.8523,1.2878,0 103.8523,1.2923,0 103.8478,1.2923,0 103.8478,1.2878,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI140</name>
+<description>Jakarta Landing Station</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>106.8433,-6.2111,0 106.8479,-6.2111,0 106.8479,-6.2065,0 106.8433,-6.2065,0 106.8433,-6.2111,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI141</name>
+<description>Sydney Landing Station</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>151.2071,-33.871,0 151.2116,-33.871,0 151.2116,-33.8666,0 151.2071,-33.8666,0 151.2071,-33.871,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI142</name>
+<description>Durban Landing Station</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>31.0195,-29.8609,0 31.024,-29.8609,0 31.024,-29.8564,0 31.0195,-29.8564,0 31.0195,-29.8609,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI143</name>
+<description>Cape Town Landing Station</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>18.4218,-33.9271,0 18.4263,-33.9271,0 18.4263,-33.9227,0 18.4218,-33.9227,0 18.4218,-33.9271,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI144</name>
+<description>Rio Landing Station</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-43.1751,-22.9091,0 -43.1707,-22.9091,0 -43.1707,-22.9046,0 -43.1751,-22.9046,0 -43.1751,-22.9091,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI145</name>
+<description>Mediterranean Cable Corridor</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>5.0,30.0,0 30.0,30.0,0 30.0,40.0,0 5.0,40.0,0 5.0,30.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI146</name>
+<description>Red Sea Cable Corridor</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>32.0,12.0,0 44.0,12.0,0 44.0,30.12003228,0 32.0,30.12003228,0 32.0,12.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI147</name>
+<description>Port of Rotterdam</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>4.1315,51.9415,0 4.1585,51.9415,0 4.1585,51.9685,0 4.1315,51.9685,0 4.1315,51.9415,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI148</name>
+<description>Port of Antwerp</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>4.3865,51.2495,0 4.4135,51.2495,0 4.4135,51.2765,0 4.3865,51.2765,0 4.3865,51.2495,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI149</name>
+<description>Port of Hamburg</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>9.9525,53.5325,0 9.9795,53.5325,0 9.9795,53.5595,0 9.9525,53.5595,0 9.9525,53.5325,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI150</name>
+<description>Port of Bremerhaven</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>8.5665,53.5265,0 8.5935,53.5265,0 8.5935,53.5535,0 8.5665,53.5535,0 8.5665,53.5265,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI151</name>
+<description>Port of Piraeus</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>23.6175,37.9285,0 23.6445,37.9285,0 23.6445,37.9555,0 23.6175,37.9555,0 23.6175,37.9285,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI152</name>
+<description>Port of Gioia Tauro</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>15.8865,38.4165,0 15.9135,38.4165,0 15.9135,38.4435,0 15.8865,38.4435,0 15.8865,38.4165,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI153</name>
+<description>Jebel Ali Port</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>55.0465,24.9965,0 55.0735,24.9965,0 55.0735,25.0235,0 55.0465,25.0235,0 55.0465,24.9965,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI154</name>
+<description>Khalifa Port</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>54.6365,24.7995,0 54.6635,24.7995,0 54.6635,24.8265,0 54.6365,24.8265,0 54.6365,24.7995,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI155</name>
+<description>Dammam Port</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>50.1865,26.4865,0 50.2135,26.4865,0 50.2135,26.5135,0 50.1865,26.5135,0 50.1865,26.4865,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI156</name>
+<description>Duqm Strategic Port</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>57.6865,19.6365,0 57.7135,19.6365,0 57.7135,19.6635,0 57.6865,19.6635,0 57.6865,19.6365,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI157</name>
+<description>Jeddah Islamic Port</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>39.1532,21.4532,0 39.1802,21.4532,0 39.1802,21.4802,0 39.1532,21.4802,0 39.1532,21.4532,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI158</name>
+<description>Yanbu Commercial Port</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>38.0475,24.0745,0 38.0745,24.0745,0 38.0745,24.1015,0 38.0475,24.1015,0 38.0475,24.0745,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI159</name>
+<description>Port of Singapore</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>103.8265,1.2465,0 103.8535,1.2465,0 103.8535,1.2735,0 103.8265,1.2735,0 103.8265,1.2465,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI160</name>
+<description>Port of Shanghai</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>121.4765,31.2165,0 121.5035,31.2165,0 121.5035,31.2435,0 121.4765,31.2435,0 121.4765,31.2165,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI161</name>
+<description>Port of Ningbo-Zhoushan</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>121.8365,29.9265,0 121.8635,29.9265,0 121.8635,29.9535,0 121.8365,29.9535,0 121.8365,29.9265,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI162</name>
+<description>Port of Shenzhen</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>114.1065,22.5365,0 114.1335,22.5365,0 114.1335,22.5635,0 114.1065,22.5635,0 114.1065,22.5365,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI163</name>
+<description>Port of Guangzhou</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>113.2465,23.1165,0 113.2735,23.1165,0 113.2735,23.1435,0 113.2465,23.1435,0 113.2465,23.1165,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI164</name>
+<description>Port of Qingdao</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>120.3025,36.0365,0 120.3295,36.0365,0 120.3295,36.0635,0 120.3025,36.0635,0 120.3025,36.0365,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI165</name>
+<description>Port of Tianjin</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>117.8195,38.9535,0 117.8465,38.9535,0 117.8465,38.9805,0 117.8195,38.9805,0 117.8195,38.9535,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI166</name>
+<description>Port of Busan</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>129.0265,35.0865,0 129.0535,35.0865,0 129.0535,35.1135,0 129.0265,35.1135,0 129.0265,35.0865,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI167</name>
+<description>Port of Kaohsiung</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>120.2435,22.6035,0 120.2705,22.6035,0 120.2705,22.6305,0 120.2435,22.6305,0 120.2435,22.6035,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI168</name>
+<description>Port of Los Angeles</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-118.2835,33.7265,0 -118.2565,33.7265,0 -118.2565,33.7535,0 -118.2835,33.7535,0 -118.2835,33.7265,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI169</name>
+<description>Port of Santos</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-46.3065,-23.9955,0 -46.2795,-23.9955,0 -46.2795,-23.9685,0 -46.3065,-23.9685,0 -46.3065,-23.9955,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI170</name>
+<description>Port of Acu</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-41.0165,-21.8305,0 -40.9895,-21.8305,0 -40.9895,-21.8035,0 -41.0165,-21.8035,0 -41.0165,-21.8305,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI171</name>
+<description>Port of Rio de Janeiro</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-43.1935,-22.9055,0 -43.1665,-22.9055,0 -43.1665,-22.8785,0 -43.1935,-22.8785,0 -43.1935,-22.9055,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI172</name>
+<description>Port of Montevideo</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-56.2235,-34.9135,0 -56.1965,-34.9135,0 -56.1965,-34.8865,0 -56.2235,-34.8865,0 -56.2235,-34.9135,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI173</name>
+<description>Port of Valparaiso</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-71.6335,-33.0585,0 -71.6065,-33.0585,0 -71.6065,-33.0315,0 -71.6335,-33.0315,0 -71.6335,-33.0585,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI174</name>
+<description>Port of Durban</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>31.011,-29.8867,0 31.038,-29.8867,0 31.038,-29.8597,0 31.011,-29.8597,0 31.011,-29.8867,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI175</name>
+<description>Port of Mombasa</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>39.8365,-4.0802,0 39.8635,-4.0802,0 39.8635,-4.0532,0 39.8365,-4.0532,0 39.8365,-4.0802,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI176</name>
+<description>Port of Djibouti</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>43.1257,11.5918,0 43.1527,11.5918,0 43.1527,11.6188,0 43.1257,11.6188,0 43.1257,11.5918,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI187</name>
+<description>Arctic LNG-2</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>73.8276,70.9843,0 73.8546,70.9843,0 73.8546,71.0113,0 73.8276,71.0113,0 73.8276,70.9843,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI188</name>
+<description>Sabetta LNG</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>72.059,71.2598,0 72.086,71.2598,0 72.086,71.2868,0 72.059,71.2868,0 72.059,71.2598,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI189</name>
+<description>Murmansk Port</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>33.0365,68.9698,0 33.0635,68.9698,0 33.0635,68.9968,0 33.0365,68.9968,0 33.0365,68.9698,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI190</name>
+<description>Arkhangelsk Port</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>40.4865,64.5195,0 40.5135,64.5195,0 40.5135,64.5465,0 40.4865,64.5465,0 40.4865,64.5195,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI191</name>
+<description>Dudinka Port</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>86.1635,69.3915,0 86.1905,69.3915,0 86.1905,69.4185,0 86.1635,69.4185,0 86.1635,69.3915,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI192</name>
+<description>Tiksi Port</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>128.8545,71.6225,0 128.8815,71.6225,0 128.8815,71.6495,0 128.8545,71.6495,0 128.8545,71.6225,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI193</name>
+<description>Pevek Port</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>170.2995,69.6875,0 170.3265,69.6875,0 170.3265,69.7145,0 170.2995,69.7145,0 170.2995,69.6875,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI194</name>
+<description>Varandey Oil Terminal</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>59.2865,69.1365,0 59.3135,69.1365,0 59.3135,69.1635,0 59.2865,69.1635,0 59.2865,69.1365,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI195</name>
+<description>Greenland West Coast Corridor</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-60.0,62.0,0 -48.0,62.0,0 -48.0,76.0,0 -60.0,76.0,0 -60.0,62.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI196</name>
+<description>Greenland East Coast Corridor</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-30.0,68.0,0 -9.65023523,68.0,0 -9.65023523,78.0,0 -30.0,78.0,0 -30.0,68.0,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI177-D01</name>
+<description>Kahramanmaras</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>36.43345026,37.19056857,0 37.42584121,37.19056857,0 37.42584121,37.96931268,0 36.43345026,37.96931268,0 36.43345026,37.19056857,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI177-D02</name>
+<description>Gaziantep</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>37.0896665,36.7992734,0 37.7103335,36.7992734,0 37.7103335,37.34031627,0 37.0896665,37.34031627,0 37.0896665,36.7992734,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI177-D03</name>
+<description>Osmaniye</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>36.02433989,36.8319895,0 36.47566011,36.8319895,0 36.47566011,37.32778988,0 36.02433989,37.32778988,0 36.02433989,36.8319895,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI177-D04</name>
+<description>Adiyaman</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>37.73604473,37.38233626,0 38.82204679,37.38233626,0 38.82204679,38.13682954,0 37.73604473,38.13682954,0 37.73604473,37.38233626,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI177-D05</name>
+<description>Malatya</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>37.81498773,38.05904718,0 38.78334763,38.05904718,0 38.78334763,38.74032109,0 37.81498773,38.74032109,0 37.81498773,38.05904718,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI177-D06</name>
+<description>Elbistan</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>36.75972723,37.96971161,0 37.63955019,37.96971161,0 37.63955019,38.63007018,0 36.75972723,38.63007018,0 36.75972723,37.96971161,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI177-D07</name>
+<description>Elazig</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>38.67912311,38.32351906,0 39.75923268,38.32351906,0 39.75923268,39.03556836,0 38.67912311,39.03556836,0 38.67912311,38.32351906,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI177-D08</name>
+<description>Antakya north</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>36.03661338,36.14702507,0 36.48338662,36.14702507,0 36.48338662,36.55276275,0 36.03661338,36.55276275,0 36.03661338,36.14702507,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI178-D01</name>
+<description>Jamalpur Jamuna</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>89.60197035,24.49417235,0 89.99802965,24.49417235,0 89.99802965,24.94569256,0 89.60197035,24.94569256,0 89.60197035,24.49417235,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI178-D02</name>
+<description>Sirajganj Jamuna</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>89.51270846,23.98158902,0 89.90729154,23.98158902,0 89.90729154,24.47827767,0 89.51270846,24.47827767,0 89.51270846,23.98158902,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI178-D03</name>
+<description>Rajshahi Padma</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>88.22230324,24.0830289,0 89.01843869,24.0830289,0 89.01843869,24.5562528,0 88.22230324,24.5562528,0 88.22230324,24.0830289,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI178-D04</name>
+<description>Faridpur Padma</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>89.49699765,23.32751925,0 90.18340239,23.32751925,0 90.18340239,23.85219278,0 89.49699765,23.85219278,0 89.49699765,23.32751925,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI178-D05</name>
+<description>Chandpur Meghna</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>90.42965827,22.90380664,0 90.87034173,22.90380664,0 90.87034173,23.53602981,0 90.42965827,23.53602981,0 90.42965827,22.90380664,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI178-D06</name>
+<description>Sylhet Surma</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>91.52841579,24.45653001,0 92.17158421,24.45653001,0 92.17158421,24.86312487,0 91.52841579,24.86312487,0 91.52841579,24.45653001,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI178-D07</name>
+<description>Kishoreganj haor</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>90.77316094,24.00637673,0 91.26683906,24.00637673,0 91.26683906,24.59341535,0 90.77316094,24.59341535,0 90.77316094,24.00637673,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI178-D08</name>
+<description>Madaripur Shariatpur</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>89.85633925,22.74280999,0 90.40421819,22.74280999,0 90.40421819,23.17691813,0 89.85633925,23.17691813,0 89.85633925,22.74280999,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI179-D01</name>
+<description>Lake County Mendocino Complex</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-123.22219758,38.13473976,0 -122.17878111,38.13473976,0 -122.17878111,38.9652337,0 -123.22219758,38.9652337,0 -123.22219758,38.13473976,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI179-D02</name>
+<description>Santa Cruz Mountains</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-122.48244646,36.84364826,0 -121.75850173,36.84364826,0 -121.75850173,37.45633721,0 -122.48244646,37.45633721,0 -122.48244646,36.84364826,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI179-D03</name>
+<description>Diablo Range</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-121.97494626,36.96400538,0 -121.02690808,36.96400538,0 -121.02690808,37.77596863,0 -121.97494626,37.77596863,0 -121.97494626,36.96400538,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI179-D04</name>
+<description>Sierra Nevada Caldor</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-120.56317418,38.35910631,0 -119.73852636,38.35910631,0 -119.73852636,38.85999837,0 -120.56317418,38.85999837,0 -120.56317418,38.35910631,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI179-D05</name>
+<description>Sierra Nevada Rim</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-120.43258795,37.51774292,0 -119.46782725,37.51774292,0 -119.46782725,38.28222127,0 -120.43258795,38.28222127,0 -120.43258795,37.51774292,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI179-D06</name>
+<description>Fresno Madera Sierra</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-119.72806538,36.81460274,0 -118.67356024,36.81460274,0 -118.67356024,37.68534566,0 -119.72806538,37.68534566,0 -119.72806538,36.81460274,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI179-D07</name>
+<description>Santa Barbara Ventura</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-119.656491,34.27639894,0 -118.783509,34.27639894,0 -118.783509,34.68282572,0 -119.656491,34.68282572,0 -119.656491,34.27639894,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI179-D08</name>
+<description>San Diego backcountry</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-116.96806576,32.59666078,0 -116.43193424,32.59666078,0 -116.43193424,33.18304393,0 -116.96806576,33.18304393,0 -116.96806576,32.59666078,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI180-D01</name>
+<description>Hachinohe Kuji coast</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>141.29808521,39.95819223,0 141.90440683,39.95819223,0 141.90440683,40.64156885,0 141.29808521,40.64156885,0 141.29808521,39.95819223,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI180-D02</name>
+<description>Miyako coast</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>141.7752921,39.47465152,0 142.1847079,39.47465152,0 142.1847079,39.9251629,0 141.7752921,39.9251629,0 141.7752921,39.47465152,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI180-D03</name>
+<description>Kamaishi Ofunato coast</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>141.59684971,38.94463426,0 142.00315029,38.94463426,0 142.00315029,39.39518349,0 141.59684971,39.39518349,0 141.59684971,38.94463426,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI180-D04</name>
+<description>Kesennuma Minamisanriku</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>141.33934356,38.52708848,0 141.80065644,38.52708848,0 141.80065644,38.9326808,0 141.33934356,38.9326808,0 141.33934356,38.52708848,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI180-D05</name>
+<description>Ishinomaki coast</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>141.11178467,38.21954299,0 141.62821533,38.21954299,0 141.62821533,38.58017065,0 141.11178467,38.58017065,0 141.11178467,38.21954299,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI180-D06</name>
+<description>Sendai Natori plain</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>140.62119517,37.94707297,0 141.07880483,37.94707297,0 141.07880483,38.35270093,0 140.62119517,38.35270093,0 140.62119517,37.94707297,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI180-D07</name>
+<description>Soma coastal plain</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>140.77259541,37.49706096,0 141.22740459,37.49706096,0 141.22740459,37.90271648,0 140.77259541,37.90271648,0 140.77259541,37.49706096,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI180-D08</name>
+<description>Iwaki coast</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>140.58373715,36.74545738,0 141.2176843,36.74545738,0 141.2176843,37.33443612,0 140.58373715,37.33443612,0 140.58373715,36.74545738,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI181-D01</name>
+<description>Cagayan northern Luzon</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>121.44766507,17.54782882,0 122.25233493,17.54782882,0 122.25233493,18.45174272,0 121.44766507,18.45174272,0 121.44766507,17.54782882,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI181-D02</name>
+<description>Benguet Cordillera</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>120.39203187,16.20615723,0 120.90796813,16.20615723,0 120.90796813,16.79367866,0 120.39203187,16.79367866,0 120.39203187,16.20615723,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI181-D03</name>
+<description>Catanduanes</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>123.84428574,13.42466758,0 124.61661455,13.42466758,0 124.61661455,14.27516563,0 123.84428574,14.27516563,0 123.84428574,13.42466758,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI181-D04</name>
+<description>Albay Bicol</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>123.28490802,12.84772143,0 124.11585599,12.84772143,0 124.11585599,13.55189382,0 123.28490802,13.55189382,0 123.28490802,12.84772143,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI181-D05</name>
+<description>Leyte Tacloban</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>124.65206431,10.81823869,0 125.24793569,10.81823869,0 125.24793569,11.54160777,0 124.65206431,11.54160777,0 124.65206431,10.81823869,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI181-D06</name>
+<description>Eastern Samar</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>125.31833832,10.68814994,0 125.9822536,10.68814994,0 125.9822536,11.47176266,0 125.31833832,11.47176266,0 125.31833832,10.68814994,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI181-D07</name>
+<description>Siargao Surigao</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>125.42415174,9.34677055,0 126.37614928,9.34677055,0 126.37614928,10.31321575,0 125.42415174,10.31321575,0 125.42415174,9.34677055,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI181-D08</name>
+<description>Bohol</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>123.69023786,9.46754155,0 124.60909694,9.46754155,0 124.60909694,10.23209324,0 123.69023786,10.23209324,0 123.69023786,9.46754155,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI182-D01</name>
+<description>Anak Krakatau</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>105.23925181,-6.30345947,0 105.60074819,-6.30345947,0 105.60074819,-5.89650931,0 105.23925181,-5.89650931,0 105.23925181,-6.30345947,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI182-D02</name>
+<description>Papandayan</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>107.45879509,-7.50536491,0 107.82120491,-7.50536491,0 107.82120491,-7.13459778,0 107.45879509,-7.13459778,0 107.45879509,-7.50536491,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI182-D03</name>
+<description>Galunggung</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>107.87882392,-7.43536549,0 108.24117608,-7.43536549,0 108.24117608,-7.06459756,0 107.87882392,-7.06459756,0 107.87882392,-7.43536549,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI182-D04</name>
+<description>Slamet</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>109.02882067,-7.44344996,0 109.39117933,-7.44344996,0 109.39117933,-7.03651289,0 109.02882067,-7.03651289,0 109.02882067,-7.44344996,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI182-D05</name>
+<description>Merapi</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>110.268695,-7.7434472,0 110.631305,-7.7434472,0 110.631305,-7.33651409,0 110.268695,-7.33651409,0 110.268695,-7.7434472,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI182-D06</name>
+<description>Kelud</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>112.12852397,-8.13344345,0 112.49147603,-8.13344345,0 112.49147603,-7.72651581,0 112.12852397,-7.72651581,0 112.12852397,-8.13344345,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI182-D07</name>
+<description>Semeru</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>112.62271483,-8.41185346,0 113.21738556,-8.41185346,0 113.21738556,-7.8081392,0 112.62271483,-7.8081392,0 112.62271483,-8.41185346,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI182-D08</name>
+<description>Agung</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>115.3283348,-8.54343931,0 115.6916652,-8.54343931,0 115.6916652,-8.1365178,0 115.3283348,-8.1365178,0 115.3283348,-8.54343931,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI183-D01</name>
+<description>Guadeloupe</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-61.80762662,15.86096761,0 -61.29237337,15.86096761,0 -61.29237337,16.53886917,0 -61.80762662,16.53886917,0 -61.80762662,15.86096761,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI183-D02</name>
+<description>Dominica</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-61.55989229,15.14878082,0 -61.14010771,15.14878082,0 -61.14010771,15.69111535,0 -61.55989229,15.69111535,0 -61.55989229,15.14878082,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI183-D03</name>
+<description>Haiti Les Cayes</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-74.22300592,17.88987957,0 -73.27817302,17.88987957,0 -73.27817302,18.60941424,0 -74.22300592,18.60941424,0 -74.22300592,17.88987957,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI183-D04</name>
+<description>Dominican Republic east</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-69.08249779,18.23315393,0 -68.41750221,18.23315393,0 -68.41750221,19.0465416,0 -69.08249779,19.0465416,0 -69.08249779,18.23315393,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI183-D05</name>
+<description>Puerto Rico central</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-66.79989779,17.86066909,0 -65.90010221,17.86066909,0 -65.90010221,18.53880153,0 -66.79989779,18.53880153,0 -66.79989779,17.86066909,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI183-D06</name>
+<description>Jamaica south coast</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-77.67554334,17.67589688,0 -76.82445666,17.67589688,0 -76.82445666,18.26363531,0 -77.67554334,18.26363531,0 -77.67554334,17.67589688,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI183-D07</name>
+<description>Cuba Santiago</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-76.23088013,19.68332136,0 -75.36911987,19.68332136,0 -75.36911987,20.31615268,0 -76.23088013,20.31615268,0 -76.23088013,19.68332136,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI183-D08</name>
+<description>Nicaragua Puerto Cabezas coast</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-83.84417284,13.54775849,0 -83.05582716,13.54775849,0 -83.05582716,14.45191245,0 -83.84417284,14.45191245,0 -83.84417284,13.54775849,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI184-D01</name>
+<description>Iquique</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-70.33974956,-20.55614403,0 -69.86025044,-20.55614403,0 -69.86025044,-19.92368433,0 -70.33974956,-19.92368433,0 -70.33974956,-20.55614403,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI184-D02</name>
+<description>Tocopilla</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-70.39281494,-22.41607418,0 -69.90718506,-22.41607418,0 -69.90718506,-21.78373709,0 -70.39281494,-21.78373709,0 -70.39281494,-22.41607418,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI184-D03</name>
+<description>Antofagasta</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-70.67485744,-24.01115648,0 -70.08514256,-24.01115648,0 -70.08514256,-23.28855302,0 -70.67485744,-23.28855302,0 -70.67485744,-24.01115648,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI184-D04</name>
+<description>Coquimbo La Serena</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-71.56590631,-30.31083455,0 -70.99409369,-30.31083455,0 -70.99409369,-29.58884341,0 -71.56590631,-29.58884341,0 -71.56590631,-30.31083455,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI184-D05</name>
+<description>Illapel</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-71.49744729,-31.9907407,0 -70.86255271,-31.9907407,0 -70.86255271,-31.26885395,0 -71.49744729,-31.26885395,0 -71.49744729,-31.9907407,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI184-D06</name>
+<description>Valparaiso San Antonio</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-71.95049833,-33.68572496,0 -71.24950167,-33.68572496,0 -71.24950167,-32.87376725,0 -71.95049833,-32.87376725,0 -71.95049833,-33.68572496,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI184-D07</name>
+<description>Concepcion Talcahuano</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-73.44415922,-37.1854901,0 -72.65584078,-37.1854901,0 -72.65584078,-36.37384622,0 -73.44415922,-36.37384622,0 -73.44415922,-37.1854901,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI184-D08</name>
+<description>Valdivia</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-73.60171405,-40.20276424,0 -72.83828595,-40.20276424,0 -72.83828595,-39.43659878,0 -73.60171405,-39.43659878,0 -73.60171405,-40.20276424,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI185-D01</name>
+<description>Westport Buller</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>171.11509147,-42.12452845,0 171.92342786,-42.12452845,0 171.92342786,-41.47545432,0 171.11509147,-41.47545432,0 171.11509147,-42.12452845,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI185-D02</name>
+<description>Greymouth</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>170.92683336,-42.60762597,0 171.6722108,-42.60762597,0 171.6722108,-42.03235581,0 170.92683336,-42.03235581,0 170.92683336,-42.60762597,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI185-D03</name>
+<description>Hokitika</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>170.57364998,-43.13759921,0 171.32536799,-43.13759921,0 171.32536799,-42.56238245,0 170.57364998,-42.56238245,0 170.57364998,-43.13759921,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI185-D04</name>
+<description>Franz Josef</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>169.69950631,-43.74000935,0 170.65949041,-43.74000935,0 170.65949041,-43.03990516,0 169.69950631,-43.03990516,0 169.69950631,-43.74000935,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI185-D05</name>
+<description>Haast</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>168.66541514,-44.24997739,0 169.63355488,-44.24997739,0 169.63355488,-43.54993591,0 168.66541514,-43.54993591,0 168.66541514,-44.24997739,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI185-D06</name>
+<description>Wanaka</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>168.74984838,-44.99726826,0 169.64853141,-44.99726826,0 169.64853141,-44.32271187,0 168.74984838,-44.32271187,0 168.74984838,-44.99726826,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI185-D07</name>
+<description>Queenstown</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>168.19074781,-45.40591439,0 169.007835,-45.40591439,0 169.007835,-44.79407045,0 168.19074781,-44.79407045,0 168.19074781,-45.40591439,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI185-D08</name>
+<description>Te Anau Fiordland</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>167.11749261,-45.85672743,0 168.27937512,-45.85672743,0 168.27937512,-44.9832425,0 167.11749261,-44.9832425,0 167.11749261,-45.85672743,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI186-D01</name>
+<description>Dera Ghazi Khan</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>70.2118535,29.57361639,0 70.8881465,29.57361639,0 70.8881465,30.38593556,0 70.2118535,30.38593556,0 70.2118535,29.57361639,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI186-D02</name>
+<description>Muzaffargarh</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>70.89364952,29.69629557,0 71.46635048,29.69629557,0 71.46635048,30.4633786,0 70.89364952,30.4633786,0 70.89364952,29.69629557,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI186-D03</name>
+<description>Rajanpur</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>70.0363836,28.69369428,0 70.6036164,28.69369428,0 70.6036164,29.50598995,0 70.0363836,29.50598995,0 70.0363836,28.69369428,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI186-D04</name>
+<description>Jacobabad</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>68.04231402,28.06139364,0 68.75768598,28.06139364,0 68.75768598,28.55813593,0 68.04231402,28.55813593,0 68.04231402,28.06139364,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI186-D05</name>
+<description>Sukkur</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>68.62117404,27.36140338,0 69.07882596,27.36140338,0 69.07882596,28.03839572,0 68.62117404,28.03839572,0 68.62117404,27.36140338,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI186-D06</name>
+<description>Larkana</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>67.8463329,27.11135007,0 68.3536671,27.11135007,0 68.3536671,27.78840793,0 67.8463329,27.78840793,0 67.8463329,27.11135007,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI186-D07</name>
+<description>Dadu Manchar Lake</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>67.3926267,26.12090515,0 68.0473733,26.12090515,0 68.0473733,26.9787031,0 67.3926267,26.9787031,0 67.3926267,26.12090515,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI186-D08</name>
+<description>Hyderabad</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>68.0758499,25.00609196,0 68.6241501,25.00609196,0 68.6241501,25.77363944,0 68.0758499,25.77363944,0 68.0758499,25.00609196,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI197</name>
+<description>Ream Naval Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>103.58616028,10.48079747,0 103.63183972,10.48079747,0 103.63183972,10.52600085,0 103.58616028,10.52600085,0 103.58616028,10.48079747,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI198</name>
+<description>Chinese PLA Support Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>43.03727581,11.568899,0 43.08312419,11.568899,0 43.08312419,11.61409914,0 43.03727581,11.61409914,0 43.03727581,11.568899,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI199</name>
+<description>Chinese Naval Intelligence Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>93.33564212,14.12370319,0 93.38195788,14.12370319,0 93.38195788,14.16889454,0 93.33564212,14.16889454,0 93.33564212,14.12370319,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI200</name>
+<description>Military Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>74.88454243,37.41557119,0 74.94105757,37.41557119,0 74.94105757,37.46062197,0 74.88454243,37.46062197,0 74.88454243,37.41557119,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI201</name>
+<description>Unnamed Military Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>112.86472738,9.52322925,0 112.91027262,9.52322925,0 112.91027262,9.56843523,0 112.86472738,9.56843523,0 112.86472738,9.52322925,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI202</name>
+<description>Unnamed Military Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>114.06185071,10.90100904,0 114.10759329,10.90100904,0 114.10759329,10.94621121,0 114.06185071,10.94621121,0 114.06185071,10.90100904,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI203</name>
+<description>Unnamed Military Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>115.51053635,9.87739669,0 115.55612965,9.87739669,0 115.55612965,9.92260174,0 115.51053635,9.92260174,0 115.51053635,9.87739669,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI204</name>
+<description>Unnamed Military Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>112.31626241,16.81185244,0 112.36318159,16.81185244,0 112.36318159,16.85703283,0 112.31626241,16.85703283,0 112.31626241,16.81185244,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI205</name>
+<description>Russian 102nd Military Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>43.79536972,40.76748374,0 43.85463028,40.76748374,0 43.85463028,40.81250856,0 43.79536972,40.81250856,0 43.79536972,40.76748374,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI206</name>
+<description>Russian 3624th Airbase</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>44.44265937,40.10548125,0 44.50134063,40.10548125,0 44.50134063,40.15051124,0 44.44265937,40.15051124,0 44.44265937,40.10548125,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI207</name>
+<description>Vileyka VLF transmitter</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>26.73942541,54.44113475,0 26.81657459,54.44113475,0 26.81657459,54.48605287,0 26.73942541,54.48605287,0 26.73942541,54.44113475,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI208</name>
+<description>Hantsavichy Radar Station</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>26.44386617,52.83452903,0 26.51813383,52.83452903,0 26.51813383,52.87945928,0 26.44386617,52.87945928,0 26.44386617,52.83452903,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI209</name>
+<description>7th Krasnodar base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>40.59327897,43.07849251,0 40.65472103,43.07849251,0 40.65472103,43.12349916,0 40.59327897,43.12349916,0 40.59327897,43.07849251,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI210</name>
+<description>Russian 4th Military Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>43.89162832,42.36748981,0 43.95237168,42.36748981,0 43.95237168,42.41250206,0 43.89162832,42.41250206,0 43.89162832,42.36748981,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI211</name>
+<description>Baikonur Cosmodrome</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>63.27273451,45.9415034,0 63.33726549,45.9415034,0 63.33726549,45.98648741,0 63.27273451,45.98648741,0 63.27273451,45.9415034,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI212</name>
+<description>Sary Shagan</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>72.83348834,46.36050499,0 72.89851166,46.36050499,0 72.89851166,46.40548568,0 72.83348834,46.40548568,0 72.83348834,46.36050499,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI213</name>
+<description>Balkhash Radar Station</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>74.49735688,46.58050583,0 74.56264312,46.58050583,0 74.56264312,46.62548478,0 74.49735688,46.62548478,0 74.49735688,46.58050583,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI214</name>
+<description>Kant (air base)</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>74.81540227,42.83049157,0 74.87659773,42.83049157,0 74.87659773,42.87550017,0 74.81540227,42.87550017,0 74.81540227,42.83049157,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI215</name>
+<description>Russian forces in Moldova</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>29.61021351,46.81750672,0 29.67578649,46.81750672,0 29.67578649,46.8624838,0 29.61021351,46.8624838,0 29.61021351,46.81750672,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI216</name>
+<description>Khmeimim Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>35.9174682,35.38846377,0 35.9725318,35.38846377,0 35.9725318,35.43352987,0 35.9174682,35.43352987,0 35.9174682,35.38846377,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI217</name>
+<description>Russian naval facility in Tartus</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>35.84663498,34.89246198,0 35.90136502,34.89246198,0 35.90136502,34.93753178,0 35.84663498,34.93753178,0 35.84663498,34.89246198,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI218</name>
+<description>Tiyas Military Airbase</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>37.60248609,34.49996057,0 37.65695791,34.49996057,0 37.65695791,34.54503328,0 37.60248609,34.54503328,0 37.60248609,34.49996057,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI219</name>
+<description>Shayrat Airbase</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>36.88166367,34.46746045,0 36.93611433,34.46746045,0 36.93611433,34.5125334,0 36.88166367,34.5125334,0 36.88166367,34.46746045,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI220</name>
+<description>Russian 201st Military Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>68.75131782,38.51347527,0 68.80868218,38.51347527,0 68.80868218,38.55851762,0 68.75131782,38.55851762,0 68.75131782,38.51347527,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI221</name>
+<description>Military headquarters</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-66.17433024,11.77558931,0 -66.12844776,11.77558931,0 -66.12844776,11.8207888,0 -66.17433024,11.8207888,0 -66.17433024,11.77558931,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI222</name>
+<description>Anqing Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>117.0239297619,30.5607768614,0 117.0760702381,30.5607768614,0 117.0760702381,30.605877841,0 117.0239297619,30.605877841,0 117.0239297619,30.5607768614,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI223</name>
+<description>Anshan Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>122.8241180928,41.083314939,0 122.8836619072,41.083314939,0 122.8836619072,41.128337285,0 122.8241180928,41.128337285,0 122.8241180928,41.083314939,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI224</name>
+<description>Bailian Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>109.3667763949,24.1852069051,0 109.4160036051,24.1852069051,0 109.4160036051,24.2303490528,0 109.3667763949,24.2303490528,0 109.3667763949,24.1852069051,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI225</name>
+<description>Baishiyi Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>106.3333831853,29.473273242,0 106.3849568147,29.473273242,0 106.3849568147,29.5183816846,0 106.3333831853,29.5183816846,0 106.3333831853,29.473273242,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI226</name>
+<description>Bengbu Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>117.2935676557,32.8252346358,0 117.3469923443,32.8252346358,0 117.3469923443,32.8703195837,0 117.2935676557,32.8703195837,0 117.2935676557,32.8252346358,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI227</name>
+<description>Changsha Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>112.9320620741,28.0466086187,0 112.9829379259,28.0466086187,0 112.9829379259,28.0917265954,0 112.9320620741,28.0917265954,0 112.9320620741,28.0466086187,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI228</name>
+<description>Chaoyangchuan Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>129.420217546,42.860271684,0 129.481442454,42.860271684,0 129.481442454,42.9052800481,0 129.420217546,42.9052800481,0 129.420217546,42.860271684,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI229</name>
+<description>Chenggu Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>107.1770911714,33.11162564,0 107.2306888286,33.11162564,0 107.2306888286,33.1567085168,0 107.1770911714,33.1567085168,0 107.1770911714,33.11162564,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI230</name>
+<description>Chifeng Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>118.8105687729,42.1372089357,0 118.8710912271,42.1372089357,0 118.8710912271,42.1822229998,0 118.8105687729,42.1822229998,0 118.8105687729,42.1372089357,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI231</name>
+<description>Dafangshen Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>125.1663673524,43.8841655801,0 125.2286326476,43.8841655801,0 125.2286326476,43.9291658557,0 125.1663673524,43.9291658557,0 125.1663673524,43.8841655801,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI232</name>
+<description>Dongta Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>123.4663061493,41.76165751,0 123.5264738507,41.76165751,0 123.5264738507,41.8066745293,0 123.4663061493,41.8066745293,0 123.4663061493,41.76165751,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI233</name>
+<description>Ertaizi Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>126.3629873898,43.9797159438,0 126.4253526102,43.9797159438,0 126.4253526102,44.0247154639,0 126.3629873898,44.0247154639,0 126.3629873898,43.9797159438,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI234</name>
+<description>Fenghuangshan Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>103.9241770014,30.6827272722,0 103.9763829986,30.6827272722,0 103.9763829986,30.7278274048,0 103.9241770014,30.7278274048,0 103.9241770014,30.6827272722,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI235</name>
+<description>Fiery Cross Reef</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>112.8638973217,9.5240662487,0 112.9094426783,9.5240662487,0 112.9094426783,9.5692722321,0 112.8638973217,9.5692722321,0 112.8638973217,9.5240662487,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI236</name>
+<description>Fouliang Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>117.1509226782,29.3168827281,0 117.2024173218,29.3168827281,0 117.2024173218,29.3619922304,0 117.1509226782,29.3619922304,0 117.1509226782,29.3168827281,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI237</name>
+<description>Fuzhou Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>119.2878037981,25.9813221996,0 119.3377562019,25.9813221996,0 119.3377562019,26.026453418,0 119.2878037981,26.026453418,0 119.2878037981,25.9813221996,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI238</name>
+<description>Gaoqi Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>118.0919932468,24.5107578438,0 118.1413467532,24.5107578438,0 118.1413467532,24.5558980532,0 118.0919932468,24.5558980532,0 118.0919932468,24.5107578438,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI239</name>
+<description>Gonggar Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>90.8864830756,29.2755025925,0 90.9379569244,29.2755025925,0 90.9379569244,29.3206123745,0 90.8864830756,29.3206123745,0 90.8864830756,29.2755025925,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI240</name>
+<description>Guangzhou East Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>113.344751298,23.1421439626,0 113.393588702,23.1421439626,0 113.393588702,23.1872921888,0 113.344751298,23.1872921888,0 113.344751298,23.1421439626,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI241</name>
+<description>Hailang Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>129.5377097488,44.5022179324,0 129.6006302512,44.5022179324,0 129.6006302512,44.5472133197,0 129.5377097488,44.5472133197,0 129.5377097488,44.5022179324,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI242</name>
+<description>Hami Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>93.6380178655,42.8191615276,0 93.6992021345,42.8191615276,0 93.6992021345,42.8641702161,0 93.6380178655,42.8641702161,0 93.6380178655,42.8191615276,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI243</name>
+<description>Harbin-Ping Fan Tien Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>126.628774589,45.5763920172,0 126.692885411,45.5763920172,0 126.692885411,45.6213789064,0 126.628774589,45.6213789064,0 126.628774589,45.5763920172,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI244</name>
+<description>Hetian Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>79.8335607636,37.0174697233,0 79.8897792364,37.0174697233,0 79.8897792364,37.0625235357,0 79.8335607636,37.0625235357,0 79.8335607636,37.0174697233,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI245</name>
+<description>Huairen Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>113.1155541997,39.6949796996,0 113.1738858003,39.6949796996,0 113.1738858003,39.740012891,0 113.1155541997,39.740012891,0 113.1155541997,39.6949796996,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI246</name>
+<description>Huangguoshu Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>105.8488590316,26.2382629795,0 105.8989209684,26.2382629795,0 105.8989209684,26.2833925887,0 105.8488590316,26.2833925887,0 105.8488590316,26.2382629795,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI247</name>
+<description>Huangtianba Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>103.9233375268,30.6807772656,0 103.9755424732,30.6807772656,0 103.9755424732,30.7258774118,0 103.9233375268,30.7258774118,0 103.9233375268,30.6807772656,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI248</name>
+<description>Huxian Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>108.5726033439,34.1305192471,0 108.6268366561,34.1305192471,0 108.6268366561,34.1755946834,0 108.5726033439,34.1755946834,0 108.5726033439,34.1305192471,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI249</name>
+<description>Jianqiao Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>120.214825782,30.312726029,0 120.266834218,30.312726029,0 120.266834218,30.357828725,0 120.214825782,30.357828725,0 120.214825782,30.312726029,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI250</name>
+<description>Jiaxing Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>120.6480669259,30.6830072731,0 120.7002730741,30.6830072731,0 120.7002730741,30.7281074038,0 120.6480669259,30.7281074038,0 120.6480669259,30.6830072731,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI251</name>
+<description>Jining Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>116.3188983197,35.2702433411,0 116.3738816803,35.2702433411,0 116.3738816803,35.3153103298,0 116.3188983197,35.3153103298,0 116.3188983197,35.2702433411,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI252</name>
+<description>Jinjiang Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>118.564441235,24.7746486116,0 118.613898765,24.7746486116,0 118.613898765,24.8197872357,0 118.564441235,24.8197872357,0 118.564441235,24.7746486116,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI253</name>
+<description>Kaifeng Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>114.31046846,34.7307913959,0 114.36509154,34.7307913959,0 114.36509154,34.7758623987,0 114.31046846,34.7758623987,0 114.31046846,34.7307913959,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI254</name>
+<description>Kashi Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>75.9909076457,39.5199790418,0 76.0490923543,39.5199790418,0 76.0490923543,39.565013594,0 75.9909076457,39.565013594,0 75.9909076457,39.5199790418,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI255</name>
+<description>Korla Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>86.1116649509,41.5924868683,0 86.1716750491,41.5924868683,0 86.1716750491,41.6375052175,0 86.1116649509,41.6375052175,0 86.1116649509,41.5924868683,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI256</name>
+<description>Langtou Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>124.2576433353,40.0030408591,0 124.3162366647,40.0030408591,0 124.3162366647,40.0480716515,0 124.2576433353,40.0480716515,0 124.2576433353,40.0030408591,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI257</name>
+<description>Lantian Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>105.3668736557,28.8299411391,0 105.4181263443,28.8299411391,0 105.4181263443,28.8750539181,0 105.3668736557,28.8750539181,0 105.3668736557,28.8299411391,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI258</name>
+<description>Li Chia Tsun Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>110.295471648,25.1713197773,0 110.345088352,25.1713197773,0 110.345088352,25.216455995,0 110.295471648,25.216455995,0 110.295471648,25.1713197773,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI259</name>
+<description>Liancheng Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>116.7212025348,25.6538212135,0 116.7710174652,25.6538212135,0 116.7710174652,25.6989544669,0 116.7212025348,25.6989544669,0 116.7212025348,25.6538212135,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI260</name>
+<description>Liangping Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>107.7600139598,30.6568871851,0 107.8122060402,30.6568871851,0 107.8122060402,30.7019874973,0 107.7600139598,30.7019874973,0 107.7600139598,30.6568871851,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI261</name>
+<description>Lintong Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>109.0919816029,34.3535700436,0 109.1463583971,34.3535700436,0 109.1463583971,34.3986438366,0 109.0919816029,34.3986438366,0 109.0919816029,34.3535700436,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI262</name>
+<description>Lishe Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>121.4366286736,29.8038343338,0 121.4883713264,29.8038343338,0 121.4883713264,29.8489405252,0 121.4366286736,29.8489405252,0 121.4366286736,29.8038343338,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI263</name>
+<description>Luhe-Ma'an Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>118.7675969496,32.3552329976,0 118.8207430504,32.3552329976,0 118.8207430504,32.4003213241,0 118.7675969496,32.4003213241,0 118.7675969496,32.3552329976,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI264</name>
+<description>Luliang Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>103.618013157,24.9654891707,0 103.667546843,24.9654891707,0 103.667546843,25.0106266406,0 103.618013157,25.0106266406,0 103.618013157,24.9654891707,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI265</name>
+<description>Luqiao Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>121.407773284,28.5441102142,0 121.458886716,28.5441102142,0 121.458886716,28.5892249005,0 121.407773284,28.5892249005,0 121.407773284,28.5441102142,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI266</name>
+<description>Mahuiling Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>115.7758879722,29.4543831799,0 115.8274520278,29.4543831799,0 115.8274520278,29.4994917507,0 115.7758879722,29.4994917507,0 115.7758879722,29.4543831799,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI267</name>
+<description>Malan Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>87.1497290976,42.1574890127,0 87.2102709024,42.1574890127,0 87.2102709024,42.2025029171,0 87.1497290976,42.2025029171,0 87.1497290976,42.1574890127,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI268</name>
+<description>Mangshi Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>98.5086822445,24.3774274582,0 98.5579837555,24.3774274582,0 98.5579837555,24.4225684638,0 98.5086822445,24.4225684638,0 98.5086822445,24.3774274582,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI269</name>
+<description>Meixian Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>116.0753753766,24.2424270694,0 116.1246246234,24.2424270694,0 116.1246246234,24.2875688779,0 116.0753753766,24.2875688779,0 116.0753753766,24.2424270694,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI270</name>
+<description>Mengzi Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>103.3099793321,23.371864602,0 103.3589006679,23.371864602,0 103.3589006679,23.417011507,0 103.3099793321,23.417011507,0 103.3099793321,23.371864602,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI271</name>
+<description>Nanyuan Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>116.3571974618,39.7583099378,0 116.4155825382,39.7583099378,0 116.4155825382,39.8033426364,0 116.3571974618,39.8033426364,0 116.3571974618,39.7583099378,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI272</name>
+<description>Ngari Gunsa Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>80.0276765536,32.0816220496,0 80.0806634464,32.0816220496,0 80.0806634464,32.1267123311,0 80.0276765536,32.1267123311,0 80.0276765536,32.0816220496,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI273</name>
+<description>Pengshen Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>103.8252393969,30.2422235931,0 103.8772106031,30.2422235931,0 103.8772106031,30.2873267755,0 103.8252393969,30.2873267755,0 103.8252393969,30.2422235931,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI274</name>
+<description>Pudong Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>121.7671071984,31.122448761,0 121.8195528016,31.122448761,0 121.8195528016,31.1675458238,0 121.7671071984,31.1675458238,0 121.7671071984,31.122448761,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI275</name>
+<description>Qionglai Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>103.4392346243,30.4677265487,0 103.4913253757,30.4677265487,0 103.4913253757,30.5128281731,0 103.4392346243,30.5128281731,0 103.4392346243,30.4677265487,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI276</name>
+<description>Qiqihar Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>123.8852975354,47.2172282355,0 123.9513624646,47.2172282355,0 123.9513624646,47.2622021614,0 123.8852975354,47.2622021614,0 123.8852975354,47.2172282355,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI277</name>
+<description>Qizhou Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>112.9399031236,38.5755355044,0 112.9973168764,38.5755355044,0 112.9973168764,38.6205773715,0 112.9399031236,38.6205773715,0 112.9399031236,38.5755355044,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI278</name>
+<description>Quzhou Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>118.8737856281,28.9438315092,0 118.9250943719,28.9438315092,0 118.9250943719,28.988943525,0 118.8737856281,28.988943525,0 118.8737856281,28.9438315092,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI279</name>
+<description>Shadi Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>113.0455960383,23.0607537372,0 113.0944039617,23.0607537372,0 113.0944039617,23.1059024291,0 113.0455960383,23.1059024291,0 113.0455960383,23.0607537372,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI280</name>
+<description>Shangqiu Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>115.4322278439,34.426900306,0 115.4866521561,34.426900306,0 115.4866521561,34.4719735577,0 115.4322278439,34.4719735577,0 115.4322278439,34.426900306,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI281</name>
+<description>Shanhaiguan Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>119.7012877998,39.9458106436,0 119.7598322002,39.9458106436,0 119.7598322002,39.9908418819,0 119.7012877998,39.9908418819,0 119.7012877998,39.9458106436,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI282</name>
+<description>Shantou Waisha Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>116.7377533516,23.4043646928,0 116.7866866484,23.4043646928,0 116.7866866484,23.4495114102,0 116.7377533516,23.4495114102,0 116.7377533516,23.4043646928,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI283</name>
+<description>Shaodong Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>111.6450364981,27.2038259585,0 111.6955235019,27.2038259585,0 111.6955235019,27.2489494219,0 111.6450364981,27.2489494219,0 111.6450364981,27.2038259585,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI284</name>
+<description>Shaoguan Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>113.3960650518,24.9560391429,0 113.4455949482,24.9560391429,0 113.4455949482,25.0011766701,0 113.3960650518,25.0011766701,0 113.3960650518,24.9560391429,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI285</name>
+<description>Shenyang Beiling Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>123.4093157774,41.8477678368,0 123.4695642226,41.8477678368,0 123.4695642226,41.8927841789,0 123.4093157774,41.8927841789,0 123.4093157774,41.8477678368,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI286</name>
+<description>Shek Kong Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>114.055990792,22.4140919691,0 114.104569208,22.4140919691,0 114.104569208,22.4592443156,0 114.055990792,22.4592443156,0 114.055990792,22.4140919691,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI287</name>
+<description>Shigatse Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>89.2592494626,29.3296627701,0 89.3107505374,29.3296627701,0 89.3107505374,29.3747721859,0 89.2592494626,29.3747721859,0 89.2592494626,29.3296627701,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI288</name>
+<description>Shuofang Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>120.4042393157,31.4746699622,0 120.4568806843,31.4746699622,0 120.4568806843,31.5197645481,0 120.4042393157,31.5197645481,0 120.4042393157,31.4746699622,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI289</name>
+<description>Subi Reef Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>114.0443494728,10.8910080307,0 114.0900905272,10.8910080307,0 114.0900905272,10.9362102281,0 114.0443494728,10.9362102281,0 114.0443494728,10.8910080307,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI290</name>
+<description>Suzhou Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>120.374574581,31.2405091627,0 120.427085419,31.2405091627,0 120.427085419,31.2856053971,0 120.374574581,31.2856053971,0 120.374574581,31.2405091627,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI291</name>
+<description>Taihe Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>114.7117790257,26.8346548107,0 114.7621009743,26.8346548107,0 114.7621009743,26.8797806419,0 114.7117790257,26.8797806419,0 114.7117790257,26.8346548107,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI292</name>
+<description>Taipingsi Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>103.9880948479,30.5791169231,0 104.0402451521,30.5791169231,0 104.0402451521,30.6242177755,0 103.9880948479,30.6242177755,0 103.9880948479,30.5791169231,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI293</name>
+<description>Tangshan Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>117.9736140817,39.6952597007,0 118.0319459183,39.6952597007,0 118.0319459183,39.7402928899,0 117.9736140817,39.7402928899,0 117.9736140817,39.6952597007,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI294</name>
+<description>Tianyang Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>106.9363089877,23.6971455158,0 106.9853510123,23.6971455158,0 106.9853510123,23.742290533,0 106.9363089877,23.742290533,0 106.9363089877,23.6971455158,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI295</name>
+<description>Wangcun Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>113.0985670009,36.2263568189,0 113.1542129991,36.2263568189,0 113.1542129991,36.2714166288,0 113.0985670009,36.2714166288,0 113.0985670009,36.2263568189,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI296</name>
+<description>Weifang Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>119.0909243803,36.6244082774,0 119.1468556197,36.6244082774,0 119.1468556197,36.6694650758,0 119.0909243803,36.6694650758,0 119.0909243803,36.6244082774,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI297</name>
+<description>Weihai Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>122.2007263527,37.1644102652,0 122.2570536473,37.1644102652,0 122.2570536473,37.2094629583,0 122.2007263527,37.2094629583,0 122.2007263527,37.1644102652,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI298</name>
+<description>Wensu Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>80.2595967395,41.2405455344,0 80.3192832605,41.2405455344,0 80.3192832605,41.2855666471,0 80.2595967395,41.2855666471,0 80.2595967395,41.2405455344,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI299</name>
+<description>Wugong Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>108.2386739545,34.2532896852,0 108.2929860455,34.2532896852,0 108.2929860455,34.2983642176,0 108.2386739545,34.2983642176,0 108.2386739545,34.2532896852,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI300</name>
+<description>Wuhu Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>118.3831490635,31.3682795985,0 118.4357309365,31.3682795985,0 118.4357309365,31.4133749343,0 118.3831490635,31.4133749343,0 118.3831490635,31.3682795985,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI301</name>
+<description>Wuxu Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>108.1512407362,22.5857524346,0 108.1998792638,22.5857524346,0 108.1998792638,22.6309038189,0 108.1512407362,22.6309038189,0 108.1512407362,22.5857524346,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI302</name>
+<description>Wuyishan Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>117.9749280894,27.6782674493,0 118.0256319106,27.6782674493,0 118.0256319106,27.7233878378,0 117.9749280894,27.7233878378,0 117.9749280894,27.6782674493,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI303</name>
+<description>Xiangtang Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>115.8989184209,28.3982697446,0 115.9499615791,28.3982697446,0 115.9499615791,28.4433853994,0 115.8989184209,28.4433853994,0 115.8989184209,28.3982697446,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI304</name>
+<description>Yunnanyi Airport</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>100.7093106699,25.4210405181,0 100.7590293301,25.4210405181,0 100.7590293301,25.4661752067,0 100.7093106699,25.4661752067,0 100.7093106699,25.4210405181,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI305</name>
+<description>Shuimen Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>120.0523202867,26.9191050723,0 120.1026797133,26.9191050723,0 120.1026797133,26.9642303638,0 120.0523202867,26.9642303638,0 120.0523202867,26.9191050723,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI306</name>
+<description>Xijiao Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>116.2274019479,39.9360906069,0 116.2859380521,39.9360906069,0 116.2859380521,39.9811219211,0 116.2274019479,39.9811219211,0 116.2274019479,39.9360906069,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI307</name>
+<description>Xingning Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>115.7324975302,24.1271967388,0 115.7817024698,24.1271967388,0 115.7817024698,24.1723392299,0 115.7324975302,24.1723392299,0 115.7324975302,24.1271967388,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI308</name>
+<description>Xinzhou Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>107.2207325076,27.7885477984,0 107.2714874924,27.7885477984,0 107.2714874924,27.8336674669,0 107.2207325076,27.8336674669,0 107.2207325076,27.7885477984,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI309</name>
+<description>Yancheng Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>120.1764417382,33.4035666681,0 120.2302182618,33.4035666681,0 120.2302182618,33.4486474244,0 120.1764417382,33.4486474244,0 120.1764417382,33.4035666681,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI310</name>
+<description>Xingning Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>115.7326175398,24.1271467387,0 115.7818224602,24.1271467387,0 115.7818224602,24.1722892301,0 115.7326175398,24.1722892301,0 115.7326175398,24.1271467387,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI311</name>
+<description>Yaohu Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>116.0816305244,28.6791106503,0 116.1328094756,28.6791106503,0 116.1328094756,28.7242244373,0 116.0816305244,28.7242244373,0 116.0816305244,28.6791106503,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI312</name>
+<description>Yiwu Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>120.00647135,29.3221627455,0 120.05796865,29.3221627455,0 120.05796865,29.367272212,0 120.00647135,29.367272212,0 120.00647135,29.3221627455,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI313</name>
+<description>Zhangjiakou Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>114.902062184,40.7169235531,0 114.961277816,40.7169235531,0 114.961277816,40.7619487692,0 114.902062184,40.7619487692,0 114.902062184,40.7169235531,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI314</name>
+<description>Zhangye Southeast Air Base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>100.6462113262,38.7796962672,0 100.7037886738,38.7796962672,0 100.7037886738,38.8247365574,0 100.6462113262,38.8247365574,0 100.6462113262,38.7796962672,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI315</name>
+<description>Engels-2</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>46.17117929586466,51.45845362062522,0 46.24330090413534,51.45845362062522,0 46.24330090413534,51.50336917937477,0 46.17117929586466,51.50336917937477,0 46.17117929586466,51.45845362062522,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI316</name>
+<description>Olenya air base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>33.386925375041166,68.12910902062522,0 33.507616624958835,68.12910902062522,0 33.507616624958835,68.17402457937477,0 33.386925375041166,68.17402457937477,0 33.386925375041166,68.12910902062522,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI317</name>
+<description>Ukrainka air base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>128.41442293272567,51.14472302062522,0 128.4860528672743,51.14472302062522,0 128.4860528672743,51.18963857937477,0 128.41442293272567,51.18963857937477,0 128.41442293272567,51.14472302062522,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI318</name>
+<description>Belaya air base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>103.53775653290901,52.892542220625224,0 103.61224346709099,52.892542220625224,0 103.61224346709099,52.937457779374775,0 103.53775653290901,52.937457779374775,0 103.53775653290901,52.892542220625224,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI319</name>
+<description>Dyagilevo</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>39.59206548970825,54.63473802062522,0 39.66971131029176,54.63473802062522,0 39.66971131029176,54.67965357937477,0 39.59206548970825,54.67965357937477,0 39.59206548970825,54.63473802062522,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI320</name>
+<description>Shaykovka</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>34.3352659704403,54.20258612062523,0 34.41209682955971,54.20258612062523,0 34.41209682955971,54.24750167937478,0 34.3352659704403,54.24750167937478,0 34.3352659704403,54.20258612062523,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI321</name>
+<description>Soltsy-2</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>30.267157948891974,58.096545220625224,0 30.352200051108024,58.096545220625224,0 30.352200051108024,58.141460779374775,0 30.267157948891974,58.141460779374775,0 30.267157948891974,58.096545220625224,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI322</name>
+<description>Monchegorsk air base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>32.9511099186279,67.96683192062522,0 33.0709550813721,67.96683192062522,0 33.0709550813721,68.01174747937478,0 32.9511099186279,68.01174747937478,0 32.9511099186279,67.96683192062522,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI323</name>
+<description>Severomorsk-1</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>33.355576143740194,69.00920889062523,0 33.48109051625981,69.00920889062523,0 33.48109051625981,69.05412444937478,0 33.355576143740194,69.05412444937478,0 33.355576143740194,69.00920889062523,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI324</name>
+<description>Severomorsk-3</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>33.67224128592515,68.86493222062522,0 33.796936714074846,68.86493222062522,0 33.796936714074846,68.90984777937477,0 33.67224128592515,68.90984777937477,0 33.67224128592515,68.86493222062522,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI325</name>
+<description>Chkalovsk air base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>20.356327174834302,54.744379620625224,0 20.4341832251657,54.744379620625224,0 20.4341832251657,54.789295179374776,0 20.356327174834302,54.789295179374776,0 20.356327174834302,54.744379620625224,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI326</name>
+<description>Krymsk air base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>37.96826216398911,44.937342220625226,0 38.03173783601089,44.937342220625226,0 38.03173783601089,44.98225777937478,0 37.96826216398911,44.98225777937478,0 37.96826216398911,44.937342220625226,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI327</name>
+<description>Millerovo air base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>40.26130175342863,48.92801482062522,0 40.32969644657137,48.92801482062522,0 40.32969644657137,48.97293037937477,0 40.26130175342863,48.97293037937477,0 40.26130175342863,48.92801482062522,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI328</name>
+<description>Morozovsk air base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>41.756471268755824,48.29541992062522,0 41.82401373124417,48.29541992062522,0 41.82401373124417,48.34033547937477,0 41.756471268755824,48.34033547937477,0 41.756471268755824,48.29541992062522,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI329</name>
+<description>Savasleyka air base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>42.26680514707159,55.41660022062523,0 42.34598185292841,55.41660022062523,0 42.34598185292841,55.46151577937478,0 42.26680514707159,55.46151577937478,0 42.26680514707159,55.41660022062523,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI330</name>
+<description>Akhtubinsk air base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>46.214429122871074,48.28612082062522,0 46.28195927712893,48.28612082062522,0 46.28195927712893,48.33103637937477,0 46.214429122871074,48.33103637937477,0 46.214429122871074,48.28612082062522,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI331</name>
+<description>Borisoglebsk air base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>42.14708479182959,51.344208890625225,0 42.21902632817041,51.344208890625225,0 42.21902632817041,51.389124449374776,0 42.14708479182959,51.389124449374776,0 42.14708479182959,51.344208890625225,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI332</name>
+<description>Baltimor air base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>39.114308208787044,51.59624592062522,0 39.18664859121295,51.59624592062522,0 39.18664859121295,51.64116147937477,0 39.114308208787044,51.64116147937477,0 39.114308208787044,51.59624592062522,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI333</name>
+<description>Lipetsk air base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>39.407995332160695,52.61254222062522,0 39.482004667839306,52.61254222062522,0 39.482004667839306,52.657457779374774,0 39.407995332160695,52.657457779374774,0 39.407995332160695,52.61254222062522,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI334</name>
+<description>Domna air base</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>113.09361490771953,51.890575320625224,0 113.16642849228047,51.890575320625224,0 113.16642849228047,51.935490879374775,0 113.09361490771953,51.935490879374775,0 113.09361490771953,51.890575320625224,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI335</name>
+<description>Taganrog Central</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>38.81504865336368,47.22202222062523,0 38.88121074663632,47.22202222062523,0 38.88121074663632,47.26693777937478,0 38.81504865336368,47.26693777937478,0 38.81504865336368,47.22202222062523,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI336</name>
+<description>Mozdok</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>44.61891071460605,43.727542220625224,0 44.681089285393945,43.727542220625224,0 44.681089285393945,43.772457779374776,0 44.61891071460605,43.772457779374776,0 44.61891071460605,43.727542220625224,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI337</name>
+<description>Marinovka</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>43.79812030569541,48.669910220625226,0 43.86616369430458,48.669910220625226,0 43.86616369430458,48.71482577937478,0 43.79812030569541,48.71482577937478,0 43.79812030569541,48.669910220625226,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark>
+<name>AOI338</name>
+<description>Chelyabinsk Shagol</description>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>61.25775652337791,55.23534852062522,0 61.3365716766221,55.23534852062522,0 61.3365716766221,55.280264079374774,0 61.25775652337791,55.280264079374774,0 61.25775652337791,55.23534852062522,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+</Document></kml>
