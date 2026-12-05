@@ -148,8 +148,7 @@ for placemark in root.findall(".//kml:Placemark", ns):
         polygon_bbox(points)
     )
 
-    lat_c,
-    lon_c = polygon_centroid(points)
+    lat_c, lon_c = polygon_centroid(points)
 
     area_km2, width_km, height_km = (
         area_from_bbox(
