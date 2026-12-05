@@ -26,7 +26,16 @@ random.seed(RANDOM_SEED)
 # ============================================================
 # PATHS
 # ============================================================
+from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent
+
+INPUT_DIR = ROOT / "input"
+OUTPUT_DIR = ROOT / "output"
+
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+INPUT_AOI = OUTPUT_DIR / "AOI_Master_UDM_Extended.csv"
 
 INPUT_AOI = OUTPUT_DIR / "AOI_Master_UDM_Extended.csv"
 
