@@ -1,0 +1,19 @@
+name: ChatGPT Actions smoke test
+on:
+  push:
+    branches:
+      - test/chatgpt-write
+    paths:
+      - '.github/workflows/chatgpt-write-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Smoke test
+        run: |
+          echo 'ChatGPT Actions smoke test passed'
+          test "$GITHUB_REF" = 'refs/heads/test/chatgpt-write'
