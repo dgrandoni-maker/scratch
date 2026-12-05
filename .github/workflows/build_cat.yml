@@ -1,0 +1,51 @@
+name: Build AOI Master
+
+on:
+
+  workflow_dispatch:
+
+  push:
+    paths:
+      - "scratch/input/**"
+      - "scratch/build_extended_aoi.py"
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas
+
+      - name: Create output directory
+        run: |
+          mkdir -p scratch/output
+
+      - name: Run AOI builder
+        run: |
+          python scratch/build_extended_aoi.py
+
+      - name: Show generated files
+        run: |
+          ls -lah scratch/output
+
+      - name: Upload AOI Outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: AOI_Master_Extended
+          path: |
+            scratch/output/AOI_Master_UDM_Extended.csv
+            scratch/output/AOI_Master_UDM_Extended.kml
