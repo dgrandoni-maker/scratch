@@ -63,7 +63,7 @@ jobs:
 
       - name: Run AOI builder
         run: |
-          python "${{ steps.locate.outputs.script_path }}"
+          python build_extended_aoi.py
 
       - name: Verify outputs
         run: |
