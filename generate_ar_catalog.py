@@ -453,8 +453,8 @@ with open(
         )
 
     f.write("</Document></kml>")
-    ET.parse(OUTPUT_KML)
-    print("KML validation: PASS")
+ET.parse(OUTPUT_KML)
+print("KML validation: PASS")
 # ============================================================
 # REPORT
 # ============================================================
