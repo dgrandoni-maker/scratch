@@ -1,4 +1,4 @@
-name: Build AOI Master
+name: Build AOI Master v2
 
 on:
   workflow_dispatch:
@@ -69,6 +69,13 @@ jobs:
           pwd
           echo "--- FILES ---"
           find . -maxdepth 4 -type f | sort
+      
+      - name: Debug repository structure
+        run: |
+          pwd
+          echo "FILES:"
+          find . -type f | sort
+      
       - name: Locate script
         id: locate
         run: |
@@ -86,6 +93,3 @@ jobs:
       - name: Run AOI builder
         run: |
           python "${{ steps.locate.outputs.script_path }}"
-            - name: Job summary
-              run: |
-                echo "AOI build completed"
