@@ -318,7 +318,17 @@ for _ in range(planned_count):
 
         "Submission_Latency_Min":
             "",
+        "Acquisition_Window_Profile":
+            "",
 
+        "Acquisition_Window_Start_UTC":
+            "",
+
+        "Acquisition_Window_End_UTC":
+            "",
+
+        "Acquisition_Window_Hours":
+            None,
         "Priority":
             r.get(
                 "Priority_Tier",
