@@ -5,22 +5,20 @@ on:
 
   push:
     paths:
+      - ".github/workflows/build_cat.yml"
       - "input/**"
       - "**/*.py"
       - "**/*.kml"
       - "**/*.csv"
 
 jobs:
-
   build:
-
     runs-on: ubuntu-latest
 
     permissions:
       contents: read
 
     steps:
-
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -36,60 +34,32 @@ jobs:
 
       - name: Debug workspace
         run: |
-          echo "PWD:"
           pwd
-          echo ""
-          echo "Repository tree:"
-          find . -maxdepth 4 -type f | sort
+          find . -maxdepth 3 -type f | sort
 
-      - name: Create output folder
+      - name: Create output folders
         run: |
           mkdir -p output
           mkdir -p scratch/output
-        
-      
+
+      - name: Run AOI builder
+        run: |
+          python build_extended_aoi.py
+
       - name: Verify outputs
         run: |
           echo "Generated files:"
-          find . -type f \
-            \( -name "*.csv" -o -name "*.kml" \) \
-            | sort
+          find output scratch/output -type f \
+            \( -name "*.csv" -o -name "*.kml" \) | sort
 
       - name: Upload generated artifacts
         uses: actions/upload-artifact@v4
         with:
           name: AOI_Master_Extended
           path: |
-            output/**
-            scratch/output/**
-          if-no-files-found: warn
-
-      - name: Debug repository tree
-        run: |
-          pwd
-          echo "--- FILES ---"
-          find . -maxdepth 4 -type f | sort
-      
-      - name: Debug repository structure
-        run: |
-          pwd
-          echo "FILES:"
-          find . -type f | sort
-      
-      - name: Locate script
-        id: locate
-        run: |
-          SCRIPT=$(find . -type f -name "build_extended_aoi.py" | head -n 1)
-      
-          echo "SCRIPT=$SCRIPT"
-      
-          if [ -z "$SCRIPT" ]; then
-            echo "build_extended_aoi.py not found"
-            exit 1
-          fi
-      
-          echo "script_path=$SCRIPT" >> "$GITHUB_OUTPUT"
-      
-      - name: Run AOI builder
-        run: |
-          python "${{ steps.locate.outputs.script_path }}"
+            output/**/*.csv
+            output/**/*.kml
+            scratch/output/**/*.csv
+            scratch/output/**/*.kml
+          if-no-files-found: error
+          retention-days: 30
