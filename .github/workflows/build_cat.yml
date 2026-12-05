@@ -1,19 +1,23 @@
 name: Build AOI Master
 
 on:
-
   workflow_dispatch:
 
   push:
     paths:
-      - "scratch/input/**"
-      - "scratch/build_extended_aoi.py"
+      - "input/**"
+      - "**/*.py"
+      - "**/*.kml"
+      - "**/*.csv"
 
 jobs:
 
   build:
 
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
 
     steps:
 
@@ -30,22 +34,53 @@ jobs:
           python -m pip install --upgrade pip
           pip install pandas
 
-      - name: Create output directory
+      - name: Debug workspace
         run: |
+          echo "PWD:"
+          pwd
+          echo ""
+          echo "Repository tree:"
+          find . -maxdepth 4 -type f | sort
+
+      - name: Locate build script
+        id: locate
+        run: |
+          SCRIPT=$(find . -type f -name "build_extended_aoi.py" | head -n 1)
+
+          if [ -z "$SCRIPT" ]; then
+            echo "ERROR: build_extended_aoi.py not found"
+            exit 1
+          fi
+
+          echo "Found script: $SCRIPT"
+
+          echo "script_path=$SCRIPT" >> "$GITHUB_OUTPUT"
+
+      - name: Create output folder
+        run: |
+          mkdir -p output
           mkdir -p scratch/output
 
       - name: Run AOI builder
         run: |
-          python scratch/build_extended_aoi.py
+          python "${{ steps.locate.outputs.script_path }}"
 
-      - name: Show generated files
+      - name: Verify outputs
         run: |
-          ls -lah scratch/output
+          echo "Generated files:"
+          find . -type f \
+            \( -name "*.csv" -o -name "*.kml" \) \
+            | sort
 
-      - name: Upload AOI Outputs
+      - name: Upload generated artifacts
         uses: actions/upload-artifact@v4
         with:
           name: AOI_Master_Extended
           path: |
-            scratch/output/AOI_Master_UDM_Extended.csv
-            scratch/output/AOI_Master_UDM_Extended.kml
+            output/**
+            scratch/output/**
+          if-no-files-found: warn
+
+      - name: Job summary
+        run: |
+          echo "AOI build completed"
