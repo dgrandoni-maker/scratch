@@ -1,0 +1,68 @@
+name: Build AOI
+
+on:
+  workflow_dispatch:
+
+  push:
+    paths:
+      - "output/RU_Airbases.csv"
+      - "build_aoi.py"
+
+permissions:
+  contents: write
+
+jobs:
+
+  build-aoi:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas
+
+      - name: Check input file
+        run: |
+          ls -lah output/
+          test -f output/RU_Airbases.csv
+
+      - name: Generate AOI
+        run: |
+          python build_aoi.py
+
+      - name: Upload AOI artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: RU-AOI
+          path: |
+            output/RU_AOI.csv
+            output/RU_AOI.kml
+
+      - name: Commit AOI outputs
+        shell: bash
+        run: |
+
+          git config --global user.name "github-actions"
+          git config --global user.email "github-actions@github.com"
+
+          git add output/RU_AOI.csv
+          git add output/RU_AOI.kml
+
+          if git diff --cached --quiet; then
+            echo "No changes detected"
+            exit 0
+          fi
+
+          git commit -m "Automatic AOI generation"
+          git push
