@@ -1,0 +1,85 @@
+name: Generate AR Catalog
+
+on:
+
+  workflow_dispatch:
+
+  push:
+    paths:
+      - "generate_ar_catalog.py"
+      - "output/AOI_Master_UDM_Extended.csv"
+
+jobs:
+
+  build-ar:
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas openpyxl
+
+      - name: Debug repository
+        run: |
+          echo "Working directory:"
+          pwd
+          echo ""
+          echo "Repository files:"
+          find . -maxdepth 3 -type f | sort
+
+      - name: Verify AOI input exists
+        run: |
+          test -f output/AOI_Master_UDM_Extended.csv
+
+      - name: Run AR generator
+        run: |
+          python generate_ar_catalog.py
+
+      - name: Validate generated files
+        run: |
+          echo "Generated outputs:"
+          ls -lah output/
+
+          test -f output/AR_Catalog_202701.csv
+          test -f output/AR_Catalog_202701.xlsx
+          test -f output/AR_Catalog_202701.kml
+          test -f output/AR_Validation_Report.md
+
+      - name: Upload AR catalog
+        uses: actions/upload-artifact@v4
+        with:
+          name: AR_Catalog_202701
+          path: |
+            output/AR_Catalog_202701.csv
+            output/AR_Catalog_202701.xlsx
+            output/AR_Catalog_202701.kml
+            output/AR_Validation_Report.md
+          if-no-files-found: error
+          
+      - name: Commit and push generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add output/
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Update generated AR [skip ci]"
+            git push
+          fi
