@@ -42,10 +42,14 @@ jobs:
           mkdir -p output
           mkdir -p scratch/output
 
+
       - name: Run AOI builder
         run: |
-          python build_extended_aoi.py
-
+          python build_extended_aoi.py \
+            --csv input/AOI_Master_UDM_384.csv \
+            --kml input/AOI_Master_UDM_384.kml \
+            --output output
+            
       - name: Verify outputs
         run: |
           echo "Generated files:"
