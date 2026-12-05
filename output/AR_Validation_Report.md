@@ -2,6 +2,6 @@
 
 AR Count: 3000
 
-Total Scenes: 22329
+Total Scenes: 21412
 
 Target: 18000
