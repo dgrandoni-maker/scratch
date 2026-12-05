@@ -499,7 +499,8 @@ for _ in range(planned_count):
         })
     
         ar_counter += 1
-
+print("Expected Planned iterations:", planned_count)
+print("Actual Planned records:", len(rows))
 # ============================================================
 # BUILD TRIGGERED
 # ============================================================
@@ -609,7 +610,14 @@ for _ in range(triggered_count):
 # ============================================================
 
 df = pd.DataFrame(rows)
-
+print("\nAR DISTRIBUTION:")
+print(
+    pd.crosstab(
+        df["AR_Mode"],
+        df["Acquisition_Mode"],
+        margins=True
+    ).to_string()
+)
 # ============================================================
 # CALIBRATION
 # ============================================================
