@@ -105,7 +105,7 @@ def choose_sensor(area):
     if area < 100:
         return "EO", "EO_VHR"
 
-    if area < 1000:
+    if area < 100:
         return "SAR", "SPOTLIGHT"
 
     if area < 10000:
@@ -153,6 +153,18 @@ def random_date():
 print("Loading AOI...")
 
 aoi = pd.read_csv(INPUT_AOI)
+
+print(
+    aoi["AOI_Area_km2"].describe()
+)
+
+print(
+    pd.cut(
+        aoi["AOI_Area_km2"],
+        bins=[0, 100, 1000, 10000, float("inf")],
+        right=False
+    ).value_counts().sort_index()
+)
 
 # ============================================================
 # LOAD WINDOWS PROFILES
