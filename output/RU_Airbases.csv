@@ -1,0 +1,25 @@
+Base_ID,AOI_ID,TA_ID,Base_Name,Category,Target_Type,Country,Latitude,Longitude,Coordinate_Source,Confidence,Wikidata_ID,Query_Name,Verification_Date
+RU-AF-0019,AOI-RU-AF-0019,TA-RU-AF-0019,Akhtubinsk air base,Airbase,Fixed Infrastructure,Russia,48.3085786,46.2481942,OpenStreetMap,Medium,,Akhtubinsk air base,2026-12-05
+RU-AF-0021,AOI-RU-AF-0021,TA-RU-AF-0021,Baltimor air base,Airbase,Fixed Infrastructure,Russia,51.6187037,39.1504784,OpenStreetMap,Medium,,Baltimor air base,2026-12-05
+RU-AF-0004,AOI-RU-AF-0004,TA-RU-AF-0004,Belaya air base,Airbase,Fixed Infrastructure,Russia,52.915,103.575,Wikidata,High,Q1656115,Belaya air base,2026-12-05
+RU-AF-0020,AOI-RU-AF-0020,TA-RU-AF-0020,Borisoglebsk air base,Airbase,Fixed Infrastructure,Russia,51.36666667,42.18305556,Wikidata,High,Q3813579,Borisoglebsk air base,2026-12-05
+RU-AF-0029,AOI-RU-AF-0029,TA-RU-AF-0029,Chelyabinsk Shagol,Airbase,Fixed Infrastructure,Russia,55.2578063,61.2971641,OpenStreetMap,Medium,,Chelyabinsk Shagol,2026-12-05
+RU-AF-0012,AOI-RU-AF-0012,TA-RU-AF-0012,Chkalovsk air base,Airbase,Fixed Infrastructure,Russia,54.7668374,20.3952552,OpenStreetMap,Medium,,Chkalovsk air base,2026-12-05
+RU-AF-0023,AOI-RU-AF-0023,TA-RU-AF-0023,Domna air base,Airbase,Fixed Infrastructure,Russia,51.9130331,113.1300217,OpenStreetMap,Medium,,Domna air base,2026-12-05
+RU-AF-0005,AOI-RU-AF-0005,TA-RU-AF-0005,Dyagilevo,Airbase,Fixed Infrastructure,Russia,54.6571958,39.6308884,OpenStreetMap,Medium,,Dyagilevo,2026-12-05
+RU-AF-0001,AOI-RU-AF-0001,TA-RU-AF-0001,Engels-2,Airbase,Fixed Infrastructure,Russia,51.4809114,46.2072401,OpenStreetMap,Medium,,Engels-2,2026-12-05
+RU-AF-0015,AOI-RU-AF-0015,TA-RU-AF-0015,Krymsk air base,Airbase,Fixed Infrastructure,Russia,44.9598,38.0,Wikidata,High,Q4242907,Krymsk air base,2026-12-05
+RU-AF-0022,AOI-RU-AF-0022,TA-RU-AF-0022,Lipetsk air base,Airbase,Fixed Infrastructure,Russia,52.635,39.445,Wikidata,High,Q15242443,Lipetsk air base,2026-12-05
+RU-AF-0028,AOI-RU-AF-0028,TA-RU-AF-0028,Marinovka,Airbase,Fixed Infrastructure,Russia,48.692368,43.832142,OpenStreetMap,Medium,,Marinovka,2026-12-05
+RU-AF-0016,AOI-RU-AF-0016,TA-RU-AF-0016,Millerovo air base,Airbase,Fixed Infrastructure,Russia,48.9504726,40.2954991,OpenStreetMap,Medium,,Millerovo air base,2026-12-05
+RU-AF-0008,AOI-RU-AF-0008,TA-RU-AF-0008,Monchegorsk air base,Airbase,Fixed Infrastructure,Russia,67.9892897,33.0110325,OpenStreetMap,Medium,,Monchegorsk air base,2026-12-05
+RU-AF-0017,AOI-RU-AF-0017,TA-RU-AF-0017,Morozovsk air base,Airbase,Fixed Infrastructure,Russia,48.3178777,41.7902425,OpenStreetMap,Medium,,Morozovsk air base,2026-12-05
+RU-AF-0027,AOI-RU-AF-0027,TA-RU-AF-0027,Mozdok,Airbase,Fixed Infrastructure,Russia,43.75,44.65,Wikidata,High,Q46639,Mozdok,2026-12-05
+RU-AF-0002,AOI-RU-AF-0002,TA-RU-AF-0002,Olenya air base,Airbase,Fixed Infrastructure,Russia,68.1515668,33.447271,OpenStreetMap,Medium,,Olenya air base,2026-12-05
+RU-AF-0018,AOI-RU-AF-0018,TA-RU-AF-0018,Savasleyka air base,Airbase,Fixed Infrastructure,Russia,55.439058,42.3063935,OpenStreetMap,Medium,,Savasleyka air base,2026-12-05
+RU-AF-0009,AOI-RU-AF-0009,TA-RU-AF-0009,Severomorsk-1,Airbase,Fixed Infrastructure,Russia,69.03166667,33.41833333,Wikidata,High,Q2426145,Severomorsk-1,2026-12-05
+RU-AF-0010,AOI-RU-AF-0010,TA-RU-AF-0010,Severomorsk-3,Airbase,Fixed Infrastructure,Russia,68.88739,33.734589,OpenStreetMap,Medium,,Severomorsk-3,2026-12-05
+RU-AF-0006,AOI-RU-AF-0006,TA-RU-AF-0006,Shaykovka,Airbase,Fixed Infrastructure,Russia,54.2250439,34.3736814,OpenStreetMap,Medium,,Shaykovka,2026-12-05
+RU-AF-0007,AOI-RU-AF-0007,TA-RU-AF-0007,Soltsy-2,Airbase,Fixed Infrastructure,Russia,58.119003,30.309679,OpenStreetMap,Medium,,Soltsy-2,2026-12-05
+RU-AF-0026,AOI-RU-AF-0026,TA-RU-AF-0026,Taganrog Central,Airbase,Fixed Infrastructure,Russia,47.24448,38.8481297,OpenStreetMap,Medium,,Taganrog Central,2026-12-05
+RU-AF-0003,AOI-RU-AF-0003,TA-RU-AF-0003,Ukrainka air base,Airbase,Fixed Infrastructure,Russia,51.1671808,128.4502379,OpenStreetMap,Medium,,Ukrainka air base,2026-12-05

@@ -1,0 +1,194 @@
+{
+  "Engels-2": {
+    "lat": 51.4809114,
+    "lon": 46.2072401,
+    "source": "OpenStreetMap",
+    "confidence": "Medium",
+    "wikidata_id": null,
+    "query_name": "Engels-2"
+  },
+  "Olenya air base": {
+    "lat": 68.1515668,
+    "lon": 33.447271,
+    "source": "OpenStreetMap",
+    "confidence": "Medium",
+    "wikidata_id": null,
+    "query_name": "Olenya air base"
+  },
+  "Ukrainka air base": {
+    "lat": 51.1671808,
+    "lon": 128.4502379,
+    "source": "OpenStreetMap",
+    "confidence": "Medium",
+    "wikidata_id": null,
+    "query_name": "Ukrainka air base"
+  },
+  "Belaya air base": {
+    "lat": 52.915,
+    "lon": 103.575,
+    "source": "Wikidata",
+    "confidence": "High",
+    "wikidata_id": "Q1656115",
+    "query_name": "Belaya air base"
+  },
+  "Dyagilevo": {
+    "lat": 54.6571958,
+    "lon": 39.6308884,
+    "source": "OpenStreetMap",
+    "confidence": "Medium",
+    "wikidata_id": null,
+    "query_name": "Dyagilevo"
+  },
+  "Shaykovka": {
+    "lat": 54.2250439,
+    "lon": 34.3736814,
+    "source": "OpenStreetMap",
+    "confidence": "Medium",
+    "wikidata_id": null,
+    "query_name": "Shaykovka"
+  },
+  "Soltsy-2": {
+    "lat": 58.119003,
+    "lon": 30.309679,
+    "source": "OpenStreetMap",
+    "confidence": "Medium",
+    "wikidata_id": null,
+    "query_name": "Soltsy-2"
+  },
+  "Monchegorsk air base": {
+    "lat": 67.9892897,
+    "lon": 33.0110325,
+    "source": "OpenStreetMap",
+    "confidence": "Medium",
+    "wikidata_id": null,
+    "query_name": "Monchegorsk air base"
+  },
+  "Severomorsk-1": {
+    "lat": 69.03166667,
+    "lon": 33.41833333,
+    "source": "Wikidata",
+    "confidence": "High",
+    "wikidata_id": "Q2426145",
+    "query_name": "Severomorsk-1"
+  },
+  "Severomorsk-3": {
+    "lat": 68.88739,
+    "lon": 33.734589,
+    "source": "OpenStreetMap",
+    "confidence": "Medium",
+    "wikidata_id": null,
+    "query_name": "Severomorsk-3"
+  },
+  "Chkalovsk air base": {
+    "lat": 54.7668374,
+    "lon": 20.3952552,
+    "source": "OpenStreetMap",
+    "confidence": "Medium",
+    "wikidata_id": null,
+    "query_name": "Chkalovsk air base"
+  },
+  "Krymsk air base": {
+    "lat": 44.9598,
+    "lon": 38.0,
+    "source": "Wikidata",
+    "confidence": "High",
+    "wikidata_id": "Q4242907",
+    "query_name": "Krymsk air base"
+  },
+  "Millerovo air base": {
+    "lat": 48.9504726,
+    "lon": 40.2954991,
+    "source": "OpenStreetMap",
+    "confidence": "Medium",
+    "wikidata_id": null,
+    "query_name": "Millerovo air base"
+  },
+  "Morozovsk air base": {
+    "lat": 48.3178777,
+    "lon": 41.7902425,
+    "source": "OpenStreetMap",
+    "confidence": "Medium",
+    "wikidata_id": null,
+    "query_name": "Morozovsk air base"
+  },
+  "Savasleyka air base": {
+    "lat": 55.439058,
+    "lon": 42.3063935,
+    "source": "OpenStreetMap",
+    "confidence": "Medium",
+    "wikidata_id": null,
+    "query_name": "Savasleyka air base"
+  },
+  "Akhtubinsk air base": {
+    "lat": 48.3085786,
+    "lon": 46.2481942,
+    "source": "OpenStreetMap",
+    "confidence": "Medium",
+    "wikidata_id": null,
+    "query_name": "Akhtubinsk air base"
+  },
+  "Borisoglebsk air base": {
+    "lat": 51.36666667,
+    "lon": 42.18305556,
+    "source": "Wikidata",
+    "confidence": "High",
+    "wikidata_id": "Q3813579",
+    "query_name": "Borisoglebsk air base"
+  },
+  "Baltimor air base": {
+    "lat": 51.6187037,
+    "lon": 39.1504784,
+    "source": "OpenStreetMap",
+    "confidence": "Medium",
+    "wikidata_id": null,
+    "query_name": "Baltimor air base"
+  },
+  "Lipetsk air base": {
+    "lat": 52.635,
+    "lon": 39.445,
+    "source": "Wikidata",
+    "confidence": "High",
+    "wikidata_id": "Q15242443",
+    "query_name": "Lipetsk air base"
+  },
+  "Domna air base": {
+    "lat": 51.9130331,
+    "lon": 113.1300217,
+    "source": "OpenStreetMap",
+    "confidence": "Medium",
+    "wikidata_id": null,
+    "query_name": "Domna air base"
+  },
+  "Taganrog Central": {
+    "lat": 47.24448,
+    "lon": 38.8481297,
+    "source": "OpenStreetMap",
+    "confidence": "Medium",
+    "wikidata_id": null,
+    "query_name": "Taganrog Central"
+  },
+  "Mozdok": {
+    "lat": 43.75,
+    "lon": 44.65,
+    "source": "Wikidata",
+    "confidence": "High",
+    "wikidata_id": "Q46639",
+    "query_name": "Mozdok"
+  },
+  "Marinovka": {
+    "lat": 48.692368,
+    "lon": 43.832142,
+    "source": "OpenStreetMap",
+    "confidence": "Medium",
+    "wikidata_id": null,
+    "query_name": "Marinovka"
+  },
+  "Chelyabinsk Shagol": {
+    "lat": 55.2578063,
+    "lon": 61.2971641,
+    "source": "OpenStreetMap",
+    "confidence": "Medium",
+    "wikidata_id": null,
+    "query_name": "Chelyabinsk Shagol"
+  }
+}
