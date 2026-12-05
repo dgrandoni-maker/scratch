@@ -1,7 +1,7 @@
 # AR Validation Report
 
-AR Count: 3000
+AR Count: 451
 
-Total Scenes: 20438
+Total Scenes: 18565
 
 Target: 18000
