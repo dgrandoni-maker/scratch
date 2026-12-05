@@ -99,6 +99,22 @@ TRIGGER_TEMPLATES = {
 # ============================================================
 # SENSOR SELECTION
 # ============================================================
+
+def choose_sensor(area):
+
+    if area < 100:
+
+        if random.random() < 0.5:
+            return "EO", "EO_VHR"
+
+        return "SAR", "SPOTLIGHT"
+
+    elif area < 10000:
+
+        return "SAR", "STRIPMAP"
+
+    return "SAR", "SCANSAR"
+
 def get_modes(area, category, priority):
 
     # AOI piccole militari strategiche
