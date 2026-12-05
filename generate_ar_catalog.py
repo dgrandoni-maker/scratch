@@ -42,7 +42,9 @@ OUTPUT_CSV = OUTPUT_DIR / "AR_Catalog_202701.csv"
 OUTPUT_XLSX = OUTPUT_DIR / "AR_Catalog_202701.xlsx"
 OUTPUT_KML = OUTPUT_DIR / "AR_Catalog_202701.kml"
 OUTPUT_REPORT = OUTPUT_DIR / "AR_Validation_Report.md"
-
+INPUT_WINDOW_PROFILES = (
+    INPUT_DIR / "Acquisition_Window_Profiles.csv"
+)
 if not INPUT_AOI.is_file():
     raise FileNotFoundError(
         f"Input catalogue not found: {INPUT_AOI}"
@@ -151,6 +153,60 @@ def random_date():
 print("Loading AOI...")
 
 aoi = pd.read_csv(INPUT_AOI)
+
+# ============================================================
+# LOAD WINDOWS PROFILES
+# ============================================================
+
+window_profiles = pd.read_csv(
+    INPUT_WINDOW_PROFILES
+)
+
+required_columns = [
+    "Profile_ID",
+    "Category",
+    "Subcategory",
+    "AR_Mode",
+    "Window_Min_Hours",
+    "Window_Nominal_Hours",
+    "Window_Max_Hours",
+    "Distribution"
+]
+
+missing = [
+    col for col in required_columns
+    if col not in window_profiles.columns
+]
+
+if missing:
+    raise ValueError(
+        f"Missing profile columns: {missing}"
+    )
+
+duration_columns = [
+    "Window_Min_Hours",
+    "Window_Nominal_Hours",
+    "Window_Max_Hours"
+]
+
+for col in duration_columns:
+    window_profiles[col] = pd.to_numeric(
+        window_profiles[col],
+        errors="raise"
+    )
+
+if window_profiles[duration_columns].isna().any().any():
+    raise ValueError("Missing window durations")
+
+if window_profiles.duplicated(
+    ["Category", "Subcategory", "AR_Mode"]
+).any():
+    raise ValueError("Duplicate window profiles")
+
+print(
+    f"Window profiles loaded: "
+    f"{len(window_profiles)}"
+)
 
 # ============================================================
 # COUNTS
