@@ -153,4 +153,7 @@ for _, row in df.iterrows():
 
 aoi_df = pd.DataFrame(records)
 
-aoi
+aoi_df.to_csv(
+    OUTPUT_CSV,
+    index=False
+)
