@@ -410,95 +410,95 @@ for _ in range(planned_count):
         r.get("Priority_Tier", "Tier 2")
     )
 
-for sensor, mode in modes:
-
-    revisit = random.randint(2, 8)
-
-    spr = scenes_per_revisit(
-        area,
-        mode
-    )
-
-    total = revisit * spr
-
-    rows.append({
-
-        "AR_ID":
-            f"AR-{ar_counter:06d}",
-
-        "AOI_ID":
-            r["AOI_ID"],
-
-        "AOI_Name":
-            r["AOI_Name"],
-
-        "Category":
-            r["Category"],
-
-        "Subcategory":
-            r["Subcategory"],
-
-        "Country":
-            r["Country"],
-
-        "Region":
-            r["Region"],
-
-        "AR_Mode":
-            "Planned",
-
-        "Trigger_Type":
-            "",
-
-        "Event_Time_UTC":
-            "",
-
-        "Submission_Time_UTC":
-            submission.isoformat() + "Z",
-
-        "Submission_Latency_Min":
-            "",
-
-        **civil_acquisition_window(
-            r["Category"],
-            r["Subcategory"],
-            submission,
-            window_profiles
-        ),
-
-        "Priority":
-            r.get(
-                "Priority_Tier",
-                "Tier 2"
-            ),
-
-        "Sensor_Type":
-            sensor,
-
-        "Acquisition_Mode":
-            mode,
-
-        "Area_km2":
+    for sensor, mode in modes:
+    
+        revisit = random.randint(2, 8)
+    
+        spr = scenes_per_revisit(
             area,
-
-        "Scenes_Per_Revisit":
-            spr,
-
-        "Planned_Revisits":
-            revisit,
-
-        "Expected_Total_Scenes":
-            total,
-
-        "Monitoring_Plan":
-            "EVERY_48H",
-
-        "Status":
-            "Scheduled"
-
-    })
-
-    ar_counter += 1
+            mode
+        )
+    
+        total = revisit * spr
+    
+        rows.append({
+    
+            "AR_ID":
+                f"AR-{ar_counter:06d}",
+    
+            "AOI_ID":
+                r["AOI_ID"],
+    
+            "AOI_Name":
+                r["AOI_Name"],
+    
+            "Category":
+                r["Category"],
+    
+            "Subcategory":
+                r["Subcategory"],
+    
+            "Country":
+                r["Country"],
+    
+            "Region":
+                r["Region"],
+    
+            "AR_Mode":
+                "Planned",
+    
+            "Trigger_Type":
+                "",
+    
+            "Event_Time_UTC":
+                "",
+    
+            "Submission_Time_UTC":
+                submission.isoformat() + "Z",
+    
+            "Submission_Latency_Min":
+                "",
+    
+            **civil_acquisition_window(
+                r["Category"],
+                r["Subcategory"],
+                submission,
+                window_profiles
+            ),
+    
+            "Priority":
+                r.get(
+                    "Priority_Tier",
+                    "Tier 2"
+                ),
+    
+            "Sensor_Type":
+                sensor,
+    
+            "Acquisition_Mode":
+                mode,
+    
+            "Area_km2":
+                area,
+    
+            "Scenes_Per_Revisit":
+                spr,
+    
+            "Planned_Revisits":
+                revisit,
+    
+            "Expected_Total_Scenes":
+                total,
+    
+            "Monitoring_Plan":
+                "EVERY_48H",
+    
+            "Status":
+                "Scheduled"
+    
+        })
+    
+        ar_counter += 1
 
 # ============================================================
 # BUILD TRIGGERED
