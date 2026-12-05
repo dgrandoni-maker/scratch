@@ -203,6 +203,39 @@ if window_profiles.duplicated(
 ).any():
     raise ValueError("Duplicate window profiles")
 
+if not (
+    (
+        window_profiles["Window_Min_Hours"] > 0
+    )
+    &
+    (
+        window_profiles["Window_Min_Hours"]
+        <= window_profiles["Window_Nominal_Hours"]
+    )
+    &
+    (
+        window_profiles["Window_Nominal_Hours"]
+        <= window_profiles["Window_Max_Hours"]
+    )
+).all():
+    raise ValueError("Invalid window duration bounds")
+
+if window_profiles["Profile_ID"].isna().any():
+    raise ValueError("Missing Profile_ID")
+
+if window_profiles["Profile_ID"].duplicated().any():
+    raise ValueError("Duplicate Profile_ID")
+
+if not window_profiles["Distribution"].isin(
+    ["Triangular"]
+).all():
+    raise ValueError("Unsupported distribution")
+
+if not window_profiles["AR_Mode"].eq("Planned").all():
+    raise ValueError("Unexpected AR_Mode")
+
+print("Window profiles validation: PASS")
+
 print(
     f"Window profiles loaded: "
     f"{len(window_profiles)}"
