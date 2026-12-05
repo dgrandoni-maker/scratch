@@ -14,7 +14,7 @@ INPUT_CSV = "output/RU_Airbases.csv"
 OUTPUT_CSV = "output/RU_AOI.csv"
 OUTPUT_KML = "output/RU_AOI.kml"
 
-AOI_HALF_SIZE_KM = 5.0
+AOI_HALF_SIZE_KM = 2.5
 
 
 # ============================================================
