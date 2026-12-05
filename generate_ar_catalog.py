@@ -99,20 +99,60 @@ TRIGGER_TEMPLATES = {
 # ============================================================
 # SENSOR SELECTION
 # ============================================================
+def get_modes(area, category, priority):
 
-def choose_sensor(area):
+    # AOI piccole militari strategiche
+    if (
+        area < 100
+        and category == "Military"
+        and str(priority).strip() == "Tier 1"
+    ):
+        return [
+            ("EO", "EO_VHR"),
+            ("SAR", "SPOTLIGHT")
+        ]
 
+    # AOI piccole normali
     if area < 100:
 
-        if random.random() < 0.70:
-            return "EO", "EO_VHR"
+        mode = random.choices(
+            ["EO_VHR", "SPOTLIGHT"],
+            weights=[70, 30],
+            k=1
+        )[0]
 
-        return "SAR", "SPOTLIGHT"
-        
+        sensor = (
+            "EO"
+            if mode == "EO_VHR"
+            else "SAR"
+        )
+
+        return [(sensor, mode)]
+
+    # Medie
+    if area < 1000:
+        return [("SAR", "STRIPMAP")]
+
+    # Grandi
     if area < 10000:
-        return "SAR", "STRIPMAP"
+        return [("SAR", "STRIPMAP")]
 
-    return "SAR", "SCANSAR"
+    return [("SAR", "SCANSAR")]
+
+
+#def choose_sensor(area):
+
+#    if area < 100:
+
+#        if random.random() < 0.70:
+#            return "EO", "EO_VHR"
+
+#        return "SAR", "SPOTLIGHT"
+        
+#    if area < 10000:
+#        return "SAR", "STRIPMAP"
+
+#    return "SAR", "SCANSAR"
 
 # ============================================================
 # SCENES
@@ -348,7 +388,13 @@ for _ in range(planned_count):
         1
     )
 
-    sensor, mode = choose_sensor(area)
+modes = get_modes(
+    area,
+    r["Category"],
+    r.get("Priority_Tier", "Tier 2")
+)
+
+for sensor, mode in modes:
 
     revisit = random.randint(2, 8)
 
@@ -369,6 +415,7 @@ for _ in range(planned_count):
 
         "AOI_Name":
             r["AOI_Name"],
+
         "Category":
             r["Category"],
 
@@ -380,6 +427,7 @@ for _ in range(planned_count):
 
         "Region":
             r["Region"],
+
         "AR_Mode":
             "Planned",
 
@@ -394,13 +442,14 @@ for _ in range(planned_count):
 
         "Submission_Latency_Min":
             "",
+
         **civil_acquisition_window(
             r["Category"],
             r["Subcategory"],
             submission,
             window_profiles
         ),
-        
+
         "Priority":
             r.get(
                 "Priority_Tier",
