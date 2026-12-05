@@ -241,6 +241,69 @@ print(
     f"{len(window_profiles)}"
 )
 
+def civil_acquisition_window(
+    category,
+    subcategory,
+    submission,
+    profiles
+):
+    result = {
+        "Acquisition_Window_Profile": "",
+        "Acquisition_Window_Start_UTC": "",
+        "Acquisition_Window_End_UTC": "",
+        "Acquisition_Window_Hours": None
+    }
+
+    matches = profiles[
+        (profiles["Category"] == category)
+        & (profiles["Subcategory"] == subcategory)
+        & (profiles["AR_Mode"] == "Planned")
+    ]
+
+    if len(matches) != 1:
+        raise ValueError(
+            f"Missing or ambiguous civil profile: "
+            f"{category} / {subcategory}"
+        )
+
+    profile = matches.iloc[0]
+
+    minimum = float(profile["Window_Min_Hours"])
+    nominal = float(profile["Window_Nominal_Hours"])
+    maximum = float(profile["Window_Max_Hours"])
+
+    if not 0 < minimum <= nominal <= maximum:
+        raise ValueError("Invalid window duration")
+
+    duration = random.triangular(
+        minimum,
+        maximum,
+        nominal
+    )
+
+    duration = round(duration, 2)
+
+    window_start = submission
+
+    window_end = window_start + timedelta(
+        hours=duration
+    )
+
+    return {
+        "Acquisition_Window_Profile":
+            profile["Profile_ID"],
+
+        "Acquisition_Window_Start_UTC":
+            window_start.isoformat() + "Z",
+
+        "Acquisition_Window_End_UTC":
+            window_end.isoformat() + "Z",
+
+        "Acquisition_Window_Hours":
+            duration
+    }
+
+
 # ============================================================
 # COUNTS
 # ============================================================
