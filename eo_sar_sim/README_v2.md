@@ -8,6 +8,7 @@ Simula un **mese generico** di richieste di acquisizione (AR) e di scene. Non ap
 python3 -I run_simulation.py ../input/AOI_Master_UDM_384.csv ../input/AOI_Master_UDM_384.kml output_v2   # [--config config] [--eligible-only]
 python3 -I validate_sim.py   ../input/AOI_Master_UDM_384.csv output_v2
 python3 -I export_sim.py     ../input/AOI_Master_UDM_384.csv output_v2      # XLSX + KML
+python3 -I build_explorer.py ../input/AOI_Master_UDM_384.csv output_v2   # mappa + time bar (HTML) e controllo di coerenza con CSV/XLSX/KML
 python3 -I make_config_docs.py                                              # rigenera docs/CONFIG.md dai commenti YAML
 ```
 Servono pandas, numpy, PyYAML, xlsxwriter. Con lo stesso seme e la stessa configurazione i risultati sono identici; le config usate sono copiate in `output_v2/config_used/`.
@@ -32,3 +33,6 @@ Servono pandas, numpy, PyYAML, xlsxwriter. Con lo stesso seme e la stessa config
 - Le AOI militari non verificate (118) hanno tier "UNSET".
 - Il repository e' pubblico e contiene dati su siti militari: valutare se mantenerlo cosi'.
 - I file della v1 (`*_udm384*`) hanno ancora "202701" nel nome: e' solo un'etichetta.
+
+## Esploratore (mappa + time bar)
+`output_v2/EO_SAR_Explorer.html` e' un file unico con i dati incorporati: si apre nel browser (serve internet per la base cartografica CARTO su dati OpenStreetMap). Date e orari sono in UTC, come nei CSV. `build_explorer.py` lo rigenera dagli stessi CSV e verifica che AR, scene del mese, XLSX e KML siano coerenti.

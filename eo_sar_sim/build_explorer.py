@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Build the interactive explorer (map + time bar) from the simulation outputs, and check it against CSV/XLSX/KML.
+Usage: python3 -I build_explorer.py <AOI_Master_UDM_384.csv> <output_dir>
+Writes <output_dir>/EO_SAR_Explorer.html (standalone, data embedded) and <output_dir>/explorer/{index.html,data.json}.
+Every number shown by the explorer comes from the same CSV files as the XLSX and KML exports.
+"""
+import json, os, re, sys
+import pandas as pd
+
+AOI_CSV, OUT = sys.argv[1], sys.argv[2]
+HERE = os.path.dirname(os.path.abspath(__file__))
+a = pd.read_csv(f"{OUT}/AR_Catalog.csv"); s = pd.read_csv(f"{OUT}/Scene_Production.csv")
+ta = pd.read_csv(f"{OUT}/Target_Areas.csv"); ca = pd.read_csv(f"{OUT}/Coverage_Areas.csv")
+aoi = pd.read_csv(AOI_CSV); run = json.load(open(f"{OUT}/Run_Summary.json"))
+nz = lambda x: pd.Timestamp(x).tz_localize(None) if pd.Timestamp(x).tzinfo else pd.Timestamp(x)
+T0, T1, M0, M1 = (nz(run["simulated_period"]["start"]), nz(run["simulated_period"]["end"]), nz(run["month"]["start"]), nz(run["month"]["end_exclusive"]))
+mins = lambda x: ((pd.to_datetime(x).dt.tz_localize(None) - T0) / pd.Timedelta(minutes=1)).round().astype(int)
+classes = ["PLANNED_COVERAGE", "PLANNED_TARGET", "EVENT", "CUE"]; pri = ["P1", "P2", "P3", "P4"]
+aoi_ids = list(aoi.AOI_ID); aoi_i = {k: i for i, k in enumerate(aoi_ids)}
+trigs = sorted(a.Trigger_Type.dropna().unique()); modes = ["EO_VHR", "SPOTLIGHT", "STRIPMAP", "SCANSAR"]
+plans = sorted(a.Monitoring_Plan.unique()); cats = sorted(aoi.Category.unique())
+g_ids, geoms = {}, []
+for r in ta.itertuples():
+    g_ids[r.TA_ID] = len(geoms); geoms.append([0, round(r.Min_Lat, 4), round(r.Max_Lat, 4), round(r.Min_Lon, 4), round(r.Max_Lon, 4)])
+for r in ca.itertuples():
+    g_ids[r.CA_ID] = len(geoms); geoms.append([1, round(r.Min_Lat, 4), round(r.Max_Lat, 4), round(r.Min_Lon, 4), round(r.Max_Lon, 4)])
+a["g"] = a.TA_ID.fillna(a.CA_ID).map(g_ids); assert a.g.notna().all()
+ar_idx = {k: i for i, k in enumerate(a.AR_ID)}; sc_idx = {k: i for i, k in enumerate(s.Scene_ID)}
+ser = {k: i for i, k in enumerate(a.Series_ID.unique())}; sn = s.groupby("AR_ID").size()
+ev = a.Event_Time_UTC.where(a.Event_Time_UTC.notna(), a.Submission_Time_UTC)
+AR = dict(id=a.AR_ID.tolist(), cls=a.AR_Class.map(classes.index).tolist(), aoi=a.AOI_ID.map(aoi_i).tolist(),
+  trig=a.Trigger_Type.map(lambda x: trigs.index(x) if isinstance(x, str) else -1).tolist(), pri=a.Priority.map(pri.index).tolist(),
+  mode=a.Acquisition_Mode.map(modes.index).tolist(), sub=mins(a.Submission_Time_UTC).tolist(), ws=mins(a.Acq_Window_Start_UTC).tolist(),
+  we=mins(a.Acq_Window_End_UTC).tolist(), g=a.g.astype(int).tolist(),
+  par=a.Parent_AR_ID.map(lambda x: ar_idx.get(x, -1) if isinstance(x, str) else -1).tolist(),
+  psc=a.Parent_Scene_ID.map(lambda x: sc_idx.get(x, -1) if isinstance(x, str) else -1).tolist(),
+  ser=a.Series_ID.map(ser).tolist(), seq=a.Series_Seq.fillna(1).astype(int).tolist(), slen=a.Series_Len.fillna(1).astype(int).tolist(),
+  n=a.AR_ID.map(sn).fillna(0).astype(int).tolist(), inm=a.In_Month_Catalog.astype(int).tolist(),
+  plan=a.Monitoring_Plan.map(plans.index).tolist(), rev=a.Planned_Revisits.fillna(1).astype(int).tolist(),
+  ev=mins(ev).tolist(), sens=a.Sensor_Type.eq("SAR").astype(int).tolist())
+SC = dict(ar=s.AR_ID.map(ar_idx).tolist(), t=mins(s.Planned_Acq_Time_UTC).tolist(), lat=s.Center_Lat.round(4).tolist(),
+          lon=s.Center_Lon.round(4).tolist(), ok=s.Simulated_Outcome.eq("Acquired").astype(int).tolist(), inm=s.In_Month.astype(int).tolist())
+AOI = dict(id=aoi_ids, name=aoi.AOI_Name.tolist(), cat=aoi.Category.map(cats.index).tolist(), sub=aoi.Subcategory.fillna("").tolist(),
+           bb=[[round(r.Min_Lat_dd, 3), round(r.Max_Lat_dd, 3), round(r.Min_Lon_dd, 3), round(r.Max_Lon_dd, 3)] for r in aoi.itertuples()])
+meta = dict(classes=classes, pri=pri, trigs=trigs, modes=modes, plans=plans, cats=cats, t0=T0.strftime("%Y-%m-%dT%H:%M:%SZ"),
+  tEnd=int((T1 - T0) / pd.Timedelta(minutes=1)), m0=int((M0 - T0) / pd.Timedelta(minutes=1)), m1=int((M1 - T0) / pd.Timedelta(minutes=1)),
+  target=run["scene_target"], scenesMonth=int(s.In_Month.sum()), arMonth=int(a.In_Month_Catalog.sum()))
+data = json.dumps(dict(meta=meta, AR=AR, SC=SC, AOI=AOI, G=geoms), separators=(",", ":"))
+
+tpl = open(f"{HERE}/explorer/template.html", encoding="utf-8").read()
+os.makedirs(f"{OUT}/explorer", exist_ok=True)
+open(f"{OUT}/explorer/data.json", "w").write(data); open(f"{OUT}/explorer/index.html", "w", encoding="utf-8").write(tpl)
+head = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+html = head + tpl.replace("<script>\n\"use strict\";", "<script>window.__DATA=" + data + ";</script>\n<script>\n\"use strict\";", 1)
+open(f"{OUT}/EO_SAR_Explorer.html", "w", encoding="utf-8").write(html)
+
+# ---- consistency checks: explorer data vs CSV vs XLSX vs KML
+errs = []
+chk = lambda ok, msg: ok or errs.append(msg)
+d = json.loads(data)
+chk(len(d["AR"]["id"]) == len(a) and len(d["SC"]["t"]) == len(s), "explorer rows != CSV rows")
+chk(d["AR"]["id"] == a.AR_ID.tolist(), "AR ids differ from CSV")
+chk(sum(d["SC"]["inm"]) == int(s.In_Month.sum()) == run["scenes_in_month"], "scenes in month differ (explorer / CSV / Run_Summary)")
+chk(sum(d["AR"]["inm"]) == int(a.In_Month_Catalog.sum()) == run["ar_in_month_catalog"], "AR in month differ (explorer / CSV / Run_Summary)")
+xl = f"{OUT}/EO_SAR_Simulation.xlsx"
+if os.path.exists(xl):
+    x = pd.read_excel(xl, sheet_name=None); sm = dict(zip(x["Summary"].Metrica, x["Summary"].Valore))
+    chk(int(sm["Scene nel mese"]) == meta["scenesMonth"], "XLSX Summary scenes != explorer")
+    chk(int(sm["AR inviate nel mese"]) == meta["arMonth"], "XLSX Summary AR != explorer")
+    chk(len(x["AR_Catalog"]) == len(a) and len(x["Scene_Production"]) == len(s), "XLSX sheet rows != CSV")
+    chk(x["AR_Catalog"].AR_ID.tolist() == a.AR_ID.tolist(), "XLSX AR ids != CSV")
+kmlp = f"{OUT}/EO_SAR_Simulation.kml"
+if os.path.exists(kmlp):
+    k = open(kmlp, encoding="utf-8").read()
+    chk(k.count("<Polygon>") == len(ta[ta.TA_Type != "CUE"]) + len(ca), "KML polygons != TA (no cue) + CA")
+    kids = set(re.findall(r"<name>(AR-\d+)</name>", k)); cue_in_month = set(a[(a.AR_Class == "CUE") & a.In_Month_Catalog].AR_ID)
+    chk(kids == cue_in_month, "KML cue points != cue ARs in month")
+print(f"explorer: {len(a)} AR, {len(s)} scene, {os.path.getsize(f'{OUT}/EO_SAR_Explorer.html') / 1e6:.1f} MB")
+print("CONSISTENCY: OK" if not errs else "CONSISTENCY FAILED:\n  " + "\n  ".join(errs)); sys.exit(1 if errs else 0)

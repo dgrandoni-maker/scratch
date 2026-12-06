@@ -1,0 +1,645 @@
+<title>Esplora AR</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: filtri a sinistra, mappa al centro, dettaglio a destra, time bar in basso. Colore = classe di AR (4 classi), mai la priorita'. */
+:root{
+  --bg:#EDF0F3; --panel:#FFFFFF; --panel2:#F5F7F9; --line:#D3DAE0; --fg:#18222B; --muted:#5C6A76;
+  --accent:#1F5FBF; --accent-soft:rgba(31,95,191,.14);
+  --sea:#DDE7EE; --land:#F8FAFB; --coast:#B7C3CD; --grid:rgba(60,80,100,.12); --aoi:rgba(40,60,80,.45);
+  --c-cov:#0072B2; --c-tgt:#00896B; --c-evt:#D55E00; --c-cue:#B64A8F; --fail:#8A96A0;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E151B; --panel:#151F27; --panel2:#1A2630; --line:#2A3946; --fg:#E4EAEF; --muted:#9AA8B4;
+  --accent:#6FA8F5; --accent-soft:rgba(111,168,245,.2);
+  --sea:#0C1318; --land:#1C2933; --coast:#334553; --grid:rgba(170,190,210,.1); --aoi:rgba(190,205,220,.4);
+  --c-cov:#56B4E9; --c-tgt:#2BC59A; --c-evt:#F28E4B; --c-cue:#E69CC8; --fail:#74828E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E151B; --panel:#151F27; --panel2:#1A2630; --line:#2A3946; --fg:#E4EAEF; --muted:#9AA8B4;
+  --accent:#6FA8F5; --accent-soft:rgba(111,168,245,.2);
+  --sea:#0C1318; --land:#1C2933; --coast:#334553; --grid:rgba(170,190,210,.1); --aoi:rgba(190,205,220,.4);
+  --c-cov:#56B4E9; --c-tgt:#2BC59A; --c-evt:#F28E4B; --c-cue:#E69CC8; --fail:#74828E; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font:13px/1.4 var(--sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;overflow-x:hidden}
+button,select,input{font:inherit;color:inherit}
+.app{display:grid;gap:10px;height:100%;min-height:0;grid-template-columns:240px minmax(0,1fr) 300px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"head head head" "side map det" "time time time"}
+header{grid-area:head;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px}
+h1{font-size:17px;margin:0;font-weight:600;letter-spacing:.01em}
+.kpis{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--muted);font-size:12px}
+.kpis b{color:var(--fg);font-family:var(--mono);font-weight:500}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;min-width:0;min-height:0}
+#side{grid-area:side;overflow:auto;padding:10px}
+#det{grid-area:det;overflow:auto;padding:10px}
+#mapwrap{grid-area:map;position:relative;overflow:hidden;background:var(--sea);min-height:300px}
+#timewrap{grid-area:time;padding:8px 10px 6px}
+canvas{display:block;width:100%}
+#map{height:100%;touch-action:none;cursor:grab}
+#map.drag{cursor:grabbing}
+h2{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 0 6px}
+h2:first-child{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:1px solid var(--line);background:var(--panel2);border-radius:4px;padding:3px 8px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;user-select:none}
+.chip[aria-pressed="false"]{opacity:.45}
+.chip:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,#tl:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.cls{width:100%;justify-content:flex-start}
+.cls span.n{margin-left:auto;font-family:var(--mono);color:var(--muted);font-size:11px}
+label.chk{display:flex;gap:7px;align-items:center;margin:3px 0;cursor:pointer}
+select,input[type=search]{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:5px 6px}
+.btn{border:1px solid var(--line);background:var(--panel2);border-radius:4px;padding:4px 9px;cursor:pointer}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{border-color:var(--accent)}
+.maptools{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px}
+.maptools .btn{width:30px;height:30px;padding:0;background:var(--panel);font-size:16px;line-height:1}
+.stat{position:absolute;left:8px;top:8px;background:color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:12px;max-width:calc(100% - 60px)}
+.stat b{font-family:var(--mono);font-weight:500}
+.base-note{position:absolute;left:8px;bottom:6px;font-size:11px;color:var(--muted);background:color-mix(in srgb,var(--panel) 80%,transparent);padding:1px 5px;border-radius:3px}
+#tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:5px 8px;font-size:12px;max-width:260px;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:5}
+.mono{font-family:var(--mono);font-size:12px}
+.kv{display:grid;grid-template-columns:92px minmax(0,1fr);gap:3px 8px;margin:0}
+.kv dt{color:var(--muted)} .kv dd{margin:0;overflow-wrap:anywhere}
+.pill{display:inline-block;border-radius:3px;padding:0 6px;font-size:11px;font-weight:600;color:#fff}
+.link{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;font-family:var(--mono);font-size:12px;text-decoration:underline;text-underline-offset:2px}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li button{width:100%;text-align:left;display:flex;gap:6px;align-items:center;background:none;border:0;border-top:1px solid var(--line);padding:5px 2px;cursor:pointer}
+ul.list li button:hover,ul.list li button.sel{background:var(--accent-soft)}
+ul.list .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+ul.list .m{color:var(--muted);font-family:var(--mono);font-size:11px;flex:none}
+.tools{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:6px}
+.tools .grp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.tools .lbl{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em}
+.when{font-family:var(--mono);font-size:12px;margin-left:auto}
+#tl{height:128px;touch-action:none;cursor:pointer}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:3px}
+.empty{color:var(--muted)}
+details>summary{cursor:pointer;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+@media (max-width:899px){
+  html,body{height:auto}
+  .app{display:flex;flex-direction:column;height:auto}
+  #mapwrap{height:62vh;min-height:340px;flex:none;order:1} #timewrap{order:2} #side{order:3} #det{order:4}
+  #side,#det{overflow:visible}
+  .when{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<div class="app">
+  <header>
+    <h1>Esplora AR</h1>
+    <div class="kpis" id="kpis">Caricamento dati…</div>
+  </header>
+
+  <aside class="panel" id="side" aria-label="Filtri">
+    <h2>Classe di AR</h2>
+    <div class="row" id="clsBox"></div>
+    <h2>Priorita'</h2>
+    <div class="row" id="priBox"></div>
+    <h2>Tipo di trigger</h2>
+    <select id="trigSel" aria-label="Tipo di trigger"></select>
+    <h2>Categoria AOI</h2>
+    <select id="catSel" aria-label="Categoria AOI"></select>
+    <h2>Cerca</h2>
+    <input type="search" id="q" placeholder="AR-0001234, AOI o nome sito" aria-label="Cerca AR o AOI">
+    <h2>Livelli</h2>
+    <label class="chk"><input type="checkbox" id="lyOsm" checked> Mappa (dati OpenStreetMap)</label>
+    <label class="chk"><input type="checkbox" id="lyScenes" checked> Scene nell'intervallo</label>
+    <label class="chk"><input type="checkbox" id="lyFailed" checked> Scene non acquisite</label>
+    <label class="chk"><input type="checkbox" id="lyLinks" checked> Collegamenti tip&amp;cue</label>
+    <label class="chk"><input type="checkbox" id="lyAoi" checked> Footprint delle AOI</label>
+    <label class="chk"><input type="checkbox" id="onlyMonth"> Solo AR inviate nel mese</label>
+    <h2>Legenda</h2>
+    <div class="empty" style="font-size:12px">Cerchio = ottico (EO) · quadrato = SAR<br>Rettangolo = area di copertura o target grande<br>Linea tratteggiata = scena origine → cue<br>Punto vuoto = scena non acquisita</div>
+  </aside>
+
+  <section class="panel" id="mapwrap" aria-label="Mappa">
+    <canvas id="map"></canvas>
+    <div class="stat" id="stat"></div>
+    <div class="maptools">
+      <button class="btn" id="zin" aria-label="Zoom avanti">+</button>
+      <button class="btn" id="zout" aria-label="Zoom indietro">−</button>
+      <button class="btn" id="zfit" aria-label="Vista globale" title="Vista globale">⌂</button>
+    </div>
+    <div class="base-note" id="baseNote"></div>
+    <div id="tip" hidden></div>
+  </section>
+
+  <aside class="panel" id="det" aria-label="Dettaglio"></aside>
+
+  <section class="panel" id="timewrap" aria-label="Time bar">
+    <div class="tools">
+      <div class="grp"><button class="btn" id="play" aria-label="Avvia">▶ Avvia</button>
+        <select id="speed" aria-label="Velocita'"><option value="360">6 h/s</option><option value="1440" selected>1 g/s</option><option value="4320">3 g/s</option></select></div>
+      <div class="grp"><span class="lbl">Ampiezza</span><span id="wBtns" class="grp"></span></div>
+      <div class="when" id="when"></div>
+    </div>
+    <canvas id="tl" tabindex="0" aria-label="Time bar: trascina per spostare l'intervallo, frecce per muoverlo"></canvas>
+    <div class="legend"><span>Barre: scene per 6 h</span><span>Linea: AR con finestra aperta</span><span>Date e orari in UTC; il periodo comprende i giorni prima e dopo il mese</span></div>
+  </section>
+</div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const CLS = [
+  {k:"PLANNED_COVERAGE", name:"Planned coverage", v:"--c-cov"},
+  {k:"PLANNED_TARGET",   name:"Planned target",   v:"--c-tgt"},
+  {k:"EVENT",            name:"Eventi",           v:"--c-evt"},
+  {k:"CUE",              name:"Tip&cue",          v:"--c-cue"}];
+const SCENE_KM2 = {EO_VHR:64, SPOTLIGHT:100, STRIPMAP:900, SCANSAR:10000};
+const WIDTHS = [["6 h",360],["1 g",1440],["3 g",4320],["7 g",10080],["Mese",null]];
+const BIN = 360;
+const pad = n => String(n).padStart(2, "0");
+const nf = {format: n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".")};
+
+let D, M, AR, SC, AOI, G, N, NS;
+let childrenOf, serMap, scByAr;
+let pass, vis = [], visSc = [], stat = {};
+const st = {cls:new Set([0,1,2,3]), pri:new Set([0,1,2,3]), trig:-2, cat:-1, q:"", r0:0, r1:1440, sel:-1, playing:false, hover:null};
+let view = {cx:.5, cy:.5, s:600};
+let land = [];
+let css = null;
+
+/* ---------- utilita' ---------- */
+function tokens(){
+  const cs = getComputedStyle(document.documentElement), g = n => cs.getPropertyValue(n).trim();
+  css = {sea:g("--sea"), land:g("--land"), coast:g("--coast"), grid:g("--grid"), aoi:g("--aoi"), fg:g("--fg"), muted:g("--muted"),
+         accent:g("--accent"), line:g("--line"), panel:g("--panel"), fail:g("--fail"), cls:CLS.map(c => g(c.v)),
+         soft:g("--accent-soft"), dark:getComputedStyle(document.documentElement).colorScheme.includes("dark")};
+}
+const MON = ["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+const utc = t => new Date(Date.parse(M.t0) + t*60000);
+function fmtT(t){ const d = utc(t); return `${pad(d.getUTCDate())} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} UTC`; }
+function fmtD(t){ const d = utc(t); return `${d.getUTCDate()} ${MON[d.getUTCMonth()]}`; }
+function fmtDur(min){ const h = min/60; return h < 48 ? h.toFixed(1).replace(".",",") + " h" : (h/24).toFixed(1).replace(".",",") + " g"; }
+const arId = i => AR.id[i];
+const mx = lon => (lon + 180)/360;
+const my = lat => { lat = Math.max(-85, Math.min(85, lat)); return .5 - Math.log(Math.tan(Math.PI/4 + lat*Math.PI/360))/(2*Math.PI); };
+const sx = wx => (wx - view.cx)*view.s + W/2, sy = wy => (wy - view.cy)*view.s + H/2;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- canvas ---------- */
+const mapC = $("#map"), mctx = mapC.getContext("2d");
+const tlC = $("#tl"), tctx = tlC.getContext("2d");
+let W = 800, H = 500, TW = 800, TH = 128, DPR = 1;
+function resize(){
+  DPR = window.devicePixelRatio || 1;
+  const r = $("#mapwrap").getBoundingClientRect(); W = Math.max(200, r.width); H = Math.max(200, r.height);
+  mapC.width = W*DPR; mapC.height = H*DPR; mapC.style.height = H + "px";
+  TW = Math.max(260, $("#tl").parentElement.clientWidth - 20); TH = 128;
+  tlC.width = TW*DPR; tlC.height = TH*DPR; tlC.style.width = TW + "px"; tlC.style.height = TH + "px";
+  tokens(); drawMap(); drawTl();
+}
+
+/* ---------- filtri e insiemi visibili ---------- */
+function recomputePass(){
+  const q = st.q.trim().toLowerCase(), onlyM = $("#onlyMonth").checked;
+  pass = new Uint8Array(N);
+  for(let i = 0; i < N; i++){
+    if(!st.cls.has(AR.cls[i]) || !st.pri.has(AR.pri[i])) continue;
+    if(st.trig !== -2 && AR.trig[i] !== st.trig) continue;
+    const a = AR.aoi[i];
+    if(st.cat !== -1 && AOI.cat[a] !== st.cat) continue;
+    if(onlyM && !AR.inm[i]) continue;
+    if(q && !(AOI.id[a].toLowerCase().includes(q) || AOI.name[a].toLowerCase().includes(q) || arId(i).toLowerCase().includes(q))) continue;
+    pass[i] = 1;
+  }
+}
+function recomputeVis(){
+  const r0 = st.r0, r1 = st.r1; vis = [];
+  const cnt = [0,0,0,0], scn = [0,0,0,0];
+  for(let i = 0; i < N; i++){ if(pass[i] && AR.ws[i] <= r1 && AR.we[i] >= r0){ vis.push(i); cnt[AR.cls[i]]++; } }
+  visSc = []; let ok = 0;
+  for(let j = 0; j < NS; j++){
+    const t = SC.t[j]; if(t < r0 || t > r1 || !pass[SC.ar[j]]) continue;
+    scn[AR.cls[SC.ar[j]]]++; if(SC.ok[j]) ok++; visSc.push(j);
+  }
+  stat = {cnt, scn, ok};
+  updateStat(); updateClsCounts(); updateList(); updateWhen();
+}
+let histCache = null;
+function recomputeHist(){
+  const nb = Math.ceil(M.tEnd/BIN); const bars = [0,1,2,3].map(() => new Float32Array(nb)), line = new Float32Array(nb);
+  for(let j = 0; j < NS; j++){ const b = Math.floor(SC.t[j]/BIN); if(b >= 0 && b < nb && pass[SC.ar[j]]) bars[AR.cls[SC.ar[j]]][b]++; }
+  for(let i = 0; i < N; i++){
+    if(!pass[i]) continue;
+    const a = Math.max(0, Math.floor(AR.ws[i]/BIN)), b = Math.min(nb - 1, Math.floor(AR.we[i]/BIN));
+    for(let k = a; k <= b; k++) line[k]++;
+  }
+  histCache = {nb, bars, line};
+}
+function refresh(full){
+  if(full){ recomputePass(); recomputeHist(); }
+  recomputeVis(); drawMap(); drawTl();
+}
+
+/* ---------- mappa ---------- */
+function ringPath(ctx, ring){
+  for(let i = 0; i < ring.length; i++){ const x = sx(mx(ring[i][0])), y = sy(my(ring[i][1])); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+  ctx.closePath();
+}
+function graticule(ctx){
+  const degW = W/view.s*360, steps = [1,2,5,10,15,30,45,90]; let d = 90; for(const x of steps){ if(x >= degW/6){ d = x; break; } }
+  ctx.strokeStyle = css.grid; ctx.lineWidth = 1; ctx.beginPath();
+  const l0 = (view.cx - W/2/view.s)*360 - 180, l1 = (view.cx + W/2/view.s)*360 - 180;
+  for(let l = Math.ceil(Math.max(-180, l0)/d)*d; l <= Math.min(180, l1); l += d){ const x = Math.round(sx(mx(l))) + .5; ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+  for(let lat = -80; lat <= 80; lat += d){ const y = Math.round(sy(my(lat))) + .5; if(y < -2 || y > H + 2) continue; ctx.moveTo(0, y); ctx.lineTo(W, y); }
+  ctx.stroke();
+}
+function geomRect(g){ // [type,minlat,maxlat,minlon,maxlon] -> pixel rect
+  const x0 = sx(mx(g[3])), x1 = sx(mx(g[4])), y0 = sy(my(g[2])), y1 = sy(my(g[1]));
+  return {x:x0, y:y0, w:x1 - x0, h:y1 - y0, cx:(x0 + x1)/2, cy:(y0 + y1)/2};
+}
+function sceneCenterPx(j){ return [sx(mx(SC.lon[j])), sy(my(SC.lat[j]))]; }
+function shape(ctx, sensor, x, y, r){
+  ctx.beginPath(); if(sensor) ctx.rect(x - r, y - r, 2*r, 2*r); else ctx.arc(x, y, r, 0, 6.2832);
+}
+
+/* ---------- tile OpenStreetMap (Web Mercator, stessa proiezione della mappa) ---------- */
+const tileCache = new Map(); let tilesLoaded = 0, tilesFailed = 0, drawQueued = false;
+function queueDraw(){ if(drawQueued) return; drawQueued = true; requestAnimationFrame(() => { drawQueued = false; drawMap(); }); }
+function getTile(z, x, y){
+  const dk = css.dark ? "dark" : "light", k = dk + "/" + z + "/" + x + "/" + y; let t = tileCache.get(k);
+  if(!t){
+    const img = new Image(); t = {img, ok:false}; tileCache.set(k, t);
+    img.onload = () => { t.ok = true; tilesLoaded++; queueDraw(); };
+    img.onerror = () => { tilesFailed++; if(tilesFailed === 6 && !tilesLoaded) setBaseNote(); };
+    img.src = `https://${"abcd"[(x + y) % 4]}.basemaps.cartocdn.com/${dk}_all/${z}/${x}/${y}.png`;
+    if(tileCache.size > 600){ const f = tileCache.keys().next().value; tileCache.delete(f); }
+  }
+  return t;
+}
+function drawTiles(ctx){
+  if(!$("#lyOsm").checked || (tilesFailed >= 6 && !tilesLoaded)) return false;
+  const z = Math.max(0, Math.min(18, Math.round(Math.log2(view.s/256)))), n = 2**z, size = view.s/n;
+  const x0 = Math.max(0, Math.floor((view.cx - W/2/view.s)*n)), x1 = Math.min(n - 1, Math.floor((view.cx + W/2/view.s)*n));
+  const y0 = Math.max(0, Math.floor((view.cy - H/2/view.s)*n)), y1 = Math.min(n - 1, Math.floor((view.cy + H/2/view.s)*n));
+  if((x1 - x0 + 1)*(y1 - y0 + 1) > 90) return false;
+  let any = false;
+  for(let x = x0; x <= x1; x++) for(let y = y0; y <= y1; y++){
+    const t = getTile(z, x, y); if(!t.ok) continue; any = true;
+    ctx.drawImage(t.img, Math.floor(sx(x/n)), Math.floor(sy(y/n)), Math.ceil(size) + 1, Math.ceil(size) + 1);
+  }
+  return any;
+}
+let hits = [];
+function drawMap(){
+  if(!AR) return; const ctx = mctx; ctx.setTransform(DPR,0,0,DPR,0,0); if(!css) tokens();
+  ctx.fillStyle = css.sea; ctx.fillRect(0,0,W,H);
+  // base: tile OSM se disponibili, altrimenti terre emerse semplificate
+  const osm = drawTiles(ctx); $("#baseNote").innerHTML = osm ? "© OpenStreetMap contributors © CARTO" : baseMsg();
+  if(!osm){
+    if(land.length){
+      ctx.fillStyle = css.land; ctx.strokeStyle = css.coast; ctx.lineWidth = .8; ctx.beginPath();
+      for(const poly of land) for(const ring of poly) ringPath(ctx, ring);
+      ctx.fill("evenodd"); ctx.stroke();
+    } else {
+      const x0 = sx(0), x1 = sx(1), y0 = sy(my(85)), y1 = sy(my(-85));
+      ctx.fillStyle = css.land; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+    }
+  }
+  if(!osm) graticule(ctx);
+  hits = [];
+  // AOI
+  if($("#lyAoi").checked){
+    ctx.strokeStyle = css.aoi; ctx.fillStyle = css.aoi; ctx.lineWidth = 1;
+    for(let a = 0; a < AOI.id.length; a++){
+      const b = AOI.bb[a], x0 = sx(mx(b[2])), x1 = sx(mx(b[3])), y0 = sy(my(b[1])), y1 = sy(my(b[0]));
+      if(x1 < 0 || x0 > W || y1 < 0 || y0 > H) continue;
+      if(x1 - x0 < 4) ctx.fillRect((x0 + x1)/2 - 1, (y0 + y1)/2 - 1, 2, 2); else ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+    }
+  }
+  const selSer = st.sel >= 0 ? new Set(serMap.get(AR.ser[st.sel])) : null;
+  // aree delle AR attive (coverage prima, sotto)
+  const order = vis.slice().sort((a, b) => (G[AR.g[b]][0] - G[AR.g[a]][0]) || (AR.cls[a] - AR.cls[b]));
+  for(const i of order){
+    const g = G[AR.g[i]], r = geomRect(g);
+    if(r.x + r.w < 0 || r.x > W || r.y + r.h < 0 || r.y > H) continue;
+    const col = css.cls[AR.cls[i]], big = r.w >= 9 && r.h >= 9;
+    ctx.lineWidth = i === st.sel ? 3 : 1.4;
+    if(big){
+      ctx.fillStyle = col; ctx.globalAlpha = g[0] ? .09 : .2; ctx.fillRect(r.x, r.y, r.w, r.h); ctx.globalAlpha = 1;
+      ctx.strokeStyle = col; ctx.strokeRect(r.x, r.y, r.w, r.h);
+      hits.push({t:"ar", i, x:r.cx, y:r.cy, r:Math.max(10, Math.min(r.w, r.h)/2), rect:r});
+    } else {
+      const rad = i === st.sel ? 7 : 5.5; shape(ctx, AR.sens[i], r.cx, r.cy, rad);
+      ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = css.panel; ctx.globalAlpha = .55; ctx.fill(); ctx.globalAlpha = 1;
+      hits.push({t:"ar", i, x:r.cx, y:r.cy, r:9});
+    }
+    if(selSer && selSer.has(i) && i !== st.sel){ ctx.strokeStyle = css.fg; ctx.setLineDash([3,3]); ctx.lineWidth = 1; ctx.strokeRect(r.cx - 9, r.cy - 9, 18, 18); ctx.setLineDash([]); }
+  }
+  // collegamenti scena origine -> cue
+  if($("#lyLinks").checked){
+    ctx.lineWidth = 1; ctx.setLineDash([4,3]);
+    for(const i of vis){
+      const p = AR.psc[i]; if(p < 0) continue;
+      const [x0, y0] = sceneCenterPx(p), r = geomRect(G[AR.g[i]]);
+      if(Math.max(x0, r.cx) < 0 || Math.min(x0, r.cx) > W || Math.max(y0, r.cy) < 0 || Math.min(y0, r.cy) > H) continue;
+      ctx.strokeStyle = css.cls[3]; ctx.globalAlpha = i === st.sel || AR.par[i] === st.sel ? 1 : .55;
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(r.cx, r.cy); ctx.stroke();
+    }
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+  }
+  // scene
+  if($("#lyScenes").checked){
+    const showF = $("#lyFailed").checked;
+    for(const j of visSc){
+      const ok = SC.ok[j]; if(!ok && !showF) continue;
+      const i = SC.ar[j], x = sx(mx(SC.lon[j])), y = sy(my(SC.lat[j]));
+      if(x < -20 || x > W + 20 || y < -20 || y > H + 20) continue;
+      const km = Math.sqrt(SCENE_KM2[M.modes[AR.mode[i]]]), wpx = km/(111.32*Math.cos(SC.lat[j]*Math.PI/180))/360*view.s;
+      const col = css.cls[AR.cls[i]];
+      if(wpx >= 5 && !ok){ ctx.strokeStyle = css.fail; ctx.lineWidth = 1; ctx.setLineDash([2,2]); ctx.strokeRect(x - wpx/2, y - wpx/2, wpx, wpx); ctx.setLineDash([]); }
+      else if(wpx >= 5){ ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.strokeRect(x - wpx/2, y - wpx/2, wpx, wpx); ctx.fillStyle = col; ctx.globalAlpha = .28; ctx.fillRect(x - wpx/2, y - wpx/2, wpx, wpx); ctx.globalAlpha = 1; }
+      else { const r = 2.4; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832);
+        if(ok){ ctx.fillStyle = col; ctx.fill(); } else { ctx.strokeStyle = css.fail; ctx.lineWidth = 1; ctx.stroke(); } }
+      hits.push({t:"sc", j, i, x, y, r:Math.max(5, wpx/2)});
+    }
+  }
+  // selezione
+  if(st.sel >= 0){
+    const r = geomRect(G[AR.g[st.sel]]);
+    ctx.strokeStyle = css.fg; ctx.lineWidth = 1.5; const m = Math.max(12, Math.min(r.w, r.h)/2 + 4);
+    ctx.strokeRect(r.cx - Math.max(m, r.w/2 + 3), r.cy - Math.max(m, r.h/2 + 3), 2*Math.max(m, r.w/2 + 3), 2*Math.max(m, r.h/2 + 3));
+  }
+}
+function baseMsg(){ if(tilesFailed >= 6 && !tilesLoaded) return land.length ? "Tile della mappa non caricabili qui: base semplificata" : "Tile della mappa non caricabili qui: solo reticolo e footprint AOI"; return land.length ? "" : "Caricamento mappa…"; }
+function setBaseNote(){ $("#baseNote").textContent = baseMsg(); drawMap(); }
+
+function fit(b, pad = 1.25){
+  const x0 = mx(b[3]), x1 = mx(b[4]), y0 = my(b[2]), y1 = my(b[1]);
+  const dx = Math.max(x1 - x0, 1e-5)*pad, dy = Math.max(y1 - y0, 1e-5)*pad;
+  view.s = Math.min(W/dx, H/dy, W*16384); view.cx = (x0 + x1)/2; view.cy = (y0 + y1)/2; clampView();
+}
+function clampView(){
+  view.s = Math.max(W*.8, Math.min(W*16384, view.s));
+  const hw = W/2/view.s, hh = H/2/view.s;
+  view.cx = Math.max(Math.min(hw, .5), Math.min(1 - Math.min(hw, .5), view.cx));
+  view.cy = Math.max(Math.min(hh, .5), Math.min(1 - Math.min(hh, .5), view.cy));
+}
+function zoomAt(px, py, f){
+  const wx = (px - W/2)/view.s + view.cx, wy = (py - H/2)/view.s + view.cy;
+  view.s *= f; view.s = Math.max(W*.8, Math.min(W*16384, view.s));
+  view.cx = wx - (px - W/2)/view.s; view.cy = wy - (py - H/2)/view.s; clampView(); drawMap();
+}
+function globalFit(){ const y0 = my(78), y1 = my(-55); view.s = Math.min(W*1.0, H/(y1 - y0)); view.cx = .5; view.cy = (y0 + y1)/2; clampView(); }
+
+/* gestione puntatore */
+const ptrs = new Map(); let dragMoved = 0, pinch0 = null;
+mapC.addEventListener("pointerdown", e => {
+  mapC.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, {x:e.offsetX, y:e.offsetY, ox:e.offsetX, oy:e.offsetY}); dragMoved = 0;
+  mapC.classList.add("drag"); if(ptrs.size === 2){ const [a, b] = [...ptrs.values()]; pinch0 = {d:Math.hypot(a.x - b.x, a.y - b.y), s:view.s}; }
+});
+mapC.addEventListener("pointermove", e => {
+  const p = ptrs.get(e.pointerId);
+  if(!p){ hover(e.offsetX, e.offsetY); return; }
+  if(ptrs.size === 2){
+    p.x = e.offsetX; p.y = e.offsetY; const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+    if(pinch0){ const mxp = (a.x + b.x)/2, myp = (a.y + b.y)/2; zoomAt(mxp, myp, pinch0.s*d/pinch0.d/view.s); }
+    dragMoved = 99; return;
+  }
+  const dx = e.offsetX - p.x, dy = e.offsetY - p.y; p.x = e.offsetX; p.y = e.offsetY; dragMoved += Math.abs(dx) + Math.abs(dy);
+  view.cx -= dx/view.s; view.cy -= dy/view.s; clampView(); drawMap(); $("#tip").hidden = true;
+});
+function endPtr(e){
+  const had = ptrs.delete(e.pointerId); pinch0 = null; if(!ptrs.size) mapC.classList.remove("drag");
+  if(had && e.type === "pointerup" && dragMoved < 5){ const h = pick(e.offsetX, e.offsetY); if(h) selectAR(h.i); else if(st.sel >= 0) selectAR(-1); }
+}
+mapC.addEventListener("pointerup", endPtr); mapC.addEventListener("pointercancel", endPtr);
+mapC.addEventListener("pointerleave", () => { $("#tip").hidden = true; });
+mapC.addEventListener("wheel", e => { e.preventDefault(); zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY*.0016)); }, {passive:false});
+mapC.addEventListener("dblclick", e => zoomAt(e.offsetX, e.offsetY, 2));
+$("#zin").onclick = () => zoomAt(W/2, H/2, 1.6); $("#zout").onclick = () => zoomAt(W/2, H/2, 1/1.6);
+$("#zfit").onclick = () => { globalFit(); drawMap(); };
+
+function pick(x, y){
+  let best = null, bd = 1e9;
+  for(const h of hits){
+    let d = Math.hypot(h.x - x, h.y - y);
+    if(h.rect && x >= h.rect.x && x <= h.rect.x + h.rect.w && y >= h.rect.y && y <= h.rect.y + h.rect.h) d = Math.min(d, h.r*.9 + 4);
+    if(h.t === "sc") d -= 2;
+    if(d <= h.r + 2 && d < bd){ bd = d; best = h; }
+  }
+  return best;
+}
+function hover(x, y){
+  const h = pick(x, y), tip = $("#tip");
+  if(!h){ tip.hidden = true; return; }
+  const i = h.i, a = AOI.id[AR.aoi[i]];
+  let html = `<b>${arId(i)}</b> · ${esc(CLS[AR.cls[i]].name)}<br>${esc(AOI.name[AR.aoi[i]])} <span class="mono">${a}</span><br>${AR.trig[i] >= 0 ? esc(M.trigs[AR.trig[i]]) + " · " : ""}${M.pri[AR.pri[i]]} · ${M.modes[AR.mode[i]]}`;
+  if(h.t === "sc") html += `<br>Scena ${fmtT(SC.t[h.j])} · ${SC.ok[h.j] ? "acquisita" : "non acquisita"}`;
+  tip.innerHTML = html; tip.hidden = false;
+  const r = $("#mapwrap").getBoundingClientRect(); let tx = x + 14, ty = y + 14;
+  if(tx + 250 > r.width) tx = x - 260; if(ty + 80 > r.height) ty = y - 70; tip.style.left = Math.max(4, tx) + "px"; tip.style.top = Math.max(4, ty) + "px";
+}
+
+/* ---------- selezione e dettaglio ---------- */
+function selectAR(i, focus){
+  st.sel = i;
+  if(i >= 0 && focus){
+    if(!(AR.ws[i] <= st.r1 && AR.we[i] >= st.r0)){ const w = st.r1 - st.r0; setRange(Math.max(0, AR.ws[i] - w*.1), w, true); }
+    const g = G[AR.g[i]]; const r = geomRect(g);
+    if(r.cx < 20 || r.cx > W - 20 || r.cy < 20 || r.cy > H - 20 || (r.w < 6 && view.s < W*40)){
+      view.cx = (mx(g[3]) + mx(g[4]))/2; view.cy = (my(g[1]) + my(g[2]))/2;
+      if(g[0] === 0) view.s = Math.max(view.s, W*60); else fit(g, 1.4); clampView();
+    }
+  }
+  if(!(i >= 0 && focus)) { /* niente */ }
+  updateDetail(); updateList(); drawMap(); drawTl();
+}
+function row(k, v){ return `<dt>${k}</dt><dd>${v}</dd>`; }
+function arBtn(i, label){ return `<button class="link" data-ar="${i}">${label || arId(i)}</button>`; }
+function updateDetail(){
+  const d = $("#det"), i = st.sel;
+  if(i < 0){
+    d.innerHTML = `<h2>Dettaglio</h2><p class="empty">Clicca una AR sulla mappa o nell'elenco per vedere finestra, scene, serie e collegamenti.</p><h2 id="listH">AR nell'intervallo</h2><ul class="list" id="arList"></ul>`;
+    updateList(); return;
+  }
+  const a = AR.aoi[i], g = G[AR.g[i]], c = AR.cls[i], scs = scByAr[i] || [];
+  const ok = scs.filter(j => SC.ok[j]).length, ser = serMap.get(AR.ser[i]) || [i], kids = childrenOf.get(i) || [];
+  let h = `<h2>Dettaglio <button class="link" id="back" style="float:right;text-transform:none;letter-spacing:0">← elenco</button></h2>
+  <div style="margin-bottom:8px"><span class="pill" style="background:${css.cls[c]}">${CLS[c].name}</span> <span class="mono" style="margin-left:6px">${arId(i)}</span></div>
+  <dl class="kv">
+   ${row("AOI", `${esc(AOI.name[a])}<br><span class="mono">${AOI.id[a]}</span> · ${esc(M.cats[AOI.cat[a]])}${AOI.sub[a] ? " / " + esc(AOI.sub[a]) : ""}`)}
+   ${AR.trig[i] >= 0 ? row("Trigger", esc(M.trigs[AR.trig[i]])) : row("Piano", esc(M.plans[AR.plan[i]]) + (AR.rev[i] > 1 ? ` · ${AR.rev[i]} revisit` : ""))}
+   ${row("Priorita'", M.pri[AR.pri[i]])}
+   ${row("Modo", `${M.modes[AR.mode[i]]} (${AR.sens[i] ? "SAR" : "EO"})`)}
+   ${row("Area", g[0] ? "Coverage area" : "Target area")}
+   ${AR.trig[i] >= 0 && AR.cls[i] !== 3 ? row("Evento", fmtT(AR.ev[i])) : ""}
+   ${row("Invio", fmtT(AR.sub[i]))}
+   ${row("Finestra", `${fmtT(AR.ws[i])} → ${fmtT(AR.we[i])}<br><span class="empty">durata ${fmtDur(AR.we[i] - AR.ws[i])}</span>`)}
+   ${row("Scene", `${scs.length} previste${scs.length ? `, ${ok} acquisite` : ""}`)}
+   ${row("Nel mese", AR.inm[i] ? "inviata nel mese" : "fuori dal mese (giorni prima/dopo)")}
+  </dl>`;
+  if(AR.par[i] >= 0) h += `<h2>Tip&amp;cue</h2><p style="margin:0">Generata da ${arBtn(AR.par[i])} (${esc(CLS[AR.cls[AR.par[i]]].name)}), scena origine alle ${fmtT(SC.t[AR.psc[i]])}</p>`;
+  if(kids.length) h += `<h2>Cue generati (${kids.length})</h2><div class="row">${kids.slice(0, 40).map(k => arBtn(k)).join(" ")}</div>${kids.length > 40 ? `<p class="empty">… altri ${kids.length - 40}</p>` : ""}`;
+  if(ser.length > 1) h += `<h2>Serie (${AR.seq[i]} di ${ser.length})</h2><ul class="list">${ser.map(k => `<li><button data-ar="${k}" class="${k === i ? "sel" : ""}"><span class="t">${arId(k)}</span><span class="m">${fmtT(AR.ws[k])}</span></button></li>`).join("")}</ul>`;
+  d.innerHTML = h;
+}
+$("#det").addEventListener("click", e => {
+  const b = e.target.closest("[data-ar]"); if(b){ selectAR(+b.dataset.ar, true); return; }
+  if(e.target.id === "back") selectAR(-1);
+});
+function updateList(){
+  const ul = $("#arList"); if(!ul) return;
+  $("#listH").textContent = `AR nell'intervallo (${nf.format(vis.length)})`;
+  const rows = vis.slice().sort((a, b) => AR.ws[a] - AR.ws[b]).slice(0, 80);
+  ul.innerHTML = rows.map(i => `<li><button data-ar="${i}"><span class="dot" style="background:${css.cls[AR.cls[i]]}"></span><span class="t">${esc(AOI.name[AR.aoi[i]])}</span><span class="m">${M.pri[AR.pri[i]]} · ${AR.n[i]} sc</span></button></li>`).join("")
+    + (vis.length > 80 ? `<li class="empty" style="padding:6px 2px">… altre ${nf.format(vis.length - 80)}: restringi con i filtri o l'intervallo</li>` : "");
+}
+function updateStat(){
+  const n = vis.length, s = visSc.length;
+  $("#stat").innerHTML = `<b>${nf.format(n)}</b> AR aperte · <b>${nf.format(s)}</b> scene (<b>${nf.format(stat.ok)}</b> acquisite)`;
+}
+function updateClsCounts(){ CLS.forEach((c, k) => { const el = document.querySelector(`#cls${k} .n`); if(el) el.textContent = `${nf.format(stat.cnt[k])} AR`; }); }
+function updateWhen(){ $("#when").textContent = `${fmtT(st.r0)} → ${fmtT(st.r1)}  ·  ${fmtDur(st.r1 - st.r0)}`; }
+
+/* ---------- time bar ---------- */
+const PL = 6, PR = 6, PT = 18, PB = 20;
+const tx = t => PL + t/M.tEnd*(TW - PL - PR), ti = x => (x - PL)/(TW - PL - PR)*M.tEnd;
+function setRange(r0, w, noRefresh){
+  w = Math.max(60, Math.min(M.tEnd, w)); r0 = Math.max(0, Math.min(M.tEnd - w, r0));
+  st.r0 = r0; st.r1 = r0 + w; if(!noRefresh) refresh(false);
+}
+function drawTl(){
+  if(!histCache) return; const ctx = tctx; ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,TW,TH);
+  const {nb, bars, line} = histCache, base = TH - PB, top = PT + 2, hh = base - top, bw = (TW - PL - PR)/nb;
+  // bande periodo
+  ctx.fillStyle = css.grid; ctx.fillRect(PL, PT, tx(M.m0) - PL, base - PT); ctx.fillRect(tx(M.m1), PT, TW - PR - tx(M.m1), base - PT);
+  ctx.fillStyle = css.muted; ctx.font = "11px 'IBM Plex Sans',sans-serif"; ctx.textBaseline = "middle";
+  ctx.textAlign = "left"; ctx.fillText("prima del mese", PL + 3, 8);
+  ctx.textAlign = "center"; ctx.fillText("mese simulato", (tx(M.m0) + tx(M.m1))/2, 8);
+  ctx.textAlign = "right"; ctx.fillText("dopo il mese", TW - PR - 3, 8);
+  // asse giorni
+  ctx.textBaseline = "top"; ctx.textAlign = "center"; ctx.strokeStyle = css.grid; ctx.lineWidth = 1;
+  const d0 = Math.ceil((0 - M.m0)/1440), d1 = Math.floor((M.tEnd - M.m0)/1440);
+  const every = TW < 520 ? 7 : 5;
+  for(let d = d0; d <= d1; d++){
+    const x = Math.round(tx(M.m0 + d*1440)) + .5; ctx.beginPath(); ctx.moveTo(x, base); ctx.lineTo(x, base + ((d % every === 0 || d === 0) ? 5 : 2)); ctx.stroke();
+    if(d % every === 0 || d === 0){ ctx.textAlign = x > TW - 34 ? "right" : "center"; ctx.fillText(fmtD(M.m0 + d*1440), x, base + 6); }
+  }
+  ctx.beginPath(); ctx.moveTo(PL, base + .5); ctx.lineTo(TW - PR, base + .5); ctx.stroke();
+  // barre impilate
+  let mx_ = 1, ml = 1; for(let b = 0; b < nb; b++){ let s = 0; for(let k = 0; k < 4; k++) s += bars[k][b]; mx_ = Math.max(mx_, s); ml = Math.max(ml, line[b]); }
+  for(let b = 0; b < nb; b++){
+    let y = base;
+    for(let k = 0; k < 4; k++){ const v = bars[k][b]; if(!v) continue; const h = v/mx_*hh; ctx.fillStyle = css.cls[k]; ctx.globalAlpha = .85; ctx.fillRect(PL + b*bw, y - h, Math.max(1, bw - 1), h); y -= h; }
+  }
+  ctx.globalAlpha = 1;
+  // linea AR aperte
+  ctx.strokeStyle = css.fg; ctx.lineWidth = 1.4; ctx.beginPath();
+  for(let b = 0; b < nb; b++){ const x = PL + (b + .5)*bw, y = base - line[b]/ml*hh; b ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+  ctx.fillStyle = css.muted; ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.font = "10px 'IBM Plex Mono',monospace";
+  ctx.fillText(`max ${nf.format(mx_)} scene / 6 h · max ${nf.format(ml)} AR aperte`, PL + 3, top);
+  // finestra dell'AR selezionata
+  if(st.sel >= 0){ const a = Math.max(0, AR.ws[st.sel]), b = Math.min(M.tEnd, AR.we[st.sel]); ctx.fillStyle = css.cls[AR.cls[st.sel]]; ctx.fillRect(tx(a), PT, Math.max(3, tx(b) - tx(a)), 5); ctx.strokeStyle = css.fg; ctx.lineWidth = 1; ctx.strokeRect(tx(a) + .5, PT + .5, Math.max(3, tx(b) - tx(a)) - 1, 4); }
+  // intervallo
+  const x0 = tx(st.r0), x1 = tx(st.r1);
+  ctx.fillStyle = css.soft; ctx.fillRect(x0, PT, x1 - x0, base - PT);
+  ctx.strokeStyle = css.accent; ctx.lineWidth = 2; ctx.strokeRect(x0, PT + 1, Math.max(2, x1 - x0), base - PT - 2);
+  ctx.fillStyle = css.accent; ctx.fillRect(x0 - 3, PT + hh/2 - 10, 6, 22); ctx.fillRect(x1 - 3, PT + hh/2 - 10, 6, 22);
+}
+let tdrag = null;
+function tlZone(x){ const x0 = tx(st.r0), x1 = tx(st.r1); if(Math.abs(x - x0) <= 7) return "l"; if(Math.abs(x - x1) <= 7) return "r"; if(x > x0 && x < x1) return "m"; return "o"; }
+tlC.addEventListener("pointerdown", e => {
+  tlC.setPointerCapture(e.pointerId); let z = tlZone(e.offsetX);
+  if(z === "o"){ const w = st.r1 - st.r0; setRange(ti(e.offsetX) - w/2, w); z = "m"; }
+  tdrag = {z, x:e.offsetX, r0:st.r0, r1:st.r1}; stopPlay();
+});
+tlC.addEventListener("pointermove", e => {
+  if(!tdrag){ const z = tlZone(e.offsetX); tlC.style.cursor = z === "l" || z === "r" ? "ew-resize" : z === "m" ? "grab" : "pointer"; return; }
+  const dt = ti(e.offsetX) - ti(tdrag.x);
+  if(tdrag.z === "m") setRange(tdrag.r0 + dt, tdrag.r1 - tdrag.r0);
+  else if(tdrag.z === "l"){ const r0 = Math.min(tdrag.r1 - 60, Math.max(0, tdrag.r0 + dt)); st.r0 = r0; refresh(false); }
+  else { const r1 = Math.max(tdrag.r0 + 60, Math.min(M.tEnd, tdrag.r1 + dt)); st.r1 = r1; refresh(false); }
+  markWidth();
+});
+tlC.addEventListener("pointerup", () => { tdrag = null; }); tlC.addEventListener("pointercancel", () => { tdrag = null; });
+tlC.addEventListener("keydown", e => {
+  const w = st.r1 - st.r0;
+  if(e.key === "ArrowRight"){ setRange(st.r0 + w/2, w); e.preventDefault(); }
+  else if(e.key === "ArrowLeft"){ setRange(st.r0 - w/2, w); e.preventDefault(); }
+  else if(e.key === " "){ togglePlay(); e.preventDefault(); }
+});
+function markWidth(){
+  const w = Math.round(st.r1 - st.r0);
+  document.querySelectorAll("#wBtns .btn").forEach(b => b.classList.toggle("on", (b.dataset.w === "all" ? M.m1 - M.m0 : +b.dataset.w) === w));
+}
+
+/* ---------- riproduzione ---------- */
+let raf = 0, last = 0;
+function togglePlay(){ st.playing ? stopPlay() : startPlay(); }
+function startPlay(){ st.playing = true; $("#play").textContent = "❚❚ Pausa"; $("#play").setAttribute("aria-label", "Pausa"); last = performance.now(); raf = requestAnimationFrame(tick); }
+function stopPlay(){ st.playing = false; $("#play").textContent = "▶ Avvia"; $("#play").setAttribute("aria-label", "Avvia"); cancelAnimationFrame(raf); }
+function tick(now){
+  if(!st.playing) return;
+  const dt = Math.min(100, now - last); last = now; const w = st.r1 - st.r0, sp = +$("#speed").value;
+  let r0 = st.r0 + sp*dt/1000; if(r0 + w > M.tEnd) r0 = 0;
+  st.r0 = r0; st.r1 = r0 + w; recomputeVis(); drawMap(); drawTl(); raf = requestAnimationFrame(tick);
+}
+$("#play").onclick = togglePlay;
+
+/* ---------- interfaccia ---------- */
+function buildUI(){
+  $("#clsBox").innerHTML = CLS.map((c, k) => `<button class="chip cls" id="cls${k}" aria-pressed="true"><span class="dot" style="background:var(${c.v})"></span>${c.name}<span class="n"></span></button>`).join("");
+  CLS.forEach((c, k) => $("#cls" + k).onclick = e => { const on = st.cls.has(k); on ? st.cls.delete(k) : st.cls.add(k); e.currentTarget.setAttribute("aria-pressed", String(!on)); refresh(true); });
+  $("#priBox").innerHTML = M.pri.map((p, k) => `<button class="chip" id="pri${k}" aria-pressed="true">${p}</button>`).join("");
+  M.pri.forEach((p, k) => $("#pri" + k).onclick = e => { const on = st.pri.has(k); on ? st.pri.delete(k) : st.pri.add(k); e.currentTarget.setAttribute("aria-pressed", String(!on)); refresh(true); });
+  $("#trigSel").innerHTML = `<option value="-2">Tutti</option><option value="-1">Planned (nessun trigger)</option>` + M.trigs.map((t, k) => `<option value="${k}">${esc(t)}</option>`).join("");
+  $("#trigSel").onchange = e => { st.trig = +e.target.value; refresh(true); };
+  $("#catSel").innerHTML = `<option value="-1">Tutte</option>` + M.cats.map((t, k) => `<option value="${k}">${esc(t)}</option>`).join("");
+  $("#catSel").onchange = e => { st.cat = +e.target.value; refresh(true); };
+  let qt = 0; $("#q").oninput = e => { clearTimeout(qt); qt = setTimeout(() => { st.q = e.target.value; refresh(true); }, 160); };
+  $("#q").onkeydown = e => { if(e.key === "Enter"){ const m = vis.length ? vis : []; if(m.length === 1) selectAR(m[0], true); else if(m.length){ const bb = [90, -90, 180, -180]; for(const i of m){ const g = G[AR.g[i]]; bb[0] = Math.min(bb[0], g[1]); bb[1] = Math.max(bb[1], g[2]); bb[2] = Math.min(bb[2], g[3]); bb[3] = Math.max(bb[3], g[4]); } fit([0, bb[0], bb[1], bb[2], bb[3]], 1.6); drawMap(); } } };
+  ["lyOsm","lyScenes","lyFailed","lyLinks","lyAoi"].forEach(id => $("#" + id).onchange = drawMap);
+  $("#onlyMonth").onchange = () => refresh(true);
+  $("#wBtns").innerHTML = WIDTHS.map(([l, v]) => `<button class="btn" data-w="${v === null ? "all" : v}">${l}</button>`).join("");
+  $("#wBtns").onclick = e => { const b = e.target.closest("button"); if(!b) return; const w = b.dataset.w === "all" ? M.m1 - M.m0 : +b.dataset.w, c = (st.r0 + st.r1)/2; setRange(b.dataset.w === "all" ? M.m0 : c - w/2, w); markWidth(); };
+}
+
+function ingestLand(fc){
+  const out = [];
+  const feats = fc.features || (fc.type === "Feature" ? [fc] : []);
+  for(const f of feats){
+    const g = f.geometry; if(!g) continue;
+    if(g.type === "Polygon") out.push(g.coordinates); else if(g.type === "MultiPolygon") for(const p of g.coordinates) out.push(p);
+  }
+  land = out;
+}
+function loadScript(src){ return new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }
+async function loadBasemap(){
+  try{
+    await loadScript("https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.17/d3.min.js");
+    await loadScript("https://cdnjs.cloudflare.com/ajax/libs/topojson/1.6.27/topojson.min.js");
+    await loadScript("https://cdnjs.cloudflare.com/ajax/libs/datamaps/0.5.9/datamaps.world.min.js");
+    const topo = window.Datamap.prototype.worldTopo, obj = topo.objects.world || Object.values(topo.objects)[0];
+    ingestLand(window.topojson.feature(topo, obj));
+  }catch(err){ land = []; }
+  setBaseNote();
+}
+
+async function init(){
+  D = window.__DATA || await (await fetch("data.json")).json();
+  ({meta:M, AR, SC, AOI, G} = D); N = AR.cls.length; NS = SC.t.length;
+  childrenOf = new Map(); serMap = new Map(); scByAr = new Array(N);
+  for(let i = 0; i < N; i++){
+    if(AR.par[i] >= 0){ const l = childrenOf.get(AR.par[i]) || []; l.push(i); childrenOf.set(AR.par[i], l); }
+    const s = serMap.get(AR.ser[i]) || []; s.push(i); serMap.set(AR.ser[i], s);
+  }
+  for(const s of serMap.values()) s.sort((a, b) => AR.seq[a] - AR.seq[b]);
+  for(let j = 0; j < NS; j++){ (scByAr[SC.ar[j]] ||= []).push(j); }
+  const pre = Math.round(M.m0/1440), post = Math.round((M.tEnd - M.m1)/1440);
+  $("#kpis").innerHTML = `Mese generico, nessuna stagionalita' (le date servono solo come riferimento) · <span><b>${nf.format(M.scenesMonth)}</b> scene nel mese (obiettivo ${nf.format(M.target)})</span> <span><b>${nf.format(M.arMonth)}</b> AR inviate nel mese</span> <span>periodo: ${pre} giorni prima, ${post} dopo</span>`;
+  buildUI(); resize();
+  const d = 3; setRange(M.m0 + (d - 1)*1440, 1440, true); markWidth();
+  globalFit(); refresh(true); updateDetail(); setBaseNote(); loadBasemap();
+}
+window.addEventListener("resize", () => { resize(); });
+new ResizeObserver(() => resize()).observe($("#mapwrap"));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { tokens(); drawMap(); drawTl(); });
+new MutationObserver(() => { tokens(); drawMap(); drawTl(); updateList(); }).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
+init().catch(e => { $("#kpis").textContent = "Dati non disponibili: " + e.message; });
+</script>
