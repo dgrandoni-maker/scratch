@@ -37,7 +37,11 @@ h1{font-size:17px;margin:0;font-weight:600;letter-spacing:.01em}
 #mapwrap{grid-area:map;position:relative;overflow:hidden;background:var(--sea);min-height:300px}
 #timewrap{grid-area:time;padding:8px 10px 6px}
 canvas{display:block;width:100%}
-#map{height:100%;touch-action:none;cursor:grab}
+#map{height:100%;touch-action:none;cursor:grab;position:relative;z-index:1}
+#basemap{position:absolute;inset:0;z-index:0;overflow:hidden}
+#basemap .maplibregl-canvas{position:absolute;left:0;top:0}
+#basemap .maplibregl-map{position:relative;overflow:hidden}
+.stat,.maptools,.base-note{z-index:2}
 #map.drag{cursor:grabbing}
 h2{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 0 6px}
 h2:first-child{margin-top:0}
@@ -105,7 +109,8 @@ details>summary{cursor:pointer;color:var(--muted);font-size:11px;text-transform:
     <h2>Cerca</h2>
     <input type="search" id="q" placeholder="AR-0001234, AOI o nome sito" aria-label="Cerca AR o AOI">
     <h2>Livelli</h2>
-    <label class="chk"><input type="checkbox" id="lyOsm" checked> Mappa (dati OpenStreetMap)</label>
+    <label class="chk"><input type="checkbox" id="lyOsm" checked> Mappa di base</label>
+    <select id="baseSel" aria-label="Fornitore della mappa" style="margin-bottom:4px"><option value="auto">Base: automatica</option><option value="mtk">Maptoolkit</option><option value="mtkst">Maptoolkit strade</option><option value="osm">OpenStreetMap</option><option value="gray">Esri grigio (dati OSM)</option><option value="street">Esri strade</option></select>
     <label class="chk"><input type="checkbox" id="lyScenes" checked> Scene nell'intervallo</label>
     <label class="chk"><input type="checkbox" id="lyFailed" checked> Scene non acquisite</label>
     <label class="chk"><input type="checkbox" id="lyLinks" checked> Collegamenti tip&amp;cue</label>
@@ -116,6 +121,7 @@ details>summary{cursor:pointer;color:var(--muted);font-size:11px;text-transform:
   </aside>
 
   <section class="panel" id="mapwrap" aria-label="Mappa">
+    <div id="basemap" aria-hidden="true"></div>
     <canvas id="map"></canvas>
     <div class="stat" id="stat"></div>
     <div class="maptools">
@@ -258,23 +264,59 @@ function shape(ctx, sensor, x, y, r){
   ctx.beginPath(); if(sensor) ctx.rect(x - r, y - r, 2*r, 2*r); else ctx.arc(x, y, r, 0, 6.2832);
 }
 
-/* ---------- tile OpenStreetMap (Web Mercator, stessa proiezione della mappa) ---------- */
-const tileCache = new Map(); let tilesLoaded = 0, tilesFailed = 0, drawQueued = false;
+/* ---------- tile (Web Mercator, stessa proiezione della mappa) ---------- */
+/* Nessun fornitore richiede una chiave. OpenStreetMap rifiuta le pagine aperte da file: (senza Referer), quindi in quel caso "auto" parte da Esri. */
+const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
+const PROVIDERS = {
+  mtk:    {name:"Maptoolkit (dati OpenStreetMap)", vector:true, note:"© Maptoolkit © OpenStreetMap contributors"},
+  mtkst:  {name:"Maptoolkit strade", vector:true, note:"© Maptoolkit © OpenStreetMap contributors"},
+  osm:    {name:"OpenStreetMap", maxZ:19, url:(z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`, note:"© OpenStreetMap contributors"},
+  gray:   {name:"Esri grigio (dati OpenStreetMap)", maxZ:16, url:(z, x, y, dk) => `${ESRI}Canvas/World_${dk ? "Dark" : "Light"}_Gray_Base/MapServer/tile/${z}/${y}/${x}`, note:"Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors"},
+  street: {name:"Esri strade", maxZ:19, url:(z, x, y) => `${ESRI}World_Street_Map/MapServer/tile/${z}/${y}/${x}`, note:"Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors"}};
+const CHAIN = location.protocol.startsWith("http") ? ["mtk", "osm", "gray", "street"] : ["mtk", "gray", "street", "osm"];
+const provStat = {mtk:{ok:0, bad:0}, mtkst:{ok:0, bad:0}, osm:{ok:0, bad:0}, gray:{ok:0, bad:0}, street:{ok:0, bad:0}};
+const tileCache = new Map(); let drawQueued = false, auto = true, prov = CHAIN[0];
 function queueDraw(){ if(drawQueued) return; drawQueued = true; requestAnimationFrame(() => { drawQueued = false; drawMap(); }); }
+function provDead(p){ return PROVIDERS[p].vector ? mlState === "dead" : provStat[p].bad >= 6 && !provStat[p].ok; }
+/* Maptoolkit: tile vettoriali senza chiave, disegnate da MapLibre sotto la canvas; la vista e' quella della mappa (Web Mercator, tile da 512 px). */
+let ml = null, mlState = "idle", mlUrl = "", mlErr = 0;
+const MLCSS = ".maplibregl-map{-webkit-tap-highlight-color:rgba(0,0,0,0)}.maplibregl-canvas-container.maplibregl-interactive{cursor:grab}";
+function mlKill(){ mlState = "dead"; nextProv(); queueDraw(); }
+function mlStyleUrl(){ return "https://styles.maptoolkit.org/" + (prov === "mtkst" ? "street" : css.dark ? "dark" : "light") + ".json"; }
+function mlCenter(){ return [view.cx*360 - 180, Math.atan(Math.sinh(Math.PI*(1 - 2*view.cy)))*180/Math.PI]; }
+function ensureMl(){
+  if(mlState !== "idle") return; mlState = "loading";
+  const st = document.createElement("style"); st.textContent = MLCSS; document.head.appendChild(st);
+  loadScript("https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js").then(() => {
+    mlUrl = mlStyleUrl();
+    ml = new maplibregl.Map({container:"basemap", style:mlUrl, center:mlCenter(), zoom:Math.log2(view.s/512), interactive:false, attributionControl:false, fadeDuration:0});
+    ml.on("load", () => { mlState = "ready"; queueDraw(); });
+    ml.on("error", () => { if(mlState !== "ready" && ++mlErr >= 3) mlKill(); });
+    setTimeout(() => { if(mlState === "loading") mlKill(); }, 12000);
+  }).catch(mlKill);
+}
+function syncMl(){
+  if(mlState !== "ready") return; const u = mlStyleUrl(); if(u !== mlUrl){ mlUrl = u; ml.setStyle(u); }
+  ml.resize(); ml.jumpTo({center:mlCenter(), zoom:Math.log2(view.s/512)});
+}
+function nextProv(){ // in modalita' auto passa al fornitore successivo se quello corrente non risponde
+  if(!auto || !provDead(prov)) return;
+  const n = CHAIN.find(p => !provDead(p)); if(n){ prov = n; $("#baseSel").value = "auto"; } queueDraw();
+}
 function getTile(z, x, y){
-  const dk = css.dark ? "dark" : "light", k = dk + "/" + z + "/" + x + "/" + y; let t = tileCache.get(k);
+  const dk = css.dark, k = prov + (dk ? "d" : "l") + "/" + z + "/" + x + "/" + y; let t = tileCache.get(k);
   if(!t){
-    const img = new Image(); t = {img, ok:false}; tileCache.set(k, t);
-    img.onload = () => { t.ok = true; tilesLoaded++; queueDraw(); };
-    img.onerror = () => { tilesFailed++; if(tilesFailed === 6 && !tilesLoaded) setBaseNote(); };
-    img.src = `https://${"abcd"[(x + y) % 4]}.basemaps.cartocdn.com/${dk}_all/${z}/${x}/${y}.png`;
-    if(tileCache.size > 600){ const f = tileCache.keys().next().value; tileCache.delete(f); }
+    const p = prov, img = new Image(); t = {img, ok:false}; tileCache.set(k, t);
+    img.onload = () => { t.ok = true; provStat[p].ok++; queueDraw(); };
+    img.onerror = () => { provStat[p].bad++; nextProv(); };
+    img.src = PROVIDERS[p].url(z, x, y, dk);
+    if(tileCache.size > 700){ const f = tileCache.keys().next().value; tileCache.delete(f); }
   }
   return t;
 }
 function drawTiles(ctx){
-  if(!$("#lyOsm").checked || (tilesFailed >= 6 && !tilesLoaded)) return false;
-  const z = Math.max(0, Math.min(18, Math.round(Math.log2(view.s/256)))), n = 2**z, size = view.s/n;
+  if(!$("#lyOsm").checked || provDead(prov)) return false;
+  const z = Math.max(0, Math.min(PROVIDERS[prov].maxZ, Math.round(Math.log2(view.s/256)))), n = 2**z, size = view.s/n;
   const x0 = Math.max(0, Math.floor((view.cx - W/2/view.s)*n)), x1 = Math.min(n - 1, Math.floor((view.cx + W/2/view.s)*n));
   const y0 = Math.max(0, Math.floor((view.cy - H/2/view.s)*n)), y1 = Math.min(n - 1, Math.floor((view.cy + H/2/view.s)*n));
   if((x1 - x0 + 1)*(y1 - y0 + 1) > 90) return false;
@@ -288,10 +330,12 @@ function drawTiles(ctx){
 let hits = [];
 function drawMap(){
   if(!AR) return; const ctx = mctx; ctx.setTransform(DPR,0,0,DPR,0,0); if(!css) tokens();
-  ctx.fillStyle = css.sea; ctx.fillRect(0,0,W,H);
-  // base: tile OSM se disponibili, altrimenti terre emerse semplificate
-  const osm = drawTiles(ctx); $("#baseNote").innerHTML = osm ? "© OpenStreetMap contributors © CARTO" : baseMsg();
-  if(!osm){
+  const vec = $("#lyOsm").checked && PROVIDERS[prov].vector && !provDead(prov);
+  $("#basemap").style.display = vec ? "block" : "none";
+  if(vec) ctx.clearRect(0,0,W,H); else { ctx.fillStyle = css.sea; ctx.fillRect(0,0,W,H); }
+  // base: mappa vettoriale o tile raster se disponibili, altrimenti terre emerse semplificate
+  let osm; if(vec){ ensureMl(); syncMl(); osm = mlState === "ready"; } else osm = drawTiles(ctx); $("#baseNote").textContent = osm ? PROVIDERS[prov].note : baseMsg();
+  if(!osm && !vec){
     if(land.length){
       ctx.fillStyle = css.land; ctx.strokeStyle = css.coast; ctx.lineWidth = .8; ctx.beginPath();
       for(const poly of land) for(const ring of poly) ringPath(ctx, ring);
@@ -301,7 +345,7 @@ function drawMap(){
       ctx.fillStyle = css.land; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
     }
   }
-  if(!osm) graticule(ctx);
+  if(!osm && !vec) graticule(ctx);
   hits = [];
   // AOI
   if($("#lyAoi").checked){
@@ -366,7 +410,7 @@ function drawMap(){
     ctx.strokeRect(r.cx - Math.max(m, r.w/2 + 3), r.cy - Math.max(m, r.h/2 + 3), 2*Math.max(m, r.w/2 + 3), 2*Math.max(m, r.h/2 + 3));
   }
 }
-function baseMsg(){ if(tilesFailed >= 6 && !tilesLoaded) return land.length ? "Tile della mappa non caricabili qui: base semplificata" : "Tile della mappa non caricabili qui: solo reticolo e footprint AOI"; return land.length ? "" : "Caricamento mappa…"; }
+function baseMsg(){ if(CHAIN.every(provDead) || (!auto && provDead(prov))) return land.length ? "Tile della mappa non caricabili qui: base semplificata" : "Tile della mappa non caricabili qui: solo reticolo e footprint AOI"; return PROVIDERS[prov].vector && mlState === "loading" ? "Caricamento mappa…" : land.length ? "" : "Caricamento mappa…"; }
 function setBaseNote(){ $("#baseNote").textContent = baseMsg(); drawMap(); }
 
 function fit(b, pad = 1.25){
@@ -596,6 +640,7 @@ function buildUI(){
   $("#q").onkeydown = e => { if(e.key === "Enter"){ const m = vis.length ? vis : []; if(m.length === 1) selectAR(m[0], true); else if(m.length){ const bb = [90, -90, 180, -180]; for(const i of m){ const g = G[AR.g[i]]; bb[0] = Math.min(bb[0], g[1]); bb[1] = Math.max(bb[1], g[2]); bb[2] = Math.min(bb[2], g[3]); bb[3] = Math.max(bb[3], g[4]); } fit([0, bb[0], bb[1], bb[2], bb[3]], 1.6); drawMap(); } } };
   ["lyOsm","lyScenes","lyFailed","lyLinks","lyAoi"].forEach(id => $("#" + id).onchange = drawMap);
   $("#onlyMonth").onchange = () => refresh(true);
+  $("#baseSel").onchange = e => { auto = e.target.value === "auto"; prov = auto ? CHAIN.find(p => !provDead(p)) || CHAIN[0] : e.target.value; drawMap(); };
   $("#wBtns").innerHTML = WIDTHS.map(([l, v]) => `<button class="btn" data-w="${v === null ? "all" : v}">${l}</button>`).join("");
   $("#wBtns").onclick = e => { const b = e.target.closest("button"); if(!b) return; const w = b.dataset.w === "all" ? M.m1 - M.m0 : +b.dataset.w, c = (st.r0 + st.r1)/2; setRange(b.dataset.w === "all" ? M.m0 : c - w/2, w); markWidth(); };
 }

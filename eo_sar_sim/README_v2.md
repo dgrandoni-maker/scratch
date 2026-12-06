@@ -35,4 +35,4 @@ Servono pandas, numpy, PyYAML, xlsxwriter. Con lo stesso seme e la stessa config
 - I file della v1 (`*_udm384*`) hanno ancora "202701" nel nome: e' solo un'etichetta.
 
 ## Esploratore (mappa + time bar)
-`output_v2/EO_SAR_Explorer.html` e' un file unico con i dati incorporati: si apre nel browser (serve internet per la base cartografica CARTO su dati OpenStreetMap). Date e orari sono in UTC, come nei CSV. `build_explorer.py` lo rigenera dagli stessi CSV e verifica che AR, scene del mese, XLSX e KML siano coerenti.
+`output_v2/EO_SAR_Explorer.html` e' un file unico con i dati incorporati: si apre nel browser (serve internet per la base cartografica: Maptoolkit (dati OpenStreetMap, senza chiave) con ripiego automatico su Esri e OpenStreetMap). Date e orari sono in UTC, come nei CSV. `build_explorer.py` lo rigenera dagli stessi CSV e verifica che AR, scene del mese, XLSX e KML siano coerenti.
