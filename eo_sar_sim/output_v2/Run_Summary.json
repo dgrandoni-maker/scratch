@@ -1,0 +1,48 @@
+{
+  "config_hash": "05893d616e9a",
+  "seed": 20270201,
+  "intensity_factor_k": 0.8686,
+  "month": {
+    "start": "2027-01-01T00:00:00",
+    "end_exclusive": "2027-02-01T00:00:00"
+  },
+  "simulated_period": {
+    "start": "2026-12-26T00:00:00",
+    "end": "2027-02-10T00:00:00",
+    "warmup_days": 6,
+    "cooldown_days": 9
+  },
+  "scene_target": 18000,
+  "tolerance": 0.15,
+  "scenes_in_month": 18114,
+  "deviation_from_target_pct": 0.63,
+  "ar_in_month_catalog": 6668,
+  "ar_total_simulated": 9779,
+  "scenes_total_simulated": 26886,
+  "scenes_in_month_by_class": {
+    "CUE": 3026,
+    "EVENT": 6453,
+    "PLANNED_COVERAGE": 5313,
+    "PLANNED_TARGET": 3322
+  },
+  "ar_in_month_by_class": {
+    "CUE": 2511,
+    "EVENT": 1709,
+    "PLANNED_COVERAGE": 402,
+    "PLANNED_TARGET": 2046
+  },
+  "calibration_trace": [
+    {
+      "iteration": 1,
+      "k": 1.0,
+      "scenes_in_month": 20724,
+      "deviation_pct": 15.13
+    },
+    {
+      "iteration": 2,
+      "k": 0.8686,
+      "scenes_in_month": 18114,
+      "deviation_pct": 0.63
+    }
+  ]
+}

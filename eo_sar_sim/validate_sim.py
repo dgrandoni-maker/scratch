@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Validate a v2 simulation run. Usage: python3 -I validate_sim.py <AOI_Master_UDM_384.csv> <output_dir>
+Thresholds are read from <output_dir>/config_used (the configuration the run used). The trigger/AOI coherence table
+is written here independently of events.aoi_rules."""
+import json, os, sys
+import pandas as pd
+import yaml
+
+AOI_CSV, O = sys.argv[1], sys.argv[2]
+cfg = {n: yaml.safe_load(open(f"{O}/config_used/{n}.yaml", encoding="utf-8")) for n in
+       ("calendar", "sensors", "coverage", "tipcue", "events", "planning", "budget")}
+summ = json.load(open(f"{O}/Run_Summary.json"))
+aoi = pd.read_csv(AOI_CSV).set_index("AOI_ID")
+ar = pd.read_csv(f"{O}/AR_Catalog.csv"); sc = pd.read_csv(f"{O}/Scene_Production.csv")
+ta = pd.read_csv(f"{O}/Target_Areas.csv"); ca = pd.read_csv(f"{O}/Coverage_Areas.csv")
+res = []
+def chk(name, ok, detail=""): res.append((name, bool(ok), detail))
+T = lambda s: pd.to_datetime(s, format="%Y-%m-%dT%H:%M:%SZ")
+for c in [c for c in ar.columns if c.endswith("_UTC")]: ar[c + "_t"] = T(ar[c])
+sc["t"] = T(sc.Planned_Acq_Time_UTC)
+M0, M1 = pd.Timestamp(summ["month"]["start"]), pd.Timestamp(summ["month"]["end_exclusive"])
+P0, P1 = pd.Timestamp(summ["simulated_period"]["start"]), pd.Timestamp(summ["simulated_period"]["end"])
+cue_name = cfg["tipcue"]["trigger_name"]
+tr = ar[ar.AR_Mode == "Triggered"]; pl = ar[ar.AR_Mode == "Planned"]
+ev = ar[ar.AR_Class == "EVENT"]; cue = ar[ar.AR_Class == "CUE"]; cov = ar[ar.AR_Class == "PLANNED_COVERAGE"]; pt = ar[ar.AR_Class == "PLANNED_TARGET"]
+ok_win = lambda a, b, tol=0.02: (a - b).abs() <= tol
+
+# ---- structure, framework rules
+chk("AR_ID e Scene_ID unici", ar.AR_ID.is_unique and sc.Scene_ID.is_unique)
+chk("Classi AR: planned = target/coverage, triggered = evento/cue", set(pl.AR_Class) <= {"PLANNED_TARGET", "PLANNED_COVERAGE"} and set(tr.AR_Class) <= {"EVENT", "CUE"})
+chk("R1/R5 Coverage solo Stripmap/ScanSAR", ar[ar.Collection_Type == "Coverage"].Acquisition_Mode.isin(cfg["sensors"]["coverage_allowed_modes"]).all())
+chk("R6 Target solo EO/Spotlight/Stripmap", ar[ar.Collection_Type == "Target"].Acquisition_Mode.isin(cfg["sensors"]["target_allowed_modes"]).all())
+chk("R2 Triggered con Event_Time", tr.Event_Time_UTC.notna().all())
+chk("R3 Planned senza Trigger_Type/Event_Time", pl[["Trigger_Type", "Event_Time_UTC"]].isna().all().all())
+chk("R4 Total = Revisits x Scenes/Revisit", (ar.Planned_Revisits * ar.Expected_Scenes_Per_Revisit == ar.Expected_Total_Scenes).all())
+chk("Scene per AR = Expected_Total", (sc.groupby("AR_ID").size().reindex(ar.AR_ID).values == ar.Expected_Total_Scenes.values).all())
+chk("R7 AOI_Name valorizzato e coerente", ar.AOI_Name.notna().all() and (ar.AOI_Name == ar.AOI_ID.map(aoi.AOI_Name)).all())
+chk("R8 timestamp ISO-8601 UTC", all(ar[c + "_t"].notna().all() if ar[c].notna().all() else True for c in [c for c in ar.columns if c.endswith("_UTC")]) and sc.t.notna().all())
+t_ = ar[ar.Collection_Type == "Target"]; v_ = ar[ar.Collection_Type == "Coverage"]
+chk("Target -> TA esistente, Coverage -> CA esistente", t_.TA_ID.isin(ta.TA_ID).all() and t_.CA_ID.isna().all() and v_.CA_ID.isin(ca.CA_ID).all() and v_.TA_ID.isna().all())
+chk("AOI coerente con TA/CA", (t_.AOI_ID == t_.TA_ID.map(ta.set_index("TA_ID").AOI_ID)).all() and (v_.AOI_ID == v_.CA_ID.map(ca.set_index("CA_ID").AOI_ID)).all())
+chk("Planned solo su AOI non disaster", not (pl.AOI_Category == "Disaster Monitoring").any())
+# ---- calendar, buffers, tolerance
+chk("Margini pre/post mese entro gli intervalli del calendario", cfg["calendar"]["warmup_days"][0] <= summ["simulated_period"]["warmup_days"] <= cfg["calendar"]["warmup_days"][1]
+    and cfg["calendar"]["cooldown_days"][0] <= summ["simulated_period"]["cooldown_days"] <= cfg["calendar"]["cooldown_days"][1],
+    f"warmup {summ['simulated_period']['warmup_days']} d, cooldown {summ['simulated_period']['cooldown_days']} d")
+chk("Nessuna richiesta prima dell'inizio del periodo; le serie planned partono entro la fine", (ar.Submission_Time_UTC_t >= P0).all()
+    and (ar[ar.AR_Class.isin(["PLANNED_TARGET", "PLANNED_COVERAGE"]) & (ar.Series_Seq == 1)].Submission_Time_UTC_t <= P1).all())
+chk("Flag In_Month_Catalog / In_Month coerenti con gli orari", (ar.In_Month_Catalog == ar.Submission_Time_UTC_t.between(M0, M1, inclusive="left")).all()
+    and (sc.In_Month == sc.t.between(M0, M1, inclusive="left")).all())
+n_m = int(sc.In_Month.sum()); tgt, tol = cfg["budget"]["scene_target"], cfg["budget"]["tolerance"]
+chk(f"Scene del mese entro {int(tol * 100)}% dell'obiettivo", abs(n_m - tgt) <= tol * tgt, f"{n_m} scene, obiettivo {tgt} ({100 * (n_m - tgt) / tgt:+.1f}%)")
+chk("Ci sono AR e scene sia prima che dopo il mese (margini usati)", (ar.Submission_Time_UTC_t < M0).any() and (sc.t >= M1).any())
+daily = sc[sc.In_Month].t.dt.day.value_counts().sort_index()
+chk("Nessuna rampa iniziale (giorno 1 >= 70% della media, min >= 60%)", daily.iloc[0] >= 0.70 * daily.mean() and daily.min() >= 0.6 * daily.mean(),
+    f"scene/giorno: giorno1={daily.iloc[0]} min={daily.min()} media={daily.mean():.0f} max={daily.max()}")
+# ---- windows
+chk("Scene dentro la finestra dell'AR", (lambda m: ((m.t >= m.Acq_Window_Start_UTC_t) & (m.t <= m.Acq_Window_End_UTC_t)).all())(sc.merge(ar[["AR_ID", "Acq_Window_Start_UTC_t", "Acq_Window_End_UTC_t"]], on="AR_ID")))
+wh = (ar.Acq_Window_End_UTC_t - ar.Acq_Window_Start_UTC_t).dt.total_seconds() / 3600
+chk("Acq_Window_Hours coerente con le date", ok_win(wh, ar.Acq_Window_Hours, 0.02).all())
+chk("Triggered: finestra inizia alla sottomissione", (tr.Acq_Window_Start_UTC == tr.Submission_Time_UTC).all())
+whT = wh[ar.AR_Mode == "Triggered"]
+chk("Triggered: finestra tra 6 e 24 h", whT.between(6 - 0.02, 24 + 0.02).all(), f"min {whT.min():.1f} h, max {whT.max():.1f} h")
+short = (whT <= 8.02).mean()
+chk("Triggered: una parte minoritaria ma presente con finestra 6-8 h", 0.02 <= short <= 0.40, f"{100 * short:.1f}% delle triggered")
+chk("Planned: finestra inizia dopo la sottomissione", (pl.Acq_Window_Start_UTC_t >= pl.Submission_Time_UTC_t).all())
+plans, ss = cfg["planning"]["monitoring_plans"], cfg["planning"]["single_shot_window_h"]
+bad = []
+for r in pt.itertuples():
+    pdef = plans[r.Monitoring_Plan]; w = (pd.Timestamp(r.Acq_Window_End_UTC) - pd.Timestamp(r.Acq_Window_Start_UTC)).total_seconds() / 3600
+    exp = ss["EO" if r.Sensor_Type == "EO" else "SAR"][r.Priority] if r.Planned_Revisits == 1 and r.Series_Len == 1 else (
+        pdef["interval_h"] if r.Series_Len > 1 else r.Planned_Revisits * pdef["interval_h"])
+    if abs(w - exp) > 0.02: bad.append((r.AR_ID, r.Monitoring_Plan, w, exp))
+chk("Planned target: finestra = f(piano, ripetizioni, sensore, priorita')", not bad, bad[:3])
+sp = pt[pt.Series_Len > 1]
+chk("Serie 'split': AR di 1 revisit, Series_Seq 1..N completi", (sp.Planned_Revisits == 1).all() and (sp.groupby("Series_ID").Series_Seq.apply(lambda s: sorted(s) == list(range(1, len(s) + 1))).all()) and (sp.groupby("Series_ID").size() == sp.groupby("Series_ID").Series_Len.first()).all())
+# ---- coverage
+cc = ca.set_index("CA_ID")
+chk("Coverage: scene per passaggio e modo come da CA", (cov.Expected_Scenes_Per_Revisit == cov.CA_ID.map(cc.Scenes_Per_Pass)).all() and (cov.Acquisition_Mode == cov.CA_ID.map(cc.Coverage_Mode)).all() and (cov.Planned_Revisits == 1).all())
+cvc = cfg["coverage"]
+chk("Coverage: stripmap solo se CA piccolo (<= soglia scene)", (cc[cc.Coverage_Mode == "STRIPMAP"].Coverage_Area_km2 / (900 * (1 - cvc["overlap_fraction"]))).le(cvc["stripmap_max_scenes"] + 1e-9).all())
+chk("Coverage: finestra tra min e max", wh[cov.index].between(cvc["min_window_h"] - 0.02, cvc["max_window_h"] + 0.02).all())
+cs = sc[sc.AR_Class == "PLANNED_COVERAGE"].merge(cc[["Min_Lat", "Max_Lat", "Min_Lon", "Max_Lon"]], left_on=sc[sc.AR_Class == "PLANNED_COVERAGE"].Target_ID, right_index=True, suffixes=("", "_ca"))
+chk("Scene coverage dentro il CA", ((cs.Scene_Min_Lat >= cs.Min_Lat - 1e-6) & (cs.Scene_Max_Lat <= cs.Max_Lat + 1e-6) & (cs.Scene_Min_Lon >= cs.Min_Lon - 1e-6) & (cs.Scene_Max_Lon <= cs.Max_Lon + 1e-6)).all())
+per_ca = cov.groupby("CA_ID").size().reindex(cc.index, fill_value=0)
+chk("Coverage ripetuta piu' volte: passaggi medi per CA nel periodo simulato > 1", per_ca.mean() > 1, f"{per_ca.mean():.2f} passaggi/CA (periodo di {(P1 - P0).days} giorni)")
+# ---- tip & cue
+low = sc[(sc.AR_Class == "PLANNED_COVERAGE") & sc.Acquisition_Mode.isin(cfg["tipcue"]["source_modes"])]
+acq_low = low[low.Simulated_Outcome == "Acquired"]
+chk("Cue: trigger_name e Collection_Type Target", (cue.Trigger_Type == cue_name).all() and (cue.Collection_Type == "Target").all() and cue.Acquisition_Mode.isin(cfg["tipcue"]["modes"]["default"]).all())
+pa = cue.merge(ar[["AR_ID", "AR_Class", "Priority"]], left_on="Parent_AR_ID", right_on="AR_ID", suffixes=("", "_p"))
+ps = cue.merge(sc[["Scene_ID", "AR_ID", "t", "Acquisition_Mode", "Simulated_Outcome", "Scene_Min_Lat", "Scene_Max_Lat", "Scene_Min_Lon", "Scene_Max_Lon"]], left_on="Parent_Scene_ID", right_on="Scene_ID", suffixes=("", "_s"))
+chk("Cue: AR e scena madre esistono, la scena e' del parent coverage", len(pa) == len(cue) == len(ps) and (pa.AR_Class_p == "PLANNED_COVERAGE").all() and (ps.AR_ID_s == ps.Parent_AR_ID).all())
+chk("Cue: scena madre acquisita e a bassa risoluzione", (ps.Simulated_Outcome == "Acquired").all() and ps.Acquisition_Mode_s.isin(cfg["tipcue"]["source_modes"]).all())
+chk("Cue: Event_Time = orario scena madre", (ps.Event_Time_UTC_t == ps.t).all())
+lat = (ps.Submission_Time_UTC_t - ps.t).dt.total_seconds() / 60; lo_, hi_ = cfg["tipcue"]["detection_latency_min"]
+chk("Cue: latenza di rilevamento nel range", lat.between(lo_ - 0.02, hi_ + 0.02).all(), f"{lat.min():.1f}-{lat.max():.1f} min")
+cta = ta.set_index("TA_ID"); cc_ = cta.loc[ps.TA_ID]
+chk("Cue: il TA cade dentro la scena madre", ((cc_.Center_Lat.values >= ps.Scene_Min_Lat) & (cc_.Center_Lat.values <= ps.Scene_Max_Lat) & (cc_.Center_Lon.values >= ps.Scene_Min_Lon) & (cc_.Center_Lon.values <= ps.Scene_Max_Lon)).all())
+chk("Cue: priorita' ereditata dalla coverage", (pa.Priority == pa.Priority_p).all())
+ratio = len(cue) / len(acq_low)
+chk("Cue: ~50% delle scene a bassa risoluzione acquisite", 0.40 <= ratio <= 0.60, f"{100 * ratio:.1f}% ({len(cue)} cue su {len(acq_low)} scene acquisite)")
+chk("Nessun cue da cue o da altri tipi di AR", set(cue.Parent_AR_ID.map(ar.set_index("AR_ID").AR_Class)) == {"PLANNED_COVERAGE"})
+# ---- event chains and trigger coherence
+lat_rng = {k: v["latency_min"] for k, v in cfg["events"]["triggers"].items()}
+first = ev[ev.Series_Seq == 1]
+chk("Eventi: latenza della prima AR nei range", all(first[first.Trigger_Type == k].Submission_Latency_Min.between(*r).all() for k, r in lat_rng.items()))
+chk("Eventi: serie complete (Series_Seq 1..N) con stesso trigger/AOI/TA", ev.groupby("Series_ID").apply(lambda g: sorted(g.Series_Seq) == list(range(1, len(g) + 1)) and g.Trigger_Type.nunique() == 1 and g.TA_ID.nunique() == 1 and (g.Series_Len == len(g)).all()).all())
+exp = {k: (v["revisits_total"], v["scenes_per_revisit"]) for k, v in cfg["events"]["triggers"].items()}
+chk("Eventi: revisit e scene per serie = template", all((lambda g: g.Planned_Revisits.sum() == exp[g.Trigger_Type.iloc[0]][0] and (g.Expected_Scenes_Per_Revisit == exp[g.Trigger_Type.iloc[0]][1]).all())(g) for _, g in ev.groupby("Series_ID")))
+def overlaps(g):
+    g = g.sort_values("Acq_Window_Start_UTC_t"); return (g.Acq_Window_Start_UTC_t.iloc[1:].values < g.Acq_Window_End_UTC_t.iloc[:-1].values).any()
+chk("Eventi: finestre consecutive di una serie senza sovrapposizioni", not ev.groupby("Series_ID").apply(overlaps).any())
+chk("Eventi: Event_Time <= sottomissione", (ev.Event_Time_UTC_t <= ev.Submission_Time_UTC_t).all())
+NAT = {"Earthquake": ("seismic",), "Tsunami": ("seismic",), "Flood": ("flood",), "Wildfire": ("wildfire",), "Cyclone": ("cyclone", "hurricane"), "Volcano": ("volcanic",)}
+bad = []
+for r in ev.drop_duplicates("Series_ID").itertuples():
+    c, s, tt = r.AOI_Category, str(r.AOI_Subcategory).lower(), r.Trigger_Type
+    if tt in NAT: ok = c == "Disaster Monitoring" and any(k in s for k in NAT[tt])
+    else:
+        ok = c != "Disaster Monitoring"
+        if tt == "Cable Cut": ok &= c == "Telecom" or "cable corridor" in s
+        elif tt == "Oil Spill": ok &= c in ("Energy", "Ports & Logistics", "Maritime", "Arctic & High North") and "lng" not in s
+        elif tt == "Port Disruption": ok &= c in ("Ports & Logistics", "Energy", "Arctic & High North") and "operational area" not in s
+        elif tt == "Naval Deployment": ok &= c in ("Military", "Intelligence", "Maritime", "Arctic & High North") and (c != "Military" or any(k in s for k in ("naval", "navy", "submarine")))
+        elif tt in ("Military Escalation", "Missile Launch"): ok &= c in ("Military", "Intelligence", "Arctic & High North")
+    if not ok: bad.append((r.AR_ID, tt, r.AOI_Name, c, s))
+chk("Trigger di evento coerente con il tipo di AOI", not bad, bad[:3])
+chk("Cue solo da AOI con coverage (mai su siti/disaster)", not cue.AOI_Category.eq("Disaster Monitoring").any())
+chk("Scene: esito simulato per tutte", sc.Simulated_Outcome.isin(["Acquired", "Failed"]).all())
+
+for n, ok, d in res: print(("PASS " if ok else "FAIL ") + n + (f"  [{d}]" if d != "" else ""))
+print("\nFAILS:", sum(not r[1] for r in res))
+m_ar = ar[ar.In_Month_Catalog]
+print("\nMix priorita' AR del mese (%):", (100 * m_ar.Priority.value_counts(normalize=True).sort_index()).round(1).to_dict())
+print("Finestra mediana (h) per classe:", wh.groupby(ar.AR_Class).median().round(1).to_dict())

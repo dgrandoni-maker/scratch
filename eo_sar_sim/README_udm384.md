@@ -1,4 +1,4 @@
-# Simulazione EO/SAR su AOI_Master_UDM_384 – gennaio 2027
+# Simulazione EO/SAR su AOI_Master_UDM_384 – mese generico (v1)
 
 Rieseguire (da `eo_sar_sim/`, servono pandas, numpy, xlsxwriter):
 

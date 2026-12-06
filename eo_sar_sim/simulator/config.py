@@ -1,0 +1,118 @@
+"""Loading and validation of the YAML configuration (config/*.yaml). All simulation logic parameters live there."""
+import hashlib, os
+import yaml
+
+FILES = ["calendar", "geometry", "sensors", "coverage", "tipcue", "events", "planning", "budget"]
+PRIORITIES = ["P1", "P2", "P3", "P4"]
+
+
+class ConfigError(ValueError):
+    pass
+
+
+def load_config(cfg_dir):
+    cfg = {}
+    for name in FILES:
+        path = os.path.join(cfg_dir, f"{name}.yaml")
+        if not os.path.exists(path):
+            raise ConfigError(f"missing configuration file: {path}")
+        with open(path, encoding="utf-8") as f:
+            cfg[name] = yaml.safe_load(f)
+    validate(cfg)
+    return cfg
+
+
+def config_hash(cfg_dir):
+    h = hashlib.sha256()
+    for name in FILES:
+        h.update(open(os.path.join(cfg_dir, f"{name}.yaml"), "rb").read())
+    return h.hexdigest()[:12]
+
+
+def _need(cond, msg):
+    if not cond:
+        raise ConfigError(msg)
+
+
+def _range(v, where, lo=None, hi=None):
+    _need(isinstance(v, list) and len(v) == 2 and v[0] <= v[1], f"{where}: expected [min, max] with min <= max, got {v}")
+    if lo is not None: _need(v[0] >= lo, f"{where}: min {v[0]} < {lo}")
+    if hi is not None: _need(v[1] <= hi, f"{where}: max {v[1]} > {hi}")
+
+
+def _mix(d, where):
+    _need(isinstance(d, dict) and d and all(isinstance(x, (int, float)) and x >= 0 for x in d.values()) and sum(d.values()) > 0,
+          f"{where}: expected non-negative weights with a positive sum")
+
+
+def validate(cfg):
+    c = cfg["calendar"]
+    _need(28 <= c["month_days"] <= 31, "calendar.month_days must be 28..31")
+    _range(c["warmup_days"], "calendar.warmup_days", 0); _range(c["cooldown_days"], "calendar.cooldown_days", 0)
+
+    s = cfg["sensors"]
+    for m, v in s["modes"].items():
+        for k in ("sensor", "gsd_m", "swath_km", "scene_km2"):
+            _need(k in v, f"sensors.modes.{m}.{k} missing")
+        _need(v["sensor"] in ("EO", "SAR"), f"sensors.modes.{m}.sensor must be EO or SAR")
+    for m in s["target_allowed_modes"] + s["coverage_allowed_modes"]:
+        _need(m in s["modes"], f"sensors: unknown mode {m}")
+    _need("SPOTLIGHT" not in s["coverage_allowed_modes"], "framework rule 1: coverage never uses SPOTLIGHT")
+    for m in s["target_allowed_modes"]:
+        _need(s["modes"][m].get("scenes_per_revisit_target"), f"sensors.modes.{m}.scenes_per_revisit_target required for target modes")
+
+    cv = cfg["coverage"]
+    _need(0 <= cv["overlap_fraction"] < 0.5, "coverage.overlap_fraction must be in [0, 0.5)")
+    _need(cv["min_window_h"] <= cv["max_window_h"], "coverage: min_window_h > max_window_h")
+    for p in PRIORITIES: _range(cv["lead_time_h"][p], f"coverage.lead_time_h.{p}", 0)
+    _mix(cv["priority_mix"], "coverage.priority_mix")
+
+    t = cfg["tipcue"]
+    _need(0 <= t["cue_probability"]["default"] <= 1, "tipcue.cue_probability.default must be in [0, 1]")
+    for k, v in (t["cue_probability"].get("by_category") or {}).items():
+        _need(0 <= v <= 1, f"tipcue.cue_probability.by_category.{k} must be in [0, 1]")
+    _range(t["detection_latency_min"], "tipcue.detection_latency_min", 0); _range(t["window_h"], "tipcue.window_h", 1, 24)
+    _range(t["short_window"]["window_h"], "tipcue.short_window.window_h", 1, 24)
+    _mix(t["modes"]["default"], "tipcue.modes.default")
+    for k, v in (t["modes"].get("by_category") or {}).items(): _mix(v, f"tipcue.modes.by_category.{k}")
+    for m in t["source_modes"]: _need(m in s["modes"], f"tipcue.source_modes: unknown mode {m}")
+    for m in list(t["modes"]["default"]) + [x for v in (t["modes"].get("by_category") or {}).values() for x in v]:
+        _need(m in s["target_allowed_modes"], f"tipcue: mode {m} not allowed on targets")
+
+    e = cfg["events"]
+    _mix(e["priority_mix"], "events.priority_mix")
+    _need(e["large_aoi_event_mode"] in s["modes"], "events.large_aoi_event_mode unknown mode")
+    for name, tr in e["triggers"].items():
+        w = f"events.triggers.{name}"
+        for k in ("monthly_count", "latency_min", "revisits_total", "scenes_per_revisit", "nominal_interval_h",
+                  "revisits_per_ar", "window_h", "short_window_probability", "modes"):
+            _need(k in tr, f"{w}.{k} missing")
+        _range(tr["latency_min"], f"{w}.latency_min", 0); _range(tr["window_h"], f"{w}.window_h", 1, 24)
+        _need(tr["revisits_per_ar"] >= 1 and tr["revisits_total"] >= 1, f"{w}: revisits must be >= 1")
+        _need(0 <= tr["short_window_probability"] <= 1, f"{w}.short_window_probability must be in [0, 1]")
+        _need(tr["revisits_per_ar"] * tr["nominal_interval_h"] >= tr["window_h"][1],
+              f"{w}: revisits_per_ar x nominal_interval_h must be >= window_h max (windows of a chain must not overlap)")
+        _mix(tr["modes"], f"{w}.modes")
+        if tr.get("priority_mix"): _mix(tr["priority_mix"], f"{w}.priority_mix")
+        _need(tr["revisits_per_ar"] * tr["nominal_interval_h"] - 1 >= 6, f"{w}: revisits_per_ar x nominal_interval_h must leave room for a 6 h window")
+        for m in tr["modes"]: _need(m in s["target_allowed_modes"], f"{w}: mode {m} not allowed on targets")
+    for i, r in enumerate(e["aoi_rules"]):
+        _need("triggers" in r, f"events.aoi_rules[{i}]: triggers missing")
+        for tg in r["triggers"]: _need(tg in e["triggers"], f"events.aoi_rules[{i}]: unknown trigger {tg}")
+    _need(cfg["tipcue"]["trigger_name"] not in e["triggers"], "tipcue.trigger_name clashes with an event trigger")
+
+    p = cfg["planning"]
+    _mix(p["priority_mix"], "planning.priority_mix"); _mix(p["target_mode_mix"], "planning.target_mode_mix")
+    _need(p["materialization_override"] in (None, "single", "split"), "planning.materialization_override must be null, single or split")
+    for plan, v in p["monitoring_plans"].items():
+        _range(v["revisits"], f"planning.monitoring_plans.{plan}.revisits", 1)
+        _need(v["materialization"] in ("single", "split"), f"planning.monitoring_plans.{plan}.materialization")
+        _need(v["revisits"][1] == 1 or v["interval_h"], f"planning.monitoring_plans.{plan}: interval_h required for recurring plans")
+    for pr in PRIORITIES:
+        _mix(p["monitoring_plan_weights"][pr], f"planning.monitoring_plan_weights.{pr}")
+        for plan in p["monitoring_plan_weights"][pr]: _need(plan in p["monitoring_plans"], f"planning: unknown plan {plan}")
+        _range(p["lead_time_h"][pr], f"planning.lead_time_h.{pr}", 0)
+        for sensor in ("SAR", "EO"): _need(p["single_shot_window_h"][sensor][pr] > 0, "planning.single_shot_window_h must be > 0")
+
+    b = cfg["budget"]
+    _need(b["scene_target"] > 0 and 0 < b["tolerance"] < 1, "budget: scene_target > 0 and 0 < tolerance < 1")
