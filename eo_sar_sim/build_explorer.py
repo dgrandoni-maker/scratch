@@ -69,9 +69,10 @@ if os.path.exists(xl):
     chk(int(sm["AR inviate nel mese"]) == meta["arMonth"], "XLSX Summary AR != explorer")
     chk(len(x["AR_Catalog"]) == len(a) and len(x["Scene_Production"]) == len(s), "XLSX sheet rows != CSV")
     chk(x["AR_Catalog"].AR_ID.tolist() == a.AR_ID.tolist(), "XLSX AR ids != CSV")
-kmlp = f"{OUT}/EO_SAR_Simulation.kml"
+kmlp = f"{OUT}/EO_SAR_Simulation.kmz"
 if os.path.exists(kmlp):
-    k = open(kmlp, encoding="utf-8").read()
+    import zipfile
+    k = zipfile.ZipFile(kmlp).read("doc.kml").decode("utf-8")
     chk(k.count("<Polygon>") == len(ta[ta.TA_Type != "CUE"]) + len(ca), "KML polygons != TA (no cue) + CA")
     kids = set(re.findall(r"<name>(AR-\d+)</name>", k)); cue_in_month = set(a[(a.AR_Class == "CUE") & a.In_Month_Catalog].AR_ID)
     chk(kids == cue_in_month, "KML cue points != cue ARs in month")

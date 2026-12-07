@@ -105,5 +105,8 @@ for r in cues.itertuples():
     kml.append(f"<Placemark><visibility>0</visibility><name>{escape(r.AR_ID)}</name><styleUrl>#cue</styleUrl><description><![CDATA[{table([('TA', r.TA_ID), ('AOI', r.AOI_ID), ('Modo', r.Acquisition_Mode), ('Priorita', r.Priority), ('Scena origine', r.Parent_Scene_ID), ('Finestra h', r.Acq_Window_Hours), ('Invio', r.Submission_Time_UTC)])}]]></description>"
                f"<Point><coordinates>{r.Center_Lon},{r.Center_Lat},0</coordinates></Point></Placemark>\n")
 kml.append("</Folder></Document></kml>\n")
+import os, zipfile
 path = f"{OUT}/EO_SAR_Simulation.kml"; open(path, "w", encoding="utf-8").write("".join(kml)); ET.parse(path)
-print(f"XLSX: {xlsx}\nKML:  {path}")
+with zipfile.ZipFile(f"{OUT}/EO_SAR_Simulation.kmz", "w", zipfile.ZIP_DEFLATED) as z: z.write(path, "doc.kml")
+os.remove(path)
+print(f"XLSX: {xlsx}\nKMZ:  {OUT}/EO_SAR_Simulation.kmz")

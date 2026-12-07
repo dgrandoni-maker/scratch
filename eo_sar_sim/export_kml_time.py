@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""KML with the Google Earth time slider: one file for the ARs (visible from submission to the end of the acquisition window)
-and one for the scenes (visible at the acquisition time, for SCENE_VISIBLE_H hours). Also written as KMZ.
+"""KMZ (zipped KML) with the Google Earth time slider: one file for the ARs (visible from submission to the end of the acquisition window)
+and one for the scenes (visible at the acquisition time, for SCENE_VISIBLE_H hours). Only the KMZ is kept.
 Usage: python3 -I export_kml_time.py <output_dir> [scene_visible_hours=6]
 All times are UTC, taken from the same CSV files as the XLSX and the HTML explorer.
 """
@@ -95,5 +95,6 @@ for p, n, label in ((p_ar, len(ar), "AR"), (p_sc, len(sc), "scene")):
 ids = {e.find("k:name", ns).text.split()[0] for e in ET.parse(p_ar).getroot().findall(".//k:Placemark", ns)}
 if ids != set(ar.AR_ID): errs.append("AR KML: ID diversi dal catalogo")
 import os
-print(f"AR: {n_ar} placemark ({os.path.getsize(p_ar) / 1e6:.1f} MB) | scene: {n_sc} placemark ({os.path.getsize(p_sc) / 1e6:.1f} MB); KMZ: {os.path.getsize(p_ar[:-4] + '.kmz') / 1e6:.1f} + {os.path.getsize(p_sc[:-4] + '.kmz') / 1e6:.1f} MB")
+for p in (p_ar, p_sc): os.remove(p)
+print(f"AR: {n_ar} placemark | scene: {n_sc} placemark; KMZ: {os.path.getsize(p_ar[:-4] + '.kmz') / 1e6:.1f} + {os.path.getsize(p_sc[:-4] + '.kmz') / 1e6:.1f} MB")
 print("CONSISTENCY: OK" if not errs else "CONSISTENCY FAILED:\n  " + "\n  ".join(errs)); sys.exit(1 if errs else 0)

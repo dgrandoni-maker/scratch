@@ -39,4 +39,6 @@ Servono pandas, numpy, PyYAML, xlsxwriter. Con lo stesso seme e la stessa config
 `output_v2/EO_SAR_Explorer.html` e' un file unico con i dati incorporati: si apre nel browser (serve internet per la base cartografica: Maptoolkit (dati OpenStreetMap, senza chiave) con ripiego automatico su Esri e OpenStreetMap). Date e orari sono in UTC, come nei CSV. `build_explorer.py` lo rigenera dagli stessi CSV e verifica che AR, scene del mese, XLSX e KML siano coerenti.
 
 ## KML con time bar (Google Earth)
-`export_kml_time.py` scrive `EO_SAR_AR_TimeBar.kml/.kmz` (ogni AR e' visibile dall'invio alla chiusura della finestra) e `EO_SAR_Scenes_TimeBar.kml/.kmz` (ogni scena e' visibile all'istante di acquisizione e per 6 h, parametro opzionale; grigio = non acquisita). Orari in UTC, dagli stessi CSV; lo script verifica che i placemark siano quanti le righe dei CSV.
+`export_kml_time.py` scrive `EO_SAR_AR_TimeBar.kmz` (ogni AR e' visibile dall'invio alla chiusura della finestra) e `EO_SAR_Scenes_TimeBar.kmz` (ogni scena e' visibile all'istante di acquisizione e per 6 h, parametro opzionale; grigio = non acquisita). Orari in UTC, dagli stessi CSV; lo script verifica che i placemark siano quanti le righe dei CSV.
+
+I file KML vengono generati solo in formato KMZ (KML compresso, si apre direttamente in Google Earth). `sh run_all.sh [cartella]` esegue l'intero flusso: simulazione, validazione, XLSX e KMZ, esploratore HTML, KMZ con time bar.
