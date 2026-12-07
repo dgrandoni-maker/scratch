@@ -1,10 +1,10 @@
 # Simulazione acquisizioni EO/SAR – gennaio 2027
 
 ## File
-- `output/AR_Catalog_202701.csv` – 3000 AR (separatore virgola, schema del data dictionary)
-- `output/Scene_Production_202701.csv` – 18.000 scene (una riga per scena, con esito simulato)
-- `output/EO_SAR_Simulation_202701.xlsx` – fogli: Summary, AR_Catalog, Scene_Production, By_AOI, By_Mode, By_Trigger, By_Priority, By_Day (con grafico)
-- `output/EO_SAR_Simulation_202701.kml` – 402 TA + 94 CA come poligoni, colorati per scene totali, con AR/scene/modi nel popup
+- `output/run1_20261205_174712/AR_Catalog_202701.csv` – 3000 AR (separatore virgola, schema del data dictionary)
+- `output/run1_20261205_174712/Scene_Production_202701.csv` – 18.000 scene (una riga per scena, con esito simulato)
+- `output/run1_20261205_174712/EO_SAR_Simulation_202701.xlsx` – fogli: Summary, AR_Catalog, Scene_Production, By_AOI, By_Mode, By_Trigger, By_Priority, By_Day (con grafico)
+- `output/run1_20261205_174712/EO_SAR_Simulation_202701.kml` – 402 TA + 94 CA come poligoni, colorati per scene totali, con AR/scene/modi nel popup
 - `generate.py`, `validate.py`, `export_results.py` – generatore deterministico (seed 20270101), controlli, export
 
 Rieseguire (dalla cartella `eo_sar_sim`, serve pandas + xlsxwriter):

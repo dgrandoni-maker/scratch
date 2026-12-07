@@ -2,7 +2,7 @@
 import hashlib, os
 import yaml
 
-FILES = ["calendar", "geometry", "sensors", "coverage", "tipcue", "events", "planning", "budget"]
+FILES = ["calendar", "geometry", "sensors", "coverage", "tipcue", "events", "planning", "budget", "output"]
 PRIORITIES = ["P1", "P2", "P3", "P4"]
 
 
@@ -113,6 +113,11 @@ def validate(cfg):
         for plan in p["monitoring_plan_weights"][pr]: _need(plan in p["monitoring_plans"], f"planning: unknown plan {plan}")
         _range(p["lead_time_h"][pr], f"planning.lead_time_h.{pr}", 0)
         for sensor in ("SAR", "EO"): _need(p["single_shot_window_h"][sensor][pr] > 0, "planning.single_shot_window_h must be > 0")
+
+    o = cfg["output"]
+    _need("{n}" in o["run_dir_pattern"], "output.run_dir_pattern must contain {n}")
+    _need(o["kml"]["max_kml_mb"] > 0, "output.kml.max_kml_mb must be > 0")
+    from zoneinfo import ZoneInfo; ZoneInfo(o["timezone"])
 
     b = cfg["budget"]
     _need(b["scene_target"] > 0 and 0 < b["tolerance"] < 1, "budget: scene_target > 0 and 0 < tolerance < 1")

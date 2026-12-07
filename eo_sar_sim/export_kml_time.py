@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""KMZ (zipped KML) with the Google Earth time slider: one file for the ARs (visible from submission to the end of the acquisition window)
-and one for the scenes (visible at the acquisition time, for SCENE_VISIBLE_H hours). Only the KMZ is kept.
+"""KML/KMZ (KMZ above the size threshold in config/output.yaml) with the Google Earth time slider: one file for the ARs (visible from submission to the end of the acquisition window)
+and one for the scenes (visible at the acquisition time, for SCENE_VISIBLE_H hours). 
 Usage: python3 -I export_kml_time.py <output_dir> [scene_visible_hours=6]
 All times are UTC, taken from the same CSV files as the XLSX and the HTML explorer.
 """
-import math, sys, zipfile
+import math, os, sys
+sys.dont_write_bytecode = True; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from simulator.output import write_geo, read_geo, kml_threshold_mb
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 import pandas as pd
@@ -55,7 +57,7 @@ for c in CLASSES:
         n_ar += 1
     parts.append("</Folder>\n")
 parts.append("</Document></kml>\n")
-p_ar = f"{OUT}/EO_SAR_AR_TimeBar.kml"; open(p_ar, "w", encoding="utf-8").write("".join(parts))
+THR = kml_threshold_mb(OUT); p_ar = write_geo(f"{OUT}/EO_SAR_AR_TimeBar", "".join(parts), THR)
 
 # ---------- scene ----------
 SIDE = {"EO_VHR": 64, "SPOTLIGHT": 100, "STRIPMAP": 900, "SCANSAR": 10000}
@@ -80,21 +82,17 @@ for c in CLASSES:
         n_sc += 1
     parts.append("</Folder>\n")
 parts.append("</Document></kml>\n")
-p_sc = f"{OUT}/EO_SAR_Scenes_TimeBar.kml"; open(p_sc, "w", encoding="utf-8").write("".join(parts))
+p_sc = write_geo(f"{OUT}/EO_SAR_Scenes_TimeBar", "".join(parts), THR)
 
-# ---------- KMZ and checks ----------
-for p in (p_ar, p_sc):
-    with zipfile.ZipFile(p[:-4] + ".kmz", "w", zipfile.ZIP_DEFLATED) as z: z.write(p, "doc.kml")
+# ---------- checks ----------
 errs = []; ns = {"k": "http://www.opengis.net/kml/2.2"}
 for p, n, label in ((p_ar, len(ar), "AR"), (p_sc, len(sc), "scene")):
-    root = ET.parse(p).getroot(); pm = root.findall(".//k:Placemark", ns)
+    root = ET.fromstring(read_geo(p[:-4]).encode("utf-8")); pm = root.findall(".//k:Placemark", ns)
     if len(pm) != n: errs.append(f"{label}: {len(pm)} placemark != {n} righe CSV")
     for e in pm:
         b = pd.Timestamp(e.find("k:TimeSpan/k:begin", ns).text); f = pd.Timestamp(e.find("k:TimeSpan/k:end", ns).text)
         if not b <= f: errs.append(f"{label}: TimeSpan invertito in {e.find('k:name', ns).text}"); break
-ids = {e.find("k:name", ns).text.split()[0] for e in ET.parse(p_ar).getroot().findall(".//k:Placemark", ns)}
+ids = {e.find("k:name", ns).text.split()[0] for e in ET.fromstring(read_geo(p_ar[:-4]).encode("utf-8")).findall(".//k:Placemark", ns)}
 if ids != set(ar.AR_ID): errs.append("AR KML: ID diversi dal catalogo")
-import os
-for p in (p_ar, p_sc): os.remove(p)
-print(f"AR: {n_ar} placemark | scene: {n_sc} placemark; KMZ: {os.path.getsize(p_ar[:-4] + '.kmz') / 1e6:.1f} + {os.path.getsize(p_sc[:-4] + '.kmz') / 1e6:.1f} MB")
+print(f"AR: {n_ar} placemark -> {os.path.basename(p_ar)} ({os.path.getsize(p_ar) / 1e6:.1f} MB) | scene: {n_sc} placemark -> {os.path.basename(p_sc)} ({os.path.getsize(p_sc) / 1e6:.1f} MB); soglia KML {THR:g} MB")
 print("CONSISTENCY: OK" if not errs else "CONSISTENCY FAILED:\n  " + "\n  ".join(errs)); sys.exit(1 if errs else 0)

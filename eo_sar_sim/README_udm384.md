@@ -3,14 +3,14 @@
 Rieseguire (da `eo_sar_sim/`, servono pandas, numpy, xlsxwriter):
 
 ```
-python3 -I generate_udm384.py ../input/AOI_Master_UDM_384.csv ../input/AOI_Master_UDM_384.kml output_udm384
-python3 -I validate_udm384.py ../input/AOI_Master_UDM_384.csv output_udm384
-python3 -I export_udm384.py   ../input/AOI_Master_UDM_384.csv output_udm384
+python3 -I generate_udm384.py ../input/AOI_Master_UDM_384.csv ../input/AOI_Master_UDM_384.kml output/run2_20261205_175912
+python3 -I validate_udm384.py ../input/AOI_Master_UDM_384.csv output/run2_20261205_175912
+python3 -I export_udm384.py   ../input/AOI_Master_UDM_384.csv output/run2_20261205_175912
 ```
 
 `--eligible-only` (opzione di `generate_udm384.py`) usa solo le 252 AOI con `UDM_Eligible=True`. Di default usa tutte e 384.
 
-## Output (`output_udm384/`)
+## Output (`output/run2_20261205_175912/`)
 - `AR_Catalog_UDM384_202701.csv` – 3000 AR (schema del framework + `AOI_Category`, `AOI_Subcategory`, `Effective_Revisit_Interval_h`)
 - `Scene_Production_UDM384_202701.csv` – 18.000 scene
 - `Target_Areas_UDM384.csv`, `Coverage_Areas_UDM384.csv` – TA e CA derivati dalle AOI

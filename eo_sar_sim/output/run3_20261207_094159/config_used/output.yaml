@@ -1,0 +1,16 @@
+# DOVE E COME VENGONO SCRITTI GLI OUTPUT
+# Ogni esecuzione di run_all.sh crea una sottocartella nuova (non sovrascrive i risultati precedenti) e la registra in output/runs_index.csv.
+
+# Cartella radice degli output, relativa a eo_sar_sim.
+output_root: output
+
+# Nome della sottocartella di una esecuzione. Segnaposto: {n} numero progressivo (max esistente + 1), {date} AAAAMMGG, {time} HHMMSS.
+run_dir_pattern: "run{n}_{date}_{time}"
+
+# Fuso orario usato per data e ora nel nome della cartella (i timestamp dentro ai file restano sempre in UTC).
+timezone: Europe/Rome
+
+kml:
+  # File KML sopra questa dimensione (in MB) vengono scritti come KMZ (KML compresso, si apre direttamente in Google Earth);
+  # sotto la soglia resta il KML, piu' semplice da ispezionare e da confrontare nel repository.
+  max_kml_mb: 5

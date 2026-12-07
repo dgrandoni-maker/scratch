@@ -2,7 +2,9 @@
 """Export the v2 simulation to XLSX and KML. KPIs are computed on the simulated month (In_Month / In_Month_Catalog).
 Usage: python3 -I export_sim.py <AOI_Master_UDM_384.csv> <output_dir>
 """
-import json, sys
+import json, os, sys
+sys.dont_write_bytecode = True; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from simulator.output import write_geo, kml_threshold_mb
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 import pandas as pd
@@ -105,8 +107,5 @@ for r in cues.itertuples():
     kml.append(f"<Placemark><visibility>0</visibility><name>{escape(r.AR_ID)}</name><styleUrl>#cue</styleUrl><description><![CDATA[{table([('TA', r.TA_ID), ('AOI', r.AOI_ID), ('Modo', r.Acquisition_Mode), ('Priorita', r.Priority), ('Scena origine', r.Parent_Scene_ID), ('Finestra h', r.Acq_Window_Hours), ('Invio', r.Submission_Time_UTC)])}]]></description>"
                f"<Point><coordinates>{r.Center_Lon},{r.Center_Lat},0</coordinates></Point></Placemark>\n")
 kml.append("</Folder></Document></kml>\n")
-import os, zipfile
-path = f"{OUT}/EO_SAR_Simulation.kml"; open(path, "w", encoding="utf-8").write("".join(kml)); ET.parse(path)
-with zipfile.ZipFile(f"{OUT}/EO_SAR_Simulation.kmz", "w", zipfile.ZIP_DEFLATED) as z: z.write(path, "doc.kml")
-os.remove(path)
-print(f"XLSX: {xlsx}\nKMZ:  {OUT}/EO_SAR_Simulation.kmz")
+path = write_geo(f"{OUT}/EO_SAR_Simulation", "".join(kml), kml_threshold_mb(OUT)); ET.parse(path) if path.endswith(".kml") else None
+print(f"XLSX: {xlsx}\nKML:  {path}")

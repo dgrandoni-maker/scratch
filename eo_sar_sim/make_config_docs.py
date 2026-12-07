@@ -8,7 +8,7 @@ import yaml
 
 CFG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "config")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "CONFIG.md")
-FILES = ["calendar", "geometry", "sensors", "coverage", "tipcue", "events", "planning", "budget"]
+FILES = ["calendar", "geometry", "sensors", "coverage", "tipcue", "events", "planning", "budget", "output"]
 
 
 def cell(v, limit=None):
