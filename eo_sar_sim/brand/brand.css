@@ -15,6 +15,7 @@ header{border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(10,46,108,.04
 .brandbar .lg{display:flex;align-items:center;height:34px;padding:0 6px;border-radius:4px}
 .brandbar .lg img{height:100%;width:auto;max-width:200px;object-fit:contain;display:block}
 @media(prefers-color-scheme:dark){.brandbar .lg{background:#fff}}                 /* i loghi a colori restano leggibili anche in tema scuro */
+.brandbar #lgE{height:48px}                                         /* il logo e-GEOS ha lo slogan sotto: serve piu' alto per restare leggibile */
 .brandbar .vr{width:1px;align-self:stretch;background:var(--line);margin:2px 4px}
 .brandbar h1{font-size:17px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
 .brandbar h1 small{display:block;font-size:11px;font-weight:400;letter-spacing:.04em;text-transform:none;color:var(--mut)}
