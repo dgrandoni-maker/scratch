@@ -96,46 +96,56 @@ def kind(attrs, area, disaster_category, site_max_area_km2):
 
 
 # ---- classification
-DUP_IOU, CONTAINED, MIN_SHARE = 0.85, 0.95, 0.01
-LABELS = {"duplicate": "Duplicato", "inside": "Contenuta in un'AOI esistente", "contains": "Contiene un'AOI esistente",
-          "partial": "Sovrapposizione parziale", "id": "Solo ID gia' usato", "none": "Nessun conflitto"}
+# Geometry: one threshold. Duplicate = at least SHARE of BOTH areas in common; inside/contains = at least SHARE of one of them; partial = at least MIN_SHARE.
+# Category: an overlap between AOI of DIFFERENT categories is compatible (e.g. a military base inside a larger intelligence area: different requests).
+# Same category, or a category not yet assigned, is a conflict: duplicates get "discard" pre-selected, containments and large partial
+# overlaps are left to the user (no pre-selected action), small partial overlaps are kept.
+SHARE, MIN_SHARE, BIG_PARTIAL = 0.85, 0.01, 0.5
+LABELS = {"decide": "Da decidere", "duplicate": "Duplicato (stessa categoria)", "partial": "Sovrapposizione parziale (stessa categoria)",
+          "compatible": "Compatibile (categoria diversa)", "id": "Solo ID gia' usato", "none": "Nessun conflitto"}
+REL = {"duplicate": "duplicato", "inside": "contenuta nell'esistente", "contains": "contiene l'esistente", "partial": "sovrapposizione parziale"}
 RANK = {"duplicate": 0, "inside": 1, "contains": 2, "partial": 3}
 
 
-def relation(share_new, share_old, iou):
-    if iou >= DUP_IOU: return "duplicate"
-    if share_new >= CONTAINED: return "inside"
-    if share_old >= CONTAINED: return "contains"
+def relation(share_new, share_old):
+    if min(share_new, share_old) >= SHARE: return "duplicate"
+    if share_new >= SHARE: return "inside"
+    if share_old >= SHARE: return "contains"
     if max(share_new, share_old) >= MIN_SHARE: return "partial"
     return None
 
 
-def suggest(rel, kn, ko, share_new, id_clash):
-    """(action, reason). Actions: discard, replace, keep, keep_child."""
-    if rel == "duplicate": return "discard", "stessa area di un'AOI esistente: tenerle entrambe raddoppierebbe la domanda in quel punto"
-    if rel == "inside" and kn == "site" and ko in ("coverage", "disaster"):
-        return "keep_child", "sito dentro un'area piu' grande: e' normale (es. un porto in una zona marittima); si collega come figlia"
-    if rel == "inside" and kn == ko == "coverage": return "discard", "area di copertura dentro un'altra area di copertura: le stesse celle verrebbero coperte due volte"
-    if rel == "inside": return "keep", "contenuta in un'AOI esistente di tipo diverso: probabilmente un oggetto diverso, verifica"
-    if rel == "contains": return "keep", "contiene un'AOI esistente: l'area piu' grande e il sito interno sono richieste diverse"
-    if rel == "partial" and kn == ko == "coverage" and share_new >= 0.5:
-        return "discard", "piu' di meta' dell'area e' gia' coperta da un'altra area di copertura"
-    if rel == "partial": return "keep", "sovrapposizione limitata: le due AOI restano richieste distinte"
-    if id_clash: return "keep", "nessuna sovrapposizione: si tiene con un ID nuovo"
-    return "keep", ""
+def same_cat(a, b): return not a or not b or a == b          # unknown category counts as "same": better to ask
+
+
+def decide(h, kn):
+    """(status, pre-selected action or '' = the user must choose, suggested action, reason) for the strongest hit of a new AOI."""
+    rel, ko = h["rel"], h["kind"]
+    if not h["same_cat"] and rel == "duplicate":
+        return "decide", "", "keep", f"stessa area ma categorie diverse ({h['cat_new']} / {h['cat']}): due richieste diverse o lo stesso oggetto classificato due volte?"
+    if not h["same_cat"]:
+        return "compatible", "keep", "keep", f"categorie diverse ({h['cat_new'] or '?'} / {h['cat']}): richieste di natura diversa, si tengono entrambe"
+    unk = "" if h["cat_new"] else " (categoria non ancora assegnata: assegnala per un giudizio migliore)"
+    if rel == "duplicate": return "duplicate", "discard", "discard", "stessa area e stessa categoria: tenerle entrambe raddoppierebbe la domanda" + unk
+    if rel == "inside":
+        if kn == "coverage" and ko == "coverage": return "decide", "", "discard", "area estesa dentro un'altra della stessa categoria: le celle verrebbero coperte due volte" + unk
+        return "decide", "", "keep_child" if kn == "site" else "keep", "piu' piccola dentro un'AOI della stessa categoria: e' un oggetto distinto o lo stesso?" + unk
+    if rel == "contains": return "decide", "", "keep", "contiene un'AOI della stessa categoria: e' un oggetto distinto o la stessa area ridisegnata piu' grande?" + unk
+    if max(h["share_new"], h["share_old"]) >= BIG_PARTIAL:
+        return "decide", "", "discard" if kn == ko == "coverage" else "keep", "sovrapposizione ampia con un'AOI della stessa categoria" + unk
+    return "partial", "keep", "keep", "sovrapposizione limitata: le due AOI restano richieste distinte"
 
 
 def analyse(new, existing, disaster_category, site_max_area_km2):
     """new: [{attrs, poly}]; existing: [{id, attrs, poly}] (the set currently in the editor). Returns rows (one per new AOI) and a summary."""
     ex = []
     for e in existing:
-        a = area_km2(e["poly"]); ex.append(dict(id=e["id"], name=e["attrs"].get("AOI_Name", ""), poly=e["poly"], bb=bbox(e["poly"]), area=a,
-                                                kind=kind(e["attrs"], a, disaster_category, site_max_area_km2)))
-    used = {e["id"] for e in ex}; rows = []
-    nw = []
+        a = area_km2(e["poly"]); ex.append(dict(id=e["id"], name=e["attrs"].get("AOI_Name", ""), cat=e["attrs"].get("Category") or "", poly=e["poly"], bb=bbox(e["poly"]),
+                                                area=a, kind=kind(e["attrs"], a, disaster_category, site_max_area_km2)))
+    used = {e["id"] for e in ex}; rows = []; nw = []
     for i, f in enumerate(new):
         a = area_km2(f["poly"]); nw.append(dict(i=i, poly=f["poly"], bb=bbox(f["poly"]), area=a, kind=kind(f["attrs"], a, disaster_category, site_max_area_km2),
-                                                id=f["attrs"].get("AOI_ID") or "", name=f["attrs"].get("AOI_Name") or ""))
+                                                id=f["attrs"].get("AOI_ID") or "", name=f["attrs"].get("AOI_Name") or "", cat=f["attrs"].get("Category") or ""))
     for f in nw:
         hits = []
         for e in ex + [dict(g, id=f"(file) {g['id'] or g['name']}", file=True) for g in nw if g["i"] < f["i"]]:     # also duplicates inside the same KML
@@ -143,16 +153,17 @@ def analyse(new, existing, disaster_category, site_max_area_km2):
             if b[0] >= f["bb"][1] or b[1] <= f["bb"][0] or b[2] >= f["bb"][3] or b[3] <= f["bb"][2]: continue
             it = intersection_km2(f["poly"], e["poly"])
             if it <= 0: continue
-            sn, so = it / f["area"] if f["area"] else 0, it / e["area"] if e["area"] else 0; iou = it / (f["area"] + e["area"] - it)
-            rel = relation(sn, so, iou)
-            if rel: hits.append(dict(id=e["id"], name=e["name"], kind=e["kind"], area=round(e["area"], 1), inter_km2=round(it, 1), share_new=round(sn, 3),
-                                     share_old=round(so, 3), iou=round(iou, 3), rel=rel, file=bool(e.get("file"))))
-        hits.sort(key=lambda h: (RANK[h["rel"]], -h["share_new"]))
+            sn, so = it / f["area"] if f["area"] else 0, it / e["area"] if e["area"] else 0
+            rel = relation(sn, so)
+            if rel: hits.append(dict(id=e["id"], name=e["name"], kind=e["kind"], cat=e["cat"], cat_new=f["cat"], same_cat=same_cat(f["cat"], e["cat"]),
+                                     area=round(e["area"], 1), inter_km2=round(it, 1), share_new=round(sn, 3), share_old=round(so, 3), rel=rel, rel_label=REL[rel], file=bool(e.get("file"))))
+        hits.sort(key=lambda h: (not h["same_cat"], RANK[h["rel"]], -h["share_new"]))           # conflicts (same category) first
         clash = bool(f["id"]) and f["id"] in used
-        rel = hits[0]["rel"] if hits else ("id" if clash else "none")
-        act, why = suggest(hits[0]["rel"] if hits else None, f["kind"], hits[0]["kind"] if hits else None, hits[0]["share_new"] if hits else 0, clash)
-        if hits and hits[0]["file"] and act == "keep_child": act = "keep"
-        rows.append(dict(i=f["i"], id=f["id"], name=f["name"], kind=f["kind"], area=round(f["area"], 1), rel=rel, label=LABELS[rel],
-                         id_clash=clash, hits=hits[:6], n_hits=len(hits), action=act, reason=why))
-    summary = {LABELS[k]: sum(r["rel"] == k for r in rows) for k in LABELS}
-    return dict(rows=rows, summary=summary, thresholds=dict(duplicate_iou=DUP_IOU, contained_share=CONTAINED, min_share=MIN_SHARE))
+        if hits:
+            status, action, sugg, why = decide(hits[0], f["kind"])
+            if hits[0]["file"] and sugg == "keep_child": sugg = "keep"
+        else: status, action, sugg, why = ("id", "keep", "keep", "nessuna sovrapposizione: si tiene con un ID nuovo") if clash else ("none", "keep", "keep", "")
+        rows.append(dict(i=f["i"], id=f["id"], name=f["name"], cat=f["cat"], kind=f["kind"], area=round(f["area"], 1), status=status, label=LABELS[status],
+                         id_clash=clash, hits=hits[:6], n_hits=len(hits), n_conflicts=sum(h["same_cat"] for h in hits), action=action, suggested=sugg, reason=why))
+    summary = {LABELS[k]: sum(r["status"] == k for r in rows) for k in LABELS}
+    return dict(rows=rows, summary=summary, thresholds=dict(share=SHARE, min_share=MIN_SHARE, big_partial=BIG_PARTIAL))

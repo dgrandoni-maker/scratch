@@ -414,14 +414,24 @@
 <h3>Perche' conta</h3>
 <p>Il simulatore genera richieste per ogni AOI. Due AOI sulla stessa area raddoppiano la domanda in quel punto: piu' richieste planned, piu' celle di coverage da coprire, e piu' probabilita' che un evento cada li'. A volte e' voluto (un porto dentro una zona marittima sono richieste diverse), a volte e' un doppione da togliere.</p>
 <h3>Come classifica</h3>
+<p>Prima la <b>geometria</b>, con una sola soglia (85%):</p>
+<ul>
+<li><b>duplicato</b>: almeno l'85% di <i>entrambe</i> le aree in comune;</li>
+<li><b>contenuta nell'esistente</b> / <b>contiene l'esistente</b>: almeno l'85% di una sola delle due (una piccola dentro una grande, o viceversa);</li>
+<li><b>sovrapposizione parziale</b>: almeno l'1% di una delle due.</li>
+</ul>
+<p>Poi la <b>categoria</b>, che decide se c'e' un problema:</p>
 <table>
-<tr><th>Relazione</th><th>Regola</th><th>Suggerimento</th></tr>
-<tr><td><b>Duplicato</b></td><td>area comune / area unita &ge; 85%</td><td>scarta la nuova</td></tr>
-<tr><td><b>Contenuta in un'AOI esistente</b></td><td>&ge; 95% della nuova dentro un'esistente</td><td>sito in un'area estesa o disaster: mantieni entrambe, la nuova come figlia (<code>Parent_AOI_ID</code>); area estesa dentro un'altra area estesa: scarta; altri casi: mantieni e verifica</td></tr>
-<tr><td><b>Contiene un'AOI esistente</b></td><td>&ge; 95% di un'esistente dentro la nuova</td><td>mantieni entrambe</td></tr>
-<tr><td><b>Sovrapposizione parziale</b></td><td>almeno l'1% di una delle due</td><td>mantieni; se sono due aree estese e piu' di meta' della nuova e' gia' coperta, scarta</td></tr>
-<tr><td><b>Solo ID gia' usato</b></td><td>nessuna sovrapposizione, ma l'<code>AOI_ID</code> esiste gia'</td><td>mantieni con un ID nuovo (suffisso)</td></tr>
+<tr><th>Caso</th><th>Esito nel wizard</th></tr>
+<tr><td>Categorie diverse, contenuta/contiene/parziale (es. una base Military dentro un'area Intelligence)</td><td><b>Compatibile</b>: si tengono entrambe, nessuna domanda</td></tr>
+<tr><td>Categorie diverse ma stessa area (duplicato geometrico)</td><td><b>Da decidere</b> (stesso oggetto classificato due volte?)</td></tr>
+<tr><td>Stessa categoria, duplicato</td><td><b>Duplicato</b>: "Scarta la nuova" gia' selezionato</td></tr>
+<tr><td>Stessa categoria, contenuta o contiene</td><td><b>Da decidere</b>: nessuna azione preselezionata, con un suggerimento</td></tr>
+<tr><td>Stessa categoria, parziale oltre il 50% di una delle due</td><td><b>Da decidere</b></td></tr>
+<tr><td>Stessa categoria, parziale limitata</td><td>si tengono entrambe</td></tr>
+<tr><td>Nessuna sovrapposizione ma <code>AOI_ID</code> gia' usato</td><td>si tiene con un ID nuovo (suffisso)</td></tr>
 </table>
+<p>Un'AOI <b>senza categoria</b> viene trattata come "stessa categoria" (meglio chiedere). Nel wizard puoi assegnare la categoria riga per riga o a tutte quelle che non l'hanno: il controllo si ripete subito. "Applica" resta disattivato finche' ci sono righe da decidere. Il pulsante <b>Controlla sovrapposizioni</b> nella barra dell'editor rifa' il controllo su tutte le AOI nuove non ancora salvate, per esempio dopo averne cambiato la categoria nel modulo.</p>
 <p>Le aree sono calcolate in proiezione equivalente (sinusoidale): differiscono di circa l'1% da quelle del CSV. Le intersezioni sono esatte quando uno dei due poligoni e' convesso (quasi sempre), altrimenti stimate su una griglia.</p>
 <h3>Le azioni</h3>
 <ul>
@@ -431,7 +441,7 @@
 <li><b>Sostituisci la geometria dell'esistente</b>: l'AOI esistente tiene ID e attributi ma prende il poligono nuovo (utile per una versione aggiornata dei confini).</li>
 </ul>
 <p>Puoi cambiare l'azione riga per riga o per tutte le righe dello stesso tipo. Clic su una riga: la mappa inquadra la nuova AOI e quelle con cui si sovrappone, in magenta. <b>Applica</b> modifica solo l'editor: il set cambia davvero con <b>Salva set AOI</b>, e "Annulla" (Ctrl+Z) torna a prima dell'import. <b>Annulla import</b> chiude il wizard senza toccare nulla.</p>
-<p>Nella baseline ci sono gia' sovrapposizioni volute: circa 70 AOI sono contenute in altre (soprattutto siti dentro aree estese) e una quindicina si sovrappongono in parte.</p>
+<p>Nella baseline 87 delle 95 coppie "una dentro l'altra" sono tra categorie diverse, cioe' compatibili. Tre coppie Military sono quasi identiche (AOI235/AOI201, AOI247/AOI234, AOI310/AOI307): probabili doppioni da verificare.</p>
 </article>
 
 <article id="h-recipes" data-g="Uso" data-title="Esempi: come ottenere un effetto">
