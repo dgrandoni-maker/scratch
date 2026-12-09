@@ -7,7 +7,7 @@
 header{padding:12px 20px;border-bottom:1px solid var(--line);background:var(--card);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 h1{font-size:17px;margin:0}nav{display:flex;gap:4px;flex-wrap:wrap}
 nav button,.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:6px;cursor:pointer;font:inherit}
-nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}.btn.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+nav button.on,#tmap.on{background:var(--acc);color:#fff;border-color:var(--acc)}.btn.p{background:var(--acc);color:#fff;border-color:var(--acc)}
 main{display:grid;grid-template-columns:1fr 340px;gap:16px;padding:16px 20px;max-width:1400px;margin:auto}
 @media(max-width:900px){main{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:12px}
@@ -125,8 +125,8 @@ function areaKm2(poly){const p=[poly[0]];for(let i=1;i<poly.length;i++){let lo=p
 function rebuild(f){f.m=f.poly.map(p=>[mxp(p[1]),myp(p[0])]);let x0=9,x1=-9,y0=9,y1=-9;f.m.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});f.bb=[x0,y0,x1,y1];f.area=areaKm2(f.poly);f.kind=kindOf(f)}
 function kindOf(f){return f.attrs.Category===OPT.disaster_category?'disaster':(f.area>OPT.site_max_area_km2?'coverage':'site')}
 function colorOf(c){if(!(c in CATCOL))CATCOL[c]=PAL[Object.keys(CATCOL).length%PAL.length];return CATCOL[c]}
-function showView(m){$('#mapview').style.display=m?'block':'none';document.querySelector('main').style.display=m?'none':'grid';$('#tmap').classList.toggle('on',m);if(m)initMap()}
-$('#tmap').onclick=()=>showView($('#mapview').style.display!=='block');
+function showView(m){$('#mapview').style.display=m?'block':'none';document.querySelector('main').style.display=m?'none':'grid';$('#tmap').classList.toggle('on',m);if(m){[...$('#tabs').children].forEach(c=>c.classList.remove('on'));initMap()}}
+$('#tmap').onclick=()=>{const t=$('#mapview').style.display!=='block';showView(t);if(!t)[...$('#tabs').children].forEach(c=>c.classList.toggle('on',c.dataset.k===TAB))};
 $('#tabs').addEventListener('click',e=>{if(e.target.dataset.k)showView(false)});
 function draw(){if(qd||!ready)return;qd=true;requestAnimationFrame(()=>{qd=false;try{paint()}catch(e){$('#mnote').innerHTML='<span class="err">Errore di disegno: '+esc(e.message)+'</span>'}})}
 function recomputeVis(){const q=$('#msearch').value.toLowerCase(),kd=$('#mkind').value;VIS=FEATS.filter(a=>!(OFFCAT.has(a.attrs.Category)||(kd&&a.kind!==kd)||(q&&!(a.id.toLowerCase().includes(q)||String(a.attrs.AOI_Name).toLowerCase().includes(q))))).sort((p,q)=>q.area-p.area);visDirty=false;$('#mcount').textContent=VIS.length+' di '+FEATS.length+' AOI'}
