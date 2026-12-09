@@ -21,11 +21,18 @@ details{margin:4px 0 4px 0}summary{cursor:pointer;font-weight:600;padding:3px 0}
 table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
 a{color:var(--acc)}pre{background:var(--bg);border:1px solid var(--line);padding:8px;border-radius:6px;max-height:260px;overflow:auto;font-size:12px;white-space:pre-wrap}
 .err{color:var(--bad)}.ok{color:var(--ok)}input.name{padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+#mapview{display:none;padding:12px 20px;max-width:1400px;margin:auto}#mapview .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+#map{height:66vh;min-height:380px;border:1px solid var(--line);border-radius:8px}.chip{padding:2px 8px;border-radius:12px;border:1px solid var(--line);cursor:pointer;font-size:12px;user-select:none}.chip.off{opacity:.35}
+.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 </style></head><body>
-<header><h1>EO/SAR Simulator</h1><nav id="tabs"></nav><span style="flex:1"></span>
+<header><h1>EO/SAR Simulator</h1><nav id="tabs"></nav><button class="btn" id="tmap">Mappa AOI</button><span style="flex:1"></span>
 <input class="name" id="sname" placeholder="nome scenario" value="mio_scenario">
 <select id="sload" class="name"><option value="">carica scenario…</option></select>
 <button class="btn" id="bval">Valida</button><button class="btn" id="bsave">Salva</button><button class="btn p" id="brun">Salva e lancia run</button></header>
+<section id="mapview"><div class="bar"><input class="name" id="msearch" placeholder="cerca AOI (id o nome)" style="min-width:220px">
+<select id="mkind" class="name"><option value="">tutti i ruoli</option><option value="site">siti (Target)</option><option value="coverage">estese (Coverage)</option><option value="disaster">disaster</option></select>
+<select id="mbase" class="name"><option value="osm">sfondo OpenStreetMap</option><option value="sat">sfondo satellite (Esri)</option><option value="none">nessuno sfondo</option></select><button class="btn" id="mfit">Inquadra</button><span id="mcount" style="color:var(--mut)"></span></div><div class="bar" id="chips"></div><div id="map"></div><div id="minfo" style="margin-top:8px"></div><div id="mnote" style="color:var(--mut);font-size:12px"></div>
+<p style="color:var(--mut);font-size:12px">Ruolo nella simulazione secondo geometry.yaml: sito = area fino a site_max_area_km2 (un Target Area), estesa = oltre la soglia (Coverage Area), disaster = categoria solo per eventi.</p></section>
 <main><section id="form"></section>
 <aside>
 <div class="card"><h3>Modifiche rispetto alla base <span id="nchg"></span></h3><pre id="diff">nessuna</pre><div id="msg"></div></div>
@@ -72,4 +79,51 @@ async function poll(){const j=await (await fetch('/api/job')).json();const lg=$(
  TAB=Object.keys(b)[0];$('#tabs').innerHTML=Object.keys(b).map(k=>`<button data-k="${k}">${k}</button>`).join('');
  $('#tabs').onclick=e=>{if(e.target.dataset.k){TAB=e.target.dataset.k;[...$('#tabs').children].forEach(c=>c.classList.toggle('on',c===e.target));render()}};
  $('#tabs').children[0].classList.add('on');render();loadScen();loadRuns();poll()})();
-</script></body></html>
+</script>
+<script>
+/* Mappa AOI: canvas in proiezione Web Mercator con tile raster (nessuna libreria esterna); se le tile non si caricano resta lo sfondo con il reticolo. */
+const PAL=['#1f77b4','#d95f02','#1b9e77','#7570b3','#e7298a','#66a61e','#e6ab02','#a6761d','#666666','#17becf','#bc80bd','#fb8072','#80b1d3','#8dd3c7'];
+const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const TILES={osm:(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`,sat:(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`};
+let AOI=null,OFFCAT=new Set(),CATCOL={},V={cx:.5,cy:.45,z:1.6},cv,cx2,W=0,H=0,sel=null,tcache=new Map(),tileOk=0,tileBad=0,qd=false;
+const mxp=lon=>(lon+180)/360,myp=lat=>{const r=Math.max(-85.05,Math.min(85.05,lat))*Math.PI/180;return(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2};
+const S=()=>256*Math.pow(2,V.z),px=(x)=>(x-V.cx)*S()+W/2,py=(y)=>(y-V.cy)*S()+H/2;
+function showView(m){$('#mapview').style.display=m?'block':'none';document.querySelector('main').style.display=m?'none':'grid';$('#tmap').classList.toggle('on',m);if(m)initMap()}
+$('#tmap').onclick=()=>showView($('#mapview').style.display!=='block');
+$('#tabs').addEventListener('click',e=>{if(e.target.dataset.k)showView(false)});
+function draw(){if(qd)return;qd=true;requestAnimationFrame(()=>{qd=false;paint()})}
+function visible(a){const q=$('#msearch').value.toLowerCase(),kd=$('#mkind').value;return !(OFFCAT.has(a.category)||(kd&&a.kind!==kd)||(q&&!(a.id.toLowerCase().includes(q)||a.name.toLowerCase().includes(q))))}
+function paint(){if(!cv)return;const dpr=window.devicePixelRatio||1,r=cv.getBoundingClientRect();W=r.width;H=r.height;if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ const c=cx2;c.setTransform(dpr,0,0,dpr,0,0);const dark=matchMedia('(prefers-color-scheme:dark)').matches;c.fillStyle=dark?'#1d252e':'#dfe7ee';c.fillRect(0,0,W,H);
+ const prov=$('#mbase').value;let zi=Math.max(0,Math.min(18,Math.round(V.z))),n=1<<zi,ts=256*Math.pow(2,V.z-zi);
+ if(prov!=='none'){const x0=Math.floor((V.cx-W/2/S())*n),x1=Math.floor((V.cx+W/2/S())*n),y0=Math.max(0,Math.floor((V.cy-H/2/S())*n)),y1=Math.min(n-1,Math.floor((V.cy+H/2/S())*n));
+  for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){const wx=((tx%n)+n)%n,k=prov+'/'+zi+'/'+wx+'/'+ty;let t=tcache.get(k);
+   if(!t){const img=new Image();t={img,ok:false};tcache.set(k,t);img.onload=()=>{t.ok=true;tileOk++;draw()};img.onerror=()=>{tileBad++;msg()};img.src=TILES[prov](zi,wx,ty);
+    if(tcache.size>600)tcache.delete(tcache.keys().next().value)}
+   if(t.ok)c.drawImage(t.img,px(tx/n),py(ty/n),ts+.5,ts+.5)}}
+ c.lineJoin='round';const todraw=AOI.filter(visible);
+ for(const a of todraw.sort((p,q)=>q.area-p.area)){const col=CATCOL[a.category],big=a.kind==='coverage';c.lineWidth=a===sel?3:(big?1.2:1.8);c.strokeStyle=a===sel?'#000':col;c.fillStyle=col+(big?'22':'66');c.setLineDash(a.kind==='disaster'?[5,4]:[]);
+  for(const off of[-1,0,1]){c.beginPath();a.poly.forEach((p,i)=>{const X=px(mxp(p[1])+off),Y=py(myp(p[0]));i?c.lineTo(X,Y):c.moveTo(X,Y)});c.closePath();c.fill();c.stroke()}}
+ $('#mcount').textContent=todraw.length+' di '+AOI.length+' AOI';msg()}
+function msg(){$('#mnote').textContent=(tileBad>6&&!tileOk)?'Tile non caricabili (serve internet): sfondo semplice':'Mappa: '+({osm:'© OpenStreetMap',sat:'Immagini Esri',none:'senza sfondo'})[$('#mbase').value]}
+function bbox(list){let la0=90,la1=-90,lo0=999,lo1=-999;list.forEach(a=>a.poly.forEach(p=>{la0=Math.min(la0,p[0]);la1=Math.max(la1,p[0]);lo0=Math.min(lo0,p[1]);lo1=Math.max(lo1,p[1])}));return[la0,la1,lo0,lo1]}
+function fit(list){if(!list.length)return;const[la0,la1,lo0,lo1]=bbox(list),w=(mxp(lo1)-mxp(lo0))||.001,h=Math.abs(myp(la0)-myp(la1))||.001;
+ V.z=Math.max(0,Math.min(14,Math.log2(Math.min(W/w,H/h)/256*.85)));V.cx=(mxp(lo0)+mxp(lo1))/2;V.cy=(myp(la0)+myp(la1))/2;draw()}
+function hit(x,y){const wx=(x-W/2)/S()+V.cx,wy=(y-H/2)/S()+V.cy;let best=null;
+ for(const a of AOI.filter(visible)){for(const off of[-1,0,1]){let ins=false;const P=a.poly;for(let i=0,j=P.length-1;i<P.length;j=i++){const xi=mxp(P[i][1])+off,yi=myp(P[i][0]),xj=mxp(P[j][1])+off,yj=myp(P[j][0]);if((yi>wy)!==(yj>wy)&&wx<(xj-xi)*(wy-yi)/(yj-yi)+xi)ins=!ins}
+  if(ins&&(!best||a.area<best.area))best=a}}return best}
+function info(a){$('#minfo').innerHTML=a?`<b>${esc(a.id)}</b> ${esc(a.name)} &middot; ${esc(a.category)}${a.sub?' / '+esc(a.sub):''} &middot; Tier ${esc(a.tier)} &middot; ${a.area.toLocaleString()} km&sup2; &middot; ruolo: ${a.kind}${a.parent?' &middot; padre '+esc(a.parent):''}${a.udm!=null?' &middot; UDM '+a.udm:''}${a.hazard?'<br>Hazard: '+esc(a.hazard):''}`:'Clicca su un\'AOI per i dettagli'}
+async function initMap(){if(cv){draw();return}
+ cv=document.createElement('canvas');cv.style.cssText='width:100%;height:100%;display:block;cursor:grab;touch-action:none';$('#map').append(cv);cx2=cv.getContext('2d');
+ AOI=await (await fetch('/api/aoi')).json();const cats=[...new Set(AOI.map(a=>a.category))].sort();CATCOL=Object.fromEntries(cats.map((c,i)=>[c,PAL[i%PAL.length]]));
+ $('#chips').innerHTML=cats.map(c=>`<span class="chip" data-c="${esc(c)}"><i style="background:${CATCOL[c]}"></i>${esc(c)} (${AOI.filter(a=>a.category===c).length})</span>`).join('');
+ $('#chips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const k=c.dataset.c;OFFCAT.has(k)?OFFCAT.delete(k):OFFCAT.add(k);c.classList.toggle('off');draw()};
+ $('#msearch').oninput=()=>{draw();const l=AOI.filter(visible);if($('#msearch').value&&l.length&&l.length<AOI.length)fit(l)};$('#mkind').onchange=draw;$('#mbase').onchange=()=>{draw()};
+ $('#mfit').onclick=()=>fit(AOI.filter(visible));
+ let drag=null,moved=0;cv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY};moved=0;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'};
+ cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);V.cx-=dx/S();V.cy-=dy/S();V.cy=Math.max(.02,Math.min(.98,V.cy));drag={x:e.clientX,y:e.clientY};draw()};
+ cv.onpointerup=e=>{cv.style.cursor='grab';if(drag&&moved<4){const r=cv.getBoundingClientRect();sel=hit(e.clientX-r.left,e.clientY-r.top);info(sel);draw()}drag=null};
+ cv.onwheel=e=>{e.preventDefault();const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,wx=(x-W/2)/S()+V.cx,wy=(y-H/2)/S()+V.cy;V.z=Math.max(0,Math.min(18,V.z-e.deltaY*.0015));V.cx=wx-(x-W/2)/S();V.cy=wy-(y-H/2)/S();draw()};
+ addEventListener('resize',draw);info(null);paint();fit(AOI)}
+</script>
+</body></html>

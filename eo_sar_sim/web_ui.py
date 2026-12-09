@@ -43,6 +43,22 @@ def check(scenario):
     finally: os.unlink(p)
 
 
+def aoi_layer():
+    """AOI of the input files for the map: attributes + polygon [[lat, lon], ...] + role in the simulation (site / coverage / disaster)."""
+    import pandas as pd
+    from simulator.geo import read_kml_polygons
+    cfg = load_config(CFG); g = cfg["geometry"]; d = os.path.join(HERE, "..", "input")
+    a = pd.read_csv(os.path.join(d, "AOI_Master_UDM_384.csv")); polys = read_kml_polygons(os.path.join(d, "AOI_Master_UDM_384.kml"))
+    out = []
+    for r in a.itertuples():
+        if r.AOI_ID not in polys: continue
+        kind = "disaster" if r.Category == g["disaster_category"] else ("coverage" if r.AOI_Area_km2 > g["site_max_area_km2"] else "site")
+        f = lambda v: None if pd.isna(v) else (v if isinstance(v, str) else float(v) if isinstance(v, float) else int(v) if not isinstance(v, bool) else bool(v))
+        out.append(dict(id=r.AOI_ID, name=r.AOI_Name, category=r.Category, sub=f(r.Subcategory) or "", tier=f(r.Priority_Tier) or "UNSET", area=round(float(r.AOI_Area_km2), 1),
+                        kind=kind, parent=f(r.Parent_AOI_ID), udm=f(r.UDM_Eligible), hazard=f(r.Hazard_Context) or "", poly=[[lat, lon] for lon, lat in polys[r.AOI_ID]]))
+    return out
+
+
 def runs():
     idx = os.path.join(OUT, "runs_index.csv"); rows = list(csv.DictReader(open(idx))) if os.path.exists(idx) else []
     for r in rows:
@@ -85,6 +101,7 @@ class H(BaseHTTPRequestHandler):
         u = self.path.split("?")[0]
         if u == "/": return self.send(200, open(os.path.join(HERE, "web_ui.html"), "rb").read(), "text/html; charset=utf-8")
         if u == "/api/config": return self.send(200, base())
+        if u == "/api/aoi": return self.send(200, aoi_layer())
         if u == "/api/runs": return self.send(200, runs())
         if u == "/api/job":
             with LOCK: return self.send(200, dict(JOB, log=JOB["log"][-60:]))
