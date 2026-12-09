@@ -67,7 +67,7 @@ async function loadRuns(){const r=await (await fetch('/api/runs')).json();$('#ru
 async function poll(){const j=await (await fetch('/api/job')).json();const lg=$('#log');
  if(j.state==='idle'){$('#job').textContent='nessun run';lg.style.display='none';return}
  $('#job').innerHTML=`${j.name}: <b class="${j.state==='failed'?'err':j.state==='done'?'ok':''}">${j.state}</b> ${j.run||''}`;lg.style.display='block';lg.textContent=j.log.join('\n');lg.scrollTop=1e9;
- if(j.state==='running')setTimeout(poll,2000);else loadRuns()}
+ if(j.state==='running'){setTimeout(poll,2000);if((j.log.length%10)===0)loadRuns()}else loadRuns()}
 (async()=>{const b=await (await fetch('/api/config')).json();BASE=b;CUR=clone(Object.fromEntries(Object.entries(b).map(([k,v])=>[k,v.values])));
  TAB=Object.keys(b)[0];$('#tabs').innerHTML=Object.keys(b).map(k=>`<button data-k="${k}">${k}</button>`).join('');
  $('#tabs').onclick=e=>{if(e.target.dataset.k){TAB=e.target.dataset.k;[...$('#tabs').children].forEach(c=>c.classList.toggle('on',c===e.target));render()}};

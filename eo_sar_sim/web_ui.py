@@ -56,8 +56,15 @@ def runs():
 
 
 def run_job(name, path):
-    env = dict(os.environ, SCENARIO=path) if path else dict(os.environ)
-    p = subprocess.Popen([sys.executable, "-u", os.path.join(HERE, "run_all.py")], cwd=HERE, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    try: _run_job(name, path)
+    except Exception as e:
+        with LOCK: JOB["log"].append(f"ERRORE interno: {type(e).__name__}: {e}"); JOB["state"] = "failed"
+
+
+def _run_job(name, path):
+    env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8"); env.pop("SCENARIO", None)
+    if path: env["SCENARIO"] = path
+    p = subprocess.Popen([sys.executable, "-u", os.path.join(HERE, "run_all.py")], cwd=HERE, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
     for line in p.stdout:
         with LOCK:
             JOB["log"].append(line.rstrip())
