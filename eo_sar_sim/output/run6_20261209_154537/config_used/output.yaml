@@ -1,0 +1,5 @@
+output_root: output
+run_dir_pattern: run{n}_{date}_{time}
+timezone: Europe/Rome
+kml:
+  max_kml_mb: 5

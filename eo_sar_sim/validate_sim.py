@@ -44,8 +44,8 @@ chk("Planned solo su AOI non disaster", not (pl.AOI_Category == "Disaster Monito
 chk("Margini pre/post mese entro gli intervalli del calendario", cfg["calendar"]["warmup_days"][0] <= summ["simulated_period"]["warmup_days"] <= cfg["calendar"]["warmup_days"][1]
     and cfg["calendar"]["cooldown_days"][0] <= summ["simulated_period"]["cooldown_days"] <= cfg["calendar"]["cooldown_days"][1],
     f"warmup {summ['simulated_period']['warmup_days']} d, cooldown {summ['simulated_period']['cooldown_days']} d")
-chk("Nessuna richiesta prima dell'inizio del periodo; le serie planned partono entro la fine", (ar.Submission_Time_UTC_t >= P0).all()
-    and (ar[ar.AR_Class.isin(["PLANNED_TARGET", "PLANNED_COVERAGE"]) & (ar.Series_Seq == 1)].Submission_Time_UTC_t <= P1).all())
+chk("Nessuna richiesta prima dell'inizio del periodo; le serie planned (recuperi esclusi) partono entro la fine", (ar.Submission_Time_UTC_t >= P0).all()
+    and (ar[ar.AR_Class.isin(["PLANNED_TARGET", "PLANNED_COVERAGE"]) & (ar.Series_Seq == 1) & (ar.Monitoring_Plan != "COVERAGE_RECOVERY")].Submission_Time_UTC_t <= P1).all())
 chk("Flag In_Month_Catalog / In_Month coerenti con gli orari", (ar.In_Month_Catalog == ar.Submission_Time_UTC_t.between(M0, M1, inclusive="left")).all()
     and (sc.In_Month == sc.t.between(M0, M1, inclusive="left")).all())
 n_m = int(sc.In_Month.sum()); tgt, tol = cfg["budget"]["scene_target"], cfg["budget"]["tolerance"]
@@ -93,13 +93,14 @@ REC = "COVERAGE_RECOVERY"; cov_pass = cov[cov.Monitoring_Plan != REC]; cov_rec =
 chk("Coverage: scene per passaggio e modo come da CA", (cov_pass.Expected_Scenes_Per_Revisit == cov_pass.CA_ID.map(cc.Scenes_Per_Pass)).all() and (cov.Acquisition_Mode == cov.CA_ID.map(cc.Coverage_Mode)).all() and (cov.Planned_Revisits == 1).all())
 cvc = cfg["coverage"]
 chk("Coverage: stripmap solo se CA piccolo (<= soglia scene)", (cc[cc.Coverage_Mode == "STRIPMAP"].Coverage_Area_km2 / (900 * (1 - cvc["overlap_fraction"]))).le(cvc["stripmap_max_scenes"] + 1e-9).all())
-chk("Coverage: finestra tra min e max (min dei recuperi: coverage.recovery.min_window_h)", wh[cov_pass.index].between(cvc["min_window_h"] - 0.02, cvc["max_window_h"] + 0.02).all() and (wh[cov_rec.index].between(cvc["recovery"]["min_window_h"] - 0.02, cvc["max_window_h"] + 0.02).all() if len(cov_rec) else True))
+chk("Coverage: finestra tra min e max (min dei recuperi: coverage.recovery.tight_min_window_h)", wh[cov_pass.index].between(cvc["min_window_h"] - 0.02, cvc["max_window_h"] + 0.02).all() and (wh[cov_rec.index].between(cvc["recovery"]["tight_min_window_h"] - 0.02, cvc["max_window_h"] + 0.02).all() if len(cov_rec) else True))
 cs = sc[sc.AR_Class == "PLANNED_COVERAGE"].merge(cc[["Min_Lat", "Max_Lat", "Min_Lon", "Max_Lon"]], left_on=sc[sc.AR_Class == "PLANNED_COVERAGE"].Target_ID, right_index=True, suffixes=("", "_ca"))
 chk("Scene coverage dentro il CA", ((cs.Scene_Min_Lat >= cs.Min_Lat - 1e-6) & (cs.Scene_Max_Lat <= cs.Max_Lat + 1e-6) & (cs.Scene_Min_Lon >= cs.Min_Lon - 1e-6) & (cs.Scene_Max_Lon <= cs.Max_Lon + 1e-6)).all())
 per_ca = cov_pass.groupby("CA_ID").size().reindex(cc.index, fill_value=0)
 chk("Coverage ripetuta piu' volte: passaggi medi per CA nel periodo simulato > 1", per_ca.mean() > 1, f"{per_ca.mean():.2f} passaggi/CA (periodo di {(P1 - P0).days} giorni)")
 # ---- completezza della copertura: ogni CA ha almeno una copertura completa entro la fine del periodo (anche nei margini del mese)
 if cfg["coverage"]["recovery"]["enabled"]:
+    PH = P1 + pd.Timedelta(hours=cfg["coverage"]["recovery"]["grace_h"])
     arx = ar.set_index("AR_ID"); cvs = sc[sc.AR_Class == "PLANNED_COVERAGE"].copy()
     cvs["cell"] = cvs[["Scene_Min_Lat", "Scene_Max_Lat", "Scene_Min_Lon", "Scene_Max_Lon"]].round(5).astype(str).agg("|".join, axis=1)
     def root(a):
@@ -107,17 +108,17 @@ if cfg["coverage"]["recovery"]["enabled"]:
         return a
     cvs["root"] = cvs.AR_ID.map({a: root(a) for a in cvs.AR_ID.unique()})
     cells = cvs[cvs.AR_ID.isin(cov_pass.AR_ID)].groupby("root").cell.apply(set)
-    got = cvs[(cvs.Simulated_Outcome == "Acquired") & (cvs.t <= P1)].groupby("root").cell.apply(set)
+    got = cvs[(cvs.Simulated_Outcome == "Acquired") & (cvs.t <= PH)].groupby("root").cell.apply(set)
     full = [r for r in cells.index if r in got.index and got[r] >= cells[r]]
     full_ca = pd.Series(full).map(arx.CA_ID).nunique() if full else 0
-    chk("Ogni CA ha almeno una copertura completa (tutte le celle acquisite) entro la fine del periodo", full_ca == len(cc), f"{full_ca}/{len(cc)} CA")
+    chk("Ogni CA ha almeno una copertura completa (tutte le celle acquisite) entro la fine del periodo + margine di recupero (coverage.recovery.grace_h)", full_ca == len(cc), f"{full_ca}/{len(cc)} CA")
     rp = cov_rec.merge(ar[["AR_ID", "CA_ID", "Acq_Window_End_UTC_t", "Priority"]], left_on="Parent_AR_ID", right_on="AR_ID", suffixes=("", "_p"))
-    chk("Recupero: parent nello stesso CA, inviato dopo la chiusura del parent, stessa priorita', finestra entro il periodo",
-        len(rp) == len(cov_rec) and (rp.CA_ID == rp.CA_ID_p).all() and (rp.Submission_Time_UTC_t > rp.Acq_Window_End_UTC_t_p).all() and (rp.Priority == rp.Priority_p).all() and (cov_rec.Acq_Window_End_UTC_t <= P1).all(), f"{len(cov_rec)} AR di recupero")
+    chk("Recupero: parent nello stesso CA, inviato dopo la chiusura del parent, stessa priorita', finestra entro periodo + margine",
+        len(rp) == len(cov_rec) and (rp.CA_ID == rp.CA_ID_p).all() and (rp.Submission_Time_UTC_t > rp.Acq_Window_End_UTC_t_p).all() and (rp.Priority == rp.Priority_p).all() and (cov_rec.Acq_Window_End_UTC_t <= PH).all(), f"{len(cov_rec)} AR di recupero")
     rs = sc[sc.AR_ID.isin(cov_rec.AR_ID)].merge(ar[["AR_ID", "Parent_AR_ID"]], on="AR_ID")
     mm = rs.merge(sc[["AR_ID", "Scene_Min_Lat", "Scene_Max_Lat", "Scene_Min_Lon", "Scene_Max_Lon", "Simulated_Outcome", "t"]].rename(columns={"AR_ID": "Parent_AR_ID", "Simulated_Outcome": "po", "t": "pt"}),
                   on=["Parent_AR_ID", "Scene_Min_Lat", "Scene_Max_Lat", "Scene_Min_Lon", "Scene_Max_Lon"])
-    chk("Recupero: ogni scena di recupero ricopre una cella mancata (non acquisita o oltre il periodo) del parent", len(mm) == len(rs) and ((mm.po != "Acquired") | (mm.pt > P1)).all())
+    chk("Recupero: ogni scena di recupero ricopre una cella mancata (non acquisita o oltre il periodo) del parent", len(mm) == len(rs) and ((mm.po != "Acquired") | (mm.pt > PH)).all())
 # ---- tip & cue
 low = sc[(sc.AR_Class == "PLANNED_COVERAGE") & sc.Acquisition_Mode.isin(cfg["tipcue"]["source_modes"])]
 acq_low = low[low.Simulated_Outcome == "Acquired"]

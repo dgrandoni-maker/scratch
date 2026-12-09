@@ -54,6 +54,12 @@ recovery:
   resubmit_delay_h: [1, 12]
   # Finestra minima di una richiesta di recupero, in ore (un recupero e' piu' breve di un passaggio completo).
   min_window_h: 24
+  # Margine oltre la fine del periodo simulato, in ore, entro cui un recupero puo' ancora chiudersi: serve ai passaggi che finiscono a ridosso
+  # della fine. Una copertura completa e' considerata ottenuta se tutte le celle sono acquisite entro la fine del periodo + questo margine.
+  grace_h: 96
+  # Se non c'e' tempo per un recupero normale prima dell'orizzonte (passaggio che chiude a ridosso della fine), si prova un recupero
+  # "stretto": ritardo e anticipo minimi e finestra fino all'orizzonte, purche' duri almeno questo numero di ore (altrimenti nessun recupero).
+  tight_min_window_h: 6
   # I recuperi sono urgenti: il tempo tra invio e inizio finestra e' preso dal tratto basso dell'intervallo lead_time_h della priorita'
   # (frazione dell'ampiezza dell'intervallo: 0.25 = il primo quarto).
   lead_time_fraction: 0.25

@@ -51,7 +51,7 @@ SCHEMAS = {
         "overlap_fraction": num(0, xhi=0.5), "stripmap_max_scenes": num(1, integer=True), "scenes_per_day": num(xlo=0),
         "min_window_h": num(xlo=0), "max_window_h": num(xlo=0), "passes_per_ca_per_month": {"type": "object", "additionalProperties": num(0), "minProperties": 1},
         "lead_time_h": per_priority(rng(0)), "priority_mix": per_priority(num(0)),
-        "recovery": obj({"enabled": B, "max_retries": num(1, integer=True), "resubmit_delay_h": rng(0), "min_window_h": num(xlo=0), "lead_time_fraction": num(xlo=0, hi=1)})}),
+        "recovery": obj({"enabled": B, "max_retries": num(1, integer=True), "resubmit_delay_h": rng(0), "min_window_h": num(xlo=0), "tight_min_window_h": num(xlo=0), "grace_h": num(0), "lead_time_fraction": num(xlo=0, hi=1)})}),
     "tipcue": obj({
         "trigger_name": S, "source_modes": STRS, "only_acquired_scenes": B,
         "cue_probability": obj({"default": num(0, 1), "by_category": {"type": "object", "additionalProperties": num(0, 1)}}, required=["default"]),

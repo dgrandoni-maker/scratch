@@ -1,0 +1,9 @@
+EO/SAR Simulator - pacchetto portatile per Windows (non servono privilegi di amministratore)
+
+1. Estrai lo zip in una cartella tua (es. Documenti\eo_sar).
+2. Doppio clic su SETUP.bat (una sola volta, serve internet: scarica Python portatile e le librerie dentro questa cartella).
+3. Doppio clic su START.bat: si apre il browser su http://127.0.0.1:8765. Chiudi la finestra nera per fermare l'interfaccia.
+4. Nell'interfaccia modifica i parametri e premi "Salva e lancia run". I risultati sono in eo_sar\eo_sar_sim\output\runN_... (apri EO_SAR_Explorer.html con doppio clic).
+
+Da riga di comando (PowerShell), nella cartella eo_sar_sim:  ..\python\python.exe run_all.py [--scenario scenarios\nome.yaml]
+Se il proxy aziendale blocca il download, scarica a mano python-3.12.8-embed-amd64.zip e get-pip.py e chiedi aiuto.

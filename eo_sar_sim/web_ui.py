@@ -57,7 +57,7 @@ def runs():
 
 def run_job(name, path):
     env = dict(os.environ, SCENARIO=path) if path else dict(os.environ)
-    p = subprocess.Popen(["sh", os.path.join(HERE, "run_all.sh")], cwd=HERE, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    p = subprocess.Popen([sys.executable, "-u", os.path.join(HERE, "run_all.py")], cwd=HERE, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     for line in p.stdout:
         with LOCK:
             JOB["log"].append(line.rstrip())

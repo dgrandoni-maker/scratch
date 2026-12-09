@@ -1,0 +1,12 @@
+disaster_category: Disaster Monitoring
+site_max_area_km2: 1000
+coverage_cell_target_km2: 100000
+max_ca_per_aoi: 10
+event_ta_km2:
+  default: 100
+  Military Escalation: 1000
+  Naval Deployment: 2000
+  Missile Launch: 100
+  Cable Cut: 300
+  Oil Spill: 500
+  Port Disruption: 100

@@ -237,13 +237,13 @@ def generate(cfg, geo, k, seed):
 
     # ------------------------------------------------------------ recovery of missed coverage cells
     # Separate random stream: the rest of the simulation is unchanged by this step.
-    rc = cv["recovery"]; rec_n = 0
+    rc = cv["recovery"]; rec_n = 0; H = T1 + timedelta(hours=rc["grace_h"])   # recovery horizon
     if rc["enabled"]:
         rg = np.random.default_rng([seed, 7919])
         by_ca = {}
         for a in ars:
             if a["cls"] == "PLANNED_COVERAGE": by_ca.setdefault(a["target_id"], []).append(a)
-        missing_of = lambda a: [s for s in a["scenes"] if s["outcome"] != "Acquired" or s["t"] > T1]
+        missing_of = lambda a: [s for s in a["scenes"] if s["outcome"] != "Acquired" or s["t"] > H]
         for ca_id, plist in by_ca.items():
             if any(not missing_of(a) for a in plist): continue                    # a complete coverage already exists
             for base in sorted(plist, key=lambda a: (len(missing_of(a)), a["ws"])):
@@ -253,7 +253,10 @@ def generate(cfg, geo, k, seed):
                     win = float(min(max(math.ceil(n / cv["scenes_per_day"]) * 24, rc["min_window_h"]), cv["max_window_h"]))
                     sub = last["we"] + timedelta(hours=u(*rc["resubmit_delay_h"], rg))
                     lo_, hi_ = cv["lead_time_h"][base["priority"]]; ws = sub + timedelta(hours=u(lo_, lo_ + (hi_ - lo_) * rc["lead_time_fraction"], rg)); we = ws + timedelta(hours=win)
-                    if we > T1: break
+                    if we > H:       # no room for the normal timing: tight retry (shortest delay and lead, window up to the horizon)
+                        sub = last["we"] + timedelta(hours=rc["resubmit_delay_h"][0]); ws = sub + timedelta(hours=lo_); we = H
+                        win = round((we - ws).total_seconds() / 3600, 2)
+                        if win < rc["tight_min_window_h"]: break
                     rec_n += 1
                     r_ = add_ar(cls="PLANNED_COVERAGE", mode_ar="Planned", ctype="Coverage", target_id=ca_id, aoi=base["aoi"], priority=base["priority"],
                                 acq_mode=base["acq_mode"], spr=n, area=round(base["area"] * n / base["spr"], 2), sub=sub, ws=ws, window_h=win, n_rev=1,
