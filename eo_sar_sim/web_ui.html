@@ -27,7 +27,7 @@ a{color:var(--acc)}pre{background:var(--bg);border:1px solid var(--line);padding
 #mapgrid{display:grid;grid-template-columns:1fr 340px;gap:12px}@media(max-width:1000px){#mapgrid{grid-template-columns:1fr}}
 #mapwrap{position:relative}#zc{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 #zc button{width:34px;height:34px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer;font-size:18px;line-height:1;padding:0}
-#zc .pad{display:grid;grid-template-columns:repeat(3,34px);gap:2px;margin-top:6px}#zc .pad button{font-size:15px;opacity:.92}
+#zc .pad{display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(2,34px);gap:2px;margin-top:6px}#pu{grid-area:1/2}#pl{grid-area:2/1}#pd{grid-area:2/2}#pr{grid-area:2/3}#zc .pad button{font-size:15px;opacity:.92}
 #side{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;max-height:calc(66vh + 4px);overflow:auto}
 #side label{display:block;font-size:12px;color:var(--mut);margin-top:7px}#side input,#side select{width:100%;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
 #side input[type=checkbox]{width:auto}#side .bad{border-color:var(--bad)}#side .ro{font-size:12px;color:var(--mut);margin-top:8px}.btn.md.on{background:var(--acc);color:#fff;border-color:var(--acc)}
@@ -48,14 +48,14 @@ a{color:var(--acc)}pre{background:var(--bg);border:1px solid var(--line);padding
  <button class="btn md on" data-m="view" title="Seleziona e sposta la mappa">Seleziona</button>
  <button class="btn md" data-m="edit" title="Sposta, aggiungi (clic sul punto centrale di un lato) o elimina (Maiusc+clic) vertici dell'AOI selezionata">Modifica vertici</button>
  <button class="btn md" data-m="poly" title="Clic per aggiungere vertici, doppio clic o Invio per chiudere, Esc per annullare">Disegna poligono</button>
- <button class="btn md" data-m="rect" title="Trascina per disegnare un rettangolo">Disegna rettangolo</button>
+ <button class="btn" id="bclose" style="display:none">Chiudi poligono</button><button class="btn md" data-m="rect" title="Trascina per disegnare un rettangolo">Disegna rettangolo</button>
  <button class="btn" id="bkml">Importa KML</button><input type="file" id="fkml" accept=".kml,.xml" style="display:none">
  <button class="btn" id="bdel">Elimina AOI</button><button class="btn" id="bundo">Annulla</button>
  <span style="flex:1"></span><span id="dirty" style="color:var(--mut)"></span>
  <input class="name" id="setname" placeholder="nome nuovo set" style="width:150px"><button class="btn p" id="bsaveset">Salva set AOI</button></div>
 <div id="mapgrid"><div id="mapwrap"><div id="map"></div>
  <div id="zc"><button id="zin" title="Ingrandisci">+</button><button id="zout" title="Riduci">&minus;</button><button id="zfit" title="Inquadra le AOI visibili">&#9633;</button>
- <div class="pad"><button id="pu">&uarr;</button><span></span><button id="pl">&larr;</button><button id="pd">&darr;</button><button id="pr">&rarr;</button></div></div></div>
+ <div class="pad"><button id="pu">&uarr;</button><button id="pl">&larr;</button><button id="pd">&darr;</button><button id="pr">&rarr;</button></div></div></div>
  <div id="side"><div id="form"></div><div id="bulk"></div><div id="smsg"></div></div></div>
 <div id="mnote" style="color:var(--mut);font-size:12px;margin-top:6px"></div>
 <p style="color:var(--mut);font-size:12px;margin:4px 0">Ruolo secondo geometry.yaml: sito = area fino a site_max_area_km2 (un Target Area), esteso = oltre la soglia (Coverage Area), disaster = categoria solo per eventi. I file originali non vengono mai modificati: le modifiche si salvano come nuovo set in aoi_sets/ e il set scelto qui vale per i run lanciati dall'interfaccia.</p></section>
@@ -153,7 +153,7 @@ function paint(){const dpr=Math.min(window.devicePixelRatio||1,2),r=cv.getBoundi
  if(SEL&&MODE==='edit'){for(let off=-1;off<=1;off++){const P=SEL.poly;for(let i=0;i<P.length;i++){const[x,y]=ll2scr(P[i][0],P[i][1],off);if(x<-20||x>W+20)continue;const[x2,y2]=ll2scr(P[(i+1)%P.length][0],P[(i+1)%P.length][1],off);
    c.fillStyle='#fff';c.strokeStyle='#000';c.lineWidth=1.5;c.fillRect(x-5,y-5,10,10);c.strokeRect(x-5,y-5,10,10);c.fillStyle='#f5a000';c.beginPath();c.arc((x+x2)/2,(y+y2)/2,3.5,0,7);c.fill()}}}
  if(DRAW.length){c.strokeStyle='#e00';c.fillStyle='#e00';c.lineWidth=2;c.beginPath();DRAW.forEach((p,i)=>{const[x,y]=ll2scr(p[0],p[1]);i?c.lineTo(x,y):c.moveTo(x,y)});if(HOVER&&MODE==='poly'){const[x,y]=ll2scr(HOVER[0],HOVER[1]);c.lineTo(x,y)}c.stroke();
-  DRAW.forEach(p=>{const[x,y]=ll2scr(p[0],p[1]);c.fillRect(x-3,y-3,6,6)})}
+  DRAW.forEach(p=>{const[x,y]=ll2scr(p[0],p[1]);c.fillRect(x-3,y-3,6,6)});if(DRAW.length>=3){const[x,y]=ll2scr(DRAW[0][0],DRAW[0][1]);c.strokeStyle='#e00';c.lineWidth=2;c.beginPath();c.arc(x,y,9,0,7);c.stroke()}}
  if(drag&&drag.t==='rect'){const[x0,y0]=ll2scr(drag.a[0],drag.a[1]),[x1,y1]=ll2scr(drag.b[0],drag.b[1]);c.strokeStyle='#e00';c.lineWidth=2;c.strokeRect(x0,y0,x1-x0,y1-y0)}
  msg()}
 function msg(){if(!FEATS.length)return;$('#mnote').textContent=FEATS.length+' AOI. '+((tileBad>6&&!tileOk)?'Tile dello sfondo non caricabili (serve internet): sfondo semplice.':'Sfondo: '+({osm:'© OpenStreetMap',sat:'immagini Esri',none:'nessuno'})[$('#mbase').value])}
@@ -172,7 +172,7 @@ function updDirty(){const n=FEATS.filter(f=>f.isNew).length,d=FEATS.filter(f=>f.
 function dirtyAny(){return FEATS.some(f=>f.isNew||f.dirty)||DELCOUNT>0}
 function nextId(base){let id=base||'AOI-NEW-',k=0;if(base&&!FEATS.some(f=>f.id===base))return base;do{k++;id=(base||'AOI-NEW-')+(base?'-'+(k+1):String(k).padStart(3,'0'))}while(FEATS.some(f=>f.id===id));return id}
 function newFeat(poly,attrs){const f={id:'',orig:null,isNew:true,dirty:true,poly,attrs:Object.assign({AOI_ID:'',AOI_Name:'',Category:'',Subcategory:'',Priority_Tier:'',UDM_Eligible:true,Country:'',Region:'',Parent_AOI_ID:'',Hazard_Context:'',Notes:''},attrs||{})};
- f.id=f.attrs.AOI_ID=nextId(f.attrs.AOI_ID||'');rebuild(f);FEATS.push(f);return f}
+ f.id=f.attrs.AOI_ID=nextId(f.attrs.AOI_ID||'');rebuild(f);FEATS.push(f);visDirty=true;return f}
 function selectF(f){SEL=f;renderForm();draw()}
 function renderForm(){const box=$('#form');if(!SEL){box.innerHTML='<div class="ro">Clicca su un\'AOI per vederne e modificarne gli attributi. Per crearne una nuova usa "Disegna poligono", "Disegna rettangolo" o "Importa KML".</div>';return}
  const f=SEL,a=f.attrs;let h=`<b>${esc(f.id)}</b> ${f.isNew?'<span class="ok">(nuova)</span>':f.dirty?'<span style="color:#c77d00">(modificata)</span>':''}`;
@@ -202,7 +202,7 @@ async function loadSet(name){const d=await (await fetch('/api/aoi?set='+encodeUR
  OPT=d.options;CURSET=d.set;FEATS=d.features.map(f=>({id:f.id,orig:f.id,isNew:false,dirty:false,poly:f.poly,attrs:f.attrs}));FEATS.forEach(rebuild);SEL=null;DRAW=[];HIST=[];DELCOUNT=0;visDirty=true;
  CATCOL={};rebuildChips();renderForm();bulkUI();updDirty();$('#aoiset').value=CURSET;draw()}
 async function loadSetsList(){const l=await (await fetch('/api/aoisets')).json();$('#aoiset').innerHTML=l.map(x=>`<option value="${esc(x)}">${x==='base'?'base (file originali)':esc(x)}</option>`).join('');$('#aoiset').value=CURSET}
-function setMode(m){MODE=m;DRAW=[];HOVER=null;drag=null;document.querySelectorAll('#tools .md').forEach(b=>b.classList.toggle('on',b.dataset.m===m));cv.style.cursor=(m==='poly'||m==='rect')?'crosshair':'grab';
+function setMode(m){MODE=m;$('#bclose').style.display=m==='poly'?'inline-block':'none';if(m==='poly')$('#smsg').innerHTML='<b>Disegno poligono</b>: clic per ogni vertice (almeno 3). Per chiudere: <b>doppio clic</b>, tasto <b>Invio</b>, clic sul <b>primo punto</b> oppure il pulsante <b>Chiudi poligono</b>. Esc annulla.';DRAW=[];HOVER=null;drag=null;document.querySelectorAll('#tools .md').forEach(b=>b.classList.toggle('on',b.dataset.m===m));cv.style.cursor=(m==='poly'||m==='rect')?'crosshair':'grab';
  if(m==='edit'&&!SEL)$('#smsg').textContent='Seleziona prima un\'AOI da modificare (modalita "Seleziona"), poi attiva "Modifica vertici".';draw()}
 function finishPoly(){if(DRAW.length<3){DRAW=[];draw();return}snap();const f=newFeat(DRAW.map(p=>p.slice()),{});DRAW=[];setMode('view');selectF(f);updDirty();rebuildChips();$('#smsg').textContent='AOI creata: compila gli attributi nel modulo.'}
 function zoomBy(dz,x,y){x=x??W/2;y=y??H/2;const s0=S(),wx=(x-W/2)/s0+V.cx,wy=(y-H/2)/s0+V.cy;V.z=Math.max(minZ(),Math.min(18,V.z+dz));const s1=S();V.cx=wx-(x-W/2)/s1;V.cy=wy-(y-H/2)/s1;draw()}
@@ -217,7 +217,7 @@ async function initMap(){if(cv){draw();return}
  $('#zin').onclick=()=>zoomBy(.7);$('#zout').onclick=()=>zoomBy(-.7);$('#zfit').onclick=()=>{recomputeVis();fit(VIS)};
  $('#pu').onclick=()=>panBy(0,-H/3);$('#pd').onclick=()=>panBy(0,H/3);$('#pl').onclick=()=>panBy(-W/3,0);$('#pr').onclick=()=>panBy(W/3,0);
  document.querySelectorAll('#tools .md').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
- $('#bundo').onclick=undo;$('#bdel').onclick=()=>{if(!SEL){$('#smsg').textContent='Seleziona un\'AOI da eliminare.';return}if(!confirm('Eliminare '+SEL.id+' dal set (il file originale non cambia)?'))return;snap();if(!SEL.isNew)DELCOUNT++;FEATS=FEATS.filter(f=>f!==SEL);SEL=null;visDirty=true;rebuildChips();renderForm();updDirty();draw()};
+ $('#bclose').onclick=()=>{if(DRAW.length<3){$('#smsg').innerHTML='<span class="err">Servono almeno 3 vertici.</span>';return}finishPoly()};$('#bundo').onclick=undo;$('#bdel').onclick=()=>{if(!SEL){$('#smsg').textContent='Seleziona un\'AOI da eliminare.';return}if(!confirm('Eliminare '+SEL.id+' dal set (il file originale non cambia)?'))return;snap();if(!SEL.isNew)DELCOUNT++;FEATS=FEATS.filter(f=>f!==SEL);SEL=null;visDirty=true;rebuildChips();renderForm();updDirty();draw()};
  $('#bkml').onclick=()=>$('#fkml').click();
  $('#fkml').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;const text=await file.text();
   const r=await (await fetch('/api/kml/parse',{method:'POST',body:JSON.stringify({text})})).json();if(r.errors&&r.errors.length){$('#smsg').innerHTML='<span class="err">'+r.errors.map(esc).join('<br>')+'</span>';return}
