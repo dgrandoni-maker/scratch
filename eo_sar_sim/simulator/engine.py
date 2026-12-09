@@ -63,34 +63,34 @@ def generate(cfg, geo, k, seed):
     ars, ta_extra = [], []
 
     def t_uniform(): return T0 + timedelta(seconds=float(rng.uniform(0, span_s)))
-    def u(lo, hi): return float(rng.uniform(lo, hi))
+    def u(lo, hi, g=None): return float((g or rng).uniform(lo, hi))
 
     def add_ar(**kw):
         a = dict(uid=len(ars), scenes=[], trigger=None, event_time=None, parent_uid=None, parent_scene_uid=None,
                  nominal_interval=None, series_id=None, seq=1, series_len=1, plan="SINGLE_SHOT")
         a.update(kw); ars.append(a); return a
 
-    def outcome(mode, priority):
+    def outcome(mode, priority, g=None):
         if modes[mode]["sensor"] == "SAR": p = succ["SAR"]
         else: p = succ["EO_by_cloud_cap_pct"][cloud_cap[priority]]
-        return "Acquired" if rng.random() < p else "Failed"
+        return "Acquired" if (g or rng).random() < p else "Failed"
 
-    def make_scenes(a, centre, cells=None):
+    def make_scenes(a, centre, cells=None, g=None):
         """Scenes of one AR. Coverage: spread over the window cell by cell. Others: revisits evenly spread over the window."""
         mode = a["acq_mode"]; n_rev, spr = a["n_rev"], a["spr"]; win = a["window_h"]
         if cells is not None:
             for i in range(spr):
                 la1, la2, lo1, lo2 = cells[i]
-                t = a["ws"] + timedelta(hours=(i + u(0.1, 0.9)) / spr * win)
+                t = a["ws"] + timedelta(hours=(i + u(0.1, 0.9, g)) / spr * win)
                 a["scenes"].append(dict(uid=(a["uid"], i), rev=1, no=i + 1, t=t, lat=(la1 + la2) / 2, lon=(lo1 + lo2) / 2,
-                                        bbox=cells[i], outcome=outcome(mode, a["priority"])))
+                                        bbox=cells[i], outcome=outcome(mode, a["priority"], g)))
         else:
             slot = win / n_rev
             for r in range(n_rev):
-                t_rev = a["ws"] + timedelta(hours=(r + u(0.1, 0.9)) * slot)
+                t_rev = a["ws"] + timedelta(hours=(r + u(0.1, 0.9, g)) * slot)
                 for s in range(spr):
                     a["scenes"].append(dict(uid=(a["uid"], r * spr + s), rev=r + 1, no=s + 1, t=t_rev + timedelta(minutes=s),
-                                            lat=centre[0], lon=centre[1], bbox=None, outcome=outcome(mode, a["priority"])))
+                                            lat=centre[0], lon=centre[1], bbox=None, outcome=outcome(mode, a["priority"], g)))
 
     # ------------------------------------------------------------ planned target series
     n_series = int(round(pl["planned_target_series_per_month"] * k * factor))
@@ -185,6 +185,33 @@ def generate(cfg, geo, k, seed):
                        event_time=e["event_time"], plan="POST_EVENT_SERIES", nominal_interval=tr["nominal_interval_h"],
                        series_id=sid, seq=j + 1, series_len=n_ar, centre=(ta["Center_Lat"], ta["Center_Lon"]))
             a["we"] = sub + timedelta(hours=win); make_scenes(a, a["centre"])
+
+    # ------------------------------------------------------------ recovery of missed coverage cells
+    # Separate random stream: the rest of the simulation is unchanged by this step.
+    rc = cv["recovery"]; rec_n = 0
+    if rc["enabled"]:
+        rg = np.random.default_rng([seed, 7919])
+        by_ca = {}
+        for a in ars:
+            if a["cls"] == "PLANNED_COVERAGE": by_ca.setdefault(a["target_id"], []).append(a)
+        missing_of = lambda a: [s for s in a["scenes"] if s["outcome"] != "Acquired" or s["t"] > T1]
+        for ca_id, plist in by_ca.items():
+            if any(not missing_of(a) for a in plist): continue                    # a complete coverage already exists
+            for base in sorted(plist, key=lambda a: (len(missing_of(a)), a["ws"])):
+                last, missing, tries = base, missing_of(base), 0
+                while missing and tries < rc["max_retries"]:
+                    tries += 1; n = len(missing)
+                    win = float(min(max(math.ceil(n / cv["scenes_per_day"]) * 24, rc["min_window_h"]), cv["max_window_h"]))
+                    sub = last["we"] + timedelta(hours=u(*rc["resubmit_delay_h"], rg))
+                    lo_, hi_ = cv["lead_time_h"][base["priority"]]; ws = sub + timedelta(hours=u(lo_, lo_ + (hi_ - lo_) * rc["lead_time_fraction"], rg)); we = ws + timedelta(hours=win)
+                    if we > T1: break
+                    rec_n += 1
+                    r_ = add_ar(cls="PLANNED_COVERAGE", mode_ar="Planned", ctype="Coverage", target_id=ca_id, aoi=base["aoi"], priority=base["priority"],
+                                acq_mode=base["acq_mode"], spr=n, area=round(base["area"] * n / base["spr"], 2), sub=sub, ws=ws, window_h=win, n_rev=1,
+                                centre=None, plan="COVERAGE_RECOVERY", parent_uid=last["uid"], series_id=f"COVREC-{rec_n:05d}")
+                    r_["we"] = we; make_scenes(r_, None, [s["bbox"] for s in missing], rg)
+                    last, missing = r_, [s for s in r_["scenes"] if s["outcome"] != "Acquired"]
+                if not missing: break
 
     # ------------------------------------------------------------ tip & cue from acquired low-resolution coverage scenes
     cue_n = 0

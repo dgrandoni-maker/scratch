@@ -108,6 +108,12 @@ della griglia che copre il CA. Le scene acquisite sono i "tip" da cui nascono i 
 | `priority_mix.P2` | 0.45 |  |
 | `priority_mix.P3` | 0.2 |  |
 | `priority_mix.P4` | 0.1 |  |
+| `recovery` | (sezione) | RECUPERO DELLE SCENE DI COPERTURA NON ACQUISITE Ogni CA deve avere almeno una copertura completa (tutte le celle acquisite) entro la fine del periodo simulato; puo' cadere anche nei giorni prima o dopo il mese. Se nessun passaggio e' completo, il passaggio con meno celle mancanti riceve richieste di recupero (AR planned di coverage, piano COVERAGE_RECOVERY) solo per le celle mancanti. Le scene di recupero possono fallire a loro volta. |
+| `recovery.enabled` | True | Attiva il recupero (false = nessuna garanzia di copertura completa). |
+| `recovery.max_retries` | 3 | Numero massimo di richieste di recupero consecutive per un passaggio. |
+| `recovery.resubmit_delay_h` | [1, 12] | Ore tra la chiusura della finestra della richiesta precedente e l'invio del recupero: [min, max]. |
+| `recovery.min_window_h` | 24 | Finestra minima di una richiesta di recupero, in ore (un recupero e' piu' breve di un passaggio completo). |
+| `recovery.lead_time_fraction` | 0.25 | I recuperi sono urgenti: il tempo tra invio e inizio finestra e' preso dal tratto basso dell'intervallo lead_time_h della priorita' (frazione dell'ampiezza dell'intervallo: 0.25 = il primo quarto). |
 
 ## `tipcue.yaml`
 

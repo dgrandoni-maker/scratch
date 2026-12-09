@@ -66,6 +66,9 @@ def validate(cfg):
     _need(cv["min_window_h"] <= cv["max_window_h"], "coverage: min_window_h > max_window_h")
     for p in PRIORITIES: _range(cv["lead_time_h"][p], f"coverage.lead_time_h.{p}", 0)
     _mix(cv["priority_mix"], "coverage.priority_mix")
+    rc = cv["recovery"]; _need(isinstance(rc["enabled"], bool) and rc["max_retries"] >= 1, "coverage.recovery: enabled must be true/false and max_retries >= 1")
+    _range(rc["resubmit_delay_h"], "coverage.recovery.resubmit_delay_h", 0)
+    _need(0 < rc["min_window_h"] <= cv["max_window_h"] and 0 < rc["lead_time_fraction"] <= 1, "coverage.recovery: min_window_h in (0, max_window_h], lead_time_fraction in (0, 1]")
 
     t = cfg["tipcue"]
     _need(0 <= t["cue_probability"]["default"] <= 1, "tipcue.cue_probability.default must be in [0, 1]")

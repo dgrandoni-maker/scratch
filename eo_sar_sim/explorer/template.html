@@ -518,8 +518,8 @@ function updateDetail(){
    ${row("Scene", `${scs.length} previste${scs.length ? `, ${ok} acquisite` : ""}`)}
    ${row("Nel mese", AR.inm[i] ? "inviata nel mese" : "fuori dal mese (giorni prima/dopo)")}
   </dl>`;
-  if(AR.par[i] >= 0) h += `<h2>Tip&amp;cue</h2><p style="margin:0">Generata da ${arBtn(AR.par[i])} (${esc(CLS[AR.cls[AR.par[i]]].name)}), scena origine alle ${fmtT(SC.t[AR.psc[i]])}</p>`;
-  if(kids.length) h += `<h2>Cue generati (${kids.length})</h2><div class="row">${kids.slice(0, 40).map(k => arBtn(k)).join(" ")}</div>${kids.length > 40 ? `<p class="empty">… altri ${kids.length - 40}</p>` : ""}`;
+  if(AR.par[i] >= 0) h += AR.psc[i] >= 0 ? `<h2>Tip&amp;cue</h2><p style="margin:0">Generata da ${arBtn(AR.par[i])} (${esc(CLS[AR.cls[AR.par[i]]].name)}), scena origine alle ${fmtT(SC.t[AR.psc[i]])}</p>` : `<h2>Recupero</h2><p style="margin:0">Ri-acquisisce le celle mancate di ${arBtn(AR.par[i])}</p>`;
+  if(kids.length) h += `<h2>AR collegate (${kids.length})</h2><div class="row">${kids.slice(0, 40).map(k => arBtn(k)).join(" ")}</div>${kids.length > 40 ? `<p class="empty">… altri ${kids.length - 40}</p>` : ""}`;
   if(ser.length > 1) h += `<h2>Serie (${AR.seq[i]} di ${ser.length})</h2><ul class="list">${ser.map(k => `<li><button data-ar="${k}" class="${k === i ? "sel" : ""}"><span class="t">${arId(k)}</span><span class="m">${fmtT(AR.ws[k])}</span></button></li>`).join("")}</ul>`;
   d.innerHTML = h;
 }

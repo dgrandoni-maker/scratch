@@ -1,0 +1,50 @@
+# TIP & CUE: ACQUISIZIONI AD ALTA RISOLUZIONE ATTIVATE DALLE SCENE DI COVERAGE
+# Una scena di coverage acquisita (tip) puo' generare una richiesta triggered ad alta risoluzione, ottica o SAR (cue).
+# Il cue cade dentro la scena che lo ha generato, parte dopo il tempo di rilevamento e non genera altri cue.
+
+# Valore di Trigger_Type scritto nelle richieste cue.
+trigger_name: "Tip&Cue"
+
+# Solo le scene acquisite con questi modi (bassa risoluzione) possono generare cue.
+source_modes: [STRIPMAP, SCANSAR]
+
+# Se true, solo le scene con esito "Acquired" generano cue.
+only_acquired_scenes: true
+
+# Probabilita' che una scena di bassa risoluzione generi un cue.
+cue_probability:
+  # Valore usato per le categorie non elencate sotto (circa il 50% delle scene).
+  default: 0.5
+  # Valori per categoria di AOI (corridoi cavi: meno anomalie da verificare).
+  by_category:
+    Telecom: 0.35
+
+# Tempo tra l'acquisizione della scena e l'invio della richiesta cue (rilevamento + analisi), in minuti: [min, max].
+detection_latency_min: [10, 90]
+
+# Durata della finestra di acquisizione del cue, in ore: [min, max]. La finestra inizia all'invio della richiesta.
+window_h: [12, 24]
+
+# Parte dei cue ha una finestra molto breve.
+short_window:
+  # Probabilita' di finestra breve.
+  probability: 0.15
+  # Durata della finestra breve, in ore: [min, max].
+  window_h: [6, 8]
+
+# Area (km2) del Target creato per il cue.
+target_area_km2: 9
+
+# Modo di acquisizione del cue: pesi relativi (EO_VHR ottico, SPOTLIGHT e STRIPMAP SAR).
+modes:
+  # Pesi usati per le categorie non elencate.
+  default:
+    EO_VHR: 0.40
+    SPOTLIGHT: 0.40
+    STRIPMAP: 0.20
+  # Pesi per categoria di AOI.
+  by_category:
+    Maritime:
+      EO_VHR: 0.35
+      SPOTLIGHT: 0.45
+      STRIPMAP: 0.20

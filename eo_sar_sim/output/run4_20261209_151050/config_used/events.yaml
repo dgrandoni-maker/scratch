@@ -1,0 +1,217 @@
+# TRIGGER DI EVENTO (naturali, di sicurezza, infrastrutturali) E REGOLE DI COERENZA CON IL TIPO DI AOI
+# Ogni evento genera una SERIE POST-EVENTO: una catena di richieste (AR) collegate, ciascuna con finestra di acquisizione
+# che inizia all'invio della richiesta e dura al massimo 24 h. Il tip&cue e' configurato in tipcue.yaml.
+
+# Quota di eventi per priorita' (somma = 1) usata se un trigger non ha un proprio priority_mix; tutte le richieste di una serie hanno la stessa priorita'.
+priority_mix:
+  P1: 0.85
+  P2: 0.15
+
+# Modo usato per i trigger su AOI estese (il TA evento e' grande: Spotlight e VHR avrebbero una copertura minima).
+large_aoi_event_mode: STRIPMAP
+
+# Parametri per tipo di trigger. Il numero totale di richieste di una serie e' ceil(revisits_total / revisits_per_ar).
+triggers:
+  Earthquake:
+    # Numero di eventi al mese (prima della calibrazione globale, vedi budget.yaml).
+    monthly_count: 45
+    # Latenza evento -> invio della prima richiesta, in minuti: [min, max] (framework).
+    latency_min: [15, 60]
+    # Revisit totali della serie post-evento (template del framework).
+    revisits_total: 6
+    # Scene per revisit (template del framework).
+    scenes_per_revisit: 2
+    # Cadenza nominale dei revisit in ore: distanza tra l'inizio di una richiesta della serie e la successiva = revisits_per_ar x cadenza.
+    nominal_interval_h: 12
+    # Revisit contenuti in una singola richiesta della catena.
+    revisits_per_ar: 2
+    # Durata della finestra di acquisizione di ogni richiesta, in ore: [min, max] (mai oltre 24).
+    window_h: [12, 24]
+    # Probabilita' che la finestra sia breve (6-8 h) invece di [window_h].
+    short_window_probability: 0.30
+    # Modi di acquisizione possibili: pesi relativi.
+    # Quota di serie per priorita' (somma = 1) per questo tipo di evento.
+    priority_mix: {P1: 0.50, P2: 0.50}
+    modes:
+      STRIPMAP: 1
+  Volcano:
+    monthly_count: 25
+    latency_min: [15, 120]
+    revisits_total: 6
+    scenes_per_revisit: 2
+    nominal_interval_h: 24
+    revisits_per_ar: 2
+    window_h: [12, 24]
+    short_window_probability: 0.10
+    priority_mix: {P1: 0.40, P2: 0.40, P3: 0.20}
+    modes:
+      STRIPMAP: 1
+  Tsunami:
+    monthly_count: 10
+    # ASSUNTO: il framework non definisce latenza e template dello Tsunami.
+    latency_min: [10, 60]
+    revisits_total: 6
+    scenes_per_revisit: 2
+    nominal_interval_h: 12
+    revisits_per_ar: 2
+    window_h: [12, 24]
+    short_window_probability: 0.30
+    priority_mix: {P1: 0.60, P2: 0.40}
+    modes:
+      STRIPMAP: 1
+  Flood:
+    monthly_count: 18
+    latency_min: [60, 360]
+    revisits_total: 4
+    scenes_per_revisit: 12
+    nominal_interval_h: 24
+    revisits_per_ar: 1
+    window_h: [12, 24]
+    short_window_probability: 0.10
+    priority_mix: {P1: 0.30, P2: 0.40, P3: 0.30}
+    modes:
+      STRIPMAP: 1
+  Wildfire:
+    monthly_count: 18
+    latency_min: [10, 120]
+    revisits_total: 8
+    scenes_per_revisit: 6
+    nominal_interval_h: 12
+    revisits_per_ar: 2
+    window_h: [12, 24]
+    short_window_probability: 0.30
+    priority_mix: {P1: 0.20, P2: 0.50, P3: 0.30}
+    modes:
+      STRIPMAP: 1
+  Cyclone:
+    monthly_count: 14
+    latency_min: [360, 1440]
+    revisits_total: 4
+    scenes_per_revisit: 12
+    nominal_interval_h: 24
+    revisits_per_ar: 1
+    window_h: [12, 24]
+    short_window_probability: 0.10
+    priority_mix: {P1: 0.30, P2: 0.40, P3: 0.30}
+    modes:
+      STRIPMAP: 1
+  Military Escalation:
+    monthly_count: 70
+    # ASSUNTO: il framework non definisce la latenza.
+    latency_min: [30, 720]
+    revisits_total: 12
+    scenes_per_revisit: 1
+    nominal_interval_h: 12
+    revisits_per_ar: 2
+    window_h: [12, 24]
+    short_window_probability: 0.15
+    priority_mix: {P1: 0.20, P2: 0.50, P3: 0.30}
+    modes:
+      EO_VHR: 1
+      SPOTLIGHT: 1
+  Naval Deployment:
+    monthly_count: 55
+    latency_min: [60, 720]
+    revisits_total: 10
+    scenes_per_revisit: 2
+    nominal_interval_h: 24
+    revisits_per_ar: 2
+    window_h: [12, 24]
+    short_window_probability: 0.10
+    priority_mix: {P1: 0.05, P2: 0.45, P3: 0.35, P4: 0.15}
+    modes:
+      STRIPMAP: 1
+  Missile Launch:
+    monthly_count: 60
+    latency_min: [5, 30]
+    revisits_total: 8
+    scenes_per_revisit: 1
+    nominal_interval_h: 12
+    revisits_per_ar: 1
+    window_h: [12, 12]
+    short_window_probability: 0.70
+    priority_mix: {P1: 0.50, P2: 0.50}
+    modes:
+      SPOTLIGHT: 1
+      EO_VHR: 1
+  Cable Cut:
+    monthly_count: 40
+    latency_min: [30, 1440]
+    revisits_total: 4
+    scenes_per_revisit: 4
+    nominal_interval_h: 24
+    revisits_per_ar: 1
+    window_h: [12, 24]
+    short_window_probability: 0.10
+    priority_mix: {P1: 0.10, P2: 0.40, P3: 0.35, P4: 0.15}
+    modes:
+      STRIPMAP: 1
+  Oil Spill:
+    monthly_count: 15
+    latency_min: [30, 360]
+    revisits_total: 5
+    scenes_per_revisit: 8
+    nominal_interval_h: 24
+    revisits_per_ar: 1
+    window_h: [12, 24]
+    short_window_probability: 0.15
+    priority_mix: {P1: 0.05, P2: 0.35, P3: 0.45, P4: 0.15}
+    modes:
+      STRIPMAP: 1
+  Port Disruption:
+    monthly_count: 30
+    # ASSUNTO: il framework non definisce latenza e template del Port Disruption.
+    latency_min: [60, 720]
+    revisits_total: 6
+    scenes_per_revisit: 1
+    nominal_interval_h: 24
+    revisits_per_ar: 2
+    window_h: [12, 24]
+    short_window_probability: 0.10
+    priority_mix: {P1: 0.03, P2: 0.30, P3: 0.42, P4: 0.25}
+    modes:
+      SPOTLIGHT: 1
+      EO_VHR: 1
+
+# REGOLE AOI -> TRIGGER. Lista ordinata: per ogni AOI vince la PRIMA regola che corrisponde.
+# Campi di una regola: category (nome esatto della categoria), subcategory_regex e hazard_regex (espressioni regolari,
+# maiuscole/minuscole ininfluenti, applicate a Subcategory e Hazard_Context dell'AOI; se mancano valgono per tutte),
+# triggers (peso relativo di ogni trigger possibile per quell'AOI). Ogni AOI deve corrispondere ad almeno una regola.
+aoi_rules:
+  # Disaster: tsunami (dal contesto di rischio o dal sottotipo).
+  - {category: "Disaster Monitoring", hazard_regex: "tsunami", triggers: {Tsunami: 0.6, Earthquake: 0.4}}
+  - {category: "Disaster Monitoring", subcategory_regex: "tsunami", triggers: {Tsunami: 0.6, Earthquake: 0.4}}
+  # Disaster: un trigger naturale per tipo di rischio.
+  - {category: "Disaster Monitoring", subcategory_regex: "seismic", triggers: {Earthquake: 1}}
+  - {category: "Disaster Monitoring", subcategory_regex: "flood", triggers: {Flood: 1}}
+  - {category: "Disaster Monitoring", subcategory_regex: "wildfire", triggers: {Wildfire: 1}}
+  - {category: "Disaster Monitoring", subcategory_regex: "cyclone|hurricane", triggers: {Cyclone: 1}}
+  - {category: "Disaster Monitoring", subcategory_regex: "volcanic", triggers: {Volcano: 1}}
+  # Militare: sommergibili, aviazione navale, basi navali, lanci missilistici, basi aeree, altro.
+  - {category: "Military", subcategory_regex: "submarine", triggers: {Naval Deployment: 0.5, Missile Launch: 0.3, Military Escalation: 0.2}}
+  - {category: "Military", subcategory_regex: "naval aviation", triggers: {Naval Deployment: 0.3, Military Escalation: 0.5, Missile Launch: 0.2}}
+  - {category: "Military", subcategory_regex: "naval base|navy", triggers: {Naval Deployment: 0.7, Military Escalation: 0.3}}
+  - {category: "Military", subcategory_regex: "spaceport|ballistic|early warning", triggers: {Missile Launch: 1}}
+  - {category: "Military", subcategory_regex: "\\bair\\b|aviation|bomber|aerospace", triggers: {Military Escalation: 0.6, Missile Launch: 0.4}}
+  - {category: "Military", triggers: {Military Escalation: 1}}
+  # Intelligence: aree navali, isole e scogliere, aree di monitoraggio e regioni militari.
+  - {category: "Intelligence", subcategory_regex: "naval", triggers: {Naval Deployment: 0.6, Military Escalation: 0.4}}
+  - {category: "Intelligence", subcategory_regex: "island|reef", triggers: {Naval Deployment: 0.5, Military Escalation: 0.5}}
+  - {category: "Intelligence", triggers: {Military Escalation: 0.6, Missile Launch: 0.2, Naval Deployment: 0.2}}
+  # Marittime: corridoi cavi (Cable Cut), altre aree marittime (dispiegamenti navali, sversamenti).
+  - {category: "Maritime", subcategory_regex: "cable corridor", triggers: {Cable Cut: 1}}
+  - {category: "Maritime", triggers: {Naval Deployment: 0.6, Oil Spill: 0.4}}
+  # Telecom: stazioni di approdo e corridoi cavi.
+  - {category: "Telecom", triggers: {Cable Cut: 1}}
+  # Energia: terminali GNL (interruzione del terminale), petrolio e raffinerie (sversamenti).
+  - {category: "Energy", subcategory_regex: "lng|fsru", triggers: {Port Disruption: 0.5}}
+  - {category: "Energy", triggers: {Oil Spill: 0.8, Port Disruption: 0.2}}
+  # Porti: porti industriali ed energetici (sversamenti piu' probabili), altri porti.
+  - {category: "Ports & Logistics", subcategory_regex: "energy port", triggers: {Oil Spill: 0.6, Port Disruption: 0.4}}
+  - {category: "Ports & Logistics", triggers: {Port Disruption: 0.8, Oil Spill: 0.2}}
+  # Artico: basi aeree, GNL, hub logistici, petrolio, aree operative.
+  - {category: "Arctic & High North", subcategory_regex: "air base", triggers: {Military Escalation: 0.6, Missile Launch: 0.4}}
+  - {category: "Arctic & High North", subcategory_regex: "lng", triggers: {Port Disruption: 0.5}}
+  - {category: "Arctic & High North", subcategory_regex: "logistics", triggers: {Port Disruption: 0.8, Oil Spill: 0.2}}
+  - {category: "Arctic & High North", subcategory_regex: "oil", triggers: {Oil Spill: 0.8, Port Disruption: 0.2}}
+  - {category: "Arctic & High North", triggers: {Naval Deployment: 0.7, Oil Spill: 0.3}}
