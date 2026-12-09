@@ -75,7 +75,7 @@ if wpc["enabled"]:
     PROF = load_profiles(os.path.join(os.path.dirname(os.path.abspath(__file__)), wpc["file"]))
 bad = []
 for r in pt.itertuples():
-    pdef = plans[r.Monitoring_Plan]; w = (pd.Timestamp(r.Acq_Window_End_UTC) - pd.Timestamp(r.Acq_Window_Start_UTC)).total_seconds() / 3600
+    pdef = plans[r.Monitoring_Plan]; w = (r.Acq_Window_End_UTC_t - r.Acq_Window_Start_UTC_t).total_seconds() / 3600
     iv, n1 = pdef["interval_h"], r.Planned_Revisits == 1 and r.Series_Len == 1
     if PROF is None:
         lo = hi = ss["EO" if r.Sensor_Type == "EO" else "SAR"][r.Priority] if n1 else (iv if r.Series_Len > 1 else r.Planned_Revisits * iv)
@@ -198,12 +198,12 @@ orb_cfg = cfg["orbit"]
 if orb_cfg is not None and orb_cfg["enabled"]:
     from simulator.orbit import Orbit
     ob = Orbit(orb_cfg); al = sc[sc.Pass_Aligned.astype(str) == "True"]; cache = {}
-    def dev(r):
-        k = (r.Sensor_Type, round(r.Center_Lat, 1))
+    def dev(sens, lat, hh):
+        k = (sens, round(lat, 1))
         if k not in cache: cache[k] = [l for _, l in ob.passes(*k)]
-        return min(min(abs(r.hh - l), 24 - abs(r.hh - l)) for l in cache[k])
+        return min(min(abs(hh - l), 24 - abs(hh - l)) for l in cache[k])
     al = al.assign(hh=al.Local_Solar_Time.str[:2].astype(int) + al.Local_Solar_Time.str[3:].astype(int) / 60)
-    dv = al.apply(dev, axis=1)
+    dv = pd.Series([dev(*x) for x in zip(al.Sensor_Type, al.Center_Lat, al.hh)], index=al.index, dtype=float)      # plain loop: row-wise apply was most of the step
     tol_h = orb_cfg["access_jitter_h"] + max(t_["scenes_per_revisit"] for t_ in cfg["events"]["triggers"].values()) / 60 + 0.05   # + the scenes of one revisit follow each other at 1 min
     chk("Orbite: le scene allineate cadono all'ora solare di un passaggio di un piano del loro sensore (entro la tolleranza)", (dv <= tol_h).all(), f"scarto max {dv.max():.2f} h (tolleranza {tol_h:.2f} h) su {len(al)} scene")
     share = (sc.Pass_Aligned.astype(str) == "True").mean()

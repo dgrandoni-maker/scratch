@@ -68,6 +68,45 @@ head = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="widt
 html = head + tpl.replace("<script>\n\"use strict\";", "<script>window.__DATA=" + data + ";</script>\n<script>\n\"use strict\";", 1)
 open(f"{OUT}/EO_SAR_Explorer.html", "w", encoding="utf-8").write(html)
 
+def xlsx_quick(path, summary_sheet, ids_sheet=None):
+    """Summary sheet (Metrica -> Valore) and number of rows of every sheet, without loading the whole workbook: reading all ~1 million cells
+    with pandas took most of this step. Rows come from the <dimension> of each sheet; the strings of the Summary are the first ones of the
+    shared-string table (it is the first sheet written), so the table is read only up to the last index needed."""
+    import re, zipfile, xml.etree.ElementTree as ET
+    N = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"; R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
+    z = zipfile.ZipFile(path)
+    rels = {e.get("Id"): e.get("Target") for e in ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))}
+    sheets = {e.get("name"): "xl/" + rels[e.get(R)].lstrip("/").removeprefix("xl/") for e in ET.fromstring(z.read("xl/workbook.xml")).iter(N + "sheet")}
+    nrows = {}
+    for name, f in sheets.items():
+        with z.open(f) as fh: m = re.search(rb'<dimension ref="[A-Z]+\d+(?::[A-Z]+(\d+))?"', fh.read(4096))
+        nrows[name] = int(m.group(1) or 1) if m else 0
+    cells = []
+    for c in ET.fromstring(z.read(sheets[summary_sheet])).iter(N + "c"):
+        v = c.find(N + "v"); cells.append((re.match(r"[A-Z]+", c.get("r")).group(), int(re.search(r"\d+", c.get("r")).group()), c.get("t"), None if v is None else v.text))
+    ids = []
+    if ids_sheet:                                    # column A of one sheet (the IDs), streamed
+        with z.open(sheets[ids_sheet]) as fh:
+            for ev, e in ET.iterparse(fh):
+                if e.tag == N + "c":
+                    r = e.get("r")
+                    if r[0] == "A" and r[1].isdigit() and r != "A1": v = e.find(N + "v"); ids.append((e.get("t"), v.text))
+                    e.clear()
+                elif e.tag == N + "row": e.clear()
+    need = {int(v) for _, _, t, v in cells if t == "s"} | {int(v) for t, v in ids if t == "s"}; strs = {}
+    if need:
+        with z.open("xl/sharedStrings.xml") as fh:
+            i = 0
+            for ev, e in ET.iterparse(fh):
+                if e.tag == N + "si":
+                    if i in need: strs[i] = "".join(e.itertext())
+                    i += 1; e.clear()
+                    if i > max(need): break
+    rows = {}
+    for col, r, t, v in cells: rows.setdefault(r, {})[col] = strs[int(v)] if t == "s" else v
+    return {d["A"]: d.get("B") for r, d in rows.items() if r > 1 and "A" in d}, nrows, [strs[int(v)] if t == "s" else v for t, v in ids]
+
+
 # ---- consistency checks: explorer data vs CSV vs XLSX vs KML
 errs = []
 chk = lambda ok, msg: ok or errs.append(msg)
@@ -78,11 +117,11 @@ chk(sum(d["SC"]["inm"]) == int(s.In_Month.sum()) == run["scenes_in_month"], "sce
 chk(sum(d["AR"]["inm"]) == int(a.In_Month_Catalog.sum()) == run["ar_in_month_catalog"], "AR in month differ (explorer / CSV / Run_Summary)")
 xl = f"{OUT}/EO_SAR_Simulation.xlsx"
 if os.path.exists(xl):
-    x = pd.read_excel(xl, sheet_name=None); sm = dict(zip(x["Summary"].Metrica, x["Summary"].Valore))
-    chk(int(sm["Scene nel mese"]) == meta["scenesMonth"], "XLSX Summary scenes != explorer")
-    chk(int(sm["AR inviate nel mese"]) == meta["arMonth"], "XLSX Summary AR != explorer")
-    chk(len(x["AR_Catalog"]) == len(a) and len(x["Scene_Production"]) == len(s), "XLSX sheet rows != CSV")
-    chk(x["AR_Catalog"].AR_ID.tolist() == a.AR_ID.tolist(), "XLSX AR ids != CSV")
+    sm, nrows, x_ids = xlsx_quick(xl, "Summary", "AR_Catalog")
+    chk(int(float(sm["Scene nel mese"])) == meta["scenesMonth"], "XLSX Summary scenes != explorer")
+    chk(int(float(sm["AR inviate nel mese"])) == meta["arMonth"], "XLSX Summary AR != explorer")
+    chk(nrows["AR_Catalog"] - 1 == len(a) and nrows["Scene_Production"] - 1 == len(s), "XLSX sheet rows != CSV")
+    chk(x_ids == a.AR_ID.tolist(), "XLSX AR ids != CSV")
 sys.path.insert(0, HERE); from simulator.output import read_geo
 if os.path.exists(f"{OUT}/EO_SAR_Simulation.kml") or os.path.exists(f"{OUT}/EO_SAR_Simulation.kmz"):
     k = read_geo(f"{OUT}/EO_SAR_Simulation")

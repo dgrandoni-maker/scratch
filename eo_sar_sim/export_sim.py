@@ -58,8 +58,9 @@ with pd.ExcelWriter(xlsx, engine="xlsxwriter") as xw:
               ("Window_Hours", win), ("By_Day", by_day), ("Target_Areas", ta.drop(columns=["Polygon_WKT"])), ("Coverage_Areas", ca.drop(columns=["Polygon_WKT"]))]
     hdr = xw.book.add_format({"bold": True, "bg_color": "#1F3A5F", "font_color": "#FFFFFF", "border": 1})
     for name, df in sheets:
-        df.to_excel(xw, sheet_name=name, index=False); ws = xw.sheets[name]
+        ws = xw.book.add_worksheet(name)        # cells written column by column with xlsxwriter: pandas' cell-by-cell formatter took most of the step
         for j, col in enumerate(df.columns):
+            v = df[col]; ws.write_column(1, j, v.astype(object).where(v.notna(), None).tolist())
             ws.write(0, j, col, hdr); ws.set_column(j, j, min(max(len(str(col)), max([0] + df[col].astype(str).str.len().head(500).fillna(0).astype(int).tolist())) + 2, 42))
         ws.freeze_panes(1, 0)
         if name != "Summary": ws.autofilter(0, 0, len(df), len(df.columns) - 1)

@@ -6,6 +6,7 @@ Classes of requests:
   EVENT            post-event series: chain of ARs, window starts at submission and lasts <= 24 h
   CUE              tip&cue: high-resolution request triggered by an acquired low-resolution coverage scene
 """
+from types import SimpleNamespace
 import math
 from datetime import datetime, timedelta
 import numpy as np
@@ -18,6 +19,23 @@ from .season import Season
 
 def iso(d):
     return d.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+class _AOI:
+    """Read-only view of the AOI table with dict lookups: A.Tier[id] and A.loc[id].Category give the same values as the DataFrame,
+    but pandas indexing one cell at a time was about half of the run time of the simulation."""
+    def __init__(self, df): self._df = df; self._c = {}; self.loc = _AOIRows(df)
+    def __getattr__(self, col):
+        c = self.__dict__["_c"]
+        if col not in c: c[col] = self.__dict__["_df"][col].to_dict()
+        return c[col]
+
+
+class _AOIRows:
+    def __init__(self, df): self._df = df; self._r = {}
+    def __getitem__(self, k):
+        if k not in self._r: self._r[k] = SimpleNamespace(**self._df.loc[k].to_dict())        # attribute access on a pandas row is slow
+        return self._r[k]
 
 
 def _pick(rng, weights):
@@ -57,7 +75,7 @@ def generate(cfg, geo, k, seed):
     M0, M1, T0, T1 = per["M0"], per["M1"], per["T0"], per["T1"]
     span_s = (T1 - T0).total_seconds()
     factor = span_s / 86400 / cfg["calendar"]["month_days"]       # simulated period / month
-    A = geo.aoi
+    A = _AOI(geo.aoi)
     modes = cfg["sensors"]["modes"]
     pl, cv, tc, ev = cfg["planning"], cfg["coverage"], cfg["tipcue"], cfg["events"]
     cloud_cap = cfg["sensors"]["max_cloud_cover_pct_by_priority"]
@@ -329,7 +347,7 @@ def generate(cfg, geo, k, seed):
 
 
 def finalize(cfg, geo, ars, ta_extra, per, k):
-    modes = cfg["sensors"]["modes"]; cloud_cap = cfg["sensors"]["max_cloud_cover_pct_by_priority"]; A = geo.aoi
+    modes = cfg["sensors"]["modes"]; cloud_cap = cfg["sensors"]["max_cloud_cover_pct_by_priority"]; A = _AOI(geo.aoi)
     M0, M1 = per["M0"], per["M1"]
     sec = lambda d: d.replace(microsecond=0) if d is not None else None
     for a in ars:                                   # whole seconds everywhere: exact arithmetic on the ISO strings
