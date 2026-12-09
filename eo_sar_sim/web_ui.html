@@ -44,8 +44,8 @@ a{color:var(--acc)}pre{background:var(--bg);border:1px solid var(--line);padding
 .stp{border:1px solid var(--line);border-radius:6px;margin:5px 0;background:var(--bg)}.stp>summary{cursor:pointer;padding:6px 8px;display:flex;gap:8px;align-items:center;list-style:none}.stp>summary::-webkit-details-marker{display:none}
 .stp .ic{width:18px;height:18px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#fff;background:var(--line)}
 .stp.ok .ic{background:var(--ok)}.stp.warn .ic{background:#c77d00}.stp.fail .ic{background:var(--bad)}.stp.run .ic{background:none;border:2.5px solid var(--line);border-top-color:var(--acc);animation:spin .8s linear infinite}.stp.pend>summary{opacity:.6}
-@keyframes spin{to{transform:rotate(360deg)}}.stp.ok,.stp.warn,.stp.fail,.stp.run,.stp.pend{color:var(--ink)}.stp>summary{flex-wrap:wrap}.stp .lb{flex:1;min-width:120px}.stp .dt{flex-basis:100%;order:5;margin-left:26px}.stp .dt:empty{display:none}.stp .tm{margin-left:auto;color:var(--mut);font-size:12px;white-space:nowrap}.stp .dt{color:var(--mut);font-size:12px}.stp .dt.bad{color:var(--bad)}
-.stp pre{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 6px 6px;max-height:240px;font-size:11.5px}.stp pre .f{color:var(--bad)}.stp pre .w{color:#c77d00}
+@keyframes spin{to{transform:rotate(360deg)}}.stp.ok,.stp.warn,.stp.fail,.stp.run,.stp.pend{color:var(--ink)}.stp>summary{flex-wrap:wrap}.stp .lb{flex:1;min-width:120px}.stp .dt{flex-basis:100%;order:10;margin-left:26px}.stp .dt:empty{display:none}.stp .tm{margin-left:auto;color:var(--mut);font-size:12px;white-space:nowrap}.stp .dt{color:var(--mut);font-size:12px}.stp .dt.bad{color:var(--bad)}
+.stp pre{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 6px 6px;max-height:240px;font-size:11.5px}.stp pre .f{color:var(--bad)}.stp pre .w{color:#c77d00}.stp>summary::after{content:'▸';order:9;color:var(--mut);font-size:11px;transition:transform .15s}.stp[open]>summary::after{transform:rotate(90deg)}.stp.nolog>summary::after{visibility:hidden}.stp .bg{display:inline-flex;gap:4px}.stp .bg span{font-size:11px;padding:0 6px;border-radius:9px;color:#fff}.stp .bge{background:var(--bad)}.stp .bgw{background:#c77d00}#jctl{font-size:12px;text-align:right;margin:4px 0}#jctl a{color:var(--mut)}
 </style></head><body>
 <header><h1>EO/SAR Simulator</h1><nav id="tabs"></nav><button class="btn" id="tmap">Mappa AOI</button><span style="flex:1"></span>
 <input class="name" id="sname" placeholder="nome scenario" value="mio_scenario">
@@ -182,21 +182,23 @@ function stepDetail(s){let d='',bad=false;for(const l of s.lines){let m;
   else if((m=l.match(/^Input: (\d+) errori, (\d+) avvisi/)))d=`${m[1]} errori, ${m[2]} avvisi`;
   else if((m=l.match(/^explorer: (\d+) AR/)))d=`${m[1]} AR`}
  return{d,bad}}
-function paintLine(l){const e=l.replace(/&/g,'&amp;').replace(/</g,'&lt;');if(/^(FAIL|ERRORE|\[ERRORE)/.test(l)||/Traceback/.test(l))return`<span class="f">${e}</span>`;if(/^(WARNING|\[ATTENZIONE)/.test(l))return`<span class="w">${e}</span>`;return e}
+function lvl(l){if(/^\s*(FAIL\b|FAILS: [1-9]|ERRORE|ERROR\b|\[ERRORE|Traceback|\w*(Error|Exception)\b.*:)|terminato con codice/.test(l))return'f';if(/^\s*(WARN|\[ATTENZIONE|ATTENZIONE|AVVISO)|\bWarning\b/.test(l))return'w';return''}
+function classify(lines){let tb=false;return lines.map(l=>{let c=lvl(l);if(/^Traceback/.test(l))tb=true;else if(tb&&/^\s/.test(l))c='f';else if(tb&&c!=='f')tb=false;return c})}
+function paintLines(lines){const cl=classify(lines);return lines.map((l,i)=>{const e=l.replace(/&/g,'&amp;').replace(/</g,'&lt;');return cl[i]?`<span class="${cl[i]}">${e}</span>`:e}).join('\n')}
 async function poll(){const j=await (await fetch('/api/job')).json();const box=$('#job');
  if(j.state==='idle'){box.textContent='nessun run';return}
  const{steps,head}=parseJob(j.log),done=steps.filter(s=>s.state==='ok').length,failed=steps.some(s=>s.state==='fail'),total=steps.length||1;
- if(JS.key!==j.started){JS={key:j.started,nodes:{}};box.innerHTML='<div id="jhead"></div><div id="jbar"><i></i></div><div id="jsteps"></div><pre id="jraw" style="display:none"></pre>'}
+ if(JS.key!==j.started){JS={key:j.started,nodes:{}};box.innerHTML='<div id="jhead"></div><div id="jbar"><i></i></div><div id="jctl"><a href="#" data-a="1">Espandi tutto</a> &middot; <a href="#" data-a="0">Comprimi tutto</a></div><div id="jsteps"></div><pre id="jraw" style="display:none"></pre>'}
  const el=(j.now-j.started),st=j.state;
  $('#jhead').innerHTML=`<span><b>${esc(j.name)}</b> &middot; <b class="${st==='failed'?'err':st==='done'?'ok':''}">${st==='running'?'in corso':st==='done'?'completato':'fallito'}</b></span><span style="color:var(--mut)">${steps.length?done+'/'+total+' passi &middot; ':''}${fmtS(el)}</span>`+(j.run?`<div style="width:100%;color:var(--mut);font-size:12px">${esc(j.run)}</div>`:'');
  const bar=$('#jbar');bar.className=failed||st==='failed'?'fail':st==='running'?'run':'';bar.firstChild.style.width=(st==='done'?100:Math.max(3,100*(done+(steps.some(s=>s.state==='run')?.5:0))/total))+'%';
- const cont=$('#jsteps'),raw=$('#jraw');
+ const cont=$('#jsteps'),raw=$('#jraw');if(!JS.ctl){JS.ctl=1;$('#jctl').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();for(const k in JS.nodes){const n=JS.nodes[k];n.manual=true;n.expected=a.dataset.a==='1';n.d.open=n.expected}}}
  if(!steps.length){raw.style.display='block';raw.textContent=j.log.join('\n');raw.scrollTop=1e9}else{raw.style.display='none'
-  for(const s of steps){let n=JS.nodes[s.id];if(!n){const d=document.createElement('details');d.className='stp pend';d.innerHTML='<summary><span class="ic"></span><span class="lb"></span><span class="dt"></span><span class="tm"></span></summary><pre></pre>';cont.append(d);n=JS.nodes[s.id]={d,auto:null};d.addEventListener('toggle',()=>{if(d.open!==n.expected)n.manual=true})}
-   const {d,bad}=stepDetail(s),warn=s.state==='ok'&&bad,cls=s.state==='ok'?(warn?'warn':'ok'):s.state==='fail'?'fail':s.state==='run'?'run':'pend';
+  for(const s of steps){let n=JS.nodes[s.id];if(!n){const d=document.createElement('details');d.className='stp pend';d.innerHTML='<summary><span class="ic"></span><span class="lb"></span><span class="dt"></span><span class="bg"></span><span class="tm"></span></summary><pre></pre>';cont.append(d);n=JS.nodes[s.id]={d,auto:null};d.addEventListener('toggle',()=>{if(d.open!==n.expected)n.manual=true})}
+   const {d,bad}=stepDetail(s),cl=classify(s.lines),nE=cl.filter(x=>x==='f').length,nW=cl.filter(x=>x==='w').length,warn=s.state==='ok'&&(bad||nE>0||nW>0),cls=s.state==='ok'?(warn?'warn':'ok'):s.state==='fail'?'fail':s.state==='run'?'run':'pend';
    n.d.className='stp '+cls;n.d.querySelector('.ic').textContent=cls==='ok'?'✓':cls==='fail'?'✕':cls==='warn'?'!':'';n.d.querySelector('.lb').textContent=s.label;
-   const dt=n.d.querySelector('.dt');dt.textContent=d;dt.className='dt'+(bad?' bad':'');n.d.querySelector('.tm').textContent=s.state==='ok'||s.state==='fail'?fmtS(s.t):'';
-   const pre=n.d.querySelector('pre');if(s.lines.length){const txt=s.lines.join('\n');if(n.txt!==txt){n.txt=txt;pre.innerHTML=s.lines.map(paintLine).join('\n');pre.scrollTop=1e9}}else pre.style.display='none';
+   n.d.querySelector('.bg').innerHTML=(nE?`<span class="bge">${nE} err</span>`:'')+(nW?`<span class="bgw">${nW} warn</span>`:'');const dt=n.d.querySelector('.dt');dt.textContent=d;dt.className='dt'+(bad?' bad':'');n.d.querySelector('.tm').textContent=s.state==='ok'||s.state==='fail'?fmtS(s.t):'';
+   const pre=n.d.querySelector('pre');if(s.lines.length){pre.style.display='';const txt=s.lines.join('\n');if(n.txt!==txt){n.txt=txt;pre.innerHTML=paintLines(s.lines);pre.scrollTop=1e9}}else pre.style.display='none';n.d.classList.toggle('nolog',!s.lines.length);
    if(!n.manual){n.expected=s.state==='run'||s.state==='fail'||warn;n.d.open=n.expected}}}
  if(st==='running'){setTimeout(poll,1500);if(steps.filter(s=>s.state==='ok').length!==JS.lastDone){JS.lastDone=steps.filter(s=>s.state==='ok').length;loadRuns()}}else loadRuns()}
 (async()=>{const b=await (await fetch('/api/config')).json();BASE=b;CUR=clone(Object.fromEntries(Object.entries(b).map(([k,v])=>[k,v.values])));
