@@ -79,3 +79,6 @@ Il pulsante **Help** apre una guida in stile wiki (19 pagine con indice, ricerca
 
 ## Stile Leonardo / e-GEOS
 L'interfaccia usa un tema in `brand/brand.css` (colori approssimati, modificabili) e mostra in alto i loghi se in `brand/` ci sono `logo_leonardo.svg|png` e `logo_egeos.svg|png`. I loghi ufficiali non sono inclusi: copiali dalla comunicazione aziendale (vedi `brand/LEGGIMI.txt`).
+
+## Import KML con controllo delle sovrapposizioni
+Nell'editor AOI, "Importa KML" confronta ogni poligono nuovo con le AOI del set aperto e con gli altri del file (`simulator/overlap.py`, Python puro). Se ci sono duplicati, AOI contenute, contenitori, sovrapposizioni parziali o ID gia' usati, un wizard mostra il riepilogo e propone per ciascuna un'azione modificabile: mantieni entrambe, mantieni come figlia (`Parent_AOI_ID`), scarta la nuova, sostituisci la geometria dell'esistente. Niente si salva finche' non premi "Salva set AOI".

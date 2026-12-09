@@ -185,6 +185,18 @@ def parse_kml(body):
     return {"errors": [] if feats else ["nessun poligono trovato nel KML"], "features": feats, "notes": notes}
 
 
+def overlaps(body):
+    """KML import wizard: classify every imported AOI against the AOI currently in the editor (and against the other imported ones)."""
+    from simulator.overlap import analyse
+    g = load_config(CFG)["geometry"]
+    try:
+        new = [dict(attrs=f.get("attrs") or {}, poly=[[float(p[0]), float(p[1])] for p in f["poly"]]) for f in body.get("new") or []]
+        ex = [dict(id=str(f.get("id") or ""), attrs=f.get("attrs") or {}, poly=[[float(p[0]), float(p[1])] for p in f["poly"]]) for f in body.get("existing") or []]
+    except Exception as e: return {"errors": [f"geometrie non valide: {type(e).__name__}: {e}"]}
+    if any(len(f["poly"]) < 3 for f in new + ex): return {"errors": ["poligoni con meno di 3 vertici"]}
+    return dict(analyse(new, ex, g["disaster_category"], g["site_max_area_km2"]), errors=[])
+
+
 def runs():
     idx = os.path.join(OUT, "runs_index.csv"); rows = list(csv.DictReader(open(idx))) if os.path.exists(idx) else []
     for r in rows:
@@ -301,6 +313,7 @@ class H(BaseHTTPRequestHandler):
         except Exception as e: return self.send(200, {"errors": [f"{type(e).__name__}: {e}"]})
         if u == "/api/aoi/delete": return self.send(200, delete_set(body))
         if u == "/api/kml/parse": return self.send(200, parse_kml(body))
+        if u == "/api/aoi/overlaps": return self.send(200, overlaps(body))
         if u == "/api/validate": return self.send(200, {"errors": check(sc, body.get("aoi_set"))})
         if u == "/api/save" or u == "/api/run":
             name = re.sub(r"[^A-Za-z0-9_-]", "_", body.get("name") or "scenario")

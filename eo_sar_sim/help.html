@@ -399,13 +399,39 @@
 <ul>
 <li>Il menu <b>AOI set</b> sceglie le AOI usate dai run; di default sono i file originali (sola lettura). Ogni modifica si salva come nuovo set in <code>aoi_sets/&lt;nome&gt;/</code>.</li>
 <li>Navigazione: pulsanti, rotella, trascinamento, frecce da tastiera. Modifica: trascina i vertici; clic sul punto arancione di un lato per aggiungere un vertice; Maiusc+clic o tasto destro per eliminarlo.</li>
-<li>Nuove AOI: disegno di poligono (chiudi con "Chiudi poligono") o rettangolo, oppure <b>importazione da KML</b>. Gli attributi (categoria, sottocategoria, tier, paese, regione, AOI padre, hazard, note) si impostano nel modulo; area, centro e bounding box si ricalcolano dalla geometria.</li>
+<li>Nuove AOI: disegno di poligono (chiudi con "Chiudi poligono") o rettangolo, oppure <b>importazione da KML</b> (con controllo delle sovrapposizioni: vedi <a href="#h-import">Import KML e sovrapposizioni</a>). Gli attributi (categoria, sottocategoria, tier, paese, regione, AOI padre, hazard, note) si impostano nel modulo; area, centro e bounding box si ricalcolano dalla geometria.</li>
 <li>I set si possono eliminare (il base no): i run gia' fatti conservano la propria copia in <code>aoi_used/</code>, quindi la riproducibilita' non dipende dal set.</li>
 </ul>
 <h3>Profili di finestra</h3>
 <p>Dal tab <b>planning</b>, "Apri editor profili": tabella modificabile con controlli (min &le; nominale &le; max, ID unici), filtro e "Aggiungi profili mancanti" per le categorie delle AOI senza profilo (precompilati con la mediana della categoria). "Salva e usa nel run" crea <code>profile_sets/&lt;nome&gt;.csv</code> e lo seleziona nello scenario.</p>
 <h3>Run e risultati</h3>
 <p>"Salva e lancia run" avvia il flusso. Il pannello mostra la barra di avanzamento e i passi: spinner (in corso), spunta verde (ok), "!" arancione (completato con avvisi o controlli falliti), croce rossa (fallito). Ogni passo si espande per mostrare il suo log: righe arancioni = avvisi, rosse = errori; le frecce <i>Espandi tutto / Comprimi tutto</i> aprono o chiudono tutto. "Run precedenti" elenca i risultati con i link all'Explorer, all'XLSX e ai KML/KMZ.</p>
+</article>
+
+<article id="h-import" data-g="Uso" data-title="Import KML e sovrapposizioni">
+<h2>Import KML e sovrapposizioni</h2>
+<p>Quando importi un KML nell'editor AOI (<b>Mappa AOI</b> &rarr; <b>Importa KML</b>), ogni poligono nuovo viene confrontato con le AOI del set aperto (comprese le modifiche non salvate) e con gli altri poligoni dello stesso file. Se non ci sono sovrapposizioni le AOI si aggiungono subito; altrimenti si apre il wizard a destra della mappa.</p>
+<h3>Perche' conta</h3>
+<p>Il simulatore genera richieste per ogni AOI. Due AOI sulla stessa area raddoppiano la domanda in quel punto: piu' richieste planned, piu' celle di coverage da coprire, e piu' probabilita' che un evento cada li'. A volte e' voluto (un porto dentro una zona marittima sono richieste diverse), a volte e' un doppione da togliere.</p>
+<h3>Come classifica</h3>
+<table>
+<tr><th>Relazione</th><th>Regola</th><th>Suggerimento</th></tr>
+<tr><td><b>Duplicato</b></td><td>area comune / area unita &ge; 85%</td><td>scarta la nuova</td></tr>
+<tr><td><b>Contenuta in un'AOI esistente</b></td><td>&ge; 95% della nuova dentro un'esistente</td><td>sito in un'area estesa o disaster: mantieni entrambe, la nuova come figlia (<code>Parent_AOI_ID</code>); area estesa dentro un'altra area estesa: scarta; altri casi: mantieni e verifica</td></tr>
+<tr><td><b>Contiene un'AOI esistente</b></td><td>&ge; 95% di un'esistente dentro la nuova</td><td>mantieni entrambe</td></tr>
+<tr><td><b>Sovrapposizione parziale</b></td><td>almeno l'1% di una delle due</td><td>mantieni; se sono due aree estese e piu' di meta' della nuova e' gia' coperta, scarta</td></tr>
+<tr><td><b>Solo ID gia' usato</b></td><td>nessuna sovrapposizione, ma l'<code>AOI_ID</code> esiste gia'</td><td>mantieni con un ID nuovo (suffisso)</td></tr>
+</table>
+<p>Le aree sono calcolate in proiezione equivalente (sinusoidale): differiscono di circa l'1% da quelle del CSV. Le intersezioni sono esatte quando uno dei due poligoni e' convesso (quasi sempre), altrimenti stimate su una griglia.</p>
+<h3>Le azioni</h3>
+<ul>
+<li><b>Mantieni entrambe</b>: la nuova si aggiunge (con un ID nuovo se il suo e' gia' usato).</li>
+<li><b>Mantieni entrambe, la nuova come figlia</b>: come sopra, e <code>Parent_AOI_ID</code> = l'AOI che la contiene.</li>
+<li><b>Scarta la nuova</b>: non viene importata.</li>
+<li><b>Sostituisci la geometria dell'esistente</b>: l'AOI esistente tiene ID e attributi ma prende il poligono nuovo (utile per una versione aggiornata dei confini).</li>
+</ul>
+<p>Puoi cambiare l'azione riga per riga o per tutte le righe dello stesso tipo. Clic su una riga: la mappa inquadra la nuova AOI e quelle con cui si sovrappone, in magenta. <b>Applica</b> modifica solo l'editor: il set cambia davvero con <b>Salva set AOI</b>, e "Annulla" (Ctrl+Z) torna a prima dell'import. <b>Annulla import</b> chiude il wizard senza toccare nulla.</p>
+<p>Nella baseline ci sono gia' sovrapposizioni volute: circa 70 AOI sono contenute in altre (soprattutto siti dentro aree estese) e una quindicina si sovrappongono in parte.</p>
 </article>
 
 <article id="h-recipes" data-g="Uso" data-title="Esempi: come ottenere un effetto">

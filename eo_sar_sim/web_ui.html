@@ -38,6 +38,10 @@ a{color:var(--acc)}pre{background:var(--bg);border:1px solid var(--line);padding
 #mapwrap{position:relative}#zc{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 #zc button{width:34px;height:34px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer;font-size:18px;line-height:1;padding:0}
 #zc .pad{display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(2,34px);gap:2px;margin-top:6px}#pu{grid-area:1/2}#pl{grid-area:2/1}#pd{grid-area:2/2}#pr{grid-area:2/3}#zc .pad button{font-size:15px;opacity:.92}
+#mapgrid.wiz{grid-template-columns:1fr minmax(420px,46%)}#mapgrid.wiz #form,#mapgrid.wiz #bulk{display:none}#wiz h3{margin:0 0 4px;font-size:14px}#wiz .mut{color:var(--mut);font-size:12px}#wiz .warn{color:#c77d00;font-size:12px}
+.wsum{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.wchip{border:1px solid var(--line);border-radius:3px;padding:2px 7px;font-size:12px}.wbulk{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:12.5px}.wbulk select,#wiz td select{max-width:100%;font:inherit;font-size:12px}
+.wtab{max-height:calc(66vh - 150px);overflow:auto;margin-top:8px;border-top:1px solid var(--line)}#wiz table{width:100%;border-collapse:collapse;font-size:12.5px}#wiz th{text-align:left;font-size:11px;color:var(--mut);position:sticky;top:0;background:var(--card);padding:4px}#wiz td{border-top:1px solid var(--line);padding:5px 4px;vertical-align:top}#wiz tr[data-r]{cursor:pointer}#wiz tr.on td{background:var(--chg)}#wiz tr.nc td{opacity:.7}
+.r-duplicate{color:var(--bad)}.r-inside,.r-contains{color:#c77d00}.r-partial{color:var(--acc)}.wbtn{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 #side{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;max-height:calc(66vh + 4px);overflow:auto}
 #side label{display:block;font-size:12px;color:var(--mut);margin-top:7px}#side input,#side select{width:100%;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
 #side input[type=checkbox]{width:auto}#side .bad{border-color:var(--bad)}#side .ro{font-size:12px;color:var(--mut);margin-top:8px}.btn.md.on{background:var(--acc);color:#fff;border-color:var(--acc)}
@@ -80,7 +84,7 @@ a{color:var(--acc)}pre{background:var(--bg);border:1px solid var(--line);padding
 <div id="mapgrid"><div id="mapwrap"><div id="map"></div>
  <div id="zc"><button id="zin" title="Ingrandisci">+</button><button id="zout" title="Riduci">&minus;</button><button id="zfit" title="Inquadra le AOI visibili">&#9633;</button>
  <div class="pad"><button id="pu">&uarr;</button><button id="pl">&larr;</button><button id="pd">&darr;</button><button id="pr">&rarr;</button></div></div></div>
- <div id="side"><div id="form"></div><div id="bulk"></div><div id="smsg"></div></div></div>
+ <div id="side"><div id="wizbox"></div><div id="form"></div><div id="bulk"></div><div id="smsg"></div></div></div>
 <div id="mnote" style="color:var(--mut);font-size:12px;margin-top:6px"></div>
 <p style="color:var(--mut);font-size:12px;margin:4px 0">Ruolo secondo geometry.yaml: sito = area fino a site_max_area_km2 (un Target Area), esteso = oltre la soglia (Coverage Area), disaster = categoria solo per eventi. I file originali non vengono mai modificati: le modifiche si salvano come nuovo set in aoi_sets/ e il set scelto qui vale per i run lanciati dall'interfaccia.</p></section>
 <main><section id="pform"></section>
@@ -275,7 +279,8 @@ function paint(){const dpr=Math.min(window.devicePixelRatio||1,2),r=cv.getBoundi
   for(let off=-1;off<=1;off++){const bx0=ox+(a.bb[0]+off)*s,bx1=ox+(a.bb[2]+off)*s,by0=oy+a.bb[1]*s,by1=oy+a.bb[3]*s;if(bx1<0||bx0>W||by1<0||by0>H)continue;
    if(bx1-bx0<2.5&&by1-by0<2.5){c.fillStyle=sl?'#000':col;c.fillRect((bx0+bx1)/2-1.5,(by0+by1)/2-1.5,3,3);continue}
    pathOf(c,a.m,ox,oy,s,off);c.fillStyle=col+(big?'22':'66');c.fill();c.lineWidth=sl?3:(big?1.2:1.8);c.strokeStyle=sl?'#000':col;c.setLineDash(a.kind==='disaster'?[5,4]:(chg?[2,3]:[]));c.stroke();
-   if(chg&&!sl){c.setLineDash([]);c.lineWidth=1;c.strokeStyle='#f5a000';c.stroke()}}}
+   if(chg&&!sl){c.setLineDash([]);c.lineWidth=1;c.strokeStyle='#f5a000';c.stroke()}
+   if(HL.has(a)){c.setLineDash([]);c.lineWidth=3.5;c.strokeStyle='#d0007a';c.stroke()}}}
  c.setLineDash([]);
  if(SEL&&MODE==='edit'){for(let off=-1;off<=1;off++){const P=SEL.poly;for(let i=0;i<P.length;i++){const[x,y]=ll2scr(P[i][0],P[i][1],off);if(x<-20||x>W+20)continue;const[x2,y2]=ll2scr(P[(i+1)%P.length][0],P[(i+1)%P.length][1],off);
    c.fillStyle='#fff';c.strokeStyle='#000';c.lineWidth=1.5;c.fillRect(x-5,y-5,10,10);c.strokeRect(x-5,y-5,10,10);c.fillStyle='#f5a000';c.beginPath();c.arc((x+x2)/2,(y+y2)/2,3.5,0,7);c.fill()}}}
@@ -348,8 +353,47 @@ async function initMap(){if(cv){draw();return}
  $('#bkml').onclick=()=>$('#fkml').click();
  $('#fkml').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;const text=await file.text();
   const r=await post('/api/kml/parse',{text});if(r.errors&&r.errors.length){$('#smsg').innerHTML='<span class="err">'+r.errors.map(esc).join('<br>')+'</span>';return}
-  snap();const added=r.features.map(f=>newFeat(f.poly,f.attrs));added.forEach(f=>f.kind=kindOf(f));visDirty=true;rebuildChips();updDirty();bulkUI();fit(added);selectF(added[0]);
-  $('#smsg').innerHTML=`<span class="ok">${added.length} AOI importate da ${esc(file.name)}.</span> Controlla gli attributi (puoi assegnarli a tutte con il pannello "Attributi per tutte le nuove AOI").${(r.notes||[]).map(n=>'<br>'+esc(n)).join('')}`};
+  $('#smsg').textContent='Controllo delle sovrapposizioni con le AOI del set...';
+  const ex=FEATS.map(f=>({id:f.attrs.AOI_ID||f.id,attrs:f.attrs,poly:f.poly}));const o=await post('/api/aoi/overlaps',{new:r.features.map(f=>({attrs:f.attrs,poly:f.poly})),existing:ex});
+  if(o.errors&&o.errors.length){$('#smsg').innerHTML='<span class="err">'+o.errors.map(esc).join('<br>')+'</span>';return}
+  snap();const added=r.features.map(f=>newFeat(f.poly,f.attrs));added.forEach(f=>{f.kind=kindOf(f);f.pend=true});visDirty=true;rebuildChips();updDirty();
+  if(o.rows.every(x=>x.rel==='none')){added.forEach(f=>delete f.pend);bulkUI();fit(added);selectF(added[0]);
+   $('#smsg').innerHTML=`<span class="ok">${added.length} AOI importate da ${esc(file.name)}: nessuna sovrapposizione con le AOI del set.</span> Controlla gli attributi (pannello "Attributi per tutte le nuove AOI").${(r.notes||[]).map(n=>'<br>'+esc(n)).join('')}`;return}
+  openWiz(file.name,added,o,r.notes||[])};
+ let WIZ=null;const HL=new Set();window.__aoiWiz=()=>WIZ;     // read-only hook for the automatic UI tests
+ const ACT={keep:'Mantieni entrambe',keep_child:'Mantieni entrambe, la nuova come figlia (Parent_AOI_ID)',discard:'Scarta la nuova',replace:"Sostituisci la geometria dell'esistente"};
+ const KIND={site:'sito',coverage:'area estesa',disaster:'disaster'};
+ const pct=x=>(100*x).toFixed(x<.1?1:0)+'%';
+ function actsFor(row){const h=row.hits[0],a=['keep'];if(h&&!h.file&&row.kind==='site')a.push('keep_child');a.push('discard');if(h&&!h.file)a.push('replace');return a}
+ function openWiz(fname,added,o,notes){WIZ={fname,added,rows:o.rows,notes};o.rows.forEach(x=>{if(!actsFor(x).includes(x.action))x.action='keep'});$('#mapgrid').classList.add('wiz');renderWiz();fit(added);draw()}
+ function renderWiz(){const W_=WIZ,rows=W_.rows,conf=rows.filter(x=>x.rel!=='none'),types=[...new Set(conf.map(x=>x.rel))];
+  const sum=Object.entries(rows.reduce((m,x)=>(m[x.label]=(m[x.label]||0)+1,m),{})).map(([k,v])=>`<span class="wchip">${esc(k)} <b>${v}</b></span>`).join('');
+  const bulk=types.map(t=>{const lab=conf.find(x=>x.rel===t).label,opts=[...new Set(conf.filter(x=>x.rel===t).flatMap(actsFor))];
+   return `<div class="wbulk"><span>Per tutte le <b>${esc(lab)}</b></span><select data-t="${t}"><option value="">suggerimento per ciascuna</option>${opts.map(a=>`<option value="${a}">${esc(ACT[a])}</option>`).join('')}</select></div>`}).join('');
+  const tr=rows.map((x,i)=>{const h=x.hits[0],nm=esc(x.id||'(senza ID)')+' '+esc(x.name||'');
+   const rel=x.rel==='none'?'<span class="mut">nessun conflitto</span>':`<b class="r-${x.rel}">${esc(x.label)}</b>`+(h?`<div class="mut">${esc(h.id)} ${esc(h.name||'')} (${KIND[h.kind]}, ${h.area} km&sup2;)<br>nuova dentro l'esistente: ${pct(h.share_new)} &middot; esistente coperta: ${pct(h.share_old)}${x.n_hits>1?` &middot; +${x.n_hits-1} altre`:''}</div>`:'')+(x.id_clash?'<div class="warn">ID gia\' usato nel set: verra\' rinominato</div>':'');
+   const sel=x.rel==='none'?'<span class="mut">si importa</span>':`<select data-i="${i}">${actsFor(x).map(a=>`<option value="${a}"${a===x.action?' selected':''}>${esc(ACT[a])}</option>`).join('')}</select>${x.reason?`<div class="mut">${esc(x.reason)}</div>`:''}`;
+   return `<tr data-r="${i}" class="${x.rel==='none'?'nc':''}"><td><b>${nm}</b><div class="mut">${KIND[x.kind]}, ${x.area} km&sup2;</div></td><td>${rel}</td><td>${sel}</td></tr>`}).join('');
+  $('#wizbox').innerHTML=`<div id="wiz"><h3>Import KML: sovrapposizioni</h3><div class="mut">${esc(W_.fname)}: ${rows.length} AOI, ${conf.length} con sovrapposizioni o ID gia' usato. Clic su una riga per vederla sulla mappa (in magenta).</div>
+   <div class="wsum">${sum}</div>${bulk}<div class="wtab"><table><tr><th>Nuova AOI</th><th>Sovrapposizione</th><th>Cosa fare</th></tr>${tr}</table></div>
+   ${W_.notes.map(n=>'<div class="mut">'+esc(n)+'</div>').join('')}<div class="wbtn"><button class="btn" id="wcancel">Annulla import</button><button class="btn p" id="wapply">Applica</button></div></div>`;
+  $('#wiz').querySelectorAll('select[data-i]').forEach(el=>el.onchange=()=>{rows[+el.dataset.i].action=el.value});
+  $('#wiz').querySelectorAll('select[data-t]').forEach(el=>el.onchange=()=>{if(!el.value)return;rows.forEach(x=>{if(x.rel===el.dataset.t&&actsFor(x).includes(el.value))x.action=el.value});const t=el.dataset.t,v=el.value;renderWiz();const s2=$('#wiz').querySelector(`select[data-t="${t}"]`);if(s2)s2.value=v});
+  $('#wiz').querySelectorAll('tr[data-r]').forEach(el=>el.onclick=ev=>{if(ev.target.tagName==='SELECT'||ev.target.tagName==='OPTION')return;const x=rows[+el.dataset.r],f=W_.added[x.i];HL.clear();HL.add(f);
+   const ids=new Set(x.hits.filter(h=>!h.file).map(h=>h.id));FEATS.forEach(g=>{if(!g.pend&&ids.has(g.attrs.AOI_ID||g.id))HL.add(g)});$('#wiz').querySelectorAll('tr.on').forEach(t=>t.classList.remove('on'));el.classList.add('on');fit([...HL]);draw()});
+  $('#wcancel').onclick=()=>{FEATS=FEATS.filter(f=>!f.pend);closeWiz();$('#smsg').textContent='Import annullato: il set non e\' cambiato.'};
+  $('#wapply').onclick=applyWiz}
+ function closeWiz(){WIZ=null;HL.clear();$('#mapgrid').classList.remove('wiz');$('#wizbox').innerHTML='';visDirty=true;rebuildChips();updDirty();bulkUI();renderForm();draw()}
+ function applyWiz(){const W_=WIZ,n={keep:0,keep_child:0,discard:0,replace:0},ren=[];
+  const used=new Set(FEATS.filter(f=>!f.pend).map(f=>f.attrs.AOI_ID||f.id).filter(Boolean));
+  W_.rows.forEach(x=>{const f=W_.added[x.i],a=x.rel==='none'?'keep':x.action,h=x.hits[0];n[a]++;
+   if(a==='discard'){f.drop=true;return}
+   if(a==='replace'){const g=FEATS.find(g=>!g.pend&&(g.attrs.AOI_ID||g.id)===h.id);if(g){g.poly=f.poly;g.dirty=true;rebuild(g)}f.drop=true;return}
+   if(a==='keep_child'&&h&&!h.file)f.attrs.Parent_AOI_ID=h.id;
+   let id=f.attrs.AOI_ID;if(id&&used.has(id)){let k=2;while(used.has(id+'_'+k))k++;id=id+'_'+k;f.attrs.AOI_ID=f.id=id}
+   if(x.id&&id!==x.id)ren.push(x.id+' → '+id);if(id)used.add(id);delete f.pend});
+  const kept=W_.added.filter(f=>!f.drop);FEATS=FEATS.filter(f=>!f.drop);closeWiz();if(kept.length){fit(kept);selectF(kept[0])}
+  $('#smsg').innerHTML=`<span class="ok">Import da ${esc(W_.fname)}: ${kept.length} AOI aggiunte (${n.keep_child} come figlie), ${n.discard} scartate, ${n.replace} geometrie esistenti sostituite.</span>`+(ren.length?`<br>ID rinominati: ${ren.map(esc).join(', ')}`:'')+'<br>Niente e\' salvato finche\' non premi "Salva set AOI"; "Annulla" (Ctrl+Z) torna a prima dell\'import.'}
  $('#bsaveset').onclick=async()=>{const name=$('#setname').value.trim();if(!name){$('#smsg').innerHTML='<span class="err">Scrivi un nome per il nuovo set.</span>';return}
   const bad=FEATS.filter(f=>!f.attrs.AOI_ID||!f.attrs.Category||!f.attrs.AOI_Name);if(bad.length){selectF(bad[0]);fit([bad[0]]);$('#smsg').innerHTML=`<span class="err">${bad.length} AOI senza ID, nome o categoria (la prima e' selezionata).</span>`;return}
   const feats=FEATS.map(f=>({orig_id:f.orig,attrs:f.attrs,poly:f.poly}));const r=await post('/api/aoi/save',{name,base_set:CURSET,features:feats});
