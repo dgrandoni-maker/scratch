@@ -102,6 +102,10 @@ details>summary{cursor:pointer;color:var(--muted);font-size:11px;text-transform:
     <div class="row" id="clsBox"></div>
     <h2>Priorita'</h2>
     <div class="row" id="priBox"></div>
+    <h2>Sensore</h2>
+    <div class="row" id="senBox"></div>
+    <h2>Modo di acquisizione SAR</h2>
+    <div class="row" id="modBox"></div>
     <h2>Tipo di trigger</h2>
     <select id="trigSel" aria-label="Tipo di trigger"></select>
     <h2>Categoria AOI</h2>
@@ -164,7 +168,7 @@ const nf = {format: n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, 
 let D, M, AR, SC, AOI, G, N, NS;
 let childrenOf, serMap, scByAr;
 let pass, vis = [], visSc = [], stat = {};
-const st = {cls:new Set([0,1,2,3]), pri:new Set([0,1,2,3]), trig:-2, cat:-1, q:"", r0:0, r1:1440, sel:-1, playing:false, hover:null};
+const st = {cls:new Set([0,1,2,3]), pri:new Set([0,1,2,3]), sens:new Set([0,1]), mode:new Set([0,1,2,3]), trig:-2, cat:-1, q:"", r0:0, r1:1440, sel:-1, playing:false, hover:null};
 let view = {cx:.5, cy:.5, s:600};
 let land = [];
 let css = null;
@@ -206,6 +210,7 @@ function recomputePass(){
   pass = new Uint8Array(N);
   for(let i = 0; i < N; i++){
     if(!st.cls.has(AR.cls[i]) || !st.pri.has(AR.pri[i])) continue;
+    if(!st.sens.has(AR.sens[i]) || !st.mode.has(AR.mode[i])) continue;
     if(st.trig !== -2 && AR.trig[i] !== st.trig) continue;
     const a = AR.aoi[i];
     if(st.cat !== -1 && AOI.cat[a] !== st.cat) continue;
@@ -216,14 +221,14 @@ function recomputePass(){
 }
 function recomputeVis(){
   const r0 = st.r0, r1 = st.r1; vis = [];
-  const cnt = [0,0,0,0], scn = [0,0,0,0];
-  for(let i = 0; i < N; i++){ if(pass[i] && AR.ws[i] <= r1 && AR.we[i] >= r0){ vis.push(i); cnt[AR.cls[i]]++; } }
+  const cnt = [0,0,0,0], scn = [0,0,0,0], cntS = [0,0], cntM = M.modes.map(() => 0);
+  for(let i = 0; i < N; i++){ if(pass[i] && AR.ws[i] <= r1 && AR.we[i] >= r0){ vis.push(i); cnt[AR.cls[i]]++; cntS[AR.sens[i]]++; cntM[AR.mode[i]]++; } }
   visSc = []; let ok = 0;
   for(let j = 0; j < NS; j++){
     const t = SC.t[j]; if(t < r0 || t > r1 || !pass[SC.ar[j]]) continue;
     scn[AR.cls[SC.ar[j]]]++; if(SC.ok[j]) ok++; visSc.push(j);
   }
-  stat = {cnt, scn, ok};
+  stat = {cnt, scn, ok, cntS, cntM};
   updateStat(); updateClsCounts(); updateList(); updateWhen();
 }
 let histCache = null;
@@ -538,7 +543,11 @@ function updateStat(){
   const n = vis.length, s = visSc.length;
   $("#stat").innerHTML = `<b>${nf.format(n)}</b> AR aperte · <b>${nf.format(s)}</b> scene (<b>${nf.format(stat.ok)}</b> acquisite)`;
 }
-function updateClsCounts(){ CLS.forEach((c, k) => { const el = document.querySelector(`#cls${k} .n`); if(el) el.textContent = `${nf.format(stat.cnt[k])} AR`; }); }
+function updateClsCounts(){
+  CLS.forEach((c, k) => { const el = document.querySelector(`#cls${k} .n`); if(el) el.textContent = `${nf.format(stat.cnt[k])} AR`; });
+  [0, 1].forEach(s => { const el = document.querySelector(`#sen${s} .n`); if(el) el.textContent = `${nf.format(stat.cntS[s])} AR`; });
+  M.modes.forEach((m, k) => { const el = document.querySelector(`#mod${k} .n`); if(el) el.textContent = `${nf.format(stat.cntM[k])} AR`; });
+}
 function updateWhen(){ $("#when").textContent = `${fmtT(st.r0)} → ${fmtT(st.r1)}  ·  ${fmtDur(st.r1 - st.r0)}`; }
 
 /* ---------- time bar ---------- */
@@ -632,6 +641,14 @@ function buildUI(){
   CLS.forEach((c, k) => $("#cls" + k).onclick = e => { const on = st.cls.has(k); on ? st.cls.delete(k) : st.cls.add(k); e.currentTarget.setAttribute("aria-pressed", String(!on)); refresh(true); });
   $("#priBox").innerHTML = M.pri.map((p, k) => `<button class="chip" id="pri${k}" aria-pressed="true">${p}</button>`).join("");
   M.pri.forEach((p, k) => $("#pri" + k).onclick = e => { const on = st.pri.has(k); on ? st.pri.delete(k) : st.pri.add(k); e.currentTarget.setAttribute("aria-pressed", String(!on)); refresh(true); });
+  // sensore (EO/SAR) e, per il SAR, modo di acquisizione; il sensore di ogni modo si ricava dai dati
+  const modeSens = M.modes.map((m, k) => { const i = AR.mode.indexOf(k); return i >= 0 ? AR.sens[i] : (m === "EO_VHR" ? 0 : 1); });
+  const MODE_LABEL = {SPOTLIGHT:"Spotlight", STRIPMAP:"Stripmap", SCANSAR:"ScanSAR", EO_VHR:"EO VHR"};
+  $("#senBox").innerHTML = [["EO", 0], ["SAR", 1]].map(([n, s]) => `<button class="chip cls" id="sen${s}" aria-pressed="true">${n}<span class="n"></span></button>`).join("");
+  const syncMod = () => M.modes.forEach((m, k) => { const b = $("#mod" + k); if(b){ b.disabled = !st.sens.has(modeSens[k]); b.style.opacity = b.disabled ? ".25" : ""; } });
+  [0, 1].forEach(s => $("#sen" + s).onclick = e => { const on = st.sens.has(s); on ? st.sens.delete(s) : st.sens.add(s); e.currentTarget.setAttribute("aria-pressed", String(!on)); syncMod(); refresh(true); });
+  $("#modBox").innerHTML = M.modes.map((m, k) => modeSens[k] ? `<button class="chip cls" id="mod${k}" aria-pressed="true">${MODE_LABEL[m] || esc(m)}<span class="n"></span></button>` : "").join("");
+  M.modes.forEach((m, k) => { const b = $("#mod" + k); if(b) b.onclick = e => { const on = st.mode.has(k); on ? st.mode.delete(k) : st.mode.add(k); e.currentTarget.setAttribute("aria-pressed", String(!on)); refresh(true); }; });
   $("#trigSel").innerHTML = `<option value="-2">Tutti</option><option value="-1">Planned (nessun trigger)</option>` + M.trigs.map((t, k) => `<option value="${k}">${esc(t)}</option>`).join("");
   $("#trigSel").onchange = e => { st.trig = +e.target.value; refresh(true); };
   $("#catSel").innerHTML = `<option value="-1">Tutte</option>` + M.cats.map((t, k) => `<option value="${k}">${esc(t)}</option>`).join("");
