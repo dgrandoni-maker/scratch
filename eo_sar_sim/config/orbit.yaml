@@ -1,0 +1,28 @@
+# ORBITE E ORA DEL GIORNO DELLE ACQUISIZIONI
+# Serve solo a dare orari REALISTICI alle scene: la domanda (richieste, finestre, quantita') non cambia. Ogni piano orbitale e' eliosincrono e
+# quasi polare: passa sempre alla stessa ora solare locale (LTAN/LTDN), che varia leggermente con la latitudine. L'orario UTC di una scena e' quello
+# del passaggio sul punto, cioe' ora solare locale meno longitudine/15, scelto tra i passaggi che cadono nella finestra di acquisizione.
+# Con enabled: false l'orario di ogni scena e' uniforme nella finestra (comportamento precedente). Non e' una propagazione orbitale: nessun calcolo
+# delle tracce a terra, della visibilita' o dei conflitti.
+
+# false = orari uniformi nella finestra.
+enabled: true
+
+# Altitudine media (km): da qui si calcola l'inclinazione dell'orbita eliosincrona (circa 97,6 gradi a 550 km).
+altitude_km: 550
+
+# Tolleranza sull'orario di passaggio (ore, +/-): una scena puo' essere acquisita da un'orbita vicina inclinando il sensore, e il passaggio sul punto
+# slitta di qualche decina di minuti.
+access_jitter_h: 0.3
+
+# Piani orbitali per le richieste EO (EO_VHR). node: nodo di riferimento (ascending = ascendente, descending = discendente), local_time_h: ora solare
+# locale di quel nodo all'equatore (ore decimali, 10.5 = 10:30), passes: passaggi usati (ascending, descending o both), weight: quota relativa di
+# acquisizioni su quel piano. L'ottico acquisisce di giorno: di norma passaggio discendente alle 10:30 o simili.
+eo_planes:
+  - {name: EO_1030_desc, node: descending, local_time_h: 10.5, passes: descending, weight: 0.6}
+  - {name: EO_1330_desc, node: descending, local_time_h: 13.5, passes: descending, weight: 0.4}
+
+# Piani orbitali per le richieste SAR (Spotlight, Stripmap, ScanSAR). Il SAR acquisisce anche di notte: configurazione dawn-dusk (nodo ascendente
+# alle 18:00, quindi discendente alle 06:00) con entrambi i passaggi.
+sar_planes:
+  - {name: SAR_dawn_dusk, node: ascending, local_time_h: 18.0, passes: both, weight: 1.0}

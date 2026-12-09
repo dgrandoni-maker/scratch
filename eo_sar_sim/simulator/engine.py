@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 from .geo import wkt, rect_ring
 from .inputs import load_profiles
+from .orbit import Orbit, solar_time_h
 
 
 def iso(d):
@@ -62,6 +63,7 @@ def generate(cfg, geo, k, seed):
     succ = cfg["sensors"]["success_probability"]
 
     ars, ta_extra = [], []
+    orb = Orbit(cfg["orbit"]); orng, orng_rec = np.random.default_rng([seed, 3141]), np.random.default_rng([seed, 3142])   # separate streams: pass choice never shifts other draws
 
     def t_uniform(): return T0 + timedelta(seconds=float(rng.uniform(0, span_s)))
     def u(lo, hi, g=None): return float((g or rng).uniform(lo, hi))
@@ -75,6 +77,8 @@ def generate(cfg, geo, k, seed):
             t = T0 + timedelta(seconds=float(rrng.uniform(0, span_s)))
             if rrng.random() * mx <= hw[t.hour] * dw[t.weekday()]: return t
 
+    g_ = None
+
     def add_ar(**kw):
         a = dict(uid=len(ars), scenes=[], trigger=None, event_time=None, parent_uid=None, parent_scene_uid=None,
                  nominal_interval=None, series_id=None, seq=1, series_len=1, plan="SINGLE_SHOT")
@@ -85,21 +89,35 @@ def generate(cfg, geo, k, seed):
         else: p = succ["EO_by_cloud_cap_pct"][cloud_cap[priority]]
         return "Acquired" if (g or rng).random() < p else "Failed"
 
+    def when(a, mode, lat, lon, t0, t1, t_uniform_, pad_min=0):
+        """Acquisition time of a scene: a pass of the sun-synchronous planes over the point inside its sub-window [t0, t1] (orbit.yaml); if there is none,
+        the pass of the whole request window closest to the sub-window; if there is none either, the uniform draw. Returns (time, aligned), with aligned
+        None when orbits are disabled and False when the request window has no pass at all."""
+        if not orb.enabled: return t_uniform_, None
+        sensor, r_ = modes[mode]["sensor"], (orng if g_ is None else orng_rec)
+        t = orb.pick_time(sensor, lat, lon, t0, t1, r_)
+        if t is None: t = orb.pick_time(sensor, lat, lon, a["ws"], a["ws"] + timedelta(hours=a["window_h"], minutes=-pad_min), r_, near=t0 + (t1 - t0) / 2)
+        return (t, True) if t is not None else (t_uniform_, False)
+
     def make_scenes(a, centre, cells=None, g=None):
         """Scenes of one AR. Coverage: spread over the window cell by cell. Others: revisits evenly spread over the window."""
+        nonlocal g_
+        g_ = g
         mode = a["acq_mode"]; n_rev, spr = a["n_rev"], a["spr"]; win = a["window_h"]
         if cells is not None:
             for i in range(spr):
-                la1, la2, lo1, lo2 = cells[i]
-                t = a["ws"] + timedelta(hours=(i + u(0.1, 0.9, g)) / spr * win)
-                a["scenes"].append(dict(uid=(a["uid"], i), rev=1, no=i + 1, t=t, lat=(la1 + la2) / 2, lon=(lo1 + lo2) / 2,
+                la1, la2, lo1, lo2 = cells[i]; clat, clon = (la1 + la2) / 2, (lo1 + lo2) / 2
+                t_u = a["ws"] + timedelta(hours=(i + u(0.1, 0.9, g)) / spr * win)
+                t, al = when(a, mode, clat, clon, a["ws"] + timedelta(hours=i / spr * win), a["ws"] + timedelta(hours=(i + 1) / spr * win), t_u)
+                a["scenes"].append(dict(uid=(a["uid"], i), rev=1, no=i + 1, t=t, lat=clat, lon=clon, aligned=al,
                                         bbox=cells[i], outcome=outcome(mode, a["priority"], g)))
         else:
             slot = win / n_rev
             for r in range(n_rev):
-                t_rev = a["ws"] + timedelta(hours=(r + u(0.1, 0.9, g)) * slot)
+                t_u = a["ws"] + timedelta(hours=(r + u(0.1, 0.9, g)) * slot)
+                t_rev, al = when(a, mode, centre[0], centre[1], a["ws"] + timedelta(hours=r * slot), a["ws"] + timedelta(hours=(r + 1) * slot, minutes=-spr), t_u, spr)
                 for s in range(spr):
-                    a["scenes"].append(dict(uid=(a["uid"], r * spr + s), rev=r + 1, no=s + 1, t=t_rev + timedelta(minutes=s),
+                    a["scenes"].append(dict(uid=(a["uid"], r * spr + s), rev=r + 1, no=s + 1, t=t_rev + timedelta(minutes=s), aligned=al,
                                             lat=centre[0], lon=centre[1], bbox=None, outcome=outcome(mode, a["priority"], g)))
 
     # ------------------------------------------------------------ planned target series
@@ -346,6 +364,7 @@ def finalize(cfg, geo, ars, ta_extra, per, k):
                 "Planned_Acq_Time_UTC": iso(t), "Center_Lat": round(s["lat"], 5), "Center_Lon": round(s["lon"], 5),
                 "Scene_Min_Lat": bb[0] if bb else None, "Scene_Max_Lat": bb[1] if bb else None,
                 "Scene_Min_Lon": bb[2] if bb else None, "Scene_Max_Lon": bb[3] if bb else None,
+                "Local_Solar_Time": "%02d:%02d" % divmod(int(solar_time_h(t, s["lon"]) * 60), 60), "Pass_Aligned": s.get("aligned"),
                 "Simulated_Outcome": s["outcome"], "In_Month": bool(M0 <= t < M1)})
     ar = pd.DataFrame(ar_rows); sc = pd.DataFrame(sc_rows)
     for c in ("Revisit_Interval_h", "Submission_Latency_Min", "Max_Cloud_Cover_pct"): ar[c] = ar[c].astype("Int64")

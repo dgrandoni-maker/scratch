@@ -80,6 +80,40 @@ MODELLO DEI SENSORI E DELL'ESITO DELLE ACQUISIZIONI
 | `success_probability.EO_by_cloud_cap_pct.20` | None |  |
 | `success_probability.EO_by_cloud_cap_pct.30` | None |  |
 
+## `orbit.yaml`
+
+ORBITE E ORA DEL GIORNO DELLE ACQUISIZIONI  
+Serve solo a dare orari REALISTICI alle scene: la domanda (richieste, finestre, quantita') non cambia. Ogni piano orbitale e' eliosincrono e  
+quasi polare: passa sempre alla stessa ora solare locale (LTAN/LTDN), che varia leggermente con la latitudine. L'orario UTC di una scena e' quello  
+del passaggio sul punto, cioe' ora solare locale meno longitudine/15, scelto tra i passaggi che cadono nella finestra di acquisizione.  
+Con enabled: false l'orario di ogni scena e' uniforme nella finestra (comportamento precedente). Non e' una propagazione orbitale: nessun calcolo  
+delle tracce a terra, della visibilita' o dei conflitti.
+
+| Parametro | Valore | Descrizione |
+|---|---|---|
+| `enabled` | True | false = orari uniformi nella finestra. |
+| `altitude_km` | 550 | Altitudine media (km): da qui si calcola l'inclinazione dell'orbita eliosincrona (circa 97,6 gradi a 550 km). |
+| `access_jitter_h` | 0.3 | Tolleranza sull'orario di passaggio (ore, +/-): una scena puo' essere acquisita da un'orbita vicina inclinando il sensore, e il passaggio sul punto slitta di qualche decina di minuti. |
+| `eo_planes` | 2 elementi (tabella sotto) | Piani orbitali per le richieste EO (EO_VHR). node: nodo di riferimento (ascending = ascendente, descending = discendente), local_time_h: ora solare locale di quel nodo all'equatore (ore decimali, 10.5 = 10:30), passes: passaggi usati (ascending, descending o both), weight: quota relativa di acquisizioni su quel piano. L'ottico acquisisce di giorno: di norma passaggio discendente alle 10:30 o simili. |
+| `sar_planes` | 1 elementi (tabella sotto) | Piani orbitali per le richieste SAR (Spotlight, Stripmap, ScanSAR). Il SAR acquisisce anche di notte: configurazione dawn-dusk (nodo ascendente alle 18:00, quindi discendente alle 06:00) con entrambi i passaggi. |
+
+### `eo_planes`
+
+Piani orbitali per le richieste EO (EO_VHR). node: nodo di riferimento (ascending = ascendente, descending = discendente), local_time_h: ora solare locale di quel nodo all'equatore (ore decimali, 10.5 = 10:30), passes: passaggi usati (ascending, descending o both), weight: quota relativa di acquisizioni su quel piano. L'ottico acquisisce di giorno: di norma passaggio discendente alle 10:30 o simili.
+
+| # | name | node | local_time_h | passes | weight |
+|---|---|---|---|---|---|
+| 1 | EO_1030_desc | descending | 10.5 | descending | 0.6 |
+| 2 | EO_1330_desc | descending | 13.5 | descending | 0.4 |
+
+### `sar_planes`
+
+Piani orbitali per le richieste SAR (Spotlight, Stripmap, ScanSAR). Il SAR acquisisce anche di notte: configurazione dawn-dusk (nodo ascendente alle 18:00, quindi discendente alle 06:00) con entrambi i passaggi.
+
+| # | name | node | local_time_h | passes | weight |
+|---|---|---|---|---|---|
+| 1 | SAR_dawn_dusk | ascending | 18.0 | both | 1.0 |
+
 ## `coverage.yaml`
 
 COVERAGE: COPERTURA A BASSA RISOLUZIONE DELLE AOI ESTESE, RIPETUTA PIU' VOLTE NEL MESE  
@@ -113,6 +147,8 @@ della griglia che copre il CA. Le scene acquisite sono i "tip" da cui nascono i 
 | `recovery.max_retries` | 3 | Numero massimo di richieste di recupero consecutive per un passaggio. |
 | `recovery.resubmit_delay_h` | [1, 12] | Ore tra la chiusura della finestra della richiesta precedente e l'invio del recupero: [min, max]. |
 | `recovery.min_window_h` | 24 | Finestra minima di una richiesta di recupero, in ore (un recupero e' piu' breve di un passaggio completo). |
+| `recovery.grace_h` | 96 | Margine oltre la fine del periodo simulato, in ore, entro cui un recupero puo' ancora chiudersi: serve ai passaggi che finiscono a ridosso della fine. Una copertura completa e' considerata ottenuta se tutte le celle sono acquisite entro la fine del periodo + questo margine. |
+| `recovery.tight_min_window_h` | 6 | Se non c'e' tempo per un recupero normale prima dell'orizzonte (passaggio che chiude a ridosso della fine), si prova un recupero "stretto": ritardo e anticipo minimi e finestra fino all'orizzonte, purche' duri almeno questo numero di ore (altrimenti nessun recupero). |
 | `recovery.lead_time_fraction` | 0.25 | I recuperi sono urgenti: il tempo tra invio e inizio finestra e' preso dal tratto basso dell'intervallo lead_time_h della priorita' (frazione dell'ampiezza dell'intervallo: 0.25 = il primo quarto). |
 
 ## `tipcue.yaml`
@@ -314,7 +350,7 @@ che inizia all'invio della richiesta e dura al massimo 24 h. Il tip&cue e' confi
 | `triggers.Port Disruption.modes` | (sezione) |  |
 | `triggers.Port Disruption.modes.SPOTLIGHT` | 1 |  |
 | `triggers.Port Disruption.modes.EO_VHR` | 1 |  |
-| `aoi_rules` | 28 regole (tabella sotto) | REGOLE AOI -> TRIGGER. Lista ordinata: per ogni AOI vince la PRIMA regola che corrisponde. Campi di una regola: category (nome esatto della categoria), subcategory_regex e hazard_regex (espressioni regolari, maiuscole/minuscole ininfluenti, applicate a Subcategory e Hazard_Context dell'AOI; se mancano valgono per tutte), triggers (peso relativo di ogni trigger possibile per quell'AOI). Ogni AOI deve corrispondere ad almeno una regola. |
+| `aoi_rules` | 28 elementi (tabella sotto) | REGOLE AOI -> TRIGGER. Lista ordinata: per ogni AOI vince la PRIMA regola che corrisponde. Campi di una regola: category (nome esatto della categoria), subcategory_regex e hazard_regex (espressioni regolari, maiuscole/minuscole ininfluenti, applicate a Subcategory e Hazard_Context dell'AOI; se mancano valgono per tutte), triggers (peso relativo di ogni trigger possibile per quell'AOI). Ogni AOI deve corrispondere ad almeno una regola. |
 
 ### `aoi_rules`
 

@@ -8,7 +8,7 @@ import yaml
 
 CFG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "config")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "CONFIG.md")
-FILES = ["calendar", "geometry", "sensors", "coverage", "tipcue", "events", "planning", "budget", "output"]
+FILES = ["calendar", "geometry", "sensors", "orbit", "coverage", "tipcue", "events", "planning", "budget", "output"]
 
 
 def cell(v, limit=None):
@@ -57,17 +57,22 @@ for name in FILES:
         base = inherited.get((len(p), p[0], p[-1]), "")
         c = (base + " " + c).strip() if c.startswith("ASSUNTO") else (c or base)
         if isinstance(v, dict): shown = "(sezione)"
-        elif isinstance(v, list) and v and isinstance(v[0], dict): shown = f"{len(v)} regole (tabella sotto)"
+        elif isinstance(v, list) and v and isinstance(v[0], dict): shown = f"{len(v)} elementi (tabella sotto)"
         else: shown = cell(v, 60)
         out.append(f"| `{'.'.join(p)}` | {shown} | {cell(c)} |")
     out.append("")
     for p, c in entries:
         v = get(data, p)
         if isinstance(v, list) and v and isinstance(v[0], dict):
-            out += [f"### `{'.'.join(p)}`", "", c, "", "| # | Condizione | Trigger (peso) |", "|---|---|---|"]
-            for i, r in enumerate(v, 1):
-                cond = ", ".join(f"{k}=`{x}`" for k, x in r.items() if k != "triggers") or "(tutte le AOI della categoria)"
-                out.append(f"| {i} | {cell(cond)} | {cell(', '.join(f'{k} {w}' for k, w in r['triggers'].items()))} |")
+            if all("triggers" in r for r in v):
+                out += [f"### `{'.'.join(p)}`", "", c, "", "| # | Condizione | Trigger (peso) |", "|---|---|---|"]
+                for i, r in enumerate(v, 1):
+                    cond = ", ".join(f"{k}=`{x}`" for k, x in r.items() if k != "triggers") or "(tutte le AOI della categoria)"
+                    out.append(f"| {i} | {cell(cond)} | {cell(', '.join(f'{k} {w}' for k, w in r['triggers'].items()))} |")
+            else:                                                   # generic list of objects (e.g. orbital planes)
+                cols = list(v[0])
+                out += [f"### `{'.'.join(p)}`", "", c, "", "| # | " + " | ".join(cols) + " |", "|---" * (len(cols) + 1) + "|"]
+                for i, r in enumerate(v, 1): out.append(f"| {i} | " + " | ".join(cell(r.get(k, "")) for k in cols) + " |")
             out.append("")
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, "w", encoding="utf-8").write("\n".join(out) + "\n")

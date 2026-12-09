@@ -2,7 +2,7 @@
 import hashlib, os
 import yaml
 
-FILES = ["calendar", "geometry", "sensors", "coverage", "tipcue", "events", "planning", "budget", "output"]
+FILES = ["calendar", "geometry", "sensors", "orbit", "coverage", "tipcue", "events", "planning", "budget", "output"]
 PRIORITIES = ["P1", "P2", "P3", "P4"]
 
 
@@ -147,6 +147,12 @@ def validate(cfg):
         for plan in p["monitoring_plan_weights"][pr]: _need(plan in p["monitoring_plans"], f"planning: unknown plan {plan}")
         _range(p["lead_time_h"][pr], f"planning.lead_time_h.{pr}", 0)
         for sensor in ("SAR", "EO"): _need(p["single_shot_window_h"][sensor][pr] > 0, "planning.single_shot_window_h must be > 0")
+
+    ob = cfg["orbit"]
+    _need(300 <= ob["altitude_km"] <= 1500, "orbit.altitude_km must be in [300, 1500] (sun-synchronous orbit)")
+    for key in ("eo_planes", "sar_planes"):
+        _need(len(ob[key]) >= 1 and sum(pl["weight"] for pl in ob[key]) > 0, f"orbit.{key}: at least one plane with positive weight")
+        _need(len({pl["name"] for pl in ob[key]}) == len(ob[key]), f"orbit.{key}: plane names must be unique")
 
     o = cfg["output"]
     _need("{n}" in o["run_dir_pattern"], "output.run_dir_pattern must contain {n}")

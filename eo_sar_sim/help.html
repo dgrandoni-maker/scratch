@@ -99,7 +99,40 @@
 <li><b>SAR</b>: <span data-cfg="sensors.success_probability.SAR"></span> (le nuvole non contano).</li>
 <li><b>EO</b>: dipende dal limite di nuvolosita' richiesto, che a sua volta dipende dalla priorita' (<code>max_cloud_cover_pct_by_priority</code>): P1 &rarr; <span data-cfg="sensors.max_cloud_cover_pct_by_priority.P1"></span>%, P2 &rarr; <span data-cfg="sensors.max_cloud_cover_pct_by_priority.P2"></span>%, P3 &rarr; <span data-cfg="sensors.max_cloud_cover_pct_by_priority.P3"></span>%, P4 &rarr; <span data-cfg="sensors.max_cloud_cover_pct_by_priority.P4"></span>%. Probabilita' di successo per limite 10/20/30%: <span data-cfg="sensors.success_probability.EO_by_cloud_cap_pct"></span>. Limite piu' largo, piu' successo.</li>
 </ul>
-<p>L'esito conta per i tip&amp;cue (solo scene acquisite innescano un cue) e per il recupero della coverage (le scene mancate vanno ripetute). Non influisce sul budget: le scene del mese si contano a prescindere dall'esito.</p>
+<p>L'esito conta per i tip&amp;cue (solo scene acquisite innescano un cue) e per il recupero della coverage (le scene mancate vanno ripetute). Non influisce sul budget: le scene del mese si contano a prescindere dall'esito. L'<i>ora</i> di acquisizione delle scene dipende dai piani orbitali (<a href="#h-orbit">Orbite e ora del giorno</a>).</p>
+</article>
+
+<article id="h-orbit" data-g="Modello" data-title="Orbite e ora del giorno">
+<h2>Orbite e ora del giorno</h2>
+<p>L'orbita serve <b>solo a dare orari realistici alle scene</b>: la domanda (quali richieste arrivano, le loro finestre, le quantita') non cambia. Si configura in <code>orbit.yaml</code> (tab <b>orbit</b>) e si spegne con <code>enabled: false</code>, che riporta all'orario uniforme nella finestra.</p>
+<h3>Il modello</h3>
+<ul>
+<li>Ogni <b>piano orbitale</b> e' eliosincrono e quasi polare: passa sempre alla stessa <b>ora solare locale</b>. Si definisce con il nodo di riferimento (<i>ascending</i> o <i>descending</i>) e la sua ora solare locale all'equatore: <code>LTAN</code> (nodo ascendente) o <code>LTDN</code> (discendente). Le due non sono indipendenti: nello stesso piano il passaggio discendente e' sempre 12 ore dopo quello ascendente.</li>
+<li>L'<b>inclinazione</b> si calcola dall'altitudine (<span data-cfg="orbit.altitude_km"></span> km: circa 97,6&deg;); la latitudine massima raggiunta e' circa 82&deg;.</li>
+<li>L'ora solare locale del passaggio <b>cambia con la latitudine</b>. Esempio, EO con nodo discendente alle 10:30: circa 10:48 a 30&deg;, 11:23 a 60&deg; e 12:29 a 75&deg;. SAR dawn-dusk con LTAN 18:00: passaggio ascendente alle 17:42 a 30&deg; e alle 17:07 a 60&deg;; discendente alle 06:18 e 06:53.</li>
+<li>L'<b>orario UTC</b> di una scena e' quello del passaggio sul suo punto: ora solare locale meno longitudine/15. Si sceglie tra i passaggi che cadono nella finestra (o nella sotto-finestra del revisit/della cella), con una tolleranza di &plusmn;<span data-cfg="orbit.access_jitter_h"></span> h (sensore inclinato su un'orbita vicina).</li>
+</ul>
+<h3>Piani EO e SAR</h3>
+<p>I piani sono due liste separate, <code>eo_planes</code> e <code>sar_planes</code>. Per ogni piano: nome, nodo, ora, <code>passes</code> (ascendenti, discendenti o entrambi) e <code>weight</code> (quota relativa di acquisizioni su quel piano). Non serve il numero di satelliti, perche' il simulatore modella la domanda e non la capacita'. Se piu' piani hanno un passaggio nella finestra, il piano e' estratto con i pesi.</p>
+<table>
+<tr><th>Sensore</th><th>Piani attuali</th></tr>
+<tr><td>EO</td><td data-cfg="orbit.eo_planes"></td></tr>
+<tr><td>SAR</td><td data-cfg="orbit.sar_planes"></td></tr>
+</table>
+<h3>Quando la finestra non contiene nessun passaggio</h3>
+<p>Una finestra corta puo' non contenere nessun passaggio utile (l'ottico con un solo passaggio al giorno ne ha uno ogni 24 ore per piano). In tal caso:</p>
+<ol>
+<li>si cerca un passaggio nel resto della finestra della richiesta (il piu' vicino alla sotto-finestra);</li>
+<li>se non c'e' nemmeno li', la scena resta con l'orario uniforme e <code>Pass_Aligned</code> = falso. Succede per le richieste con finestra breve (6-12 h).</li>
+</ol>
+<p>La quota di scene allineate si legge in <code>Run_Summary.json</code> (<code>orbit.scenes_in_month_pass_aligned_pct</code>, circa 90% con la configurazione di base) ed e' un indicatore utile: dice quante richieste hanno una finestra troppo corta per il tuo insieme di piani. Le scene non allineate <b>non vengono scartate</b>.</p>
+<h3>Cosa non fa</h3>
+<ul>
+<li>Non e' una propagazione orbitale: niente tracce a terra, visibilita' vera, satelliti per piano o conflitti tra richieste. L'accessibilita' di un punto e' approssimata con "un passaggio per piano al giorno, con la tolleranza di inclinazione".</li>
+<li>Usa l'ora solare <i>media</i> (nessuna equazione del tempo) e non verifica che il sole sia alto per le scene EO (la stagionalita' non e' ancora modellata).</li>
+<li>Accendere o spegnere le orbite cambia solo gli orari delle scene: numero di AR e di scene, finestre e priorita' restano quelli del flusso casuale principale (le scelte dei passaggi usano flussi casuali separati).</li>
+</ul>
+<p>Le scene hanno due colonne in piu' in <code>Scene_Production.csv</code>: <code>Local_Solar_Time</code> (ora solare locale della scena, HH:MM) e <code>Pass_Aligned</code> (vero/falso, vuoto se le orbite sono spente).</p>
 </article>
 
 <article id="h-planned" data-g="Modello" data-title="Planned sui siti (Target)">
@@ -260,6 +293,7 @@
 <tr><th>Flusso</th><th>Usato per</th></tr>
 <tr><td>principale (seme)</td><td>serie, passaggi, eventi, cue, esiti</td></tr>
 <tr><td>seme + 7</td><td>durata di warm-up e cool-down</td></tr>
+<tr><td>[seme, 3141] e [seme, 3142]</td><td>scelta dei passaggi orbitali (richieste normali e recuperi)</td></tr>
 <tr><td>[seme, 4242]</td><td>durate delle finestre dai profili</td></tr>
 <tr><td>[seme, 5151]</td><td>clustering degli eventi</td></tr>
 <tr><td>[seme, 6161]</td><td>ritmo di invio delle richieste planned</td></tr>
@@ -290,6 +324,7 @@
 <li><code>Series_ID</code>, <code>Series_Seq</code>, <code>Series_Len</code>: appartenenza a una serie (planned split, evento, recupero, cue).</li>
 <li><code>Parent_AR_ID</code>, <code>Parent_Scene_ID</code>: legame dei recuperi (AR precedente) e dei cue (AR e scena di coverage).</li>
 <li><code>Expected_Total_Scenes</code> = revisit &times; scene per revisit; il numero di scene effettive nel file coincide.</li>
+<li><code>Local_Solar_Time</code> e <code>Pass_Aligned</code> (scene): ora solare locale della scena e indicazione se coincide con un passaggio di un piano orbitale (<a href="#h-orbit">Orbite</a>).</li>
 </ul>
 <p>Tutti gli orari sono UTC e coincidono tra CSV, XLSX, KML ed Explorer.</p>
 </article>
@@ -322,7 +357,7 @@
 <h2>Guida all'interfaccia</h2>
 <h3>Parametri</h3>
 <ul>
-<li>I <b>tab</b> (calendar, geometry, sensors, coverage, tipcue, events, planning, budget, output) corrispondono ai file in <code>config/</code>; ogni parametro ha la descrizione (dal commento del file).</li>
+<li>I <b>tab</b> (calendar, geometry, sensors, orbit, coverage, tipcue, events, planning, budget, output) corrispondono ai file in <code>config/</code>; ogni parametro ha la descrizione (dal commento del file).</li>
 <li>I campi cambiati rispetto alla base sono evidenziati; il riquadro "Modifiche rispetto alla base" li elenca.</li>
 <li><b>Aggiungere ed eliminare</b>: le mappe di voci omogenee (trigger, piani, modi, pesi) hanno "+ Aggiungi voce" e una &#10005; per eliminare; le liste di regole (come <code>aoi_rules</code>) hanno anche &uarr; &darr; e duplica, perche' l'ordine conta.</li>
 <li>La <b>validazione</b> parte da sola dopo ogni modifica e mostra errori e avvisi.</li>
@@ -356,6 +391,7 @@
 <tr><td>Eventi a grappoli (repliche, incendi)</td><td><code>events.clustering</code>: <code>follow_on_fraction</code>, <code>decay_h</code>, <code>radius_km</code>.</td></tr>
 <tr><td>Domanda uniforme nel tempo</td><td><code>planning.submission_rhythm.enabled: false</code> e <code>events.clustering.enabled: false</code>.</td></tr>
 <tr><td>Confrontare due ipotesi</td><td>salva due scenari con un solo parametro diverso e lancia due run con lo stesso seme: la differenza e' dovuta solo a quel parametro.</td></tr>
+<tr><td>Orari di acquisizione diversi (altro piano orbitale)</td><td>tab <b>orbit</b>: modifica o aggiungi un piano in <code>eo_planes</code> / <code>sar_planes</code> (ora del nodo, passaggi, peso); <code>enabled: false</code> per orari uniformi.</td></tr>
 <tr><td>Un altro mese statisticamente equivalente</td><td><code>calendar.seed</code>.</td></tr>
 <tr><td>Un altro insieme di AOI</td><td>tab Mappa AOI: modifica, salva come set e selezionalo.</td></tr>
 </table>
@@ -388,9 +424,10 @@
 <article id="h-limits" data-g="Riferimento" data-title="Limiti e assunzioni">
 <h2>Limiti e assunzioni</h2>
 <ul>
-<li><b>Solo la domanda.</b> Nessuna orbita, capacita' della costellazione, conflitti tra richieste o accettazione/rifiuto dei task.</li>
+<li><b>Solo la domanda.</b> Le orbite danno orari realistici alle scene ma non c'e' propagazione orbitale, capacita' della costellazione, conflitti tra richieste o accettazione/rifiuto dei task.</li>
+<li><b>Ora del giorno senza sole.</b> Non e' ancora modellata l'altezza del sole per l'EO ne' la stagionalita'.</li>
 <li><b>Esito delle scene semplificato</b>: probabilita' generiche per SAR e per EO in funzione del limite di nuvolosita'; nessun meteo, illuminazione o geometria reale.</li>
-<li><b>Nessuna stagionalita'</b>: gli eventi sono distribuiti nel tempo in modo uniforme (con grappoli per i trigger configurati) e non seguono cicli stagionali o notizie reali.</li>
+<li><b>Nessuna stagionalita' ne' clima</b>: gli eventi sono distribuiti nel tempo in modo uniforme (con grappoli per i trigger configurati) e non seguono cicli stagionali o notizie reali.</li>
 <li><b>I TA dei cue</b> sono posizionati a caso dentro la scena a bassa risoluzione, non su oggetti reali; i TA evento sulle AOI estese sono in punti casuali dell'AOI.</li>
 <li><b>Valori assunti</b>: dove il framework non definisce latenza o template (es. Tsunami, Military Escalation) i valori sono ipotesi, segnalate nei commenti dei parametri.</li>
 <li><b>AOI senza tier</b> (es. militari non verificate) usano "UNSET", con pesi propri.</li>

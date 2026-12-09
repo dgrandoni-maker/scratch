@@ -9,6 +9,9 @@ import yaml
 AOI_CSV, O = sys.argv[1], sys.argv[2]
 cfg = {n: yaml.safe_load(open(f"{O}/config_used/{n}.yaml", encoding="utf-8")) for n in
        ("calendar", "sensors", "coverage", "tipcue", "events", "planning", "budget")}
+import os as _os
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+_op = f"{O}/config_used/orbit.yaml"; cfg["orbit"] = yaml.safe_load(open(_op, encoding="utf-8")) if _os.path.exists(_op) else None
 summ = json.load(open(f"{O}/Run_Summary.json"))
 aoi = pd.read_csv(AOI_CSV).set_index("AOI_ID")
 ar = pd.read_csv(f"{O}/AR_Catalog.csv"); sc = pd.read_csv(f"{O}/Scene_Production.csv")
@@ -185,6 +188,29 @@ if sr["enabled"]:
     hw = sr["hourly_weights"]; day = sum(hw[8:18]) / sum(hw); obs = ((p1.dt.hour >= 8) & (p1.dt.hour < 18)).mean()
     chk("Ritmo di invio planned: quota 08-18 UTC coerente con i pesi", abs(obs - day) < 0.08, f"{100 * obs:.1f}% vs atteso {100 * day:.1f}%")
 
+# ---- orbits and time of day
+if "Local_Solar_Time" in sc.columns:
+    lst_min = (sc.t.dt.hour * 60 + sc.t.dt.minute + sc.Center_Lon * 4).mod(1440)
+    got = sc.Local_Solar_Time.str[:2].astype(int) * 60 + sc.Local_Solar_Time.str[3:].astype(int)
+    d = (lst_min - got).abs(); d = pd.concat([d, 1440 - d], axis=1).min(axis=1)
+    chk("Ora solare locale delle scene coerente con orario UTC e longitudine", (d <= 2.0).all(), f"scarto max {d.max():.1f} min")
+orb_cfg = cfg["orbit"]
+if orb_cfg is not None and orb_cfg["enabled"]:
+    from simulator.orbit import Orbit
+    ob = Orbit(orb_cfg); al = sc[sc.Pass_Aligned.astype(str) == "True"]; cache = {}
+    def dev(r):
+        k = (r.Sensor_Type, round(r.Center_Lat, 1))
+        if k not in cache: cache[k] = [l for _, l in ob.passes(*k)]
+        return min(min(abs(r.hh - l), 24 - abs(r.hh - l)) for l in cache[k])
+    al = al.assign(hh=al.Local_Solar_Time.str[:2].astype(int) + al.Local_Solar_Time.str[3:].astype(int) / 60)
+    dv = al.apply(dev, axis=1)
+    tol_h = orb_cfg["access_jitter_h"] + max(t_["scenes_per_revisit"] for t_ in cfg["events"]["triggers"].values()) / 60 + 0.05   # + the scenes of one revisit follow each other at 1 min
+    chk("Orbite: le scene allineate cadono all'ora solare di un passaggio di un piano del loro sensore (entro la tolleranza)", (dv <= tol_h).all(), f"scarto max {dv.max():.2f} h (tolleranza {tol_h:.2f} h) su {len(al)} scene")
+    share = (sc.Pass_Aligned.astype(str) == "True").mean()
+    chk("Orbite: almeno meta' delle scene ha un passaggio nella finestra della richiesta", share >= 0.5, f"{100 * share:.1f}% allineate (le altre hanno una finestra senza passaggi)")
+    chk("Orbite: le AR con finestra >= 48 h hanno sempre un passaggio", (sc.merge(ar[["AR_ID", "Acq_Window_Hours"]], on="AR_ID").query("Acq_Window_Hours >= 48").Pass_Aligned.astype(str) == "True").all())
+else:
+    if "Pass_Aligned" in sc.columns: chk("Orbite disattivate: Pass_Aligned vuoto", sc.Pass_Aligned.isna().all())
 
 for n, ok, d in res: print(("PASS " if ok else "FAIL ") + n + (f"  [{d}]" if d != "" else ""))
 

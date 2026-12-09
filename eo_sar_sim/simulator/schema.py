@@ -33,6 +33,7 @@ TRIGGER = obj({
     "modes": mix(), "priority_mix": mix()}, required=["monthly_count", "latency_min", "revisits_total", "scenes_per_revisit", "nominal_interval_h",
                                                           "revisits_per_ar", "window_h", "short_window_probability", "modes"], extra=True)
 RULE = obj({"category": S, "subcategory_regex": S, "hazard_regex": S, "triggers": mix()}, required=["triggers"])
+PLANE = obj({"name": S, "node": {"enum": ["ascending", "descending"]}, "local_time_h": num(0, xhi=24), "passes": {"enum": ["ascending", "descending", "both"]}, "weight": num(0)})
 PLAN = obj({"interval_h": num(xlo=0, nullable=True), "revisits": rng(1, integer=True), "materialization": {"enum": ["single", "split"]}})
 
 SCHEMAS = {
@@ -47,6 +48,7 @@ SCHEMAS = {
         "target_allowed_modes": STRS, "coverage_allowed_modes": STRS,
         "max_cloud_cover_pct_by_priority": per_priority(num(0, 100)),
         "success_probability": obj({"SAR": num(0, 1), "EO_by_cloud_cap_pct": {"type": "object", "additionalProperties": num(0, 1), "minProperties": 1}})}),
+    "orbit": obj({"enabled": B, "altitude_km": num(300, 1500), "access_jitter_h": num(0, 3), "eo_planes": {"type": "array", "minItems": 1, "items": PLANE}, "sar_planes": {"type": "array", "minItems": 1, "items": PLANE}}),
     "coverage": obj({
         "overlap_fraction": num(0, xhi=0.5), "stripmap_max_scenes": num(1, integer=True), "scenes_per_day": num(xlo=0),
         "min_window_h": num(xlo=0), "max_window_h": num(xlo=0), "passes_per_ca_per_month": {"type": "object", "additionalProperties": num(0), "minProperties": 1},

@@ -13,6 +13,7 @@ from simulator.config import load_config, config_hash, FILES
 from simulator.geo import build_geo
 from simulator.inputs import sha
 from simulator.engine import generate
+from simulator.orbit import sso_inclination_deg
 
 ap = argparse.ArgumentParser()
 ap.add_argument("aoi_csv"); ap.add_argument("aoi_kml"); ap.add_argument("out_dir")
@@ -60,6 +61,8 @@ summary = {
     "ar_total_simulated": int(len(ar)), "scenes_total_simulated": int(len(sc)),
     "scenes_in_month_by_class": m_sc.groupby("AR_Class").size().to_dict(),
     "ar_in_month_by_class": m_ar.groupby("AR_Class").size().to_dict(),
+    "orbit": {"enabled": cfg["orbit"]["enabled"], "altitude_km": cfg["orbit"]["altitude_km"], "inclination_deg": round(sso_inclination_deg(cfg["orbit"]["altitude_km"]), 2),
+              "scenes_in_month_pass_aligned_pct": (round(100 * float((m_sc.Pass_Aligned.astype(str) == "True").mean()), 1) if cfg["orbit"]["enabled"] else None)},
     "calibration_trace": trace,
 }
 json.dump(summary, open(f"{args.out_dir}/Run_Summary.json", "w"), indent=2, default=int)
