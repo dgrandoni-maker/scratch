@@ -43,20 +43,58 @@ def check(scenario):
     finally: os.unlink(p)
 
 
-def aoi_layer():
-    """AOI of the input files for the map: attributes + polygon [[lat, lon], ...] + role in the simulation (site / coverage / disaster)."""
-    import pandas as pd
-    from simulator.geo import read_kml_polygons
-    cfg = load_config(CFG); g = cfg["geometry"]; d = os.path.join(HERE, "..", "input")
-    a = pd.read_csv(os.path.join(d, "AOI_Master_UDM_384.csv")); polys = read_kml_polygons(os.path.join(d, "AOI_Master_UDM_384.kml"))
-    out = []
+BASE_AOI = (os.path.join(HERE, "..", "input", "AOI_Master_UDM_384.csv"), os.path.join(HERE, "..", "input", "AOI_Master_UDM_384.kml"))
+SETS = os.path.join(HERE, "aoi_sets")
+
+
+def set_paths(name):
+    if not name or name == "base": return BASE_AOI
+    n = re.sub(r"[^A-Za-z0-9_-]", "_", name); return os.path.join(SETS, n, "AOI.csv"), os.path.join(SETS, n, "AOI.kml")
+
+
+def set_names():
+    return ["base"] + (sorted(d for d in os.listdir(SETS) if os.path.exists(os.path.join(SETS, d, "AOI.csv"))) if os.path.isdir(SETS) else [])
+
+
+def aoi_layer(name):
+    """AOI of a set for the map/editor: attributes, polygon [[lat, lon], ...] (open ring), plus the option lists and geometry thresholds."""
+    from simulator.aoiedit import read_set, features_json
+    cfg = load_config(CFG); g = cfg["geometry"]; csv_, kml_ = set_paths(name)
+    a, polys = read_set(csv_, kml_); feats = features_json(a, polys, g)
+    subs = {}
     for r in a.itertuples():
-        if r.AOI_ID not in polys: continue
-        kind = "disaster" if r.Category == g["disaster_category"] else ("coverage" if r.AOI_Area_km2 > g["site_max_area_km2"] else "site")
-        f = lambda v: None if pd.isna(v) else (v if isinstance(v, str) else float(v) if isinstance(v, float) else int(v) if not isinstance(v, bool) else bool(v))
-        out.append(dict(id=r.AOI_ID, name=r.AOI_Name, category=r.Category, sub=f(r.Subcategory) or "", tier=f(r.Priority_Tier) or "UNSET", area=round(float(r.AOI_Area_km2), 1),
-                        kind=kind, parent=f(r.Parent_AOI_ID), udm=f(r.UDM_Eligible), hazard=f(r.Hazard_Context) or "", poly=[[lat, lon] for lon, lat in polys[r.AOI_ID]]))
-    return out
+        subs.setdefault(r.Category, set()).add(r.Subcategory if isinstance(r.Subcategory, str) else "")
+    opts = dict(categories=sorted(subs), subcategories={k: sorted(x for x in v if x) for k, v in subs.items()}, tiers=sorted(cfg["planning"]["tier_weights"]),
+                hazards=sorted({x for x in a.Hazard_Context.dropna().unique()}), disaster_category=g["disaster_category"], site_max_area_km2=g["site_max_area_km2"])
+    return dict(set=name or "base", features=feats, options=opts)
+
+
+def save_set(body):
+    from simulator.aoiedit import write_set
+    from simulator.inputs import check_aoi, check_profiles
+    name = re.sub(r"[^A-Za-z0-9_-]", "_", body.get("name") or "")
+    if not name or name == "base": return {"errors": ["scegli un nome per il set (diverso da 'base': i file originali non si modificano)"]}
+    feats = body.get("features") or []
+    if not feats: return {"errors": ["il set non contiene AOI"]}
+    ids = [f["attrs"].get("AOI_ID") for f in feats]; bad = [i for i in ids if not i]
+    dup = sorted({i for i in ids if i and ids.count(i) > 1})
+    if bad: return {"errors": ["alcune AOI non hanno AOI_ID"]}
+    if dup: return {"errors": [f"AOI_ID duplicati: {dup[:8]}"]}
+    for f in feats:
+        if len(f["poly"]) < 3: return {"errors": [f"{f['attrs'].get('AOI_ID')}: servono almeno 3 vertici"]}
+    bcsv, bkml = set_paths(body.get("base_set"))
+    write_set(bcsv, bkml, feats, os.path.join(SETS, name))
+    csv_, kml_ = set_paths(name); cfg = load_config(CFG)
+    msgs = check_aoi(csv_, kml_, cfg)
+    if cfg["planning"]["window_profiles"]["enabled"]: msgs += check_profiles(os.path.join(HERE, cfg["planning"]["window_profiles"]["file"]), csv_, cfg)
+    return {"errors": [], "saved": name, "checks": [f"[{a}] {c}: {m}" for a, c, m in msgs]}
+
+
+def parse_kml(body):
+    from simulator.aoiedit import parse_kml_text
+    try: feats, notes = parse_kml_text(body.get("text") or "")
+    except Exception as e: return {"errors": [f"KML non leggibile: {type(e).__name__}: {e}"]}
+    return {"errors": [] if feats else ["nessun poligono trovato nel KML"], "features": feats, "notes": notes}
 
 
 def runs():
@@ -71,16 +109,17 @@ def runs():
     return rows[::-1]
 
 
-def run_job(name, path):
-    try: _run_job(name, path)
+def run_job(name, path, aoi_set=None):
+    try: _run_job(name, path, aoi_set)
     except Exception as e:
         with LOCK: JOB["log"].append(f"ERRORE interno: {type(e).__name__}: {e}"); JOB["state"] = "failed"
 
 
-def _run_job(name, path):
+def _run_job(name, path, aoi_set=None):
     env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8"); env.pop("SCENARIO", None)
     if path: env["SCENARIO"] = path
-    p = subprocess.Popen([sys.executable, "-u", os.path.join(HERE, "run_all.py")], cwd=HERE, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+    cmd = [sys.executable, "-u", os.path.join(HERE, "run_all.py")] + (["--aoi-set", aoi_set] if aoi_set and aoi_set != "base" else [])
+    p = subprocess.Popen(cmd, cwd=HERE, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
     for line in p.stdout:
         with LOCK:
             JOB["log"].append(line.rstrip())
@@ -101,7 +140,11 @@ class H(BaseHTTPRequestHandler):
         u = self.path.split("?")[0]
         if u == "/": return self.send(200, open(os.path.join(HERE, "web_ui.html"), "rb").read(), "text/html; charset=utf-8")
         if u == "/api/config": return self.send(200, base())
-        if u == "/api/aoi": return self.send(200, aoi_layer())
+        if u == "/api/aoi":
+            q = dict(x.split("=", 1) for x in (self.path.split("?", 1)[1].split("&") if "?" in self.path else []) if "=" in x)
+            try: return self.send(200, aoi_layer(q.get("set")))
+            except Exception as e: return self.send(200, {"error": f"{type(e).__name__}: {e}"})
+        if u == "/api/aoisets": return self.send(200, set_names())
         if u == "/api/runs": return self.send(200, runs())
         if u == "/api/job":
             with LOCK: return self.send(200, dict(JOB, log=JOB["log"][-60:]))
@@ -116,6 +159,8 @@ class H(BaseHTTPRequestHandler):
     def do_POST(self):
         n = int(self.headers.get("Content-Length", 0)); body = json.loads(self.rfile.read(n) or b"{}"); u = self.path
         sc = body.get("scenario") or {}
+        if u == "/api/aoi/save": return self.send(200, save_set(body))
+        if u == "/api/kml/parse": return self.send(200, parse_kml(body))
         if u == "/api/validate": return self.send(200, {"errors": check(sc)})
         if u == "/api/save" or u == "/api/run":
             name = re.sub(r"[^A-Za-z0-9_-]", "_", body.get("name") or "scenario")
@@ -128,7 +173,7 @@ class H(BaseHTTPRequestHandler):
             with LOCK:
                 if JOB["state"] == "running": return self.send(200, {"errors": ["un run e' gia' in corso"]})
                 JOB.update(state="running", name=name if sc else "(base)", log=[], started=time.time(), run=None)
-            threading.Thread(target=run_job, args=(name, path), daemon=True).start()
+            threading.Thread(target=run_job, args=(name, path, body.get("aoi_set")), daemon=True).start()
             return self.send(200, {"errors": [], "started": name})
         self.send(404, {"error": "not found"})
 

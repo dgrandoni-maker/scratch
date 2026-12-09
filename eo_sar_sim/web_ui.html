@@ -24,16 +24,42 @@ a{color:var(--acc)}pre{background:var(--bg);border:1px solid var(--line);padding
 #mapview{display:none;padding:12px 20px;max-width:1400px;margin:auto}#mapview .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
 #map{height:66vh;min-height:380px;border:1px solid var(--line);border-radius:8px}.chip{padding:2px 8px;border-radius:12px;border:1px solid var(--line);cursor:pointer;font-size:12px;user-select:none}.chip.off{opacity:.35}
 .chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+#mapgrid{display:grid;grid-template-columns:1fr 340px;gap:12px}@media(max-width:1000px){#mapgrid{grid-template-columns:1fr}}
+#mapwrap{position:relative}#zc{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+#zc button{width:34px;height:34px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer;font-size:18px;line-height:1;padding:0}
+#zc .pad{display:grid;grid-template-columns:repeat(3,34px);gap:2px;margin-top:6px}#zc .pad button{font-size:15px;opacity:.92}
+#side{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;max-height:calc(66vh + 4px);overflow:auto}
+#side label{display:block;font-size:12px;color:var(--mut);margin-top:7px}#side input,#side select{width:100%;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
+#side input[type=checkbox]{width:auto}#side .bad{border-color:var(--bad)}#side .ro{font-size:12px;color:var(--mut);margin-top:8px}.btn.md.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#smsg{margin-top:8px;font-size:12px}#bulk{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
 </style></head><body>
 <header><h1>EO/SAR Simulator</h1><nav id="tabs"></nav><button class="btn" id="tmap">Mappa AOI</button><span style="flex:1"></span>
 <input class="name" id="sname" placeholder="nome scenario" value="mio_scenario">
 <select id="sload" class="name"><option value="">carica scenario…</option></select>
 <button class="btn" id="bval">Valida</button><button class="btn" id="bsave">Salva</button><button class="btn p" id="brun">Salva e lancia run</button></header>
-<section id="mapview"><div class="bar"><input class="name" id="msearch" placeholder="cerca AOI (id o nome)" style="min-width:220px">
+<section id="mapview">
+<div class="bar"><b>AOI set</b><select id="aoiset" class="name"></select>
+<input class="name" id="msearch" placeholder="cerca AOI (id o nome)" style="min-width:180px">
 <select id="mkind" class="name"><option value="">tutti i ruoli</option><option value="site">siti (Target)</option><option value="coverage">estese (Coverage)</option><option value="disaster">disaster</option></select>
-<select id="mbase" class="name"><option value="osm">sfondo OpenStreetMap</option><option value="sat">sfondo satellite (Esri)</option><option value="none">nessuno sfondo</option></select><button class="btn" id="mfit">Inquadra</button><span id="mcount" style="color:var(--mut)"></span></div><div class="bar" id="chips"></div><div id="map"></div><div id="minfo" style="margin-top:8px"></div><div id="mnote" style="color:var(--mut);font-size:12px"></div>
-<p style="color:var(--mut);font-size:12px">Ruolo nella simulazione secondo geometry.yaml: sito = area fino a site_max_area_km2 (un Target Area), estesa = oltre la soglia (Coverage Area), disaster = categoria solo per eventi.</p></section>
-<main><section id="form"></section>
+<select id="mbase" class="name"><option value="osm">sfondo OpenStreetMap</option><option value="sat">sfondo satellite (Esri)</option><option value="none">nessuno sfondo</option></select>
+<span id="mcount" style="color:var(--mut)"></span></div>
+<div class="bar" id="chips"></div>
+<div class="bar" id="tools">
+ <button class="btn md on" data-m="view" title="Seleziona e sposta la mappa">Seleziona</button>
+ <button class="btn md" data-m="edit" title="Sposta, aggiungi (clic sul punto centrale di un lato) o elimina (Maiusc+clic) vertici dell'AOI selezionata">Modifica vertici</button>
+ <button class="btn md" data-m="poly" title="Clic per aggiungere vertici, doppio clic o Invio per chiudere, Esc per annullare">Disegna poligono</button>
+ <button class="btn md" data-m="rect" title="Trascina per disegnare un rettangolo">Disegna rettangolo</button>
+ <button class="btn" id="bkml">Importa KML</button><input type="file" id="fkml" accept=".kml,.xml" style="display:none">
+ <button class="btn" id="bdel">Elimina AOI</button><button class="btn" id="bundo">Annulla</button>
+ <span style="flex:1"></span><span id="dirty" style="color:var(--mut)"></span>
+ <input class="name" id="setname" placeholder="nome nuovo set" style="width:150px"><button class="btn p" id="bsaveset">Salva set AOI</button></div>
+<div id="mapgrid"><div id="mapwrap"><div id="map"></div>
+ <div id="zc"><button id="zin" title="Ingrandisci">+</button><button id="zout" title="Riduci">&minus;</button><button id="zfit" title="Inquadra le AOI visibili">&#9633;</button>
+ <div class="pad"><button id="pu">&uarr;</button><span></span><button id="pl">&larr;</button><button id="pd">&darr;</button><button id="pr">&rarr;</button></div></div></div>
+ <div id="side"><div id="form"></div><div id="bulk"></div><div id="smsg"></div></div></div>
+<div id="mnote" style="color:var(--mut);font-size:12px;margin-top:6px"></div>
+<p style="color:var(--mut);font-size:12px;margin:4px 0">Ruolo secondo geometry.yaml: sito = area fino a site_max_area_km2 (un Target Area), esteso = oltre la soglia (Coverage Area), disaster = categoria solo per eventi. I file originali non vengono mai modificati: le modifiche si salvano come nuovo set in aoi_sets/ e il set scelto qui vale per i run lanciati dall'interfaccia.</p></section>
+<main><section id="pform"></section>
 <aside>
 <div class="card"><h3>Modifiche rispetto alla base <span id="nchg"></span></h3><pre id="diff">nessuna</pre><div id="msg"></div></div>
 <div class="card"><h3>Run in corso</h3><div id="job">nessun run</div><pre id="log" style="display:none"></pre></div>
@@ -47,7 +73,7 @@ function scenario(){const s={};for(const f in CUR){const d=diff(BASE[f].values,C
 function flat(o,p=''){let r=[];for(const k in o){const q=p?p+'.'+k:k;isObj(o[k])?r=r.concat(flat(o[k],q)):r.push([q,o[k]])}return r}
 function parse(txt,orig){if(typeof orig==='number'){const n=Number(txt);return txt.trim()===''||isNaN(n)?orig:n}
  if(Array.isArray(orig)){try{return JSON.parse('['+txt+']')}catch(e){return orig}}return txt}
-function render(){const f=TAB,box=$('#form');box.innerHTML='';const card=document.createElement('div');card.className='card';box.append(card);
+function render(){const f=TAB,box=$('#pform');box.innerHTML='';const card=document.createElement('div');card.className='card';box.append(card);
  const walk=(obj,orig,path,parent)=>{for(const k in obj){const p=path?path+'.'+k:k,v=obj[k],o=orig?orig[k]:undefined;
   if(isObj(v)){const d=document.createElement('details');d.open=path===''||path.split('.').length<1;const s=document.createElement('summary');s.textContent=k;d.append(s);
    const h=BASE[f].help[p];if(h){const x=document.createElement('div');x.className='help';x.style.marginLeft='4px';x.textContent=h;d.append(x)}
@@ -66,7 +92,7 @@ async function post(u,b){return (await fetch(u,{method:'POST',body:JSON.stringif
 function show(r,okmsg){$('#msg').innerHTML=r.errors&&r.errors.length?'<div class="err">'+r.errors.map(e=>e.replace(/</g,'&lt;')).join('<br>')+'</div>':'<div class="ok">'+okmsg+'</div>'}
 $('#bval').onclick=async()=>show(await post('/api/validate',{scenario:scenario()}),'Configurazione valida');
 $('#bsave').onclick=async()=>{const r=await post('/api/save',{name:$('#sname').value,scenario:scenario()});show(r,'Salvato in scenarios/'+r.saved+'.yaml');loadScen()};
-$('#brun').onclick=async()=>{const r=await post('/api/run',{name:$('#sname').value,scenario:scenario()});show(r,'Run avviato');poll()};
+$('#brun').onclick=async()=>{const r=await post('/api/run',{name:$('#sname').value,scenario:scenario(),aoi_set:CURSET});show(r,'Run avviato');poll()};
 $('#sload').onchange=async e=>{if(!e.target.value)return;const s=SC[e.target.value];CUR=clone(Object.fromEntries(Object.entries(BASE).map(([k,v])=>[k,v.values])));
  const mg=(a,b)=>{for(const k in b)isObj(b[k])&&isObj(a[k])?mg(a[k],b[k]):a[k]=b[k]};for(const f in s)mg(CUR[f],s[f]);$('#sname').value=e.target.value;upd()};
 let SC={};async function loadScen(){SC=await (await fetch('/api/scenarios')).json();$('#sload').innerHTML='<option value="">carica scenario…</option>'+Object.keys(SC).map(k=>`<option>${k}</option>`).join('')}
@@ -81,23 +107,34 @@ async function poll(){const j=await (await fetch('/api/job')).json();const lg=$(
  $('#tabs').children[0].classList.add('on');render();loadScen();loadRuns();poll()})();
 </script>
 <script>
-/* Mappa AOI (sola visualizzazione): canvas in proiezione Web Mercator con tile raster, senza librerie esterne.
-   Fluidita': poligoni proiettati una sola volta, scarto di quelli fuori vista, punti per quelli minuscoli, tile a zoom inferiore come segnaposto. */
+/* Mappa AOI: visualizzazione e modifica. Canvas in proiezione Web Mercator con tile raster, senza librerie esterne. */
 const PAL=['#1f77b4','#d95f02','#1b9e77','#7570b3','#e7298a','#66a61e','#e6ab02','#a6761d','#666666','#17becf','#bc80bd','#fb8072','#80b1d3','#8dd3c7'];
-const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const TILES={osm:(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`,sat:(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`};
-let AOI=null,OFFCAT=new Set(),CATCOL={},V={cx:.5,cy:.45,z:1.6},cv,cx2,W=0,H=0,sel=null,tcache=new Map(),tileOk=0,tileBad=0,qd=false,VIS=[],visDirty=true,ready=false;
+const FIELDS=[['AOI_ID','ID (AOI_ID)'],['AOI_Name','Nome'],['Category','Categoria'],['Subcategory','Sottocategoria'],['Priority_Tier','Tier'],['UDM_Eligible','UDM eligible'],['Country','Paese'],['Region','Regione'],['Parent_AOI_ID','AOI padre'],['Hazard_Context','Hazard'],['Notes','Note']];
+let FEATS=[],OPT={categories:[],subcategories:{},tiers:[],hazards:[]},CURSET='base',AOI=null,OFFCAT=new Set(),CATCOL={},V={cx:.5,cy:.45,z:1.6},cv,cx2,W=0,H=0,SEL=null,tcache=new Map(),tileOk=0,tileBad=0,qd=false,VIS=[],visDirty=true,ready=false;
+let MODE='view',DRAW=[],HOVER=null,HIST=[],DELCOUNT=0,drag=null,newN=0;
 const mxp=lon=>(lon+180)/360,myp=lat=>{const r=Math.max(-85.05,Math.min(85.05,lat))*Math.PI/180;return(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2};
 const S=()=>256*Math.pow(2,V.z),minZ=()=>Math.log2(Math.max(W,256)/256);
+const wrapLon=l=>((l+180)%360+360)%360-180;
+function scr2ll(x,y,near){const s=S(),wx=(x-W/2)/s+V.cx,wy=(y-H/2)/s+V.cy;let lon=wx*360-180;if(near!=null)lon+=360*Math.round((near-lon)/360);else lon=wrapLon(lon);return[Math.atan(Math.sinh(Math.PI*(1-2*wy)))*180/Math.PI,lon]}
+function ll2scr(la,lo,off=0){const s=S();return[W/2+(mxp(lo)+off-V.cx)*s,H/2+(myp(la)-V.cy)*s]}
+function areaKm2(poly){const p=[poly[0]];for(let i=1;i<poly.length;i++){let lo=poly[i][1];const pl=p[i-1][1];while(lo-pl>180)lo-=360;while(lo-pl<-180)lo+=360;p.push([poly[i][0],lo])}
+ const la0=p.reduce((s,v)=>s+v[0],0)/p.length,lo0=p.reduce((s,v)=>s+v[1],0)/p.length,f0=la0*Math.PI/180,l0=lo0*Math.PI/180,R=6371.0088,q=p.map(([la,lo])=>{const f=la*Math.PI/180,l=lo*Math.PI/180-l0,k=Math.sqrt(2/Math.max(1e-12,1+Math.sin(f0)*Math.sin(f)+Math.cos(f0)*Math.cos(f)*Math.cos(l)));return[R*k*Math.cos(f)*Math.sin(l),R*k*(Math.cos(f0)*Math.sin(f)-Math.sin(f0)*Math.cos(f)*Math.cos(l))]});
+ let a=0;for(let i=0;i<q.length;i++){const j=(i+1)%q.length;a+=q[i][0]*q[j][1]-q[j][0]*q[i][1]}return Math.abs(a)/2}
+function rebuild(f){f.m=f.poly.map(p=>[mxp(p[1]),myp(p[0])]);let x0=9,x1=-9,y0=9,y1=-9;f.m.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});f.bb=[x0,y0,x1,y1];f.area=areaKm2(f.poly);f.kind=kindOf(f)}
+function kindOf(f){return f.attrs.Category===OPT.disaster_category?'disaster':(f.area>OPT.site_max_area_km2?'coverage':'site')}
+function colorOf(c){if(!(c in CATCOL))CATCOL[c]=PAL[Object.keys(CATCOL).length%PAL.length];return CATCOL[c]}
 function showView(m){$('#mapview').style.display=m?'block':'none';document.querySelector('main').style.display=m?'none':'grid';$('#tmap').classList.toggle('on',m);if(m)initMap()}
 $('#tmap').onclick=()=>showView($('#mapview').style.display!=='block');
 $('#tabs').addEventListener('click',e=>{if(e.target.dataset.k)showView(false)});
 function draw(){if(qd||!ready)return;qd=true;requestAnimationFrame(()=>{qd=false;try{paint()}catch(e){$('#mnote').innerHTML='<span class="err">Errore di disegno: '+esc(e.message)+'</span>'}})}
-function recomputeVis(){const q=$('#msearch').value.toLowerCase(),kd=$('#mkind').value;VIS=AOI.filter(a=>!(OFFCAT.has(a.category)||(kd&&a.kind!==kd)||(q&&!(a.id.toLowerCase().includes(q)||a.name.toLowerCase().includes(q))))).sort((p,q)=>q.area-p.area);visDirty=false;$('#mcount').textContent=VIS.length+' di '+AOI.length+' AOI'}
+function recomputeVis(){const q=$('#msearch').value.toLowerCase(),kd=$('#mkind').value;VIS=FEATS.filter(a=>!(OFFCAT.has(a.attrs.Category)||(kd&&a.kind!==kd)||(q&&!(a.id.toLowerCase().includes(q)||String(a.attrs.AOI_Name).toLowerCase().includes(q))))).sort((p,q)=>q.area-p.area);visDirty=false;$('#mcount').textContent=VIS.length+' di '+FEATS.length+' AOI'}
 function tileGet(prov,z,x,y,load){const k=prov+'/'+z+'/'+x+'/'+y;let t=tcache.get(k);
  if(!t&&load){const img=new Image();t={img,ok:false};tcache.set(k,t);img.onload=()=>{t.ok=true;tileOk++;draw()};img.onerror=()=>{t.bad=true;tileBad++;msg()};img.src=TILES[prov](z,x,y);
   if(tcache.size>1500){let i=0;for(const kk of tcache.keys()){tcache.delete(kk);if(++i>300)break}}}
  return t}
+function pathOf(c,P,ox,oy,s,off){c.beginPath();for(let i=0;i<P.length;i++){const X=ox+(P[i][0]+off)*s,Y=oy+P[i][1]*s;i?c.lineTo(X,Y):c.moveTo(X,Y)}c.closePath()}
 function paint(){const dpr=Math.min(window.devicePixelRatio||1,2),r=cv.getBoundingClientRect();W=r.width;H=r.height;if(!W||!H)return;if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
  if(visDirty)recomputeVis();const c=cx2,s=S(),ox=W/2-V.cx*s,oy=H/2-V.cy*s;c.setTransform(dpr,0,0,dpr,0,0);
  c.fillStyle=matchMedia('(prefers-color-scheme:dark)').matches?'#1d252e':'#dfe7ee';c.fillRect(0,0,W,H);
@@ -107,35 +144,112 @@ function paint(){const dpr=Math.min(window.devicePixelRatio||1,2),r=cv.getBoundi
    if(t.ok)c.drawImage(t.img,X,Y,ts+.6,ts+.6);
    else for(let d=1;d<=4&&zi-d>=0;d++){const p=tileGet(prov,zi-d,wx>>d,ty>>d,false);if(p&&p.ok){const m=1<<d,sw=256/m;c.drawImage(p.img,(wx&(m-1))*sw,(ty&(m-1))*sw,sw,sw,X,Y,ts+.6,ts+.6);break}}}}
  c.lineJoin='round';
- for(const a of VIS){const col=CATCOL[a.category],big=a.kind==='coverage',sl=a===sel;
+ for(const a of VIS){const col=colorOf(a.attrs.Category),big=a.kind==='coverage',sl=a===SEL,chg=a.isNew||a.dirty;
   for(let off=-1;off<=1;off++){const bx0=ox+(a.bb[0]+off)*s,bx1=ox+(a.bb[2]+off)*s,by0=oy+a.bb[1]*s,by1=oy+a.bb[3]*s;if(bx1<0||bx0>W||by1<0||by0>H)continue;
    if(bx1-bx0<2.5&&by1-by0<2.5){c.fillStyle=sl?'#000':col;c.fillRect((bx0+bx1)/2-1.5,(by0+by1)/2-1.5,3,3);continue}
-   c.beginPath();const P=a.m;for(let i=0;i<P.length;i++){const X=ox+(P[i][0]+off)*s,Y=oy+P[i][1]*s;i?c.lineTo(X,Y):c.moveTo(X,Y)}c.closePath();
-   c.fillStyle=col+(big?'22':'66');c.fill();c.lineWidth=sl?3:(big?1.2:1.8);c.strokeStyle=sl?'#000':col;c.setLineDash(a.kind==='disaster'?[5,4]:[]);c.stroke()}}
+   pathOf(c,a.m,ox,oy,s,off);c.fillStyle=col+(big?'22':'66');c.fill();c.lineWidth=sl?3:(big?1.2:1.8);c.strokeStyle=sl?'#000':col;c.setLineDash(a.kind==='disaster'?[5,4]:(chg?[2,3]:[]));c.stroke();
+   if(chg&&!sl){c.setLineDash([]);c.lineWidth=1;c.strokeStyle='#f5a000';c.stroke()}}}
+ c.setLineDash([]);
+ if(SEL&&MODE==='edit'){for(let off=-1;off<=1;off++){const P=SEL.poly;for(let i=0;i<P.length;i++){const[x,y]=ll2scr(P[i][0],P[i][1],off);if(x<-20||x>W+20)continue;const[x2,y2]=ll2scr(P[(i+1)%P.length][0],P[(i+1)%P.length][1],off);
+   c.fillStyle='#fff';c.strokeStyle='#000';c.lineWidth=1.5;c.fillRect(x-5,y-5,10,10);c.strokeRect(x-5,y-5,10,10);c.fillStyle='#f5a000';c.beginPath();c.arc((x+x2)/2,(y+y2)/2,3.5,0,7);c.fill()}}}
+ if(DRAW.length){c.strokeStyle='#e00';c.fillStyle='#e00';c.lineWidth=2;c.beginPath();DRAW.forEach((p,i)=>{const[x,y]=ll2scr(p[0],p[1]);i?c.lineTo(x,y):c.moveTo(x,y)});if(HOVER&&MODE==='poly'){const[x,y]=ll2scr(HOVER[0],HOVER[1]);c.lineTo(x,y)}c.stroke();
+  DRAW.forEach(p=>{const[x,y]=ll2scr(p[0],p[1]);c.fillRect(x-3,y-3,6,6)})}
+ if(drag&&drag.t==='rect'){const[x0,y0]=ll2scr(drag.a[0],drag.a[1]),[x1,y1]=ll2scr(drag.b[0],drag.b[1]);c.strokeStyle='#e00';c.lineWidth=2;c.strokeRect(x0,y0,x1-x0,y1-y0)}
  msg()}
-function msg(){if(!AOI)return;$('#mnote').textContent=AOI.length+' AOI caricate. '+((tileBad>6&&!tileOk)?'Tile dello sfondo non caricabili (serve internet): sfondo semplice.':'Sfondo: '+({osm:'© OpenStreetMap',sat:'immagini Esri',none:'nessuno'})[$('#mbase').value])}
+function msg(){if(!FEATS.length)return;$('#mnote').textContent=FEATS.length+' AOI. '+((tileBad>6&&!tileOk)?'Tile dello sfondo non caricabili (serve internet): sfondo semplice.':'Sfondo: '+({osm:'© OpenStreetMap',sat:'immagini Esri',none:'nessuno'})[$('#mbase').value])}
 function fit(list){if(!list.length)return;let x0=9,x1=-9,y0=9,y1=-9;list.forEach(a=>{x0=Math.min(x0,a.bb[0]);x1=Math.max(x1,a.bb[2]);y0=Math.min(y0,a.bb[1]);y1=Math.max(y1,a.bb[3])});
- const w=(x1-x0)||.001,h=(y1-y0)||.001;V.z=Math.max(minZ(),Math.min(14,Math.log2(Math.min(W/w,H/h)/256*.88)));V.cx=(x0+x1)/2;V.cy=(y0+y1)/2;draw()}
+ const w=(x1-x0)||.001,h=(y1-y0)||.001;V.z=Math.max(minZ(),Math.min(16,Math.log2(Math.min(W/w,H/h)/256*.85)));V.cx=(x0+x1)/2;V.cy=(y0+y1)/2;draw()}
+function inPoly(P,wx,wy){let ins=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>wy)!==(P[j][1]>wy)&&wx<(P[j][0]-P[i][0])*(wy-P[i][1])/(P[j][1]-P[i][1])+P[i][0])ins=!ins;return ins}
 function hit(x,y){const s=S(),wx=(x-W/2)/s+V.cx,wy=(y-H/2)/s+V.cy;let best=null;
- for(const a of VIS){for(let off=-1;off<=1;off++){const px0=wx-off;if(px0<a.bb[0]||px0>a.bb[2]||wy<a.bb[1]||wy>a.bb[3])continue;let ins=false;const P=a.m;
-  for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>wy)!==(P[j][1]>wy)&&px0<(P[j][0]-P[i][0])*(wy-P[i][1])/(P[j][1]-P[i][1])+P[i][0])ins=!ins;
-  if(ins&&(!best||a.area<best.area))best=a}}return best}
-function info(a){$('#minfo').innerHTML=a?`<b>${esc(a.id)}</b> ${esc(a.name)} &middot; ${esc(a.category)}${a.sub?' / '+esc(a.sub):''} &middot; Tier ${esc(a.tier)} &middot; ${a.area.toLocaleString()} km&sup2; &middot; ruolo: ${a.kind}${a.parent?' &middot; padre '+esc(a.parent):''}${a.udm!=null?' &middot; UDM '+a.udm:''}${a.hazard?'<br>Hazard: '+esc(a.hazard):''}`:'Clicca su un\'AOI per i dettagli'}
+ for(const a of VIS)for(let off=-1;off<=1;off++){const px0=wx-off;if(px0<a.bb[0]||px0>a.bb[2]||wy<a.bb[1]||wy>a.bb[3])continue;if(inPoly(a.m,px0,wy)&&(!best||a.area<best.area))best=a}return best}
+function handleAt(x,y){if(!SEL)return null;const P=SEL.poly;for(let off=-1;off<=1;off++){for(let i=0;i<P.length;i++){const[vx,vy]=ll2scr(P[i][0],P[i][1],off);if(Math.abs(vx-x)<=8&&Math.abs(vy-y)<=8)return{v:i}}
+ for(let i=0;i<P.length;i++){const j=(i+1)%P.length,[ax,ay]=ll2scr(P[i][0],P[i][1],off),[bx,by]=ll2scr(P[j][0],P[j][1],off);if(Math.abs((ax+bx)/2-x)<=7&&Math.abs((ay+by)/2-y)<=7)return{edge:i}}}return null}
+/* ---- cronologia, stato, modulo attributi ---- */
+function snapState(){return JSON.stringify(FEATS.map(f=>({id:f.id,orig:f.orig,attrs:f.attrs,poly:f.poly,isNew:f.isNew,dirty:f.dirty})))}
+function snap(){HIST.push({s:snapState(),del:DELCOUNT,sel:SEL&&SEL.id});if(HIST.length>40)HIST.shift();updDirty()}
+function undo(){const h=HIST.pop();if(!h)return;FEATS=JSON.parse(h.s);FEATS.forEach(rebuild);DELCOUNT=h.del;SEL=FEATS.find(f=>f.id===h.sel)||null;DRAW=[];visDirty=true;renderForm();rebuildChips();updDirty();draw()}
+function updDirty(){const n=FEATS.filter(f=>f.isNew).length,d=FEATS.filter(f=>f.dirty&&!f.isNew).length;$('#dirty').textContent=(n||d||DELCOUNT)?`${d} modificate, ${n} nuove, ${DELCOUNT} eliminate (non salvate)`:'nessuna modifica';$('#bulk').style.display=n?'block':'none'}
+function dirtyAny(){return FEATS.some(f=>f.isNew||f.dirty)||DELCOUNT>0}
+function nextId(base){let id=base||'AOI-NEW-',k=0;if(base&&!FEATS.some(f=>f.id===base))return base;do{k++;id=(base||'AOI-NEW-')+(base?'-'+(k+1):String(k).padStart(3,'0'))}while(FEATS.some(f=>f.id===id));return id}
+function newFeat(poly,attrs){const f={id:'',orig:null,isNew:true,dirty:true,poly,attrs:Object.assign({AOI_ID:'',AOI_Name:'',Category:'',Subcategory:'',Priority_Tier:'',UDM_Eligible:true,Country:'',Region:'',Parent_AOI_ID:'',Hazard_Context:'',Notes:''},attrs||{})};
+ f.id=f.attrs.AOI_ID=nextId(f.attrs.AOI_ID||'');rebuild(f);FEATS.push(f);return f}
+function selectF(f){SEL=f;renderForm();draw()}
+function renderForm(){const box=$('#form');if(!SEL){box.innerHTML='<div class="ro">Clicca su un\'AOI per vederne e modificarne gli attributi. Per crearne una nuova usa "Disegna poligono", "Disegna rettangolo" o "Importa KML".</div>';return}
+ const f=SEL,a=f.attrs;let h=`<b>${esc(f.id)}</b> ${f.isNew?'<span class="ok">(nuova)</span>':f.dirty?'<span style="color:#c77d00">(modificata)</span>':''}`;
+ for(const[k,l]of FIELDS){const v=a[k]??'';
+  if(k==='UDM_Eligible')h+=`<label><input type="checkbox" data-k="${k}" ${v===true||v==='true'?'checked':''}> ${l}</label>`;
+  else if(k==='Priority_Tier')h+=`<label>${l}</label><select data-k="${k}"><option value="">(nessuno)</option>${OPT.tiers.map(t=>`<option ${t===v?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
+  else if(k==='Category')h+=`<label>${l}</label><input data-k="${k}" list="dl_cat" value="${esc(v)}"><datalist id="dl_cat">${OPT.categories.map(c=>`<option>${esc(c)}`).join('')}</datalist>`;
+  else if(k==='Subcategory')h+=`<label>${l}</label><input data-k="${k}" list="dl_sub" value="${esc(v)}"><datalist id="dl_sub">${(OPT.subcategories[a.Category]||[]).map(c=>`<option>${esc(c)}`).join('')}</datalist>`;
+  else if(k==='Hazard_Context')h+=`<label>${l}</label><input data-k="${k}" list="dl_hz" value="${esc(v)}"><datalist id="dl_hz">${OPT.hazards.map(c=>`<option>${esc(c)}`).join('')}</datalist>`;
+  else h+=`<label>${l}</label><input data-k="${k}" value="${esc(v)}">`}
+ const bb=f.bb;h+=`<div class="ro" id="ro">${roText(f)}</div>`;box.innerHTML=h;
+ box.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;el.onchange=()=>{snap();const v=el.type==='checkbox'?el.checked:el.value;f.attrs[k]=v;if(k==='AOI_ID'){f.id=v}f.dirty=true;f.kind=kindOf(f);if(k==='Category'){rebuildChips();const dl=$('#dl_sub');if(dl)dl.innerHTML=(OPT.subcategories[v]||[]).map(c=>`<option>${esc(c)}`).join('')}if($('#ro'))$('#ro').innerHTML=roText(f);visDirty=true;updDirty();validateForm();draw()}});validateForm()}
+function roText(f){const la=f.poly.map(p=>p[0]),lo=f.poly.map(p=>p[1]);return `Area: ${Math.round(f.area).toLocaleString()} km&sup2; &middot; ruolo: <b>${f.kind}</b><br>Lat ${Math.min(...la).toFixed(3)}..${Math.max(...la).toFixed(3)} &middot; Lon ${Math.min(...lo).toFixed(3)}..${Math.max(...lo).toFixed(3)} &middot; ${f.poly.length} vertici`}
+function validateForm(){if(!SEL)return;const f=SEL,ids=FEATS.filter(x=>x!==f).map(x=>x.id);$('#form').querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k,v=el.value;let bad=false;
+ if(k==='AOI_ID')bad=!v||ids.includes(v);if(k==='Category')bad=!v;if(k==='AOI_Name')bad=!v;el.classList.toggle('bad',bad)})}
+function rebuildChips(){const cats=[...new Set(FEATS.map(a=>a.attrs.Category||'(senza categoria)'))].sort();cats.forEach(colorOf);
+ $('#chips').innerHTML=cats.map(c=>`<span class="chip${OFFCAT.has(c)?' off':''}" data-c="${esc(c)}"><i style="background:${colorOf(c)}"></i>${esc(c)} (${FEATS.filter(a=>(a.attrs.Category||'(senza categoria)')===c).length})</span>`).join('')}
+function bulkUI(){$('#bulk').innerHTML=`<b>Attributi per tutte le nuove AOI</b><div class="ro">Riempie solo i campi ancora vuoti delle AOI nuove (utile dopo l'importazione di un KML).</div>
+ <label>Categoria</label><input id="bk_c" list="dl_cat2" placeholder="es. Military"><datalist id="dl_cat2">${OPT.categories.map(c=>`<option>${esc(c)}`).join('')}</datalist>
+ <label>Sottocategoria</label><input id="bk_s" list="dl_sub2"><datalist id="dl_sub2">${[...new Set(Object.values(OPT.subcategories).flat())].map(c=>`<option>${esc(c)}`).join('')}</datalist>
+ <label>Tier</label><select id="bk_t"><option value="">(non cambiare)</option>${OPT.tiers.map(t=>`<option>${esc(t)}</option>`).join('')}</select>
+ <label>Paese</label><input id="bk_p"><label>Regione</label><input id="bk_r"><div style="margin-top:8px"><button class="btn" id="bk_go">Applica alle nuove AOI</button></div>`;
+ $('#bk_go').onclick=()=>{snap();const m={Category:$('#bk_c').value,Subcategory:$('#bk_s').value,Priority_Tier:$('#bk_t').value,Country:$('#bk_p').value,Region:$('#bk_r').value};let n=0;
+  FEATS.filter(f=>f.isNew).forEach(f=>{for(const k in m)if(m[k]&&!f.attrs[k]){f.attrs[k]=m[k];n++}f.kind=kindOf(f)});visDirty=true;rebuildChips();renderForm();draw();$('#smsg').textContent=n+' valori assegnati'}}
+/* ---- caricamento e salvataggio set ---- */
+async function loadSet(name){const d=await (await fetch('/api/aoi?set='+encodeURIComponent(name||'base'))).json();if(d.error)throw new Error(d.error);
+ OPT=d.options;CURSET=d.set;FEATS=d.features.map(f=>({id:f.id,orig:f.id,isNew:false,dirty:false,poly:f.poly,attrs:f.attrs}));FEATS.forEach(rebuild);SEL=null;DRAW=[];HIST=[];DELCOUNT=0;visDirty=true;
+ CATCOL={};rebuildChips();renderForm();bulkUI();updDirty();$('#aoiset').value=CURSET;draw()}
+async function loadSetsList(){const l=await (await fetch('/api/aoisets')).json();$('#aoiset').innerHTML=l.map(x=>`<option value="${esc(x)}">${x==='base'?'base (file originali)':esc(x)}</option>`).join('');$('#aoiset').value=CURSET}
+function setMode(m){MODE=m;DRAW=[];HOVER=null;drag=null;document.querySelectorAll('#tools .md').forEach(b=>b.classList.toggle('on',b.dataset.m===m));cv.style.cursor=(m==='poly'||m==='rect')?'crosshair':'grab';
+ if(m==='edit'&&!SEL)$('#smsg').textContent='Seleziona prima un\'AOI da modificare (modalita "Seleziona"), poi attiva "Modifica vertici".';draw()}
+function finishPoly(){if(DRAW.length<3){DRAW=[];draw();return}snap();const f=newFeat(DRAW.map(p=>p.slice()),{});DRAW=[];setMode('view');selectF(f);updDirty();rebuildChips();$('#smsg').textContent='AOI creata: compila gli attributi nel modulo.'}
+function zoomBy(dz,x,y){x=x??W/2;y=y??H/2;const s0=S(),wx=(x-W/2)/s0+V.cx,wy=(y-H/2)/s0+V.cy;V.z=Math.max(minZ(),Math.min(18,V.z+dz));const s1=S();V.cx=wx-(x-W/2)/s1;V.cy=wy-(y-H/2)/s1;draw()}
+function panBy(dx,dy){const s=S();V.cx+=dx/s;V.cy=Math.max(.02,Math.min(.98,V.cy+dy/s));draw()}
 async function initMap(){if(cv){draw();return}
- cv=document.createElement('canvas');cv.style.cssText='width:100%;height:100%;display:block;cursor:grab;touch-action:none';$('#map').append(cv);cx2=cv.getContext('2d');
- $('#mnote').textContent='Carico le AOI...';
- try{const r=await fetch('/api/aoi');const d=await r.json();if(!Array.isArray(d))throw new Error(d.error||('risposta non valida (HTTP '+r.status+'): riavvia START.bat dopo aver copiato i file del patch'));AOI=d}
- catch(e){$('#mnote').innerHTML='<span class="err">AOI non caricate: '+esc(e.message)+'</span>';return}
- AOI.forEach(a=>{a.m=a.poly.map(p=>[mxp(p[1]),myp(p[0])]);let x0=9,x1=-9,y0=9,y1=-9;a.m.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});a.bb=[x0,y0,x1,y1]});
- const cats=[...new Set(AOI.map(a=>a.category))].sort();CATCOL=Object.fromEntries(cats.map((c,i)=>[c,PAL[i%PAL.length]]));
- $('#chips').innerHTML=cats.map(c=>`<span class="chip" data-c="${esc(c)}"><i style="background:${CATCOL[c]}"></i>${esc(c)} (${AOI.filter(a=>a.category===c).length})</span>`).join('');
+ cv=document.createElement('canvas');cv.tabIndex=0;cv.style.cssText='width:100%;height:100%;display:block;cursor:grab;touch-action:none;outline:none';$('#map').append(cv);cx2=cv.getContext('2d');$('#mnote').textContent='Carico le AOI...';
+ try{await loadSetsList();await loadSet('base')}catch(e){$('#mnote').innerHTML='<span class="err">AOI non caricate: '+esc(e.message)+' (se hai appena copiato il patch, riavvia START.bat)</span>';return}
  $('#chips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const k=c.dataset.c;OFFCAT.has(k)?OFFCAT.delete(k):OFFCAT.add(k);c.classList.toggle('off');visDirty=true;draw()};
- $('#msearch').oninput=()=>{visDirty=true;recomputeVis();if($('#msearch').value&&VIS.length&&VIS.length<AOI.length)fit(VIS);else draw()};
- $('#mkind').onchange=()=>{visDirty=true;draw()};$('#mbase').onchange=()=>{tileBad=0;draw()};$('#mfit').onclick=()=>{recomputeVis();fit(VIS)};
- let drag=null,moved=0;cv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY};moved=0;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'};
- cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);const s=S();V.cx-=dx/s;V.cy=Math.max(.02,Math.min(.98,V.cy-dy/s));drag={x:e.clientX,y:e.clientY};draw()};
- cv.onpointerup=e=>{cv.style.cursor='grab';if(drag&&moved<4){const r=cv.getBoundingClientRect();sel=hit(e.clientX-r.left,e.clientY-r.top);info(sel);draw()}drag=null};
- cv.onwheel=e=>{e.preventDefault();const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,s0=S(),wx=(x-W/2)/s0+V.cx,wy=(y-H/2)/s0+V.cy;V.z=Math.max(minZ(),Math.min(18,V.z-e.deltaY*.0012));const s1=S();V.cx=wx-(x-W/2)/s1;V.cy=wy-(y-H/2)/s1;draw()};
- addEventListener('resize',draw);info(null);ready=true;recomputeVis();const r=cv.getBoundingClientRect();W=r.width;H=r.height;fit(VIS)}
+ $('#msearch').oninput=()=>{visDirty=true;recomputeVis();if($('#msearch').value&&VIS.length&&VIS.length<FEATS.length)fit(VIS);else draw()};
+ $('#mkind').onchange=()=>{visDirty=true;draw()};$('#mbase').onchange=()=>{tileBad=0;draw()};
+ $('#aoiset').onchange=async e=>{if(dirtyAny()&&!confirm('Ci sono modifiche non salvate: caricare un altro set le scarta. Continuare?')){e.target.value=CURSET;return}try{await loadSet(e.target.value);fit(VIS)}catch(x){$('#smsg').innerHTML='<span class="err">'+esc(x.message)+'</span>'}};
+ $('#zin').onclick=()=>zoomBy(.7);$('#zout').onclick=()=>zoomBy(-.7);$('#zfit').onclick=()=>{recomputeVis();fit(VIS)};
+ $('#pu').onclick=()=>panBy(0,-H/3);$('#pd').onclick=()=>panBy(0,H/3);$('#pl').onclick=()=>panBy(-W/3,0);$('#pr').onclick=()=>panBy(W/3,0);
+ document.querySelectorAll('#tools .md').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+ $('#bundo').onclick=undo;$('#bdel').onclick=()=>{if(!SEL){$('#smsg').textContent='Seleziona un\'AOI da eliminare.';return}if(!confirm('Eliminare '+SEL.id+' dal set (il file originale non cambia)?'))return;snap();if(!SEL.isNew)DELCOUNT++;FEATS=FEATS.filter(f=>f!==SEL);SEL=null;visDirty=true;rebuildChips();renderForm();updDirty();draw()};
+ $('#bkml').onclick=()=>$('#fkml').click();
+ $('#fkml').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;const text=await file.text();
+  const r=await (await fetch('/api/kml/parse',{method:'POST',body:JSON.stringify({text})})).json();if(r.errors&&r.errors.length){$('#smsg').innerHTML='<span class="err">'+r.errors.map(esc).join('<br>')+'</span>';return}
+  snap();const added=r.features.map(f=>newFeat(f.poly,f.attrs));added.forEach(f=>f.kind=kindOf(f));visDirty=true;rebuildChips();updDirty();bulkUI();fit(added);selectF(added[0]);
+  $('#smsg').innerHTML=`<span class="ok">${added.length} AOI importate da ${esc(file.name)}.</span> Controlla gli attributi (puoi assegnarli a tutte con il pannello "Attributi per tutte le nuove AOI").${(r.notes||[]).map(n=>'<br>'+esc(n)).join('')}`};
+ $('#bsaveset').onclick=async()=>{const name=$('#setname').value.trim();if(!name){$('#smsg').innerHTML='<span class="err">Scrivi un nome per il nuovo set.</span>';return}
+  const bad=FEATS.filter(f=>!f.attrs.AOI_ID||!f.attrs.Category||!f.attrs.AOI_Name);if(bad.length){selectF(bad[0]);fit([bad[0]]);$('#smsg').innerHTML=`<span class="err">${bad.length} AOI senza ID, nome o categoria (la prima e' selezionata).</span>`;return}
+  const feats=FEATS.map(f=>({orig_id:f.orig,attrs:f.attrs,poly:f.poly}));const r=await (await fetch('/api/aoi/save',{method:'POST',body:JSON.stringify({name,base_set:CURSET,features:feats})})).json();
+  if(r.errors&&r.errors.length){$('#smsg').innerHTML='<span class="err">'+r.errors.map(esc).join('<br>')+'</span>';return}
+  await loadSetsList();await loadSet(r.saved);$('#smsg').innerHTML=`<span class="ok">Salvato il set "${esc(r.saved)}" (aoi_sets/${esc(r.saved)}/). Ora e' quello usato dai run lanciati dall'interfaccia.</span><br>${(r.checks||[]).map(c=>'<div class="'+(c.startsWith('[ERRORE')?'err':'')+'">'+esc(c)+'</div>').join('')||'Controlli degli input: OK'}`};
+ let moved=0;
+ cv.onpointerdown=e=>{cv.focus();const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;moved=0;cv.setPointerCapture(e.pointerId);
+  if(MODE==='edit'&&SEL){const h=handleAt(x,y);if(h){if(e.shiftKey&&h.v!=null){if(SEL.poly.length>3){snap();SEL.poly.splice(h.v,1);SEL.dirty=true;rebuild(SEL);renderForm();visDirty=true;draw()}drag=null;return}
+    snap();if(h.edge!=null){const a=SEL.poly[h.edge],b=SEL.poly[(h.edge+1)%SEL.poly.length];let lo2=b[1];lo2+=360*Math.round((a[1]-lo2)/360);SEL.poly.splice(h.edge+1,0,[(a[0]+b[0])/2,(a[1]+lo2)/2]);h.v=h.edge+1}drag={t:'vertex',v:h.v};return}}
+  if(MODE==='rect'){const p=scr2ll(x,y);drag={t:'rect',a:p,b:p,x0:x,y0:y};return}
+  drag={t:'pan',x:e.clientX,y:e.clientY}};
+ cv.oncontextmenu=e=>{e.preventDefault();if(MODE==='edit'&&SEL){const r=cv.getBoundingClientRect(),h=handleAt(e.clientX-r.left,e.clientY-r.top);if(h&&h.v!=null&&SEL.poly.length>3){snap();SEL.poly.splice(h.v,1);SEL.dirty=true;rebuild(SEL);renderForm();visDirty=true;draw()}}};
+ cv.onpointermove=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(MODE==='poly'){HOVER=scr2ll(x,y);if(DRAW.length)draw()}
+  if(!drag)return;
+  if(drag.t==='pan'){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);panBy(-dx,-dy);V.cx-=0;drag.x=e.clientX;drag.y=e.clientY}
+  else if(drag.t==='vertex'){moved+=1;const old=SEL.poly[drag.v];const ll=scr2ll(x,y,old[1]);SEL.poly[drag.v]=ll;SEL.dirty=true;rebuild(SEL);visDirty=true;const ro=$('#ro');if(ro)ro.innerHTML=roText(SEL);draw()}
+  else if(drag.t==='rect'){drag.b=scr2ll(x,y);moved=Math.abs(x-drag.x0)+Math.abs(y-drag.y0);draw()}};
+ cv.onpointerup=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,d=drag;drag=null;cv.style.cursor=(MODE==='poly'||MODE==='rect')?'crosshair':'grab';
+  if(d&&d.t==='vertex'){renderForm();updDirty();return}
+  if(d&&d.t==='rect'){if(moved>6){const a=d.a,b=d.b;snap();const f=newFeat([[Math.max(a[0],b[0]),a[1]],[Math.max(a[0],b[0]),b[1]],[Math.min(a[0],b[0]),b[1]],[Math.min(a[0],b[0]),a[1]]],{});setMode('view');selectF(f);rebuildChips();updDirty();$('#smsg').textContent='AOI creata: compila gli attributi nel modulo.'}else draw();return}
+  if(moved<4){if(MODE==='poly'){const p=scr2ll(x,y);if(DRAW.length>=3){const[fx,fy]=ll2scr(DRAW[0][0],DRAW[0][1]);if(Math.abs(fx-x)<9&&Math.abs(fy-y)<9){finishPoly();return}}DRAW.push(p);draw()}
+   else if(MODE==='view'||MODE==='edit'){const h=hit(x,y);if(MODE==='edit'&&h!==SEL&&SEL){/* in modifica si cambia selezione solo cliccando un'altra AOI */}SEL=h||(MODE==='edit'?SEL:null);renderForm();draw()}}};
+ cv.ondblclick=e=>{if(MODE==='poly'&&DRAW.length>=3){DRAW.pop();finishPoly()}};
+ cv.onwheel=e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoomBy(-e.deltaY*.0012,e.clientX-r.left,e.clientY-r.top)};
+ cv.onkeydown=e=>{if(e.key==='Escape'){DRAW=[];drag=null;draw()}else if(e.key==='Enter'&&MODE==='poly')finishPoly();else if(e.key==='z'&&(e.ctrlKey||e.metaKey)){e.preventDefault();undo()}
+  else if(e.key==='ArrowUp')panBy(0,-80);else if(e.key==='ArrowDown')panBy(0,80);else if(e.key==='ArrowLeft')panBy(-80,0);else if(e.key==='ArrowRight')panBy(80,0);else if(e.key==='+'||e.key==='=')zoomBy(.5);else if(e.key==='-')zoomBy(-.5)};
+ addEventListener('resize',draw);addEventListener('beforeunload',e=>{if(dirtyAny()){e.preventDefault();e.returnValue=''}});
+ ready=true;recomputeVis();const rr=cv.getBoundingClientRect();W=rr.width;H=rr.height;fit(VIS)}
 </script>
 </body></html>

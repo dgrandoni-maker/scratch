@@ -3,9 +3,12 @@
 Usage: python run_all.py [output_dir] [--scenario file.yaml]"""
 import argparse, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
-ap = argparse.ArgumentParser(); ap.add_argument("out", nargs="?"); ap.add_argument("--scenario", default=os.environ.get("SCENARIO"))
+ap = argparse.ArgumentParser(); ap.add_argument("out", nargs="?"); ap.add_argument("--scenario", default=os.environ.get("SCENARIO")); ap.add_argument("--aoi-set", help="name of a set in aoi_sets/ (default: the master files in ../input)")
 a = ap.parse_args()
 PY = [sys.executable, "-I"]; AOI = "../input/AOI_Master_UDM_384.csv"; KML = "../input/AOI_Master_UDM_384.kml"
+if a.aoi_set and a.aoi_set != "base":
+    AOI, KML = f"aoi_sets/{a.aoi_set}/AOI.csv", f"aoi_sets/{a.aoi_set}/AOI.kml"
+    if not os.path.exists(AOI): sys.exit(f"AOI set non trovato: {AOI}")
 
 
 ENV = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")      # same behaviour on Windows (no cp1252 surprises)
@@ -37,6 +40,7 @@ say(f"Run folder: {out}")
 sc = ["--scenario", a.scenario] if a.scenario else []
 run("validate_inputs.py", AOI, KML, *sc)
 run("run_simulation.py", AOI, KML, out, *sc)
+import shutil; os.makedirs(os.path.join(out, "aoi_used"), exist_ok=True); shutil.copy(AOI, os.path.join(out, "aoi_used", "AOI.csv")); shutil.copy(KML, os.path.join(out, "aoi_used", "AOI.kml"))
 run("validate_sim.py", AOI, out)
 run("export_sim.py", AOI, out)
 run("build_explorer.py", AOI, out)
