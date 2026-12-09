@@ -38,6 +38,14 @@ a{color:var(--acc)}pre{background:var(--bg);border:1px solid var(--line);padding
 #pmodal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:50;padding:3vh 3vw}#pbox{background:var(--card);height:94vh;border-radius:10px;display:flex;flex-direction:column;padding:12px 16px;max-width:1200px;margin:auto}
 #ptab{flex:1;overflow:auto;border:1px solid var(--line);border-radius:6px}#ptab table{width:100%}#ptab th{position:sticky;top:0;background:var(--card);z-index:1}#ptab input{width:100%;padding:3px 5px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;font-size:12.5px}
 #ptab input.bad{border-color:var(--bad);background:var(--chg)}#pmsgs{font-size:12px;max-height:110px;overflow:auto;margin:6px 0}
+#jhead{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}#jbar{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0 10px}
+#jbar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}#jbar.run i{background:linear-gradient(90deg,var(--acc),#7fb2ff,var(--acc));background-size:200% 100%;animation:stripe 1.2s linear infinite}#jbar.fail i{background:var(--bad)}
+@keyframes stripe{to{background-position:-200% 0}}
+.stp{border:1px solid var(--line);border-radius:6px;margin:5px 0;background:var(--bg)}.stp>summary{cursor:pointer;padding:6px 8px;display:flex;gap:8px;align-items:center;list-style:none}.stp>summary::-webkit-details-marker{display:none}
+.stp .ic{width:18px;height:18px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#fff;background:var(--line)}
+.stp.ok .ic{background:var(--ok)}.stp.warn .ic{background:#c77d00}.stp.fail .ic{background:var(--bad)}.stp.run .ic{background:none;border:2.5px solid var(--line);border-top-color:var(--acc);animation:spin .8s linear infinite}.stp.pend>summary{opacity:.6}
+@keyframes spin{to{transform:rotate(360deg)}}.stp.ok,.stp.warn,.stp.fail,.stp.run,.stp.pend{color:var(--ink)}.stp>summary{flex-wrap:wrap}.stp .lb{flex:1;min-width:120px}.stp .dt{flex-basis:100%;order:5;margin-left:26px}.stp .dt:empty{display:none}.stp .tm{margin-left:auto;color:var(--mut);font-size:12px;white-space:nowrap}.stp .dt{color:var(--mut);font-size:12px}.stp .dt.bad{color:var(--bad)}
+.stp pre{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 6px 6px;max-height:240px;font-size:11.5px}.stp pre .f{color:var(--bad)}.stp pre .w{color:#c77d00}
 </style></head><body>
 <header><h1>EO/SAR Simulator</h1><nav id="tabs"></nav><button class="btn" id="tmap">Mappa AOI</button><span style="flex:1"></span>
 <input class="name" id="sname" placeholder="nome scenario" value="mio_scenario">
@@ -68,7 +76,7 @@ a{color:var(--acc)}pre{background:var(--bg);border:1px solid var(--line);padding
 <main><section id="pform"></section>
 <aside>
 <div class="card"><h3>Modifiche rispetto alla base <span id="nchg"></span></h3><pre id="diff">nessuna</pre><div id="msg"></div></div>
-<div class="card"><h3>Run in corso</h3><div id="job">nessun run</div><pre id="log" style="display:none"></pre></div>
+<div class="card"><h3>Run in corso</h3><div id="job">nessun run</div></div>
 <div class="card"><h3>Run precedenti</h3><div id="runs"></div></div></aside></main>
 <div id="pmodal"><div id="pbox">
 <div class="bar" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px"><b style="font-size:15px">Profili finestre di acquisizione</b><select id="pfile" class="name"></select><input class="name" id="pfilter" placeholder="filtra" style="width:150px">
@@ -160,10 +168,37 @@ $('#psave').onclick=async()=>{const bad=PROF.rows.filter((r,i)=>{const b=rowBad(
 $('#pdel').onclick=async()=>{if(!confirm('Eliminare il set di profili '+PROF.file+'?'))return;const r=await post('/api/profiles/delete',{file:PROF.file});if(r.errors&&r.errors.length){$('#pstat').innerHTML='<span class="err">'+r.errors.map(esc).join('<br>')+'</span>';return}
  if(CUR.planning.window_profiles.file===PROF.file){CUR.planning.window_profiles.file=BASE.planning.values.window_profiles.file;upd()}PDIRTY=false;await loadProf(BASE.planning.values.window_profiles.file)};
 async function loadRuns(){const r=await (await fetch('/api/runs')).json();$('#runs').innerHTML='<table><tr><th>run</th><th>scene</th><th>AR</th><th></th></tr>'+r.map(x=>`<tr><td>${x.run.split('_')[0]}<br><small>${x.scenario||'base'}</small></td><td>${x.scenes_in_month}<br><small>${x.deviation_pct}%</small></td><td>${x.ar_in_month}</td><td>${Object.entries(x.links).map(([k,v])=>`<a href="${v}" target="_blank">${k}</a>`).join('<br>')}</td></tr>`).join('')+'</table>'}
-async function poll(){const j=await (await fetch('/api/job')).json();const lg=$('#log');
- if(j.state==='idle'){$('#job').textContent='nessun run';lg.style.display='none';return}
- $('#job').innerHTML=`${j.name}: <b class="${j.state==='failed'?'err':j.state==='done'?'ok':''}">${j.state}</b> ${j.run||''}`;lg.style.display='block';lg.textContent=j.log.join('\n');lg.scrollTop=1e9;
- if(j.state==='running'){setTimeout(poll,2000);if((j.log.length%10)===0)loadRuns()}else loadRuns()}
+let JS={};   /* stato dei passi: nodi creati una volta sola, cosi' i log aperti dall'utente non si richiudono */
+const fmtS=s=>s<60?s.toFixed(0)+' s':Math.floor(s/60)+' min '+String(Math.round(s%60)).padStart(2,'0')+' s';
+function parseJob(log){const steps=[];let plan=null,cur=null,head=[];
+ for(const ln of log){
+  if(ln.startsWith('##PLAN|')){plan=ln.split('|').slice(1).map(x=>{const i=x.indexOf('=');return{id:x.slice(0,i),label:x.slice(i+1)}});plan.forEach(p=>steps.push({id:p.id,label:p.label,state:'pend',lines:[],t:null}));continue}
+  if(ln.startsWith('##STEP|')){const p=ln.split('|'),s=steps.find(x=>x.id===p[2]);if(!s)continue;if(p[1]==='start'){s.state='run';cur=s}else{s.state=p[3]==='ok'?'ok':'fail';s.t=parseFloat(p[4]);cur=null}continue}
+  if(cur)cur.lines.push(ln);else head.push(ln)}
+ return{steps,head}}
+function stepDetail(s){let d='',bad=false;for(const l of s.lines){let m;
+  if((m=l.match(/iteration (\d+): k=([\d.]+) scenes in month=(\d+) \(([+-][\d.]+)%\)/)))d=`iterazione ${m[1]}: ${m[3]} scene (${m[4]}%)`;
+  else if((m=l.match(/^FAILS: (\d+)/))){const n=+m[1];d=n?`${n} controlli falliti`:'tutti i controlli superati';bad=n>0}
+  else if((m=l.match(/^Input: (\d+) errori, (\d+) avvisi/)))d=`${m[1]} errori, ${m[2]} avvisi`;
+  else if((m=l.match(/^explorer: (\d+) AR/)))d=`${m[1]} AR`}
+ return{d,bad}}
+function paintLine(l){const e=l.replace(/&/g,'&amp;').replace(/</g,'&lt;');if(/^(FAIL|ERRORE|\[ERRORE)/.test(l)||/Traceback/.test(l))return`<span class="f">${e}</span>`;if(/^(WARNING|\[ATTENZIONE)/.test(l))return`<span class="w">${e}</span>`;return e}
+async function poll(){const j=await (await fetch('/api/job')).json();const box=$('#job');
+ if(j.state==='idle'){box.textContent='nessun run';return}
+ const{steps,head}=parseJob(j.log),done=steps.filter(s=>s.state==='ok').length,failed=steps.some(s=>s.state==='fail'),total=steps.length||1;
+ if(JS.key!==j.started){JS={key:j.started,nodes:{}};box.innerHTML='<div id="jhead"></div><div id="jbar"><i></i></div><div id="jsteps"></div><pre id="jraw" style="display:none"></pre>'}
+ const el=(j.now-j.started),st=j.state;
+ $('#jhead').innerHTML=`<span><b>${esc(j.name)}</b> &middot; <b class="${st==='failed'?'err':st==='done'?'ok':''}">${st==='running'?'in corso':st==='done'?'completato':'fallito'}</b></span><span style="color:var(--mut)">${steps.length?done+'/'+total+' passi &middot; ':''}${fmtS(el)}</span>`+(j.run?`<div style="width:100%;color:var(--mut);font-size:12px">${esc(j.run)}</div>`:'');
+ const bar=$('#jbar');bar.className=failed||st==='failed'?'fail':st==='running'?'run':'';bar.firstChild.style.width=(st==='done'?100:Math.max(3,100*(done+(steps.some(s=>s.state==='run')?.5:0))/total))+'%';
+ const cont=$('#jsteps'),raw=$('#jraw');
+ if(!steps.length){raw.style.display='block';raw.textContent=j.log.join('\n');raw.scrollTop=1e9}else{raw.style.display='none'
+  for(const s of steps){let n=JS.nodes[s.id];if(!n){const d=document.createElement('details');d.className='stp pend';d.innerHTML='<summary><span class="ic"></span><span class="lb"></span><span class="dt"></span><span class="tm"></span></summary><pre></pre>';cont.append(d);n=JS.nodes[s.id]={d,auto:null};d.addEventListener('toggle',()=>{if(d.open!==n.expected)n.manual=true})}
+   const {d,bad}=stepDetail(s),warn=s.state==='ok'&&bad,cls=s.state==='ok'?(warn?'warn':'ok'):s.state==='fail'?'fail':s.state==='run'?'run':'pend';
+   n.d.className='stp '+cls;n.d.querySelector('.ic').textContent=cls==='ok'?'✓':cls==='fail'?'✕':cls==='warn'?'!':'';n.d.querySelector('.lb').textContent=s.label;
+   const dt=n.d.querySelector('.dt');dt.textContent=d;dt.className='dt'+(bad?' bad':'');n.d.querySelector('.tm').textContent=s.state==='ok'||s.state==='fail'?fmtS(s.t):'';
+   const pre=n.d.querySelector('pre');if(s.lines.length){const txt=s.lines.join('\n');if(n.txt!==txt){n.txt=txt;pre.innerHTML=s.lines.map(paintLine).join('\n');pre.scrollTop=1e9}}else pre.style.display='none';
+   if(!n.manual){n.expected=s.state==='run'||s.state==='fail'||warn;n.d.open=n.expected}}}
+ if(st==='running'){setTimeout(poll,1500);if(steps.filter(s=>s.state==='ok').length!==JS.lastDone){JS.lastDone=steps.filter(s=>s.state==='ok').length;loadRuns()}}else loadRuns()}
 (async()=>{const b=await (await fetch('/api/config')).json();BASE=b;CUR=clone(Object.fromEntries(Object.entries(b).map(([k,v])=>[k,v.values])));
  TAB=Object.keys(b)[0];$('#tabs').innerHTML=Object.keys(b).map(k=>`<button data-k="${k}">${k}</button>`).join('');
  $('#tabs').onclick=e=>{if(e.target.dataset.k){TAB=e.target.dataset.k;[...$('#tabs').children].forEach(c=>c.classList.toggle('on',c===e.target));render()}};

@@ -238,7 +238,7 @@ class H(BaseHTTPRequestHandler):
         if u == "/api/aoisets": return self.send(200, set_names())
         if u == "/api/runs": return self.send(200, runs())
         if u == "/api/job":
-            with LOCK: return self.send(200, dict(JOB, log=JOB["log"][-60:]))
+            with LOCK: return self.send(200, dict(JOB, log=JOB["log"][-3000:], now=time.time()))
         if u == "/api/scenarios":
             return self.send(200, {f[:-5]: yaml.safe_load(open(os.path.join(SCEN, f))) for f in sorted(os.listdir(SCEN)) if f.endswith(".yaml")})
         if u.startswith("/out/"):
