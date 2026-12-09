@@ -2,7 +2,7 @@
 """Run the EO/SAR acquisition simulation (v2).
 
 Usage:
-  python3 -I run_simulation.py <AOI_Master_UDM_384.csv> <AOI_Master_UDM_384.kml> <output_dir> [--config config] [--eligible-only]
+  python3 -I run_simulation.py <AOI_Master_UDM_384.csv> <AOI_Master_UDM_384.kml> <output_dir> [--config config]
 
 All logic parameters are in the YAML files of the config directory (documented in docs/CONFIG.md).
 """
@@ -18,11 +18,10 @@ ap = argparse.ArgumentParser()
 ap.add_argument("aoi_csv"); ap.add_argument("aoi_kml"); ap.add_argument("out_dir")
 ap.add_argument("--config", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "config"))
 ap.add_argument("--scenario", help="YAML file with parameter overrides (same structure as config/, only the keys to change)")
-ap.add_argument("--eligible-only", action="store_true", help="use only AOI with UDM_Eligible=True")
 args = ap.parse_args()
 
 cfg = load_config(args.config, args.scenario)
-geo = build_geo(args.aoi_csv, args.aoi_kml, cfg, args.eligible_only)
+geo = build_geo(args.aoi_csv, args.aoi_kml, cfg)
 os.makedirs(args.out_dir, exist_ok=True)
 seed = cfg["calendar"]["seed"]; b = cfg["budget"]; target = b["scene_target"]
 

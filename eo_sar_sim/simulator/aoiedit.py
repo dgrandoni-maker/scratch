@@ -6,7 +6,7 @@ import pandas as pd
 
 R_KM = 6371.0088
 # attributes the editor exposes (other columns of the master CSV are preserved untouched for existing AOI)
-EDIT_COLS = ["AOI_ID", "AOI_Name", "Category", "Subcategory", "Country", "Region", "Priority_Tier", "Parent_AOI_ID", "UDM_Eligible", "Hazard_Context", "Notes"]
+EDIT_COLS = ["AOI_ID", "AOI_Name", "Category", "Subcategory", "Country", "Region", "Priority_Tier", "Parent_AOI_ID", "Hazard_Context", "Notes"]
 
 
 def _unwrap(poly):
@@ -74,10 +74,6 @@ def parse_kml_text(text):
     return feats, notes
 
 
-def _bool(v):
-    if isinstance(v, str): return v.strip().lower() in ("1", "true", "yes", "si")
-    return bool(v)
-
 
 def read_set(csv_path, kml_path):
     from .geo import read_kml_polygons
@@ -90,21 +86,20 @@ def features_json(aoi, polys, geometry_cfg):
     for r in aoi.to_dict("records"):
         if r["AOI_ID"] not in polys: continue
         f = lambda k: ("" if pd.isna(r.get(k)) else r.get(k))
-        a = {c: f(c) for c in EDIT_COLS}; a["UDM_Eligible"] = _bool(f("UDM_Eligible")) if f("UDM_Eligible") != "" else False
+        a = {c: f(c) for c in EDIT_COLS}
         out.append(dict(id=r["AOI_ID"], attrs=a, poly=polys[r["AOI_ID"]], area=round(float(r["AOI_Area_km2"]), 1)))
     return out
 
 
 def write_set(base_csv, base_kml, features, out_dir):
     """features: [{orig_id (or None), attrs, poly}] -> out_dir/AOI.csv + AOI.kml. Geometry-derived columns are recomputed for new and moved AOI."""
-    base, bpolys = read_set(base_csv, base_kml); cols = list(base.columns); by_id = {r["AOI_ID"]: r for r in base.to_dict("records")}
+    base, bpolys = read_set(base_csv, base_kml); cols = [c for c in base.columns if c != "UDM_Eligible"]; by_id = {r["AOI_ID"]: r for r in base.to_dict("records")}
     rows, kml_ids = [], set()
     for ft in features:
         a = ft["attrs"]; old = by_id.get(ft.get("orig_id"))
         row = dict(old) if old else {c: None for c in cols}
         for c in EDIT_COLS:
             if c in a: row[c] = None if a[c] in ("", None) else a[c]
-        row["UDM_Eligible"] = _bool(a.get("UDM_Eligible", row.get("UDM_Eligible")))
         poly = ft["poly"]; moved = old is None or [[round(x, 6) for x in v] for v in poly] != [[round(x, 6) for x in v] for v in bpolys.get(ft["orig_id"], [])]
         if moved:
             row.update(geom_fields(poly)); row["Geometry_CRS"] = "EPSG:4326"; row["Area_Calculation_Method"] = "LAEA_SPHERE"

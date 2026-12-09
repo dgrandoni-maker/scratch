@@ -3,7 +3,7 @@ import hashlib, os
 import pandas as pd
 
 AOI_COLS = ["AOI_ID", "AOI_Name", "Category", "Subcategory", "Latitude_dd", "Longitude_dd", "Min_Lat_dd", "Max_Lat_dd", "Min_Lon_dd", "Max_Lon_dd",
-            "AOI_Area_km2", "Priority_Tier", "Parent_AOI_ID", "UDM_Eligible", "Hazard_Context"]
+            "AOI_Area_km2", "Priority_Tier", "Parent_AOI_ID", "Hazard_Context"]
 PROFILE_COLS = ["Profile_ID", "Category", "Subcategory", "AR_Mode", "Window_Min_Hours", "Window_Nominal_Hours", "Window_Max_Hours", "Distribution"]
 
 

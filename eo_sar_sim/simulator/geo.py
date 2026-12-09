@@ -70,10 +70,9 @@ def aoi_trigger_profiles(aoi, rules):
     return out
 
 
-def build_geo(aoi_csv, aoi_kml, cfg, eligible_only=False):
+def build_geo(aoi_csv, aoi_kml, cfg):
     g = Geo()
     aoi = pd.read_csv(aoi_csv)
-    if eligible_only: aoi = aoi[aoi.UDM_Eligible].copy()
     aoi = aoi.reset_index(drop=True)
     aoi["Tier"] = aoi.Priority_Tier.fillna("UNSET")
     geo, cov, sen = cfg["geometry"], cfg["coverage"], cfg["sensors"]["modes"]

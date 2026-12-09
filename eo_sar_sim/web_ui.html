@@ -211,7 +211,7 @@ async function poll(){const j=await (await fetch('/api/job')).json();const box=$
 const PAL=['#1f77b4','#d95f02','#1b9e77','#7570b3','#e7298a','#66a61e','#e6ab02','#a6761d','#666666','#17becf','#bc80bd','#fb8072','#80b1d3','#8dd3c7'];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const TILES={osm:(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`,sat:(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`};
-const FIELDS=[['AOI_ID','ID (AOI_ID)'],['AOI_Name','Nome'],['Category','Categoria'],['Subcategory','Sottocategoria'],['Priority_Tier','Tier'],['UDM_Eligible','UDM eligible'],['Country','Paese'],['Region','Regione'],['Parent_AOI_ID','AOI padre'],['Hazard_Context','Hazard'],['Notes','Note']];
+const FIELDS=[['AOI_ID','ID (AOI_ID)'],['AOI_Name','Nome'],['Category','Categoria'],['Subcategory','Sottocategoria'],['Priority_Tier','Tier'],['Country','Paese'],['Region','Regione'],['Parent_AOI_ID','AOI padre'],['Hazard_Context','Hazard'],['Notes','Note']];
 let FEATS=[],OPT={categories:[],subcategories:{},tiers:[],hazards:[]},CURSET='base',AOI=null,OFFCAT=new Set(),CATCOL={},V={cx:.5,cy:.45,z:1.6},cv,cx2,W=0,H=0,SEL=null,tcache=new Map(),tileOk=0,tileBad=0,qd=false,VIS=[],visDirty=true,ready=false;
 let MODE='view',DRAW=[],HOVER=null,HIST=[],DELCOUNT=0,drag=null,newN=0;
 const mxp=lon=>(lon+180)/360,myp=lat=>{const r=Math.max(-85.05,Math.min(85.05,lat))*Math.PI/180;return(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2};
@@ -271,14 +271,13 @@ function undo(){const h=HIST.pop();if(!h)return;FEATS=JSON.parse(h.s);FEATS.forE
 function updDirty(){const n=FEATS.filter(f=>f.isNew).length,d=FEATS.filter(f=>f.dirty&&!f.isNew).length;$('#dirty').textContent=(n||d||DELCOUNT)?`${d} modificate, ${n} nuove, ${DELCOUNT} eliminate (non salvate)`:'nessuna modifica';$('#bulk').style.display=n?'block':'none'}
 function dirtyAny(){return FEATS.some(f=>f.isNew||f.dirty)||DELCOUNT>0}
 function nextId(base){let id=base||'AOI-NEW-',k=0;if(base&&!FEATS.some(f=>f.id===base))return base;do{k++;id=(base||'AOI-NEW-')+(base?'-'+(k+1):String(k).padStart(3,'0'))}while(FEATS.some(f=>f.id===id));return id}
-function newFeat(poly,attrs){const f={id:'',orig:null,isNew:true,dirty:true,poly,attrs:Object.assign({AOI_ID:'',AOI_Name:'',Category:'',Subcategory:'',Priority_Tier:'',UDM_Eligible:true,Country:'',Region:'',Parent_AOI_ID:'',Hazard_Context:'',Notes:''},attrs||{})};
+function newFeat(poly,attrs){const f={id:'',orig:null,isNew:true,dirty:true,poly,attrs:Object.assign({AOI_ID:'',AOI_Name:'',Category:'',Subcategory:'',Priority_Tier:'',Country:'',Region:'',Parent_AOI_ID:'',Hazard_Context:'',Notes:''},attrs||{})};
  f.id=f.attrs.AOI_ID=nextId(f.attrs.AOI_ID||'');rebuild(f);FEATS.push(f);visDirty=true;return f}
 function selectF(f){SEL=f;renderForm();draw()}
 function renderForm(){const box=$('#form');if(!SEL){box.innerHTML='<div class="ro">Clicca su un\'AOI per vederne e modificarne gli attributi. Per crearne una nuova usa "Disegna poligono", "Disegna rettangolo" o "Importa KML".</div>';return}
  const f=SEL,a=f.attrs;let h=`<b>${esc(f.id)}</b> ${f.isNew?'<span class="ok">(nuova)</span>':f.dirty?'<span style="color:#c77d00">(modificata)</span>':''}`;
  for(const[k,l]of FIELDS){const v=a[k]??'';
-  if(k==='UDM_Eligible')h+=`<label><input type="checkbox" data-k="${k}" ${v===true||v==='true'?'checked':''}> ${l}</label>`;
-  else if(k==='Priority_Tier')h+=`<label>${l}</label><select data-k="${k}"><option value="">(nessuno)</option>${OPT.tiers.map(t=>`<option ${t===v?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
+  if(k==='Priority_Tier')h+=`<label>${l}</label><select data-k="${k}"><option value="">(nessuno)</option>${OPT.tiers.map(t=>`<option ${t===v?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
   else if(k==='Category')h+=`<label>${l}</label><input data-k="${k}" list="dl_cat" value="${esc(v)}"><datalist id="dl_cat">${OPT.categories.map(c=>`<option>${esc(c)}`).join('')}</datalist>`;
   else if(k==='Subcategory')h+=`<label>${l}</label><input data-k="${k}" list="dl_sub" value="${esc(v)}"><datalist id="dl_sub">${(OPT.subcategories[a.Category]||[]).map(c=>`<option>${esc(c)}`).join('')}</datalist>`;
   else if(k==='Hazard_Context')h+=`<label>${l}</label><input data-k="${k}" list="dl_hz" value="${esc(v)}"><datalist id="dl_hz">${OPT.hazards.map(c=>`<option>${esc(c)}`).join('')}</datalist>`;

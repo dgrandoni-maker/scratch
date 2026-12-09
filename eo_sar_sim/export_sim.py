@@ -25,7 +25,7 @@ trig = ar[ar.AR_Mode == "Triggered"]
 def agg(df, keys):
     return (df.groupby(keys).agg(AR=("AR_ID", "count"), Scenes=("Scenes_In_Month", "sum")).reset_index())
 by_aoi = agg(ar, ["AOI_ID", "AOI_Name", "AOI_Category", "AOI_Subcategory"]).sort_values("Scenes", ascending=False)
-by_aoi = by_aoi.merge(aoi[["AOI_ID", "AOI_Area_km2", "Priority_Tier", "UDM_Eligible"]], on="AOI_ID", how="left")
+by_aoi = by_aoi.merge(aoi[["AOI_ID", "AOI_Area_km2", "Priority_Tier"]], on="AOI_ID", how="left")
 by_cat = ar.groupby("AOI_Category").agg(AOI=("AOI_ID", "nunique"), AR=("AR_ID", "count"), Scenes=("Scenes_In_Month", "sum")).reset_index().sort_values("Scenes", ascending=False)
 by_class = agg(ar, ["AR_Class"])
 trig_x_cat = pd.crosstab(trig.Trigger_Type, trig.AOI_Category, margins=True, margins_name="Total").reset_index()
