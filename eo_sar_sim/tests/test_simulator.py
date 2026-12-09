@@ -53,6 +53,12 @@ class RunTests(unittest.TestCase):
         for c in ("PLANNED_TARGET", "PLANNED_COVERAGE", "EVENT", "CUE"):
             self.assertGreater(s["scenes_in_month_by_class"].get(c, 0), 0, f"nessuna scena della classe {c}")
 
+    def test_exports_xlsx_kml_run(self):
+        """Regression: columns that are entirely empty (season off: Sun_Elevation_Deg, ...) used to break the XLSX column widths with newer pandas."""
+        r = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "export_sim.py"), AOI_CSV, self.a], cwd=ROOT, env=ENV, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stdout[-600:] + r.stderr[-1200:])
+        self.assertTrue(os.path.exists(os.path.join(self.a, "EO_SAR_Simulation.xlsx")))
+
     def test_validate_sim_passes(self):
         r = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "validate_sim.py"), AOI_CSV, self.a], cwd=ROOT, env=ENV, capture_output=True, text=True, encoding="utf-8")
         self.assertIn("FAILS: 0", r.stdout, "\n".join(l for l in r.stdout.splitlines() if l.startswith("FAIL")) or r.stdout[-800:] + r.stderr[-800:])

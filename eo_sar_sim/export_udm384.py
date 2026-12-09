@@ -51,7 +51,7 @@ with pd.ExcelWriter(xlsx, engine="xlsxwriter") as xw:
         df.to_excel(xw, sheet_name=name, index=False); ws = xw.sheets[name]
         for j, col in enumerate(df.columns):
             ws.write(0, j, col, hdr)
-            ws.set_column(j, j, min(max(len(str(col)), int(df[col].astype(str).str.len().head(500).max() or 0)) + 2, 42))
+            ws.set_column(j, j, min(max(len(str(col)), max([0] + df[col].astype(str).str.len().head(500).fillna(0).astype(int).tolist())) + 2, 42))
         ws.freeze_panes(1, 0)
         if name != "Summary": ws.autofilter(0, 0, len(df), len(df.columns) - 1)
     ch = xw.book.add_chart({"type": "column", "subtype": "stacked"}); n = len(by_day)
