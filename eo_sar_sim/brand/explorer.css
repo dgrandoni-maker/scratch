@@ -1,0 +1,18 @@
+/* Tema Leonardo / e-GEOS dell'Explorer (incluso nel file HTML al momento della generazione: dopo averlo modificato rigenera l'explorer).
+   Le quattro tinte delle classi di AR (--c-*) restano quelle accessibili originali: sono dati, non decorazione. */
+:root{--bg:#F3F5F8;--panel:#FFFFFF;--panel2:#EEF2F7;--line:#D3DAE4;--fg:#0B1B33;--muted:#566579;--accent:#0A2E6C;--accent-soft:rgba(10,46,108,.12);
+  --sea:#DFE8F2;--land:#F9FBFD;--coast:#B4C2D3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1522;--panel:#142133;--panel2:#192A40;--line:#27384F;--fg:#E8EEF7;--muted:#9FB0C6;--accent:#5AA0FF;--accent-soft:rgba(90,160,255,.2);
+  --sea:#0A111B;--land:#1B2B40;--coast:#34495F}}
+:root[data-theme="dark"]{--bg:#0C1522;--panel:#142133;--panel2:#192A40;--line:#27384F;--fg:#E8EEF7;--muted:#9FB0C6;--accent:#5AA0FF;--accent-soft:rgba(90,160,255,.2);
+  --sea:#0A111B;--land:#1B2B40;--coast:#34495F}
+body{font-family:"Segoe UI","IBM Plex Sans","Helvetica Neue",Roboto,Arial,sans-serif}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--accent) 0%,#1B74D1 70%,transparent 100%);z-index:5}
+header{align-items:center}
+header h1{font-weight:600;letter-spacing:.07em;text-transform:uppercase;font-size:16px;color:var(--accent)}
+.brandlogos{display:flex;align-items:center;gap:12px;padding-right:16px;margin-right:2px;border-right:1px solid var(--line)}
+.brandlogos img{height:30px;width:auto;max-width:170px;object-fit:contain;display:block;padding:0 4px;border-radius:3px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brandlogos img{background:#fff}}
+:root[data-theme="dark"] .brandlogos img{background:#fff}
+.panel{border-radius:4px;border-top:2px solid var(--accent)}
+button,select,input{border-radius:3px}

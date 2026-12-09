@@ -45,9 +45,23 @@ AOI = dict(id=aoi_ids, name=aoi.AOI_Name.tolist(), cat=aoi.Category.map(cats.ind
 meta = dict(classes=classes, pri=pri, trigs=trigs, modes=modes, plans=plans, cats=cats, t0=T0.strftime("%Y-%m-%dT%H:%M:%SZ"),
   tEnd=int((T1 - T0) / pd.Timedelta(minutes=1)), m0=int((M0 - T0) / pd.Timedelta(minutes=1)), m1=int((M1 - T0) / pd.Timedelta(minutes=1)),
   target=run["scene_target"], scenesMonth=int(s.In_Month.sum()), arMonth=int(a.In_Month_Catalog.sum()))
+sea = (run.get("season") or {}); meta["seasonMonth"] = sea.get("month") if sea.get("enabled") else None
 data = json.dumps(dict(meta=meta, AR=AR, SC=SC, AOI=AOI, G=geoms), separators=(",", ":"))
 
 tpl = open(f"{HERE}/explorer/template.html", encoding="utf-8").read()
+def brand(t):
+    """Leonardo / e-GEOS theme: brand/explorer.css is appended to the stylesheet and the logos found in brand/ are embedded (the explorer is one stand-alone file)."""
+    import base64
+    bd = f"{HERE}/brand"; logos = ""
+    for stem, alt in (("logo_leonardo", "Leonardo"), ("logo_egeos", "e-GEOS")):
+        for ext, mime in (("svg", "image/svg+xml"), ("png", "image/png")):
+            f = f"{bd}/{stem}.{ext}"
+            if os.path.isfile(f): logos += f'<img alt="{alt}" src="data:{mime};base64,{base64.b64encode(open(f, "rb").read()).decode()}">'; break
+    if os.path.isfile(f"{bd}/explorer.css"): t = t.replace("</style>", open(f"{bd}/explorer.css", encoding="utf-8").read() + "\n</style>", 1)
+    return t.replace("<header>\n    <h1>", "<header>\n    " + (f'<span class="brandlogos">{logos}</span>' if logos else "") + "<h1>", 1)
+
+
+tpl = brand(tpl)
 os.makedirs(f"{OUT}/explorer", exist_ok=True)
 open(f"{OUT}/explorer/data.json", "w").write(data); open(f"{OUT}/explorer/index.html", "w", encoding="utf-8").write(tpl)
 head = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'

@@ -694,7 +694,7 @@ async function init(){
   for(const s of serMap.values()) s.sort((a, b) => AR.seq[a] - AR.seq[b]);
   for(let j = 0; j < NS; j++){ (scByAr[SC.ar[j]] ||= []).push(j); }
   const pre = Math.round(M.m0/1440), post = Math.round((M.tEnd - M.m1)/1440);
-  $("#kpis").innerHTML = `Mese generico, nessuna stagionalita' (le date servono solo come riferimento) · <span><b>${nf.format(M.scenesMonth)}</b> scene nel mese (obiettivo ${nf.format(M.target)})</span> <span><b>${nf.format(M.arMonth)}</b> AR inviate nel mese</span> <span>periodo: ${pre} giorni prima, ${post} dopo</span>`;
+  $("#kpis").innerHTML = `${M.seasonMonth ? "Mese di riferimento: " + ["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"][M.seasonMonth - 1] + " (stagionalità e clima attivi)" : "Mese generico, nessuna stagionalità"} (le date servono solo come riferimento) · <span><b>${nf.format(M.scenesMonth)}</b> scene nel mese (obiettivo ${nf.format(M.target)})</span> <span><b>${nf.format(M.arMonth)}</b> AR inviate nel mese</span> <span>periodo: ${pre} giorni prima, ${post} dopo</span>`;
   buildUI(); resize();
   const d = 3; setRange(M.m0 + (d - 1)*1440, 1440, true); markWidth();
   globalFit(); refresh(true); updateDetail(); setBaseNote(); loadBasemap();

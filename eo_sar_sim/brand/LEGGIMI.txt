@@ -10,3 +10,4 @@ Se un file manca, quel logo semplicemente non compare. Usa le versioni a colori 
 Dimensione consigliata: altezza di circa 70 px o piu' (si mostrano alti 34 px; l'SVG si adatta da solo).
 
 Colori e caratteri si cambiano in brand.css (variabili in cima al file). Dopo la modifica basta ricaricare la pagina.
+Il tema dell'Explorer e' in brand/explorer.css: dopo averlo modificato, rigenera l'explorer. Vale anche per i loghi (vengono incorporati nel file HTML).
