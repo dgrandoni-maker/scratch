@@ -241,6 +241,7 @@ function ensureMl(){if(mlState!=='idle')return;mlState='loading';
  lo.onerror=mlDead;document.head.append(lo)}
 function syncMl(){if(mlState!=='ready')return;const u=mlStyleUrl();if(u!==mlUrl){mlUrl=u;ml.setStyle(u);ml.once('style.load',mlEnglish)}ml.resize();ml.jumpTo({center:mlCenter(),zoom:Math.log2(S()/512)})}
 const FIELDS=[['AOI_ID','ID (AOI_ID)'],['AOI_Name','Nome'],['Category','Categoria'],['Subcategory','Sottocategoria'],['Priority_Tier','Tier'],['Country','Paese'],['Region','Regione'],['Parent_AOI_ID','AOI padre'],['Hazard_Context','Hazard'],['Notes','Note']];
+const HL=new Set();     // AOI highlighted in magenta by the import wizard (used by paint)
 let FEATS=[],OPT={categories:[],subcategories:{},tiers:[],hazards:[]},CURSET='base',AOI=null,OFFCAT=new Set(),CATCOL={},V={cx:.5,cy:.45,z:1.6},cv,cx2,W=0,H=0,SEL=null,tcache=new Map(),tileOk=0,tileBad=0,qd=false,VIS=[],visDirty=true,ready=false;
 let MODE='view',DRAW=[],HOVER=null,HIST=[],DELCOUNT=0,drag=null,newN=0;
 const mxp=lon=>(lon+180)/360,myp=lat=>{const r=Math.max(-85.05,Math.min(85.05,lat))*Math.PI/180;return(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2};
@@ -357,7 +358,7 @@ async function initMap(){if(cv){draw();return}
   openWiz({fname:file.name,added,notes:r.notes||[],imp:true})};
  $('#bovl').onclick=()=>{const added=FEATS.filter(f=>f.isNew);if(!added.length){$('#smsg').textContent='Non ci sono AOI nuove da controllare (il controllo riguarda le AOI aggiunte e non ancora salvate).';return}
   openWiz({fname:'AOI nuove del set',added,notes:[],imp:false})};
- let WIZ=null;const HL=new Set();window.__aoiWiz=()=>WIZ;     // read-only hook for the automatic UI tests
+ let WIZ=null;HL.clear();window.__aoiWiz=()=>WIZ;     // read-only hook for the automatic UI tests
  const ACT={keep:'Mantieni entrambe',keep_child:'Mantieni entrambe, la nuova come figlia (Parent_AOI_ID)',discard:'Scarta la nuova',replace:"Sostituisci la geometria dell'esistente"};
  const KIND={site:'sito',coverage:'area estesa',disaster:'disaster'};
  const pct=x=>(100*x).toFixed(x<.1?1:0)+'%';
