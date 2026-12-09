@@ -39,7 +39,7 @@ a{color:var(--acc)}pre{background:var(--bg);border:1px solid var(--line);padding
 <button class="btn" id="bval">Valida</button><button class="btn" id="bsave">Salva</button><button class="btn p" id="brun">Salva e lancia run</button></header>
 <section id="mapview">
 <div class="bar"><b>AOI set</b><select id="aoiset" class="name"></select>
-<input class="name" id="msearch" placeholder="cerca AOI (id o nome)" style="min-width:180px">
+<button class="btn" id="bdelset" title="Elimina il set selezionato (non il base). I run gia' fatti conservano la propria copia delle AOI.">Elimina set</button><input class="name" id="msearch" placeholder="cerca AOI (id o nome)" style="min-width:180px">
 <select id="mkind" class="name"><option value="">tutti i ruoli</option><option value="site">siti (Target)</option><option value="coverage">estese (Coverage)</option><option value="disaster">disaster</option></select>
 <select id="mbase" class="name"><option value="osm">sfondo OpenStreetMap</option><option value="sat">sfondo satellite (Esri)</option><option value="none">nessuno sfondo</option></select>
 <span id="mcount" style="color:var(--mut)"></span></div>
@@ -217,6 +217,7 @@ async function initMap(){if(cv){draw();return}
  $('#zin').onclick=()=>zoomBy(.7);$('#zout').onclick=()=>zoomBy(-.7);$('#zfit').onclick=()=>{recomputeVis();fit(VIS)};
  $('#pu').onclick=()=>panBy(0,-H/3);$('#pd').onclick=()=>panBy(0,H/3);$('#pl').onclick=()=>panBy(-W/3,0);$('#pr').onclick=()=>panBy(W/3,0);
  document.querySelectorAll('#tools .md').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+ $('#bdelset').onclick=async()=>{if(CURSET==='base'){$('#smsg').innerHTML='<span class="err">Il set base (file originali) non si puo\' eliminare.</span>';return}if(!confirm('Eliminare definitivamente il set "'+CURSET+'"? I run gia\' fatti conservano la propria copia delle AOI (cartella aoi_used).'))return;const r=await (await fetch('/api/aoi/delete',{method:'POST',body:JSON.stringify({name:CURSET})})).json();if(r.errors&&r.errors.length){$('#smsg').innerHTML='<span class="err">'+r.errors.map(esc).join('<br>')+'</span>';return}CURSET='base';await loadSetsList();await loadSet('base');fit(VIS);$('#smsg').innerHTML='<span class="ok">Set eliminato: torno al set base.</span>'};
  $('#bclose').onclick=()=>{if(DRAW.length<3){$('#smsg').innerHTML='<span class="err">Servono almeno 3 vertici.</span>';return}finishPoly()};$('#bundo').onclick=undo;$('#bdel').onclick=()=>{if(!SEL){$('#smsg').textContent='Seleziona un\'AOI da eliminare.';return}if(!confirm('Eliminare '+SEL.id+' dal set (il file originale non cambia)?'))return;snap();if(!SEL.isNew)DELCOUNT++;FEATS=FEATS.filter(f=>f!==SEL);SEL=null;visDirty=true;rebuildChips();renderForm();updDirty();draw()};
  $('#bkml').onclick=()=>$('#fkml').click();
  $('#fkml').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;const text=await file.text();

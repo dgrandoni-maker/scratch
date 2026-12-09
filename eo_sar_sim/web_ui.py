@@ -90,6 +90,14 @@ def save_set(body):
     return {"errors": [], "saved": name, "checks": [f"[{a}] {c}: {m}" for a, c, m in msgs]}
 
 
+def delete_set(body):
+    import shutil
+    name = body.get("name") or ""
+    if name in ("", "base"): return {"errors": ["il set 'base' (file originali) non si puo' eliminare"]}
+    if name not in set_names(): return {"errors": [f"set non trovato: {name}"]}
+    shutil.rmtree(os.path.join(SETS, name)); return {"errors": [], "deleted": name}
+
+
 def parse_kml(body):
     from simulator.aoiedit import parse_kml_text
     try: feats, notes = parse_kml_text(body.get("text") or "")
@@ -160,6 +168,7 @@ class H(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length", 0)); body = json.loads(self.rfile.read(n) or b"{}"); u = self.path
         sc = body.get("scenario") or {}
         if u == "/api/aoi/save": return self.send(200, save_set(body))
+        if u == "/api/aoi/delete": return self.send(200, delete_set(body))
         if u == "/api/kml/parse": return self.send(200, parse_kml(body))
         if u == "/api/validate": return self.send(200, {"errors": check(sc)})
         if u == "/api/save" or u == "/api/run":
