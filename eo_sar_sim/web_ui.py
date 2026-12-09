@@ -222,6 +222,7 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u = self.path.split("?")[0]
         if u == "/": return self.send(200, open(os.path.join(HERE, "web_ui.html"), "rb").read(), "text/html; charset=utf-8")
+        if u == "/help": return self.send(200, open(os.path.join(HERE, "help.html"), "rb").read(), "text/html; charset=utf-8")
         if u == "/api/config": return self.send(200, base())
         if u == "/api/aoi":
             q = dict(x.split("=", 1) for x in (self.path.split("?", 1)[1].split("&") if "?" in self.path else []) if "=" in x)

@@ -1,0 +1,400 @@
+<!-- Contenuto del tab Help (wiki). Ogni <article> e' una pagina; data-g = gruppo nell'indice.
+     I numeri con data-cfg="file.chiave.sottochiave" sono riempiti con il valore ATTUALE della configurazione aperta nell'interfaccia. -->
+
+<article id="h-intro" data-g="Introduzione" data-title="Che cosa simula">
+<h2>Che cosa simula</h2>
+<p>Il simulatore produce la <b>domanda di acquisizione</b> di una costellazione EO/SAR in un <b>mese generico</b>: quali richieste di acquisizione (<i>Acquisition Request</i>, AR) arrivano, quando, con quale finestra di tempo, su quale area e con quale sensore, e quali <b>scene</b> ne derivano. Non simula l'orbita dei satelliti, la loro disponibilita' o l'assegnazione dei task: simula solo la <i>domanda</i>.</p>
+<div class="note"><b>Mese generico.</b> Non c'e' nessuna stagionalita': illuminazione, meteo, cicli di eventi naturali o geopolitici non sono modellati. La data di <code>calendar.reference_month_start</code> (<span data-cfg="calendar.reference_month_start"></span>) e' solo un'ancora per avere timestamp ISO-8601 in UTC. Tutti gli orari sono UTC.</div>
+<h3>Principi di progetto</h3>
+<ul>
+<li><b>Il budget e' sulle scene, non sulle AR.</b> L'obiettivo mensile e' un numero di scene (<span data-cfg="budget.scene_target"></span>, tolleranza &plusmn;<span data-cfg="budget.tolerance" data-pct="1"></span>); il numero di AR e' un <i>risultato</i> della simulazione. Un fattore di intensita' globale viene calibrato per centrare l'obiettivo (vedi <a href="#h-budget">Budget e calibrazione</a>).</li>
+<li><b>Tutta la logica e' nei parametri.</b> Il codice non contiene numeri di scenario: sono nei file YAML della cartella <code>config/</code>, modificabili dai tab dell'interfaccia e salvabili come <i>scenari</i> (solo le differenze rispetto alla base).</li>
+<li><b>Riproducibilita'.</b> Stessa configurazione + stesso seme + stessi input = stessi risultati, bit per bit. Ogni run conserva una copia di quello che ha usato (<code>config_used/</code>, <code>aoi_used/</code>, checksum degli input).</li>
+<li><b>Coerenza dei dati.</b> CSV, XLSX, KML/KMZ ed Explorer HTML sono generati dagli stessi dati e controllati tra loro.</li>
+</ul>
+<h3>Le quattro classi di richiesta</h3>
+<table>
+<tr><th>Classe (<code>AR_Class</code>)</th><th>Modo</th><th>Che cos'e'</th><th>Pagina</th></tr>
+<tr><td><code>PLANNED_TARGET</code></td><td>Planned</td><td>Monitoraggio programmato di un sito (un'AOI piccola): una o piu' AR, con uno o piu' revisit.</td><td><a href="#h-planned">Planned sui siti</a></td></tr>
+<tr><td><code>PLANNED_COVERAGE</code></td><td>Planned</td><td>Passaggio di copertura a bassa risoluzione di una grande area (CA), una scena per cella.</td><td><a href="#h-coverage">Coverage</a>, <a href="#h-recovery">Recupero</a></td></tr>
+<tr><td><code>EVENT</code></td><td>Triggered</td><td>Catena di AR dopo un evento (terremoto, sversamento, escalation, ...).</td><td><a href="#h-events">Eventi</a></td></tr>
+<tr><td><code>CUE</code></td><td>Triggered</td><td>AR ad alta risoluzione innescata da una scena di coverage acquisita (tip&amp;cue).</td><td><a href="#h-tipcue">Tip&amp;Cue</a></td></tr>
+</table>
+</article>
+
+<article id="h-flow" data-g="Introduzione" data-title="Come funziona un run">
+<h2>Come funziona un run</h2>
+<p>Quando premi <b>Salva e lancia run</b> l'interfaccia salva lo scenario e avvia <code>run_all.py</code>, che esegue sette passi in ordine. Nel pannello "Run in corso" ogni passo ha il suo stato e il suo log espandibile.</p>
+<table>
+<tr><th>#</th><th>Passo</th><th>Cosa fa</th></tr>
+<tr><td>1</td><td>Controllo degli input</td><td><code>validate_inputs.py</code>: controlla AOI (CSV + KML), profili finestra e coerenza con le regole trigger. Errori = il run si ferma; avvisi = si prosegue.</td></tr>
+<tr><td>2</td><td>Simulazione e calibrazione</td><td><code>run_simulation.py</code>: genera AR e scene, ripetendo la generazione con un fattore <i>k</i> finche' le scene del mese sono vicine all'obiettivo. Scrive i CSV e <code>Run_Summary.json</code>.</td></tr>
+<tr><td>3</td><td>Validazione dei risultati</td><td><code>validate_sim.py</code>: oltre 50 controlli sui risultati (vedi <a href="#h-validation">Validazione</a>). Controlli falliti = passo arancione, il run prosegue.</td></tr>
+<tr><td>4</td><td>Export XLSX e KML</td><td>Cartella di lavoro Excel con riepiloghi e KML dei poligoni (AOI, TA, CA).</td></tr>
+<tr><td>5</td><td>Explorer</td><td>Pagina HTML con mappa e time bar, con controllo di coerenza rispetto a CSV, XLSX e KML.</td></tr>
+<tr><td>6</td><td>KML/KMZ con barra del tempo</td><td>File per Google Earth: AR visibili dall'invio alla chiusura finestra; scene visibili all'istante di acquisizione. Sopra la soglia di dimensione diventano KMZ.</td></tr>
+<tr><td>7</td><td>Registrazione del run</td><td>Aggiunge una riga a <code>output/runs_index.csv</code>.</td></tr>
+</table>
+<p>Il run scrive in <code>output/runN_AAAAMMGG_HHMMSS/</code> (o nella cartella indicata) e nel file <code>run.log</code>.</p>
+</article>
+
+<article id="h-input" data-g="Dati" data-title="Dati di input: AOI, TA, CA">
+<h2>Dati di input: AOI, Target Area e Coverage Area</h2>
+<p>L'input principale e' il catalogo delle <b>AOI</b> (<i>Area Of Interest</i>): un file CSV con gli attributi e un KML con i poligoni, entrambi indicizzati da <code>AOI_ID</code>. Le AOI vengono scelte nel tab <b>Mappa AOI</b> (set di AOI); di default si usano i file originali, mai modificati.</p>
+<h3>Da AOI a TA e CA</h3>
+<p>Ogni AOI e' classificata in base a categoria e area (<code>geometry.yaml</code>):</p>
+<table>
+<tr><th>Tipo</th><th>Regola</th><th>Cosa ne deriva</th><th>Richieste possibili</th></tr>
+<tr><td><b>Disaster</b></td><td><code>Category</code> = <span data-cfg="geometry.disaster_category"></span></td><td>1 <b>TA</b> = poligono dell'AOI (<code>TA_Type</code> = DISASTER_AOI)</td><td>Solo eventi (triggered)</td></tr>
+<tr><td><b>Sito</b></td><td>non disaster e area &le; <span data-cfg="geometry.site_max_area_km2"></span> km&sup2;</td><td>1 <b>TA</b> = poligono dell'AOI (AOI_SITE)</td><td>Planned sul sito + eventi</td></tr>
+<tr><td><b>Estesa</b></td><td>non disaster e area &gt; soglia</td><td>Divisa in <b>CA</b> a griglia; nessun TA fisso</td><td>Coverage + eventi (con TA creato all'evento) + tip&amp;cue</td></tr>
+</table>
+<h3>Come si costruiscono le CA</h3>
+<ol>
+<li>Numero di CA per AOI estesa = <code>ceil(area / coverage_cell_target_km2)</code> (<span data-cfg="geometry.coverage_cell_target_km2"></span> km&sup2;), limitato a un massimo di <span data-cfg="geometry.max_ca_per_aoi"></span>.</li>
+<li>Il rettangolo dell'AOI (bounding box) e' diviso in una griglia di righe e colonne che approssima celle quadrate; l'area di ogni CA e' ripartita in proporzione alla superficie sferica delle celle.</li>
+<li>Per ogni CA si calcolano le scene necessarie: <code>area / (area_scena &times; (1 &minus; sovrapposizione))</code>, con sovrapposizione <span data-cfg="coverage.overlap_fraction"></span>. Se con Stripmap bastano al massimo <span data-cfg="coverage.stripmap_max_scenes"></span> scene il modo e' <b>STRIPMAP</b> (aree piccole), altrimenti <b>SCANSAR</b> (aree grandi, con scene da 10.000 km&sup2;).</li>
+<li>Il CA e' diviso in una griglia di celle-scena (una scena per cella); l'elenco delle celle e' fisso per tutto il run.</li>
+</ol>
+<h3>Attributi che contano per il modello</h3>
+<ul>
+<li><code>Category</code>, <code>Subcategory</code>, <code>Hazard_Context</code>: scelgono quali trigger possono colpire l'AOI (<a href="#h-events">regole <code>aoi_rules</code></a>) e il profilo di finestra (<a href="#h-planned">profili</a>).</li>
+<li><code>Priority_Tier</code> (Tier 1/2/3, "UNSET" se vuoto): peso nell'assegnare le serie ai siti, numero di passaggi di coverage e priorita' delle richieste (<a href="#h-priority">Priorita'</a>).</li>
+<li><code>AOI_Area_km2</code>, bounding box e centro: derivati dalla geometria; nell'editor mappa vengono ricalcolati.</li>
+</ul>
+<div class="note">Le categorie o sottocategorie nuove richiedono almeno una regola in <code>events.aoi_rules</code> (ogni AOI deve corrisponderne una) e, per le finestre planned, un profilo (altrimenti vale il ripiego). Il controllo degli input lo segnala prima del run.</div>
+</article>
+
+<article id="h-period" data-g="Dati" data-title="Periodo simulato e KPI del mese">
+<h2>Periodo simulato e KPI del mese</h2>
+<p>Il simulatore non genera solo il mese: aggiunge dei <b>margini</b> prima e dopo, cosi' a inizio mese ci sono gia' richieste in corso e a fine mese le richieste possono chiudersi dopo. I margini sono estratti a caso una volta per run.</p>
+<svg viewBox="0 0 640 110" class="dia" role="img" aria-label="Linea del tempo del periodo simulato">
+<rect x="20" y="40" width="90" height="26" class="d-m"/><rect x="110" y="40" width="380" height="26" class="d-a"/><rect x="490" y="40" width="90" height="26" class="d-m"/><rect x="580" y="40" width="40" height="26" class="d-g"/>
+<text x="65" y="57" text-anchor="middle">warm-up</text><text x="300" y="57" text-anchor="middle">mese di riferimento (KPI)</text><text x="535" y="57" text-anchor="middle">cool-down</text><text x="600" y="57" text-anchor="middle">grace</text>
+<g class="d-t"><text x="20" y="30">T0</text><text x="110" y="30" text-anchor="middle">M0</text><text x="490" y="30" text-anchor="middle">M1</text><text x="580" y="30" text-anchor="middle">T1</text><text x="620" y="30" text-anchor="end">T1 + grace_h</text></g>
+<text x="65" y="88" text-anchor="middle" class="d-s">5-10 giorni</text><text x="535" y="88" text-anchor="middle" class="d-s">5-10 giorni</text><text x="600" y="88" text-anchor="middle" class="d-s">solo recuperi</text>
+</svg>
+<ul>
+<li><b>Mese</b>: <span data-cfg="calendar.month_days"></span> giorni da <code>M0</code> a <code>M1</code> (esclusa). Tutti i KPI mensili sono calcolati qui.</li>
+<li><b>Warm-up</b> (<span data-cfg="calendar.warmup_days"></span> giorni) e <b>cool-down</b> (<span data-cfg="calendar.cooldown_days"></span> giorni): estratti a caso (intervallo [min, max]) una volta per run. Il periodo simulato va da <code>T0 = M0 &minus; warm-up</code> a <code>T1 = M1 + cool-down</code>.</li>
+<li><b>Flag nei file</b>: <code>In_Month_Catalog</code> (AR) e' vero se l'<i>invio</i> cade nel mese; <code>In_Month</code> (scene) e' vero se l'<i>istante di acquisizione</i> cade nel mese. AR e scene dei margini restano nei file con flag falso.</li>
+<li><b>Orizzonte di recupero</b>: i recuperi di coverage possono arrivare fino a <code>T1 + grace_h</code> (<span data-cfg="coverage.recovery.grace_h"></span> h), vedi <a href="#h-recovery">Recupero</a>.</li>
+<li>Il numero di serie, passaggi ed eventi del periodo e' scalato per <code>durata del periodo / durata del mese</code>, cosi' il ritmo mensile resta quello configurato.</li>
+</ul>
+</article>
+
+<article id="h-sensors" data-g="Modello" data-title="Sensori, modi ed esito delle scene">
+<h2>Sensori, modi ed esito delle scene</h2>
+<table>
+<tr><th>Modo</th><th>Sensore</th><th>GSD (m)</th><th>Swath (km)</th><th>Scena (km&sup2;)</th><th>Scene/revisit su Target</th><th>Uso</th></tr>
+<tr><td>EO_VHR</td><td>EO</td><td data-cfg="sensors.modes.EO_VHR.gsd_m"></td><td data-cfg="sensors.modes.EO_VHR.swath_km"></td><td data-cfg="sensors.modes.EO_VHR.scene_km2"></td><td data-cfg="sensors.modes.EO_VHR.scenes_per_revisit_target"></td><td>Target (planned, evento, cue)</td></tr>
+<tr><td>SPOTLIGHT</td><td>SAR</td><td data-cfg="sensors.modes.SPOTLIGHT.gsd_m"></td><td data-cfg="sensors.modes.SPOTLIGHT.swath_km"></td><td data-cfg="sensors.modes.SPOTLIGHT.scene_km2"></td><td data-cfg="sensors.modes.SPOTLIGHT.scenes_per_revisit_target"></td><td>Target; mai coverage</td></tr>
+<tr><td>STRIPMAP</td><td>SAR</td><td data-cfg="sensors.modes.STRIPMAP.gsd_m"></td><td data-cfg="sensors.modes.STRIPMAP.swath_km"></td><td data-cfg="sensors.modes.STRIPMAP.scene_km2"></td><td data-cfg="sensors.modes.STRIPMAP.scenes_per_revisit_target"></td><td>Target, coverage di aree piccole, eventi su AOI estese</td></tr>
+<tr><td>SCANSAR</td><td>SAR</td><td data-cfg="sensors.modes.SCANSAR.gsd_m"></td><td data-cfg="sensors.modes.SCANSAR.swath_km"></td><td data-cfg="sensors.modes.SCANSAR.scene_km2"></td><td>&ndash;</td><td>Solo coverage di aree grandi</td></tr>
+</table>
+<p>Regole: le richieste su Target usano solo <code>target_allowed_modes</code> (EO_VHR, Spotlight, Stripmap); quelle di Coverage solo <code>coverage_allowed_modes</code> (Stripmap, ScanSAR). Il validatore le verifica.</p>
+<h3>Esito di una scena</h3>
+<p>Ogni scena riceve un esito indipendente, <code>Acquired</code> o <code>Failed</code>, estratto con una probabilita' di successo:</p>
+<ul>
+<li><b>SAR</b>: <span data-cfg="sensors.success_probability.SAR"></span> (le nuvole non contano).</li>
+<li><b>EO</b>: dipende dal limite di nuvolosita' richiesto, che a sua volta dipende dalla priorita' (<code>max_cloud_cover_pct_by_priority</code>): P1 &rarr; <span data-cfg="sensors.max_cloud_cover_pct_by_priority.P1"></span>%, P2 &rarr; <span data-cfg="sensors.max_cloud_cover_pct_by_priority.P2"></span>%, P3 &rarr; <span data-cfg="sensors.max_cloud_cover_pct_by_priority.P3"></span>%, P4 &rarr; <span data-cfg="sensors.max_cloud_cover_pct_by_priority.P4"></span>%. Probabilita' di successo per limite 10/20/30%: <span data-cfg="sensors.success_probability.EO_by_cloud_cap_pct"></span>. Limite piu' largo, piu' successo.</li>
+</ul>
+<p>L'esito conta per i tip&amp;cue (solo scene acquisite innescano un cue) e per il recupero della coverage (le scene mancate vanno ripetute). Non influisce sul budget: le scene del mese si contano a prescindere dall'esito.</p>
+</article>
+
+<article id="h-planned" data-g="Modello" data-title="Planned sui siti (Target)">
+<h2>Richieste planned sui siti</h2>
+<p>E' la domanda di monitoraggio programmato dei <b>siti</b> (AOI piccole non disaster). Si ragiona per <b>serie</b>: una serie e' una domanda di monitoraggio di un sito, che poi viene trasformata in una o piu' AR.</p>
+<h3>1. Quante serie, dove, con che priorita'</h3>
+<ol>
+<li>Numero di serie = <code>planned_target_series_per_month</code> (<span data-cfg="planning.planned_target_series_per_month"></span>) &times; <i>k</i> &times; fattore periodo.</li>
+<li>Ogni serie e' assegnata a un sito estratto <b>con ripetizione</b> con peso del tier: <span data-cfg="planning.tier_weights"></span>. I siti Tier 1 ricevono piu' serie.</li>
+<li>La priorita' e' assegnata con quote esatte (<span data-cfg="planning.priority_mix"></span>), favorendo i siti di tier migliore (<a href="#h-priority">Priorita'</a>).</li>
+<li>L'istante di invio della prima richiesta e' estratto con il <b>ritmo di invio</b>: pesi per ora UTC e per giorno della settimana (campionamento per scarto), quindi piu' invii in orario lavorativo e nei giorni feriali. Con <code>submission_rhythm.enabled: false</code> e' uniforme.</li>
+</ol>
+<h3>2. Piano di monitoraggio e modo</h3>
+<p>Il piano e' scelto con pesi che dipendono dalla priorita' (<code>monitoring_plan_weights</code>); il numero di revisit e' un intero uniforme nell'intervallo del piano. Il modo (EO_VHR / Spotlight / Stripmap) e' scelto con <code>target_mode_mix</code>.</p>
+<table>
+<tr><th>Piano</th><th>Cadenza (h)</th><th>Revisit</th><th>Materializzazione</th></tr>
+<tr><td>SINGLE_SHOT</td><td>&ndash;</td><td>1</td><td>una AR</td></tr>
+<tr><td>DAILY</td><td data-cfg="planning.monitoring_plans.DAILY.interval_h"></td><td data-cfg="planning.monitoring_plans.DAILY.revisits"></td><td>split</td></tr>
+<tr><td>EVERY_48H</td><td data-cfg="planning.monitoring_plans.EVERY_48H.interval_h"></td><td data-cfg="planning.monitoring_plans.EVERY_48H.revisits"></td><td>split</td></tr>
+<tr><td>TWICE_WEEKLY</td><td data-cfg="planning.monitoring_plans.TWICE_WEEKLY.interval_h"></td><td data-cfg="planning.monitoring_plans.TWICE_WEEKLY.revisits"></td><td>single</td></tr>
+<tr><td>WEEKLY</td><td data-cfg="planning.monitoring_plans.WEEKLY.interval_h"></td><td data-cfg="planning.monitoring_plans.WEEKLY.revisits"></td><td>single</td></tr>
+</table>
+<h3>3. Materializzazione: da serie ad AR</h3>
+<ul>
+<li><b>single</b>: una sola AR con tutti i revisit; i revisit sono distribuiti uniformemente nella finestra, ciascuno in una propria sotto-finestra.</li>
+<li><b>split</b>: una AR per revisit, ognuna con un revisit. La prima e' inviata all'istante estratto; le successive vengono inviate tra il 20% e l'80% di una cadenza prima della loro finestra. Le AR di una serie condividono <code>Series_ID</code> e hanno <code>Series_Seq</code> 1..N.</li>
+<li>Con <code>materialization_override</code> si forza <i>single</i> o <i>split</i> per tutti i piani (confronto A/B).</li>
+</ul>
+<h3>4. Finestra di acquisizione</h3>
+<p>Con i profili attivi (<code>window_profiles.enabled</code>) la durata dipende dal tipo di AOI: il file <code>Acquisition_Window_Profiles.csv</code> da' per categoria e sottocategoria un minimo, un nominale e un massimo (ore), e la durata e' estratta con <b>distribuzione triangolare</b>.</p>
+<table>
+<tr><th>Caso</th><th>Durata finestra</th></tr>
+<tr><td>AR singola (1 revisit)</td><td>durata del profilo</td></tr>
+<tr><td>Serie <i>split</i></td><td>durata del profilo, al massimo la cadenza</td></tr>
+<tr><td>Piano ricorrente in una AR (<i>single</i>)</td><td>durata del profilo + (revisit &minus; 1) &times; cadenza</td></tr>
+</table>
+<p>Se manca il profilo della sottocategoria vale la <b>mediana dei profili della categoria</b> (<code>fallback: category_median</code>) o la tabella <code>single_shot_window_h</code> (per sensore e priorita'). Con i profili disattivati vale la regola precedente: finestra = revisit &times; cadenza (o la tabella per la AR singola). Il profilo si modifica dal tab <b>planning</b> &rarr; "Apri editor profili".</p>
+<h3>5. Inizio della finestra</h3>
+<p>La finestra inizia <code>lead_time_h</code> ore dopo l'invio, con un valore uniforme nell'intervallo della priorita' (P1 <span data-cfg="planning.lead_time_h.P1"></span>, P2 <span data-cfg="planning.lead_time_h.P2"></span>, P3 <span data-cfg="planning.lead_time_h.P3"></span>, P4 <span data-cfg="planning.lead_time_h.P4"></span> ore). Priorita' alta = tempi di preavviso brevi.</p>
+</article>
+
+<article id="h-coverage" data-g="Modello" data-title="Coverage (CA)">
+<h2>Coverage: copertura a bassa risoluzione delle aree estese</h2>
+<p>Le AOI estese (mari, rotte, regioni) non hanno un target fisso: vengono sorvegliate con <b>passaggi di copertura</b> ripetuti nel mese. Un passaggio e' una AR <code>PLANNED_COVERAGE</code> su un CA, con <b>una scena per cella</b> della griglia del CA.</p>
+<ol>
+<li><b>Quanti passaggi</b>: per ogni CA il valore atteso e' <code>passes_per_ca_per_month[tier]</code> &times; <i>k</i> &times; fattore periodo (Tier 1: <span data-cfg="coverage.passes_per_ca_per_month.Tier 1"></span>, Tier 2: <span data-cfg="coverage.passes_per_ca_per_month.Tier 2"></span>, Tier 3: <span data-cfg="coverage.passes_per_ca_per_month.Tier 3"></span>, UNSET: <span data-cfg="coverage.passes_per_ca_per_month.UNSET"></span>). Il numero effettivo e' la parte intera piu' 1 con probabilita' pari alla parte frazionaria.</li>
+<li><b>Quando</b>: i passaggi di un CA sono <i>stratificati</i> nel tempo (uno per ciascuna fascia del periodo, con posizione casuale nella fascia): copertura ripetuta, non a grappoli.</li>
+<li><b>Priorita'</b>: assegnata con <code>coverage.priority_mix</code> in base al tier dell'AOI.</li>
+<li><b>Finestra</b>: <code>ceil(celle / scenes_per_day) &times; 24 h</code> (con <span data-cfg="coverage.scenes_per_day"></span> scene/giorno), limitata tra <span data-cfg="coverage.min_window_h"></span> e <span data-cfg="coverage.max_window_h"></span> ore. Esempio: 10 celle ScanSAR / 2,5 = 4 giorni.</li>
+<li><b>Inizio</b>: <code>lead_time_h</code> della priorita' dopo l'invio.</li>
+<li><b>Scene</b>: la cella <i>i</i> viene acquisita nella i-esima frazione della finestra, in un punto casuale (10%-90%) della frazione. Ogni scena ha il suo bounding box (<code>Scene_Min/Max_Lat/Lon</code>) ed esito (<a href="#h-sensors">esito</a>).</li>
+</ol>
+<p>Le scene acquisite di coverage a bassa risoluzione sono i "tip" da cui nascono i <a href="#h-tipcue">tip&amp;cue</a>.</p>
+</article>
+
+<article id="h-recovery" data-g="Modello" data-title="Recupero della coverage">
+<h2>Recupero della coverage</h2>
+<p>Poiche' alcune scene falliscono, un passaggio puo' restare incompleto. Il simulatore garantisce che <b>ogni CA abbia almeno una copertura completa</b> (tutte le celle acquisite) entro la fine del periodo simulato piu' il margine <code>grace_h</code>: puo' cadere anche nei giorni prima o dopo il mese.</p>
+<h3>Algoritmo (per ogni CA)</h3>
+<ol>
+<li>Se esiste gia' un passaggio completo (nessuna cella mancata e nessuna cella oltre l'orizzonte <code>H = T1 + grace_h</code>), non si fa niente.</li>
+<li>Altrimenti si parte dal passaggio con <b>meno celle mancanti</b> (a parita', il piu' vecchio).</li>
+<li>Si crea una AR di recupero (<code>Monitoring_Plan = COVERAGE_RECOVERY</code>, <code>Parent_AR_ID</code> = richiesta precedente) <b>solo per le celle mancanti</b>. Invio: da <span data-cfg="coverage.recovery.resubmit_delay_h"></span> ore dopo la chiusura della finestra precedente; inizio: preavviso preso dal tratto basso dell'intervallo della priorita' (frazione <span data-cfg="coverage.recovery.lead_time_fraction"></span>, il recupero e' urgente); finestra minima <span data-cfg="coverage.recovery.min_window_h"></span> h.</li>
+<li>Se non c'e' posto prima dell'orizzonte si fa un <b>tentativo stretto</b>: ritardo e preavviso minimi, finestra fino all'orizzonte (se resta sotto <code>tight_min_window_h</code> ci si ferma).</li>
+<li>Le scene di recupero possono fallire a loro volta: si riprova fino a <span data-cfg="coverage.recovery.max_retries"></span> volte.</li>
+</ol>
+<p>I recuperi usano un generatore casuale separato, cosi' il resto della simulazione non cambia se si attivano o disattivano. Sono AR <code>PLANNED_COVERAGE</code> a tutti gli effetti (anche per il tip&amp;cue). Il validatore verifica la copertura completa di tutte le CA.</p>
+</article>
+
+<article id="h-events" data-g="Modello" data-title="Eventi e trigger">
+<h2>Eventi e trigger</h2>
+<p>Gli eventi (terremoti, esondazioni, sversamenti, escalation militari, ...) generano <b>serie post-evento</b>: catene di AR collegate (<code>EVENT</code>, modo <i>Triggered</i>) che iniziano subito dopo l'evento. Si configurano in <code>events.yaml</code> (tab <b>events</b>).</p>
+<h3>1. Quanti eventi e quando</h3>
+<p>Per ogni trigger: <code>monthly_count</code> &times; <i>k</i> &times; fattore periodo eventi (arrotondato), con istante uniforme nel periodo. Trigger attuali: <span data-keys="events.triggers"></span>.</p>
+<h3>2. Su quale AOI: regole di coerenza</h3>
+<p>Le regole <code>aoi_rules</code> dicono quali trigger sono possibili per ogni AOI (con peso). <b>Vince la prima regola</b> che corrisponde a categoria, sottocategoria (regex) e hazard (regex); l'ordine conta. Per ogni trigger si forma l'insieme delle AOI compatibili e l'AOI dell'evento e' estratta con il peso della regola. Cosi' un terremoto non cade su un porto e un cable cut cade su un corridoio cavi.</p>
+<h3>3. Dove, quanto grande, con quale modo</h3>
+<ul>
+<li><b>Sito o disaster</b>: il target e' il TA dell'AOI; il modo e' estratto con i pesi <code>modes</code> del trigger.</li>
+<li><b>AOI estesa</b>: viene creato un TA <i>evento</i> in un punto casuale dell'AOI, di dimensione <code>geometry.event_ta_km2[trigger]</code> (o default <span data-cfg="geometry.event_ta_km2.default"></span> km&sup2;); il modo e' <code>large_aoi_event_mode</code> (<span data-cfg="events.large_aoi_event_mode"></span>).</li>
+</ul>
+<h3>4. La catena di AR</h3>
+<svg viewBox="0 0 640 120" class="dia" role="img" aria-label="Catena di AR dopo un evento">
+<line x1="20" y1="90" x2="620" y2="90" class="d-ax"/>
+<circle cx="40" cy="90" r="5" class="d-e"/><text x="40" y="112" text-anchor="middle" class="d-s">evento</text>
+<rect x="90" y="30" width="110" height="22" class="d-a"/><text x="145" y="45" text-anchor="middle">AR 1</text>
+<rect x="250" y="30" width="110" height="22" class="d-a"/><text x="305" y="45" text-anchor="middle">AR 2</text>
+<rect x="410" y="30" width="110" height="22" class="d-a"/><text x="465" y="45" text-anchor="middle">AR 3 ...</text>
+<line x1="40" y1="90" x2="90" y2="52" class="d-l"/><text x="58" y="84" class="d-s">latenza</text>
+<line x1="90" y1="62" x2="250" y2="62" class="d-l"/><text x="170" y="75" text-anchor="middle" class="d-s">passo = revisit/AR &times; cadenza</text>
+</svg>
+<ul>
+<li><b>Invio della prima AR</b> = istante evento + <code>latency_min</code> (casuale nell'intervallo del trigger: pochi minuti per i terremoti, ore per i cicloni).</li>
+<li><b>Numero di AR</b> = <code>ceil(revisits_total / revisits_per_ar)</code>. Passo tra le AR = <code>revisits_per_ar &times; nominal_interval_h</code>. Le AR successive alla prima hanno un piccolo ritardo casuale (0-1 h).</li>
+<li><b>Finestra</b>: inizia all'invio; durata in <code>window_h</code> (12-24 h) oppure, con probabilita' <code>short_window_probability</code>, breve (6-8 h). Mai oltre 24 h, e sempre almeno 1 h in meno del passo, cosi' le finestre della stessa serie non si sovrappongono.</li>
+<li><b>Priorita'</b>: estratta per serie con il <code>priority_mix</code> del trigger (o quello globale); tutte le AR della serie hanno la stessa.</li>
+</ul>
+<h3>5. Domanda correlata (clustering)</h3>
+<p>Alcuni eventi sono <b>conseguenze</b> di un altro evento dello stesso tipo (repliche sismiche, nuove ondate di piena, propagazione di incendi). Per i trigger in <code>clustering.triggers</code>, una quota <code>follow_on_fraction</code> degli eventi diventa "successiva" a un evento precedente scelto a caso:</p>
+<ul>
+<li><b>stessa AOI</b> del primo;</li>
+<li><b>istante</b> = primo + tempo esponenziale di media <code>decay_h</code> ore (se resta nel periodo);</li>
+<li><b>posizione</b> entro <code>radius_km</code> dal primo (sulle AOI estese).</li>
+</ul>
+<p>Il <b>numero di eventi per trigger non cambia</b>: cambia solo la distribuzione, a grappoli invece che uniforme. Vale solo per Earthquake, Volcano, Flood e Wildfire con la configurazione di base; si disattiva con <code>clustering.enabled: false</code>.</p>
+</article>
+
+<article id="h-tipcue" data-g="Modello" data-title="Tip&amp;Cue">
+<h2>Tip&amp;Cue</h2>
+<p>Una scena di coverage a bassa risoluzione acquisita (il <b>tip</b>) puo' mostrare qualcosa da verificare ad alta risoluzione (il <b>cue</b>). Si configura in <code>tipcue.yaml</code>.</p>
+<ol>
+<li><b>Chi puo' generare un cue</b>: le scene di AR <code>PLANNED_COVERAGE</code> (recuperi inclusi) con modo in <code>source_modes</code> (<span data-cfg="tipcue.source_modes"></span>), e solo se <b>acquisite</b> (<code>only_acquired_scenes</code>).</li>
+<li><b>Probabilita'</b>: per scena, <span data-cfg="tipcue.cue_probability.default"></span> di default (circa meta' delle scene), con valori per categoria (<span data-cfg="tipcue.cue_probability.by_category"></span>: i corridoi cavi hanno meno anomalie).</li>
+<li><b>Posizione</b>: un TA di <span data-cfg="tipcue.target_area_km2"></span> km&sup2; con centro casuale <b>dentro la scena madre</b> (<code>Parent_Scene_ID</code>).</li>
+<li><b>Invio</b>: istante della scena + tempo di rilevamento <span data-cfg="tipcue.detection_latency_min"></span> minuti.</li>
+<li><b>Finestra</b>: inizia all'invio; <span data-cfg="tipcue.window_h"></span> h, con probabilita' <span data-cfg="tipcue.short_window.probability"></span> breve (<span data-cfg="tipcue.short_window.window_h"></span> h).</li>
+<li><b>Modo</b>: pesi di <code>tipcue.modes</code> (default o per categoria): EO_VHR, Spotlight o Stripmap.</li>
+<li><b>Priorita'</b>: ereditata dalla coverage madre. Un cue <b>non genera altri cue</b>.</li>
+</ol>
+<p>Il numero di cue non e' un parametro: deriva dalla coverage e segue la calibrazione. Si vede nell'Explorer con i filtri per classe (CUE).</p>
+</article>
+
+<article id="h-priority" data-g="Modello" data-title="Priorita' P1-P4">
+<h2>Priorita' P1-P4</h2>
+<p>Ogni AR ha una priorita' da P1 (massima) a P4. La priorita' influenza:</p>
+<ul>
+<li>il <b>preavviso</b> (<code>lead_time_h</code>): P1 parte quasi subito, P4 puo' aspettare giorni;</li>
+<li>la <b>nuvolosita' massima</b> richiesta all'EO e quindi la probabilita' di successo (<a href="#h-sensors">Sensori</a>);</li>
+<li>i <b>piani di monitoraggio</b> possibili e la loro frequenza (<code>monitoring_plan_weights</code>);</li>
+<li>la <b>finestra</b> di default delle AR singole (tabella <code>single_shot_window_h</code>) quando non c'e' un profilo.</li>
+</ul>
+<h3>Come viene assegnata</h3>
+<p>Per le serie planned e per i passaggi di coverage l'assegnazione e' a <b>quote esatte</b>: i conteggi per priorita' seguono il <code>priority_mix</code> (arrotondamento a resti maggiori). Ogni elemento riceve un punteggio = rango del tier (Tier 1 = 0, Tier 2 = 1, Tier 3 = 2, UNSET = 1,5) + rumore gaussiano (&sigma; = 0,8); gli elementi con punteggio piu' basso (tier migliore) ricevono le priorita' piu' alte. Quindi i siti Tier 1 tendono ad avere P1/P2, ma non e' deterministico.</p>
+<p>Per gli <b>eventi</b> la priorita' e' estratta per serie con il <code>priority_mix</code> del trigger. Per i <b>cue</b> e' ereditata dalla coverage; per i <b>recuperi</b> dal passaggio base.</p>
+</article>
+
+<article id="h-budget" data-g="Modello" data-title="Budget e calibrazione">
+<h2>Budget e calibrazione</h2>
+<p>Il vincolo del modello e' sulle <b>scene del mese</b>: il numero di scene con istante previsto dentro il mese di riferimento, a prescindere dall'esito, deve avvicinare <code>scene_target</code> (<span data-cfg="budget.scene_target"></span>). Le AR sono un risultato.</p>
+<h3>Il fattore di intensita' k</h3>
+<p>Un solo fattore globale <i>k</i> moltiplica il numero di <b>serie planned</b>, di <b>passaggi di coverage</b> e di <b>eventi</b>; i cue derivano dalla coverage e seguono. La calibrazione e' un semplice punto fisso:</p>
+<ol>
+<li>si parte con <i>k</i> = 1 e si genera l'intero set di AR e scene con il seme della configurazione;</li>
+<li>si contano le scene del mese <i>s</i>; scarto = (<i>s</i> &minus; target) / target;</li>
+<li>se |scarto| &le; <span data-cfg="budget.calibration.stop_tolerance" data-pct="1"></span> ci si ferma; altrimenti <i>k</i> &larr; <i>k</i> &times; target / <i>s</i> e si ripete;</li>
+<li>al massimo <span data-cfg="budget.calibration.max_iterations"></span> iterazioni; si tiene l'iterazione con scarto minore;</li>
+<li>se lo scarto finale supera la <b>tolleranza</b> (<span data-cfg="budget.tolerance" data-pct="1"></span>) viene emesso un avviso, e il validatore segnala il controllo come fallito.</li>
+</ol>
+<p>Nel log del passo "Simulazione e calibrazione" si vede ogni iterazione ("iteration 2: k=0.888 scenes in month=19181 (+6.6%)"). Con <code>calibration.enabled: false</code> si usa <i>k</i> = 1.</p>
+<div class="note"><b>Cosa significa per i parametri.</b> Se aumenti, per esempio, <code>monthly_count</code> di un trigger, la calibrazione ridimensionera' <i>tutto</i> per restare al budget: cambia il <i>mix</i> della domanda, non il totale delle scene. Per cambiare il totale modifica <code>scene_target</code>.</div>
+</article>
+
+<article id="h-random" data-g="Modello" data-title="Casualita' e riproducibilita'">
+<h2>Casualita' e riproducibilita'</h2>
+<p>Il generatore e' <code>numpy.random.default_rng</code> inizializzato dal <code>seed</code> del calendario (<span data-cfg="calendar.seed"></span>). Lo stesso seme con gli stessi parametri e input produce risultati identici; cambiando il seme si ottiene un altro "mese generico" statisticamente equivalente.</p>
+<p>Alcune parti usano <b>flussi casuali separati</b>, cosi' attivarle o disattivarle non sposta le estrazioni del resto:</p>
+<table>
+<tr><th>Flusso</th><th>Usato per</th></tr>
+<tr><td>principale (seme)</td><td>serie, passaggi, eventi, cue, esiti</td></tr>
+<tr><td>seme + 7</td><td>durata di warm-up e cool-down</td></tr>
+<tr><td>[seme, 4242]</td><td>durate delle finestre dai profili</td></tr>
+<tr><td>[seme, 5151]</td><td>clustering degli eventi</td></tr>
+<tr><td>[seme, 6161]</td><td>ritmo di invio delle richieste planned</td></tr>
+<tr><td>[seme, 7919]</td><td>recupero della coverage</td></tr>
+</table>
+<p>Il run registra in <code>Run_Summary.json</code> l'hash della configurazione e i checksum di AOI e profili, e copia la configurazione usata: un run si puo' sempre rifare.</p>
+</article>
+
+<article id="h-output" data-g="Risultati" data-title="File prodotti">
+<h2>File prodotti da un run</h2>
+<table>
+<tr><th>File</th><th>Contenuto</th></tr>
+<tr><td><code>AR_Catalog.csv</code></td><td>Una riga per AR: classe, AOI, target/CA, modo e sensore, priorita', invio, finestra, revisit, serie, parent, flag <code>In_Month_Catalog</code>.</td></tr>
+<tr><td><code>Scene_Production.csv</code></td><td>Una riga per scena: AR di appartenenza, istante, posizione/bbox, esito simulato, <code>In_Month</code>.</td></tr>
+<tr><td><code>Target_Areas.csv</code></td><td>TA dei siti e disaster, TA evento e TA cue, con poligono WKT e scena madre (cue).</td></tr>
+<tr><td><code>Coverage_Areas.csv</code></td><td>CA con modo, scene per passaggio e poligono.</td></tr>
+<tr><td><code>Run_Summary.json</code></td><td>KPI, periodo simulato, traccia di calibrazione, hash della config, checksum degli input.</td></tr>
+<tr><td><code>EO_SAR_Simulation.xlsx</code> / <code>.kml</code></td><td>Riepiloghi per categoria, classe, trigger, AOI; poligoni di AOI, TA e CA.</td></tr>
+<tr><td><code>EO_SAR_Explorer.html</code></td><td>Mappa interattiva con time bar, filtri per classe, sensore (EO/SAR), modo SAR, priorita'.</td></tr>
+<tr><td><code>EO_SAR_AR_TimeBar.kmz</code>, <code>EO_SAR_Scenes_TimeBar.kmz</code></td><td>Per Google Earth: AR visibili dall'invio alla fine finestra; scene all'istante di acquisizione per 6 h (grigio = non acquisita).</td></tr>
+<tr><td><code>config_used/</code>, <code>aoi_used/</code></td><td>Copia della configurazione e delle AOI usate (e del file profili).</td></tr>
+<tr><td><code>run.log</code></td><td>Log completo del run con i marcatori dei passi.</td></tr>
+</table>
+<h3>Colonne da conoscere</h3>
+<ul>
+<li><code>AR_Mode</code>: <i>Planned</i> o <i>Triggered</i>; <code>Trigger_Type</code>, <code>Event_Time_UTC</code> e <code>Submission_Latency_Min</code> solo per le triggered.</li>
+<li><code>Acq_Window_Start_UTC</code> / <code>End</code> / <code>Hours</code>: finestra in cui le scene possono essere acquisite; <code>Requested_Response_Time_h</code> = fine finestra &minus; invio.</li>
+<li><code>Series_ID</code>, <code>Series_Seq</code>, <code>Series_Len</code>: appartenenza a una serie (planned split, evento, recupero, cue).</li>
+<li><code>Parent_AR_ID</code>, <code>Parent_Scene_ID</code>: legame dei recuperi (AR precedente) e dei cue (AR e scena di coverage).</li>
+<li><code>Expected_Total_Scenes</code> = revisit &times; scene per revisit; il numero di scene effettive nel file coincide.</li>
+</ul>
+<p>Tutti gli orari sono UTC e coincidono tra CSV, XLSX, KML ed Explorer.</p>
+</article>
+
+<article id="h-validation" data-g="Risultati" data-title="Validazione">
+<h2>Validazione</h2>
+<p>Due livelli di controllo, entrambi nel log del run:</p>
+<h3>Prima del run: <code>validate_inputs.py</code> e schema</h3>
+<ul>
+<li>Lo <b>schema</b> verifica ogni YAML: chiavi sconosciute (errori di battitura), tipi, intervalli, somme dei mix; la validazione parte da sola dopo ogni modifica nell'interfaccia.</li>
+<li>Controlli <b>incrociati</b> tra parametri: un trigger senza regola <code>aoi_rules</code>, un piano usato nei pesi ma non definito, modi non ammessi.</li>
+<li>Controlli sugli <b>input AOI</b>: colonne, ID duplicati, coordinate e bounding box validi, aree, tier, poligoni nel KML, categorie senza profilo finestra, trigger senza AOI che li ospiti.</li>
+</ul>
+<p><b>Errori</b> bloccano il run, <b>avvisi</b> (<code>ATTENZIONE</code>) no.</p>
+<h3>Dopo il run: <code>validate_sim.py</code></h3>
+<p>Oltre 50 controlli, ognuno <code>PASS</code> o <code>FAIL</code>; il numero di fallimenti e' in "FAILS: N". Famiglie:</p>
+<ul>
+<li><b>Struttura e regole del framework</b>: ID unici; coverage solo Stripmap/ScanSAR; target solo EO/Spotlight/Stripmap; triggered con evento e planned senza; Total = revisit &times; scene; timestamp ISO UTC.</li>
+<li><b>Tempo</b>: finestre coerenti, scene dentro la finestra, margini pre/post mese nei limiti del calendario, nessuna rampa iniziale, flag <code>In_Month</code> corretti; scene del mese entro la tolleranza del budget.</li>
+<li><b>Planned</b>: finestra dopo l'invio, entro i limiti del profilo; serie <i>split</i> complete.</li>
+<li><b>Coverage</b>: scene e modo come da CA, scene dentro il CA, passaggi ripetuti, copertura completa di ogni CA, coerenza dei recuperi.</li>
+<li><b>Tip&amp;cue</b>: scena madre acquisita e a bassa risoluzione, TA dentro la scena, latenza nel range, priorita' ereditata, nessun cue da cue.</li>
+<li><b>Eventi</b>: latenza, serie complete e senza sovrapposizioni, trigger coerente con l'AOI, finestre 6-24 h.</li>
+<li><b>Domanda correlata e ritmo</b>: grappoli presenti per i trigger configurati; quota di invii nel weekend e in orario lavorativo coerente con i pesi.</li>
+</ul>
+<p>Un controllo fallito non ferma il run: il passo diventa arancione e le righe <code>FAIL</code> sono in rosso nel suo log.</p>
+</article>
+
+<article id="h-ui" data-g="Uso" data-title="Guida all'interfaccia">
+<h2>Guida all'interfaccia</h2>
+<h3>Parametri</h3>
+<ul>
+<li>I <b>tab</b> (calendar, geometry, sensors, coverage, tipcue, events, planning, budget, output) corrispondono ai file in <code>config/</code>; ogni parametro ha la descrizione (dal commento del file).</li>
+<li>I campi cambiati rispetto alla base sono evidenziati; il riquadro "Modifiche rispetto alla base" li elenca.</li>
+<li><b>Aggiungere ed eliminare</b>: le mappe di voci omogenee (trigger, piani, modi, pesi) hanno "+ Aggiungi voce" e una &#10005; per eliminare; le liste di regole (come <code>aoi_rules</code>) hanno anche &uarr; &darr; e duplica, perche' l'ordine conta.</li>
+<li>La <b>validazione</b> parte da sola dopo ogni modifica e mostra errori e avvisi.</li>
+</ul>
+<h3>Scenari</h3>
+<p>Uno scenario salva <b>solo le differenze</b> rispetto alla base (le voci eliminate sono scritte come <code>__DELETE__</code>). Si carica dal menu "carica scenario". La base non viene mai modificata.</p>
+<h3>Mappa AOI</h3>
+<ul>
+<li>Il menu <b>AOI set</b> sceglie le AOI usate dai run; di default sono i file originali (sola lettura). Ogni modifica si salva come nuovo set in <code>aoi_sets/&lt;nome&gt;/</code>.</li>
+<li>Navigazione: pulsanti, rotella, trascinamento, frecce da tastiera. Modifica: trascina i vertici; clic sul punto arancione di un lato per aggiungere un vertice; Maiusc+clic o tasto destro per eliminarlo.</li>
+<li>Nuove AOI: disegno di poligono (chiudi con "Chiudi poligono") o rettangolo, oppure <b>importazione da KML</b>. Gli attributi (categoria, sottocategoria, tier, paese, regione, AOI padre, hazard, note) si impostano nel modulo; area, centro e bounding box si ricalcolano dalla geometria.</li>
+<li>I set si possono eliminare (il base no): i run gia' fatti conservano la propria copia in <code>aoi_used/</code>, quindi la riproducibilita' non dipende dal set.</li>
+</ul>
+<h3>Profili di finestra</h3>
+<p>Dal tab <b>planning</b>, "Apri editor profili": tabella modificabile con controlli (min &le; nominale &le; max, ID unici), filtro e "Aggiungi profili mancanti" per le categorie delle AOI senza profilo (precompilati con la mediana della categoria). "Salva e usa nel run" crea <code>profile_sets/&lt;nome&gt;.csv</code> e lo seleziona nello scenario.</p>
+<h3>Run e risultati</h3>
+<p>"Salva e lancia run" avvia il flusso. Il pannello mostra la barra di avanzamento e i passi: spinner (in corso), spunta verde (ok), "!" arancione (completato con avvisi o controlli falliti), croce rossa (fallito). Ogni passo si espande per mostrare il suo log: righe arancioni = avvisi, rosse = errori; le frecce <i>Espandi tutto / Comprimi tutto</i> aprono o chiudono tutto. "Run precedenti" elenca i risultati con i link all'Explorer, all'XLSX e ai KML/KMZ.</p>
+</article>
+
+<article id="h-recipes" data-g="Uso" data-title="Esempi: come ottenere un effetto">
+<h2>Esempi: come ottenere un effetto</h2>
+<table>
+<tr><th>Voglio...</th><th>Cambia</th></tr>
+<tr><td>Piu' o meno scene totali</td><td><code>budget.scene_target</code> (e tolleranza).</td></tr>
+<tr><td>Piu' domanda di eventi rispetto al monitoraggio</td><td>aumenta i <code>monthly_count</code> dei trigger o riduci <code>planned_target_series_per_month</code>: la calibrazione tiene il totale, cambia il mix.</td></tr>
+<tr><td>Un nuovo tipo di evento</td><td>aggiungi una voce in <code>events.triggers</code> (copiandone una) e almeno una regola in <code>events.aoi_rules</code> che lo assegni a delle AOI; opzionale: dimensione TA in <code>geometry.event_ta_km2</code> e clustering.</td></tr>
+<tr><td>Finestre piu' lunghe sui siti</td><td>modifica il profilo della categoria nell'editor profili; per le AR singole senza profilo, <code>single_shot_window_h</code>.</td></tr>
+<tr><td>Piu' monitoraggio ricorrente</td><td>pesi in <code>monitoring_plan_weights</code> (piu' DAILY / WEEKLY) e intervalli di revisit in <code>monitoring_plans</code>.</td></tr>
+<tr><td>Tip&amp;cue piu' frequenti o ridotti</td><td><code>tipcue.cue_probability</code> (default o per categoria).</td></tr>
+<tr><td>Coverage piu' ripetuta</td><td><code>coverage.passes_per_ca_per_month</code>.</td></tr>
+<tr><td>Eventi a grappoli (repliche, incendi)</td><td><code>events.clustering</code>: <code>follow_on_fraction</code>, <code>decay_h</code>, <code>radius_km</code>.</td></tr>
+<tr><td>Domanda uniforme nel tempo</td><td><code>planning.submission_rhythm.enabled: false</code> e <code>events.clustering.enabled: false</code>.</td></tr>
+<tr><td>Confrontare due ipotesi</td><td>salva due scenari con un solo parametro diverso e lancia due run con lo stesso seme: la differenza e' dovuta solo a quel parametro.</td></tr>
+<tr><td>Un altro mese statisticamente equivalente</td><td><code>calendar.seed</code>.</td></tr>
+<tr><td>Un altro insieme di AOI</td><td>tab Mappa AOI: modifica, salva come set e selezionalo.</td></tr>
+</table>
+</article>
+
+<article id="h-glossary" data-g="Riferimento" data-title="Glossario">
+<h2>Glossario</h2>
+<dl>
+<dt>AOI</dt><dd>Area Of Interest: un'area del catalogo (sito, area estesa o area disaster).</dd>
+<dt>AR</dt><dd>Acquisition Request: richiesta di acquisizione con finestra, sensore, priorita' e numero di revisit.</dd>
+<dt>Scena</dt><dd>Singola acquisizione prevista di un'AR, con istante, posizione ed esito.</dd>
+<dt>Revisit</dt><dd>Una ripetizione dell'acquisizione sullo stesso target; puo' comprendere piu' scene.</dd>
+<dt>TA</dt><dd>Target Area: area target di una richiesta su Target (sito, area evento, area cue).</dd>
+<dt>CA</dt><dd>Coverage Area: porzione di un'AOI estesa coperta con una griglia di scene a bassa risoluzione.</dd>
+<dt>Serie</dt><dd>Insieme di AR che appartengono alla stessa domanda (monitoraggio planned, evento, recupero, cue); <code>Series_ID</code>.</dd>
+<dt>Finestra di acquisizione</dt><dd>Intervallo in cui le scene dell'AR possono essere acquisite.</dd>
+<dt>Preavviso (lead time)</dt><dd>Ore tra l'invio della richiesta e l'inizio della finestra.</dd>
+<dt>Latenza</dt><dd>Per le triggered, tempo tra evento (o scena madre) e invio della richiesta.</dd>
+<dt>Planned / Triggered</dt><dd>Richiesta programmata in anticipo / richiesta innescata da un evento o da una scena.</dd>
+<dt>Tip&amp;Cue</dt><dd>Scena a bassa risoluzione (tip) che innesca una richiesta ad alta risoluzione (cue).</dd>
+<dt>Tier</dt><dd>Livello di priorita' dell'AOI nel catalogo (Tier 1 &ge; Tier 2 &ge; Tier 3; UNSET se assente).</dd>
+<dt>k</dt><dd>Fattore di intensita' globale calibrato per centrare il budget di scene.</dd>
+<dt>Scenario</dt><dd>File YAML con solo i parametri modificati rispetto alla base.</dd>
+<dt>Set di AOI</dt><dd>Versione salvata delle AOI (CSV + KML) usata dai run.</dd>
+<dt>Warm-up / cool-down</dt><dd>Giorni simulati prima e dopo il mese di riferimento.</dd>
+<dt>GSD</dt><dd>Ground Sampling Distance: risoluzione a terra.</dd>
+</dl>
+</article>
+
+<article id="h-limits" data-g="Riferimento" data-title="Limiti e assunzioni">
+<h2>Limiti e assunzioni</h2>
+<ul>
+<li><b>Solo la domanda.</b> Nessuna orbita, capacita' della costellazione, conflitti tra richieste o accettazione/rifiuto dei task.</li>
+<li><b>Esito delle scene semplificato</b>: probabilita' generiche per SAR e per EO in funzione del limite di nuvolosita'; nessun meteo, illuminazione o geometria reale.</li>
+<li><b>Nessuna stagionalita'</b>: gli eventi sono distribuiti nel tempo in modo uniforme (con grappoli per i trigger configurati) e non seguono cicli stagionali o notizie reali.</li>
+<li><b>I TA dei cue</b> sono posizionati a caso dentro la scena a bassa risoluzione, non su oggetti reali; i TA evento sulle AOI estese sono in punti casuali dell'AOI.</li>
+<li><b>Valori assunti</b>: dove il framework non definisce latenza o template (es. Tsunami, Military Escalation) i valori sono ipotesi, segnalate nei commenti dei parametri.</li>
+<li><b>AOI senza tier</b> (es. militari non verificate) usano "UNSET", con pesi propri.</li>
+<li><b>Scene del mese a prescindere dall'esito</b>: il budget conta le scene previste nel mese, acquisite o no.</li>
+<li><b>Dati sensibili</b>: il catalogo contiene siti militari; valuta la riservatezza se condividi i risultati o il repository.</li>
+</ul>
+</article>

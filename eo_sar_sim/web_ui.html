@@ -21,6 +21,15 @@ details{margin:4px 0 4px 0}summary{cursor:pointer;font-weight:600;padding:3px 0}
 table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
 a{color:var(--acc)}pre{background:var(--bg);border:1px solid var(--line);padding:8px;border-radius:6px;max-height:260px;overflow:auto;font-size:12px;white-space:pre-wrap}
 .err{color:var(--bad)}.ok{color:var(--ok)}input.name{padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+#helpview{display:none;padding:12px 20px;max-width:1400px;margin:auto}#helpview .hg{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:start}@media(max-width:800px){#helpview .hg{grid-template-columns:1fr}}
+#hside{position:sticky;top:8px;max-height:calc(100vh - 90px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}#hside input{width:100%;margin-bottom:8px}
+#hside h4{margin:10px 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}#hside a{display:block;padding:4px 8px;border-radius:5px;color:var(--ink);text-decoration:none;cursor:pointer}#hside a:hover{background:var(--bg)}#hside a.on{background:var(--acc);color:#fff}
+#hbody{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 22px 18px;min-width:0}#hbody h2{margin:14px 0 10px;font-size:20px}#hbody h3{margin:18px 0 6px;font-size:15px}#hbody p,#hbody li,#hbody dd{line-height:1.55}
+#hbody table{border-collapse:collapse;margin:8px 0;display:block;overflow-x:auto}#hbody th,#hbody td{border:1px solid var(--line);padding:5px 9px;text-align:left;vertical-align:top}#hbody th{background:var(--bg)}
+#hbody code{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:12.5px}#hbody .note{background:var(--chg);border-radius:6px;padding:8px 12px;margin:10px 0}#hbody dt{font-weight:600;margin-top:8px}#hbody dd{margin:0 0 0 14px}
+#hbody [data-cfg],#hbody [data-keys]{font-weight:600;color:var(--acc)}#hbody .chg{background:var(--chg);border-radius:3px;padding:0 3px;outline:1px solid #c77d00}#hbody mark{background:#ffe08a;color:#000;border-radius:2px}
+#hbody svg.dia{width:100%;max-width:680px;height:auto;margin:8px 0}.dia text{fill:var(--ink);font-size:12px}.dia .d-s{fill:var(--mut);font-size:11px}.dia .d-t text{fill:var(--mut);font-size:11px}.dia .d-a{fill:var(--acc);fill-opacity:.25;stroke:var(--acc)}.dia .d-m{fill:var(--mut);fill-opacity:.2;stroke:var(--mut)}.dia .d-g{fill:var(--chg);stroke:#c77d00}.dia .d-ax,.dia .d-l{stroke:var(--mut);fill:none}.dia .d-e{fill:var(--bad)}
+.hnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:10px;border-top:1px solid var(--line)}.hnav a{cursor:pointer;color:var(--acc)}.hres{padding:8px 0;border-bottom:1px solid var(--line)}.hres a{cursor:pointer;font-weight:600;color:var(--acc)}.hres div{color:var(--mut);font-size:13px}
 #mapview{display:none;padding:12px 20px;max-width:1400px;margin:auto}#mapview .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
 #map{height:66vh;min-height:380px;border:1px solid var(--line);border-radius:8px}.chip{padding:2px 8px;border-radius:12px;border:1px solid var(--line);cursor:pointer;font-size:12px;user-select:none}.chip.off{opacity:.35}
 .chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
@@ -47,7 +56,7 @@ a{color:var(--acc)}pre{background:var(--bg);border:1px solid var(--line);padding
 @keyframes spin{to{transform:rotate(360deg)}}.stp.ok,.stp.warn,.stp.fail,.stp.run,.stp.pend{color:var(--ink)}.stp>summary{flex-wrap:wrap}.stp .lb{flex:1;min-width:120px}.stp .dt{flex-basis:100%;order:10;margin-left:26px}.stp .dt:empty{display:none}.stp .tm{margin-left:auto;color:var(--mut);font-size:12px;white-space:nowrap}.stp .dt{color:var(--mut);font-size:12px}.stp .dt.bad{color:var(--bad)}
 .stp pre{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 6px 6px;max-height:240px;font-size:11.5px}.stp pre .f{color:var(--bad)}.stp pre .w{color:#c77d00}.stp>summary::after{content:'▸';order:9;color:var(--mut);font-size:11px;transition:transform .15s}.stp[open]>summary::after{transform:rotate(90deg)}.stp.nolog>summary::after{visibility:hidden}.stp .bg{display:inline-flex;gap:4px}.stp .bg span{font-size:11px;padding:0 6px;border-radius:9px;color:#fff}.stp .bge{background:var(--bad)}.stp .bgw{background:#c77d00}#jctl{font-size:12px;text-align:right;margin:4px 0}#jctl a{color:var(--mut)}
 </style></head><body>
-<header><h1>EO/SAR Simulator</h1><nav id="tabs"></nav><button class="btn" id="tmap">Mappa AOI</button><span style="flex:1"></span>
+<header><h1>EO/SAR Simulator</h1><nav id="tabs"></nav><button class="btn" id="tmap">Mappa AOI</button><button class="btn" id="thelp" title="Come funziona il simulatore">Help</button><span style="flex:1"></span>
 <input class="name" id="sname" placeholder="nome scenario" value="mio_scenario">
 <select id="sload" class="name"><option value="">carica scenario…</option></select>
 <button class="btn" id="bval">Valida</button><button class="btn" id="bsave">Salva</button><button class="btn p" id="brun">Salva e lancia run</button></header>
@@ -84,6 +93,7 @@ a{color:var(--acc)}pre{background:var(--bg);border:1px solid var(--line);padding
 <div id="ptab"></div><div id="pmsgs"></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input class="name" id="pname" placeholder="nome nuovo set di profili" style="width:200px"><button class="btn p" id="psave">Salva e usa nel run</button><button class="btn" id="puse">Usa questo file nel run</button><button class="btn" id="pdel">Elimina set</button><span id="pstat" style="color:var(--mut)"></span></div>
 <div style="color:var(--mut);font-size:12px;margin-top:6px">Il file originale non viene mai modificato: le modifiche si salvano come nuovo set in profile_sets/ e il percorso si imposta in planning.window_profiles.file (scenario). Distribuzione triangolare: minimo, nominale (moda), massimo in ore.</div></div></div>
+<section id="helpview"><div class="hg"><aside id="hside"><input class="name" id="hq" placeholder="cerca nella guida…" autocomplete="off"><div id="htoc"></div></aside><article id="hbody">caricamento…</article></div></section>
 <script>
 let BASE={},CUR={},TAB=null;const $=s=>document.querySelector(s);
 const clone=o=>JSON.parse(JSON.stringify(o)),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -225,8 +235,9 @@ function areaKm2(poly){const p=[poly[0]];for(let i=1;i<poly.length;i++){let lo=p
 function rebuild(f){f.m=f.poly.map(p=>[mxp(p[1]),myp(p[0])]);let x0=9,x1=-9,y0=9,y1=-9;f.m.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});f.bb=[x0,y0,x1,y1];f.area=areaKm2(f.poly);f.kind=kindOf(f)}
 function kindOf(f){return f.attrs.Category===OPT.disaster_category?'disaster':(f.area>OPT.site_max_area_km2?'coverage':'site')}
 function colorOf(c){if(!(c in CATCOL))CATCOL[c]=PAL[Object.keys(CATCOL).length%PAL.length];return CATCOL[c]}
-function showView(m){$('#mapview').style.display=m?'block':'none';document.querySelector('main').style.display=m?'none':'grid';$('#tmap').classList.toggle('on',m);if(m){[...$('#tabs').children].forEach(c=>c.classList.remove('on'));initMap()}}
-$('#tmap').onclick=()=>{const t=$('#mapview').style.display!=='block';showView(t);if(!t)[...$('#tabs').children].forEach(c=>c.classList.toggle('on',c.dataset.k===TAB))};
+function showView(m){const v=m===true?'map':(m||null);$('#mapview').style.display=v==='map'?'block':'none';$('#helpview').style.display=v==='help'?'block':'none';document.querySelector('main').style.display=v?'none':'grid';$('#tmap').classList.toggle('on',v==='map');$('#thelp').classList.toggle('on',v==='help');if(v){[...$('#tabs').children].forEach(c=>c.classList.remove('on'))}if(v==='map')initMap();if(v==='help')initHelp()}
+function toggleView(v){const open=getComputedStyle($(v==='map'?'#mapview':'#helpview')).display!=='none';showView(open?null:v);if(open)[...$('#tabs').children].forEach(c=>c.classList.toggle('on',c.dataset.k===TAB))}
+$('#tmap').onclick=()=>toggleView('map');$('#thelp').onclick=()=>toggleView('help');
 $('#tabs').addEventListener('click',e=>{if(e.target.dataset.k)showView(false)});
 function draw(){if(qd||!ready)return;qd=true;requestAnimationFrame(()=>{qd=false;try{paint()}catch(e){$('#mnote').innerHTML='<span class="err">Errore di disegno: '+esc(e.message)+'</span>'}})}
 function recomputeVis(){const q=$('#msearch').value.toLowerCase(),kd=$('#mkind').value;VIS=FEATS.filter(a=>!(OFFCAT.has(a.attrs.Category)||(kd&&a.kind!==kd)||(q&&!(a.id.toLowerCase().includes(q)||String(a.attrs.AOI_Name).toLowerCase().includes(q))))).sort((p,q)=>q.area-p.area);visDirty=false;$('#mcount').textContent=VIS.length+' di '+FEATS.length+' AOI'}
@@ -351,5 +362,26 @@ async function initMap(){if(cv){draw();return}
   else if(e.key==='ArrowUp')panBy(0,-80);else if(e.key==='ArrowDown')panBy(0,80);else if(e.key==='ArrowLeft')panBy(-80,0);else if(e.key==='ArrowRight')panBy(80,0);else if(e.key==='+'||e.key==='=')zoomBy(.5);else if(e.key==='-')zoomBy(-.5)};
  addEventListener('resize',draw);addEventListener('beforeunload',e=>{if(dirtyAny()){e.preventDefault();e.returnValue=''}});
  ready=true;recomputeVis();const rr=cv.getBoundingClientRect();W=rr.width;H=rr.height;fit(VIS)}
+
+/* ---------- Help (wiki) ---------- */
+const HELP={pages:[],cur:null,loaded:false};
+function hcfg(o,p){for(const k of p.split('.')){if(o==null)return undefined;o=o[k]}return o}
+function fmtv(v,pct){if(v===undefined||v===null)return'–';if(typeof v==='boolean')return v?'sì':'no';if(typeof v==='number')return pct?+(v*100).toFixed(1)+'%':String(v);if(Array.isArray(v))return v.every(x=>typeof x==='number')?(v.length===2?v.join('–'):v.join(', ')):v.join(', ');if(typeof v==='object')return Object.entries(v).map(([k,x])=>k+': '+(typeof x==='object'&&x!==null?JSON.stringify(x):x)).join(' · ');return String(v)}
+function fillCfg(root){root.querySelectorAll('[data-cfg]').forEach(e=>{const[f,...r]=e.dataset.cfg.split('.'),p=r.join('.');const v=CUR[f]?hcfg(CUR[f],p):undefined;e.textContent=fmtv(v,e.dataset.pct);const b=BASE[f]?hcfg(BASE[f].values,p):undefined;const ch=JSON.stringify(v)!==JSON.stringify(b);e.classList.toggle('chg',ch);e.title=ch?'valore modificato rispetto alla base (base: '+fmtv(b,e.dataset.pct)+')':'valore attuale della configurazione aperta'});
+ root.querySelectorAll('[data-keys]').forEach(e=>{const[f,...r]=e.dataset.keys.split('.');const v=CUR[f]?hcfg(CUR[f],r.join('.')):null;e.textContent=v&&typeof v==='object'?Object.keys(v).join(', '):'–'})}
+function hlText(root,q){if(!q)return;const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);for(const n of nodes){if(!re.test(n.nodeValue)||n.parentNode.closest('script,style'))continue;re.lastIndex=0;const sp=document.createElement('span');sp.innerHTML=n.nodeValue.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(re,m=>'<mark>'+m+'</mark>');n.replaceWith(...sp.childNodes)}const m=root.querySelector('mark');if(m)m.scrollIntoView({block:'center'})}
+function openHelp(id,q){const i=HELP.pages.findIndex(p=>p.id===id);if(i<0)return;const p=HELP.pages[i],b=$('#hbody');HELP.cur=id;try{localStorage.setItem('helpPage',id)}catch(e){}
+ const prev=HELP.pages[i-1],next=HELP.pages[i+1];b.innerHTML=p.html+'<div class="hnav"><span>'+(prev?`<a data-p="${prev.id}">&larr; ${prev.title}</a>`:'')+'</span><span>'+(next?`<a data-p="${next.id}">${next.title} &rarr;</a>`:'')+'</span></div>';fillCfg(b);
+ document.querySelectorAll('#htoc a').forEach(a=>a.classList.toggle('on',a.dataset.p===id));if(q)hlText(b,q);else window.scrollTo(0,0)}
+function helpSearch(q){q=q.trim();const b=$('#hbody');if(q.length<2){openHelp(HELP.cur||HELP.pages[0].id);return}const lq=q.toLowerCase();
+ const hits=HELP.pages.filter(p=>p.text.toLowerCase().includes(lq)||p.title.toLowerCase().includes(lq));
+ b.innerHTML='<h2>Risultati per «'+esc(q)+'» ('+hits.length+')</h2>'+(hits.length?hits.map(p=>{const t=p.text,i=t.toLowerCase().indexOf(lq),sn=i<0?'':(i>60?'…':'')+t.slice(Math.max(0,i-60),i+120).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),m=>'<mark>'+m+'</mark>')+'…';return`<div class="hres"><a data-p="${p.id}" data-q="${esc(q)}">${p.title}</a><span style="color:var(--mut)"> · ${p.g}</span><div>${sn}</div></div>`}).join(''):'<p>Nessuna pagina contiene questo testo.</p>')}
+async function initHelp(){if(!HELP.loaded){try{const t=await (await fetch('/help')).text(),d=new DOMParser().parseFromString(t,'text/html');
+   HELP.pages=[...d.querySelectorAll('article')].map(a=>({id:a.id,g:a.dataset.g,title:a.dataset.title,html:a.outerHTML.replace(/^<article[^>]*>/,'').replace(/<\/article>$/,''),text:a.textContent.replace(/\s+/g,' ')}));
+   let h='',g='';for(const p of HELP.pages){if(p.g!==g){g=p.g;h+=`<h4>${g}</h4>`}h+=`<a data-p="${p.id}">${p.title}</a>`}$('#htoc').innerHTML=h;
+   $('#hside').addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(a){$('#hq').value='';openHelp(a.dataset.p)}});
+   $('#hbody').addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(a){openHelp(a.dataset.p,a.dataset.q);return}const l=e.target.closest('a[href^="#h-"]');if(l){e.preventDefault();$('#hq').value='';openHelp(l.getAttribute('href').slice(1))}});
+   let to;$('#hq').addEventListener('input',e=>{clearTimeout(to);to=setTimeout(()=>helpSearch(e.target.value),150)});HELP.loaded=true}catch(e){$('#hbody').innerHTML='<p class="err">Impossibile caricare la guida: '+esc(e.message)+'</p>';return}}
+ let id=HELP.cur;if(!id){try{id=localStorage.getItem('helpPage')}catch(e){}}if(!HELP.pages.some(p=>p.id===id))id=HELP.pages[0].id;openHelp(id)}
 </script>
 </body></html>
