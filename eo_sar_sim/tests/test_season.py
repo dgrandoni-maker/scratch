@@ -44,6 +44,17 @@ class Model(unittest.TestCase):
         self.assertGreater(season().p_clear(20, 10), season().p_clear(80, 10))
         c = season(); c.over["X"] = 5.0; self.assertEqual(c.cloud_pct(50, "X"), 5.0)
 
+    def test_betainc_closed_forms_and_no_scipy(self):
+        from simulator.season import betainc
+        for x in (0.05, 0.3, 0.9):
+            self.assertAlmostEqual(betainc(1, 1, x), x, places=12)
+            self.assertAlmostEqual(betainc(2.5, 1, x), x ** 2.5, places=12)
+            self.assertAlmostEqual(betainc(1, 3.5, x), 1 - (1 - x) ** 3.5, places=12)
+        # the Windows package has no scipy: the simulator must import without it
+        import subprocess
+        code = "import sys; sys.modules['scipy'] = None; sys.path.insert(0, %r); import simulator.engine, simulator.season" % ROOT
+        self.assertEqual(subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True).returncode, 0)
+
     def test_invalid_config_rejected(self):
         def load(over):
             sc = {"season": over}
