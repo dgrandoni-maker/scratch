@@ -32,7 +32,7 @@ a{color:var(--acc)}pre{background:var(--bg);border:1px solid var(--line);padding
 #hbody svg.dia{width:100%;max-width:680px;height:auto;margin:8px 0}.dia text{fill:var(--ink);font-size:12px}.dia .d-s{fill:var(--mut);font-size:11px}.dia .d-t text{fill:var(--mut);font-size:11px}.dia .d-a{fill:var(--acc);fill-opacity:.25;stroke:var(--acc)}.dia .d-m{fill:var(--mut);fill-opacity:.2;stroke:var(--mut)}.dia .d-g{fill:var(--chg);stroke:#c77d00}.dia .d-ax,.dia .d-l{stroke:var(--mut);fill:none}.dia .d-e{fill:var(--bad)}
 .hnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:10px;border-top:1px solid var(--line)}.hnav a{cursor:pointer;color:var(--acc)}.hres{padding:8px 0;border-bottom:1px solid var(--line)}.hres a{cursor:pointer;font-weight:600;color:var(--acc)}.hres div{color:var(--mut);font-size:13px}
 #mapview{display:none;padding:12px 20px;max-width:1400px;margin:auto}#mapview .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
-#map{height:66vh;min-height:380px;border:1px solid var(--line);border-radius:8px}.chip{padding:2px 8px;border-radius:12px;border:1px solid var(--line);cursor:pointer;font-size:12px;user-select:none}.chip.off{opacity:.35}
+#map{position:relative;overflow:hidden;height:66vh;min-height:380px;border:1px solid var(--line);border-radius:8px}.chip{padding:2px 8px;border-radius:12px;border:1px solid var(--line);cursor:pointer;font-size:12px;user-select:none}.chip.off{opacity:.35}
 .chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 #mapgrid{display:grid;grid-template-columns:1fr 340px;gap:12px}@media(max-width:1000px){#mapgrid{grid-template-columns:1fr}}
 #mapwrap{position:relative}#zc{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
@@ -65,7 +65,7 @@ a{color:var(--acc)}pre{background:var(--bg);border:1px solid var(--line);padding
 <div class="bar"><b>AOI set</b><select id="aoiset" class="name"></select>
 <button class="btn" id="bdelset" title="Elimina il set selezionato (non il base). I run gia' fatti conservano la propria copia delle AOI.">Elimina set</button><input class="name" id="msearch" placeholder="cerca AOI (id o nome)" style="min-width:180px">
 <select id="mkind" class="name"><option value="">tutti i ruoli</option><option value="site">siti (Target)</option><option value="coverage">estese (Coverage)</option><option value="disaster">disaster</option></select>
-<select id="mbase" class="name"><option value="osm">sfondo OpenStreetMap</option><option value="sat">sfondo satellite (Esri)</option><option value="none">nessuno sfondo</option></select>
+<select id="mbase" class="name"><option value="mtk">sfondo Maptoolkit (OSM, toponimi in inglese)</option><option value="osm">sfondo OpenStreetMap (raster)</option><option value="sat">sfondo satellite (Esri)</option><option value="none">nessuno sfondo</option></select>
 <span id="mcount" style="color:var(--mut)"></span></div>
 <div class="bar" id="chips"></div>
 <div class="bar" id="tools">
@@ -222,6 +222,20 @@ async function poll(){const j=await (await fetch('/api/job')).json();const box=$
 const PAL=['#1f77b4','#d95f02','#1b9e77','#7570b3','#e7298a','#66a61e','#e6ab02','#a6761d','#666666','#17becf','#bc80bd','#fb8072','#80b1d3','#8dd3c7'];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const TILES={osm:(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`,sat:(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`};
+/* Sfondo Maptoolkit (tile vettoriali OSM senza chiave, come nell'Explorer): MapLibre disegna sotto la canvas, che resta trasparente. I toponimi
+   usano name:en e, in mancanza, i campi internazionali/latini/locali. */
+let ml=null,mlState='idle',mlUrl='',mlErr=0,mlWarn='';
+const mlDark=()=>matchMedia('(prefers-color-scheme:dark)').matches,mlStyleUrl=()=>'https://styles.maptoolkit.org/'+(mlDark()?'dark':'light')+'.json';
+const EN_LABEL=['coalesce',['get','name:en'],['get','name_en'],['get','name_int'],['get','name:latin'],['get','name']];
+function mlEnglish(){try{for(const l of ml.getStyle().layers){if(l.type!=='symbol')continue;const tf=l.layout&&l.layout['text-field'];if(tf===undefined||!/name/.test(JSON.stringify(tf)))continue;ml.setLayoutProperty(l.id,'text-field',EN_LABEL)}}catch(e){console.warn('toponimi in inglese non applicati',e)}}
+function mlCenter(){return[V.cx*360-180,Math.atan(Math.sinh(Math.PI*(1-2*V.cy)))*180/Math.PI]}
+function mlDead(){mlState='dead';const b=$('#mbase');if(b.value==='mtk'){b.value='osm';tileBad=0}$('#mlbase').style.display='none';mlWarn=' Maptoolkit non raggiungibile (serve internet): uso lo sfondo OpenStreetMap raster.';draw()}
+function ensureMl(){if(mlState!=='idle')return;mlState='loading';
+ const lo=document.createElement('script');lo.src='https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js';
+ lo.onload=()=>{try{mlUrl=mlStyleUrl();ml=new maplibregl.Map({container:'mlbase',style:mlUrl,center:mlCenter(),zoom:Math.log2(S()/512),interactive:false,attributionControl:false,fadeDuration:0});
+  ml.on('load',()=>{mlEnglish();mlState='ready';draw()});ml.on('error',()=>{if(mlState!=='ready'&&++mlErr>=3)mlDead()});setTimeout(()=>{if(mlState==='loading')mlDead()},12000)}catch(e){mlDead()}};
+ lo.onerror=mlDead;document.head.append(lo)}
+function syncMl(){if(mlState!=='ready')return;const u=mlStyleUrl();if(u!==mlUrl){mlUrl=u;ml.setStyle(u);ml.once('style.load',mlEnglish)}ml.resize();ml.jumpTo({center:mlCenter(),zoom:Math.log2(S()/512)})}
 const FIELDS=[['AOI_ID','ID (AOI_ID)'],['AOI_Name','Nome'],['Category','Categoria'],['Subcategory','Sottocategoria'],['Priority_Tier','Tier'],['Country','Paese'],['Region','Regione'],['Parent_AOI_ID','AOI padre'],['Hazard_Context','Hazard'],['Notes','Note']];
 let FEATS=[],OPT={categories:[],subcategories:{},tiers:[],hazards:[]},CURSET='base',AOI=null,OFFCAT=new Set(),CATCOL={},V={cx:.5,cy:.45,z:1.6},cv,cx2,W=0,H=0,SEL=null,tcache=new Map(),tileOk=0,tileBad=0,qd=false,VIS=[],visDirty=true,ready=false;
 let MODE='view',DRAW=[],HOVER=null,HIST=[],DELCOUNT=0,drag=null,newN=0;
@@ -249,8 +263,9 @@ function tileGet(prov,z,x,y,load){const k=prov+'/'+z+'/'+x+'/'+y;let t=tcache.ge
 function pathOf(c,P,ox,oy,s,off){c.beginPath();for(let i=0;i<P.length;i++){const X=ox+(P[i][0]+off)*s,Y=oy+P[i][1]*s;i?c.lineTo(X,Y):c.moveTo(X,Y)}c.closePath()}
 function paint(){const dpr=Math.min(window.devicePixelRatio||1,2),r=cv.getBoundingClientRect();W=r.width;H=r.height;if(!W||!H)return;if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
  if(visDirty)recomputeVis();const c=cx2,s=S(),ox=W/2-V.cx*s,oy=H/2-V.cy*s;c.setTransform(dpr,0,0,dpr,0,0);
- c.fillStyle=matchMedia('(prefers-color-scheme:dark)').matches?'#1d252e':'#dfe7ee';c.fillRect(0,0,W,H);
- const prov=$('#mbase').value,zi=Math.max(0,Math.min(18,Math.round(V.z))),n=1<<zi,ts=256*Math.pow(2,V.z-zi);
+ const prov0=$('#mbase').value,vec=prov0==='mtk'&&mlState!=='dead';$('#mlbase').style.display=vec?'block':'none';
+ if(vec){c.clearRect(0,0,W,H);ensureMl();syncMl()}else{c.fillStyle=matchMedia('(prefers-color-scheme:dark)').matches?'#1d252e':'#dfe7ee';c.fillRect(0,0,W,H)}
+ const prov=vec?'none':(prov0==='mtk'?'osm':prov0),zi=Math.max(0,Math.min(18,Math.round(V.z))),n=1<<zi,ts=256*Math.pow(2,V.z-zi);
  if(prov!=='none'){const x0=Math.floor((V.cx-W/2/s)*n),x1=Math.floor((V.cx+W/2/s)*n),y0=Math.max(0,Math.floor((V.cy-H/2/s)*n)),y1=Math.min(n-1,Math.floor((V.cy+H/2/s)*n));
   for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){const wx=((tx%n)+n)%n,X=ox+tx/n*s,Y=oy+ty/n*s,t=tileGet(prov,zi,wx,ty,true);
    if(t.ok)c.drawImage(t.img,X,Y,ts+.6,ts+.6);
@@ -268,7 +283,7 @@ function paint(){const dpr=Math.min(window.devicePixelRatio||1,2),r=cv.getBoundi
   DRAW.forEach(p=>{const[x,y]=ll2scr(p[0],p[1]);c.fillRect(x-3,y-3,6,6)});if(DRAW.length>=3){const[x,y]=ll2scr(DRAW[0][0],DRAW[0][1]);c.strokeStyle='#e00';c.lineWidth=2;c.beginPath();c.arc(x,y,9,0,7);c.stroke()}}
  if(drag&&drag.t==='rect'){const[x0,y0]=ll2scr(drag.a[0],drag.a[1]),[x1,y1]=ll2scr(drag.b[0],drag.b[1]);c.strokeStyle='#e00';c.lineWidth=2;c.strokeRect(x0,y0,x1-x0,y1-y0)}
  msg()}
-function msg(){if(!FEATS.length)return;$('#mnote').textContent=FEATS.length+' AOI. '+((tileBad>6&&!tileOk)?'Tile dello sfondo non caricabili (serve internet): sfondo semplice.':'Sfondo: '+({osm:'© OpenStreetMap',sat:'immagini Esri',none:'nessuno'})[$('#mbase').value])}
+function msg(){if(!FEATS.length)return;$('#mnote').textContent=FEATS.length+' AOI.'+mlWarn+' '+((tileBad>6&&!tileOk)?'Tile dello sfondo non caricabili (serve internet): sfondo semplice.':'Sfondo: '+({mtk:'© Maptoolkit © OpenStreetMap contributors (toponimi in inglese)',osm:'© OpenStreetMap',sat:'immagini Esri',none:'nessuno'})[$('#mbase').value])}
 function fit(list){if(!list.length)return;let x0=9,x1=-9,y0=9,y1=-9;list.forEach(a=>{x0=Math.min(x0,a.bb[0]);x1=Math.max(x1,a.bb[2]);y0=Math.min(y0,a.bb[1]);y1=Math.max(y1,a.bb[3])});
  const w=(x1-x0)||.001,h=(y1-y0)||.001;V.z=Math.max(minZ(),Math.min(16,Math.log2(Math.min(W/w,H/h)/256*.85)));V.cx=(x0+x1)/2;V.cy=(y0+y1)/2;draw()}
 function inPoly(P,wx,wy){let ins=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>wy)!==(P[j][1]>wy)&&wx<(P[j][0]-P[i][0])*(wy-P[i][1])/(P[j][1]-P[i][1])+P[i][0])ins=!ins;return ins}
@@ -319,11 +334,11 @@ function finishPoly(){if(DRAW.length<3){DRAW=[];draw();return}snap();const f=new
 function zoomBy(dz,x,y){x=x??W/2;y=y??H/2;const s0=S(),wx=(x-W/2)/s0+V.cx,wy=(y-H/2)/s0+V.cy;V.z=Math.max(minZ(),Math.min(18,V.z+dz));const s1=S();V.cx=wx-(x-W/2)/s1;V.cy=wy-(y-H/2)/s1;draw()}
 function panBy(dx,dy){const s=S();V.cx+=dx/s;V.cy=Math.max(.02,Math.min(.98,V.cy+dy/s));draw()}
 async function initMap(){if(cv){draw();return}
- cv=document.createElement('canvas');cv.tabIndex=0;cv.style.cssText='width:100%;height:100%;display:block;cursor:grab;touch-action:none;outline:none';$('#map').append(cv);cx2=cv.getContext('2d');$('#mnote').textContent='Carico le AOI...';
+ cv=document.createElement('canvas');cv.tabIndex=0;cv.style.cssText='width:100%;height:100%;display:block;cursor:grab;touch-action:none;outline:none';const mb=document.createElement('div');mb.id='mlbase';mb.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;background:'+(mlDark()?'#1d252e':'#dfe7ee');$('#map').append(mb);cv.style.position='relative';$('#map').append(cv);cx2=cv.getContext('2d');$('#mnote').textContent='Carico le AOI...';
  try{await loadSetsList();await loadSet('base')}catch(e){$('#mnote').innerHTML='<span class="err">AOI non caricate: '+esc(e.message)+' (se hai appena copiato il patch, riavvia START.bat)</span>';return}
  $('#chips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const k=c.dataset.c;OFFCAT.has(k)?OFFCAT.delete(k):OFFCAT.add(k);c.classList.toggle('off');visDirty=true;draw()};
  $('#msearch').oninput=()=>{visDirty=true;recomputeVis();if($('#msearch').value&&VIS.length&&VIS.length<FEATS.length)fit(VIS);else draw()};
- $('#mkind').onchange=()=>{visDirty=true;draw()};$('#mbase').onchange=()=>{tileBad=0;draw()};
+ $('#mkind').onchange=()=>{visDirty=true;draw()};$('#mbase').onchange=()=>{tileBad=0;if($('#mbase').value==='mtk'&&mlState==='dead'){mlState='idle';mlErr=0;mlWarn='';if(ml){try{ml.remove()}catch(e){}ml=null}}else if($('#mbase').value!=='mtk')mlWarn='';draw()};
  $('#aoiset').onchange=async e=>{if(dirtyAny()&&!confirm('Ci sono modifiche non salvate: caricare un altro set le scarta. Continuare?')){e.target.value=CURSET;return}try{await loadSet(e.target.value);fit(VIS)}catch(x){$('#smsg').innerHTML='<span class="err">'+esc(x.message)+'</span>'}};
  $('#zin').onclick=()=>zoomBy(.7);$('#zout').onclick=()=>zoomBy(-.7);$('#zfit').onclick=()=>{recomputeVis();fit(VIS)};
  $('#pu').onclick=()=>panBy(0,-H/3);$('#pd').onclick=()=>panBy(0,H/3);$('#pl').onclick=()=>panBy(-W/3,0);$('#pr').onclick=()=>panBy(W/3,0);
