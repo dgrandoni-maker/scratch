@@ -63,6 +63,9 @@ summary = {
     "ar_in_month_by_class": m_ar.groupby("AR_Class").size().to_dict(),
     "orbit": {"enabled": cfg["orbit"]["enabled"], "altitude_km": cfg["orbit"]["altitude_km"], "inclination_deg": round(sso_inclination_deg(cfg["orbit"]["altitude_km"]), 2),
               "scenes_in_month_pass_aligned_pct": (round(100 * float((m_sc.Pass_Aligned.astype(str) == "True").mean()), 1) if cfg["orbit"]["enabled"] else None)},
+    "season": {"enabled": cfg["season"]["enabled"], "month": (cfg["season"]["month"] or int(str(cfg["calendar"]["reference_month_start"])[5:7])) if cfg["season"]["enabled"] else None,
+               "eo_acquired_pct": round(100 * float((m_sc[m_sc.Sensor_Type == "EO"].Simulated_Outcome == "Acquired").mean()), 1),
+               "events_in_month_by_trigger": m_ar[m_ar.AR_Class == "EVENT"].groupby("Trigger_Type").Series_ID.nunique().to_dict()},
     "calibration_trace": trace,
 }
 json.dump(summary, open(f"{args.out_dir}/Run_Summary.json", "w"), indent=2, default=int)

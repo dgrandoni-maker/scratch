@@ -2,7 +2,7 @@
 import hashlib, os
 import yaml
 
-FILES = ["calendar", "geometry", "sensors", "orbit", "coverage", "tipcue", "events", "planning", "budget", "output"]
+FILES = ["calendar", "geometry", "sensors", "orbit", "season", "coverage", "tipcue", "events", "planning", "budget", "output"]
 PRIORITIES = ["P1", "P2", "P3", "P4"]
 
 
@@ -134,6 +134,19 @@ def validate(cfg):
         _need("triggers" in r, f"events.aoi_rules[{i}]: triggers missing")
         for tg in r["triggers"]: _need(tg in e["triggers"], f"events.aoi_rules[{i}]: unknown trigger {tg}")
     _need(cfg["tipcue"]["trigger_name"] not in e["triggers"], "tipcue.trigger_name clashes with an event trigger")
+
+    sn = cfg["season"]; ev_ = sn["events"]
+    for t_, bands in ev_["monthly_shape"].items():
+        _need(t_ in e["triggers"], f"season.events.monthly_shape: unknown trigger {t_}")
+        for b_, v_ in bands.items(): _need(sum(v_) > 0, f"season.events.monthly_shape.{t_}.{b_}: needs at least one positive value")
+    cl_ = sn["cloud"]; _range(cl_["factor_range"], "season.cloud.factor_range", 0)
+    _need(cl_["factor_range"][0] <= 1 <= cl_["factor_range"][1], "season.cloud.factor_range must contain 1")
+    prev_ = 0
+    for i, b_ in enumerate(sorted(cl_["bands"], key=lambda x: x["lat_min"])):
+        _need(b_["lat_min"] < b_["lat_max"] and abs(b_["lat_min"] - prev_) < 1e-9, f"season.cloud.bands[{i}]: bands must be contiguous from 0 to 90 degrees of absolute latitude")
+        prev_ = b_["lat_max"]
+    _need(abs(prev_ - 90) < 1e-9, "season.cloud.bands must end at 90 degrees")
+    for a_, v_ in cl_["aoi_override"].items(): _need(0 <= v_ <= 100, f"season.cloud.aoi_override.{a_} must be in [0, 100]")
 
     p = cfg["planning"]
     _mix(p["priority_mix"], "planning.priority_mix"); _mix(p["target_mode_mix"], "planning.target_mode_mix")

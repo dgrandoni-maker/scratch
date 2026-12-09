@@ -1,0 +1,3 @@
+# Accende stagionalita' e clima con aprile come mese medio di riferimento.
+scenario: {name: stagione_aprile, description: "Stagionalita' e clima attivi, mese di riferimento aprile"}
+season: {enabled: true, month: 4}

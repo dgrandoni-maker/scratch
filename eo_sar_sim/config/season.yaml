@@ -1,0 +1,62 @@
+# STAGIONALITA' E CLIMA (opzionale, spento di default)
+# Con enabled: false il simulatore rappresenta un mese generico, come prima: nessun effetto stagionale.
+# Con enabled: true si sceglie un mese di riferimento (es. aprile) e si accendono, separatamente, tre effetti:
+#   - events: quanti eventi naturali accadono e dove (alluvioni, incendi, cicloni dipendono dal mese e dall'emisfero);
+#   - cloud: la nuvolosita' tipica del posto e del mese cambia la probabilita' di successo delle scene ottiche;
+#   - solar: le scene ottiche con il Sole troppo basso (alte latitudini d'inverno) non sono utilizzabili.
+# Sono modelli semplici e indicativi, da tarare sui dati reali. Servono per rendere realistiche le richieste e gli esiti, non per prevedere il meteo.
+enabled: false
+
+# Mese di riferimento (1-12) per eventi, nuvole e posizione del Sole. null = il mese della data iniziale in calendar.yaml.
+month: 4
+
+# EFFETTO 1 - eventi naturali
+events:
+  enabled: true
+  # Confini delle fasce di latitudine (gradi): nord = lat >= tropic_deg, sud = lat <= -tropic_deg, altrimenti tropici.
+  tropic_deg: 23.5
+  # Fattore mensile (gen..dic) del numero di eventi per tipo e fascia. Ogni riga e' normalizzata a media 1 sull'anno:
+  # conta solo la forma (il mese medio resta quello di events.yaml). I trigger non elencati non hanno stagionalita'.
+  monthly_shape:
+    Flood:
+      north:   [0.6, 0.6, 0.8, 1.0, 1.2, 1.4, 1.5, 1.4, 1.1, 0.9, 0.7, 0.6]
+      tropics: [0.7, 0.7, 0.8, 1.0, 1.2, 1.3, 1.4, 1.4, 1.3, 1.1, 0.9, 0.7]
+      south:   [1.5, 1.4, 1.2, 1.0, 0.8, 0.7, 0.6, 0.6, 0.7, 0.9, 1.1, 1.4]
+    Wildfire:
+      north:   [0.3, 0.3, 0.5, 0.7, 0.9, 1.3, 1.8, 1.9, 1.5, 0.9, 0.5, 0.3]
+      tropics: [1.3, 1.3, 1.2, 0.9, 0.7, 0.6, 0.7, 1.0, 1.4, 1.3, 1.0, 1.1]
+      south:   [1.6, 1.5, 1.2, 0.8, 0.5, 0.3, 0.3, 0.4, 0.7, 1.1, 1.4, 1.7]
+    Cyclone:
+      north:   [0.1, 0.1, 0.1, 0.2, 0.4, 0.7, 1.2, 2.2, 3.0, 2.2, 0.9, 0.3]
+      tropics: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      south:   [2.8, 3.0, 2.5, 1.3, 0.4, 0.1, 0.05, 0.05, 0.1, 0.3, 0.8, 1.9]
+
+# EFFETTO 2 - nuvolosita' (scene ottiche)
+cloud:
+  enabled: true
+  # Nuvolosita' media globale (%) a cui valgono le probabilita' di sensors.yaml (success_probability.EO_by_cloud_cap_pct).
+  # Un posto piu' nuvoloso di questo riduce il successo, uno piu' sereno lo aumenta: la media globale resta quella calibrata.
+  reference_cloud_pct: 55
+  # Quanto e' "a U" la distribuzione della nuvolosita' di una singola scena (Beta con questa concentrazione): basso = scene o sereni o coperte.
+  concentration: 2.0
+  # Sensibilita' (esponente, 0 = nessun effetto, 1 = rapporto pieno tra le probabilita' di scena serena). Il valore pieno e' troppo severo perche' le
+  # probabilita' di sensors.yaml includono gia' i tentativi ripetuti dentro la finestra: 0.35 e' un compromesso da tarare.
+  sensitivity: 0.35
+  # Limiti del fattore moltiplicativo applicato alla probabilita' di successo [min, max].
+  factor_range: [0.5, 1.25]
+  # Nuvolosita' media (%) per fascia di latitudine assoluta: media annua, ampiezza della variazione stagionale e mese del massimo nell'emisfero nord
+  # (nel sud il massimo e' sei mesi dopo). Valori indicativi da climatologie satellitari.
+  bands:
+    - {lat_min: 0,  lat_max: 10, mean_pct: 62, amplitude_pct: 6,  peak_month_north: 8}
+    - {lat_min: 10, lat_max: 25, mean_pct: 45, amplitude_pct: 12, peak_month_north: 8}
+    - {lat_min: 25, lat_max: 40, mean_pct: 50, amplitude_pct: 10, peak_month_north: 1}
+    - {lat_min: 40, lat_max: 60, mean_pct: 72, amplitude_pct: 6,  peak_month_north: 1}
+    - {lat_min: 60, lat_max: 90, mean_pct: 70, amplitude_pct: 8,  peak_month_north: 9}
+  # Sostituzione per singola AOI: nuvolosita' media (%) nel mese di riferimento, ad esempio {AOI_ID: 25} per un deserto.
+  aoi_override: {}
+
+# EFFETTO 3 - illuminazione solare (scene ottiche)
+solar:
+  enabled: true
+  # Elevazione minima del Sole (gradi) per una scena ottica utilizzabile. Vale per le scene allineate a un passaggio (orbit.yaml abilitato).
+  min_sun_elevation_deg: 15

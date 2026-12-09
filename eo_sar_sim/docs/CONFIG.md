@@ -114,6 +114,54 @@ Piani orbitali per le richieste SAR (Spotlight, Stripmap, ScanSAR). Il SAR acqui
 |---|---|---|---|---|---|
 | 1 | SAR_dawn_dusk | ascending | 18.0 | both | 1.0 |
 
+## `season.yaml`
+
+
+
+| Parametro | Valore | Descrizione |
+|---|---|---|
+| `enabled` | False | STAGIONALITA' E CLIMA (opzionale, spento di default) Con enabled: false il simulatore rappresenta un mese generico, come prima: nessun effetto stagionale. Con enabled: true si sceglie un mese di riferimento (es. aprile) e si accendono, separatamente, tre effetti: - events: quanti eventi naturali accadono e dove (alluvioni, incendi, cicloni dipendono dal mese e dall'emisfero); - cloud: la nuvolosita' tipica del posto e del mese cambia la probabilita' di successo delle scene ottiche; - solar: le scene ottiche con il Sole troppo basso (alte latitudini d'inverno) non sono utilizzabili. Sono modelli semplici e indicativi, da tarare sui dati reali. Servono per rendere realistiche le richieste e gli esiti, non per prevedere il meteo. |
+| `month` | 4 | Mese di riferimento (1-12) per eventi, nuvole e posizione del Sole. null = il mese della data iniziale in calendar.yaml. |
+| `events` | (sezione) | EFFETTO 1 - eventi naturali |
+| `events.enabled` | True |  |
+| `events.tropic_deg` | 23.5 | Confini delle fasce di latitudine (gradi): nord = lat >= tropic_deg, sud = lat <= -tropic_deg, altrimenti tropici. |
+| `events.monthly_shape` | (sezione) | Fattore mensile (gen..dic) del numero di eventi per tipo e fascia. Ogni riga e' normalizzata a media 1 sull'anno: conta solo la forma (il mese medio resta quello di events.yaml). I trigger non elencati non hanno stagionalita'. |
+| `events.monthly_shape.Flood` | (sezione) |  |
+| `events.monthly_shape.Flood.north` | [0.6, 0.6, 0.8, 1.0, 1.2, 1.4, 1.5, 1.4, 1.1, 0.9, 0.7, 0.6] |  |
+| `events.monthly_shape.Flood.tropics` | [0.7, 0.7, 0.8, 1.0, 1.2, 1.3, 1.4, 1.4, 1.3, 1.1, 0.9, 0.7] |  |
+| `events.monthly_shape.Flood.south` | [1.5, 1.4, 1.2, 1.0, 0.8, 0.7, 0.6, 0.6, 0.7, 0.9, 1.1, 1.4] |  |
+| `events.monthly_shape.Wildfire` | (sezione) |  |
+| `events.monthly_shape.Wildfire.north` | [0.3, 0.3, 0.5, 0.7, 0.9, 1.3, 1.8, 1.9, 1.5, 0.9, 0.5, 0.3] |  |
+| `events.monthly_shape.Wildfire.tropics` | [1.3, 1.3, 1.2, 0.9, 0.7, 0.6, 0.7, 1.0, 1.4, 1.3, 1.0, 1.1] |  |
+| `events.monthly_shape.Wildfire.south` | [1.6, 1.5, 1.2, 0.8, 0.5, 0.3, 0.3, 0.4, 0.7, 1.1, 1.4, 1.7] |  |
+| `events.monthly_shape.Cyclone` | (sezione) |  |
+| `events.monthly_shape.Cyclone.north` | [0.1, 0.1, 0.1, 0.2, 0.4, 0.7, 1.2, 2.2, 3.0, 2.2, 0.9, 0.3] |  |
+| `events.monthly_shape.Cyclone.tropics` | [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] |  |
+| `events.monthly_shape.Cyclone.south` | [2.8, 3.0, 2.5, 1.3, 0.4, 0.1, 0.05, 0.05, 0.1, 0.3, 0.8,... |  |
+| `cloud` | (sezione) | EFFETTO 2 - nuvolosita' (scene ottiche) |
+| `cloud.enabled` | True |  |
+| `cloud.reference_cloud_pct` | 55 | Nuvolosita' media globale (%) a cui valgono le probabilita' di sensors.yaml (success_probability.EO_by_cloud_cap_pct). Un posto piu' nuvoloso di questo riduce il successo, uno piu' sereno lo aumenta: la media globale resta quella calibrata. |
+| `cloud.concentration` | 2.0 | Quanto e' "a U" la distribuzione della nuvolosita' di una singola scena (Beta con questa concentrazione): basso = scene o sereni o coperte. |
+| `cloud.sensitivity` | 0.35 | Sensibilita' (esponente, 0 = nessun effetto, 1 = rapporto pieno tra le probabilita' di scena serena). Il valore pieno e' troppo severo perche' le probabilita' di sensors.yaml includono gia' i tentativi ripetuti dentro la finestra: 0.35 e' un compromesso da tarare. |
+| `cloud.factor_range` | [0.5, 1.25] | Limiti del fattore moltiplicativo applicato alla probabilita' di successo [min, max]. |
+| `cloud.bands` | 5 elementi (tabella sotto) | Nuvolosita' media (%) per fascia di latitudine assoluta: media annua, ampiezza della variazione stagionale e mese del massimo nell'emisfero nord (nel sud il massimo e' sei mesi dopo). Valori indicativi da climatologie satellitari. |
+| `cloud.aoi_override` | (sezione) | Sostituzione per singola AOI: nuvolosita' media (%) nel mese di riferimento, ad esempio {AOI_ID: 25} per un deserto. |
+| `solar` | (sezione) | EFFETTO 3 - illuminazione solare (scene ottiche) |
+| `solar.enabled` | True |  |
+| `solar.min_sun_elevation_deg` | 15 | Elevazione minima del Sole (gradi) per una scena ottica utilizzabile. Vale per le scene allineate a un passaggio (orbit.yaml abilitato). |
+
+### `cloud.bands`
+
+Nuvolosita' media (%) per fascia di latitudine assoluta: media annua, ampiezza della variazione stagionale e mese del massimo nell'emisfero nord (nel sud il massimo e' sei mesi dopo). Valori indicativi da climatologie satellitari.
+
+| # | lat_min | lat_max | mean_pct | amplitude_pct | peak_month_north |
+|---|---|---|---|---|---|
+| 1 | 0 | 10 | 62 | 6 | 8 |
+| 2 | 10 | 25 | 45 | 12 | 8 |
+| 3 | 25 | 40 | 50 | 10 | 1 |
+| 4 | 40 | 60 | 72 | 6 | 1 |
+| 5 | 60 | 90 | 70 | 8 | 9 |
+
 ## `coverage.yaml`
 
 COVERAGE: COPERTURA A BASSA RISOLUZIONE DELLE AOI ESTESE, RIPETUTA PIU' VOLTE NEL MESE  

@@ -4,7 +4,7 @@
 <article id="h-intro" data-g="Introduzione" data-title="Che cosa simula">
 <h2>Che cosa simula</h2>
 <p>Il simulatore produce la <b>domanda di acquisizione</b> di una costellazione EO/SAR in un <b>mese generico</b>: quali richieste di acquisizione (<i>Acquisition Request</i>, AR) arrivano, quando, con quale finestra di tempo, su quale area e con quale sensore, e quali <b>scene</b> ne derivano. Non simula l'orbita dei satelliti, la loro disponibilita' o l'assegnazione dei task: simula solo la <i>domanda</i>.</p>
-<div class="note"><b>Mese generico.</b> Non c'e' nessuna stagionalita': illuminazione, meteo, cicli di eventi naturali o geopolitici non sono modellati. La data di <code>calendar.reference_month_start</code> (<span data-cfg="calendar.reference_month_start"></span>) e' solo un'ancora per avere timestamp ISO-8601 in UTC. Tutti gli orari sono UTC.</div>
+<div class="note"><b>Mese generico (di base).</b> Con <code>season.enabled</code> = <b><span data-cfg="season.enabled"></span></b> (di base falso) non c'e' nessuna stagionalita': illuminazione, meteo, cicli di eventi naturali o geopolitici non sono modellati; accesa, vale per il mese di riferimento (<a href="#h-season">Stagionalita' e clima</a>). La data di <code>calendar.reference_month_start</code> (<span data-cfg="calendar.reference_month_start"></span>) e' solo un'ancora per avere timestamp ISO-8601 in UTC. Tutti gli orari sono UTC.</div>
 <h3>Principi di progetto</h3>
 <ul>
 <li><b>Il budget e' sulle scene, non sulle AR.</b> L'obiettivo mensile e' un numero di scene (<span data-cfg="budget.scene_target"></span>, tolleranza &plusmn;<span data-cfg="budget.tolerance" data-pct="1"></span>); il numero di AR e' un <i>risultato</i> della simulazione. Un fattore di intensita' globale viene calibrato per centrare l'obiettivo (vedi <a href="#h-budget">Budget e calibrazione</a>).</li>
@@ -102,6 +102,35 @@
 <p>L'esito conta per i tip&amp;cue (solo scene acquisite innescano un cue) e per il recupero della coverage (le scene mancate vanno ripetute). Non influisce sul budget: le scene del mese si contano a prescindere dall'esito. L'<i>ora</i> di acquisizione delle scene dipende dai piani orbitali (<a href="#h-orbit">Orbite e ora del giorno</a>).</p>
 </article>
 
+<article id="h-season" data-g="Modello" data-title="Stagionalita' e clima">
+<h2>Stagionalita' e clima</h2>
+<p>E' un'opzione <b>spenta di default</b> (<code>season.yaml</code>, tab <b>season</b>, <code>enabled</code> = <span data-cfg="season.enabled"></span>). Con l'opzione spenta il simulatore e' quello di un mese generico e i risultati non cambiano. Accesa, si sceglie un <b>mese di riferimento</b> (<code>month</code> = <span data-cfg="season.month"></span>; <code>null</code> = il mese di <code>calendar.reference_month_start</code>): le date restano un'ancora, il mese di riferimento decide solo clima, eventi e posizione del Sole. Il modello serve a rendere realistiche richieste ed esiti, non a prevedere il meteo; i valori sono indicativi e da tarare.</p>
+<p>Ci sono tre effetti, accendibili uno per uno (<code>events</code>, <code>cloud</code>, <code>solar</code>):</p>
+<h3>1. Eventi naturali (<code>events</code>)</h3>
+<ul>
+<li>Per Flood, Wildfire e Cyclone, <code>monthly_shape</code> da' per ogni <b>fascia</b> (nord, tropici, sud; confine a &plusmn;<span data-cfg="season.events.tropic_deg"></span>&deg;) la forma dei 12 mesi. Ogni riga e' normalizzata a media 1: conta la forma, non il livello (il livello resta <code>monthly_count</code> di <code>events.yaml</code>). I cicloni, per esempio, in settembre sono frequenti a nord e rarissimi a sud, in febbraio il contrario.</li>
+<li>Il numero di eventi di un trigger si moltiplica per la media dei fattori delle AOI che possono ospitarlo, e <b>l'AOI dell'evento si sceglie con peso moltiplicato per il fattore della sua fascia</b>: cambiano sia quanti eventi sia dove cadono. Terremoti, vulcani e tsunami non hanno stagionalita'.</li>
+<li>La calibrazione del budget (<a href="#h-budget">Budget</a>) resta attiva: il totale mensile di scene torna vicino all'obiettivo, quindi la stagione <i>redistribuisce</i> la domanda tra i tipi di evento piu' che gonfiarla.</li>
+</ul>
+<h3>2. Nuvolosita' (<code>cloud</code>)</h3>
+<ul>
+<li>Per ogni scena EO si stima la <b>nuvolosita' tipica</b> del posto e del mese: tabella per fascia di latitudine assoluta (<code>bands</code>: media annua, ampiezza stagionale, mese del massimo a nord; a sud il massimo e' sei mesi dopo). Si puo' sostituire per singola AOI con <code>aoi_override</code> (nuvolosita' media % nel mese).</li>
+<li>La probabilita' di successo di <code>sensors.yaml</code> (<code>EO_by_cloud_cap_pct</code>) vale per una nuvolosita' media di riferimento (<span data-cfg="season.cloud.reference_cloud_pct"></span>%). Si moltiplica per il rapporto tra la probabilita' che una scena sia sotto il limite di nuvole richiesto qui e quella del riferimento (scene con nuvolosita' "a U", distribuzione Beta con concentrazione <span data-cfg="season.cloud.concentration"></span>), elevato a <code>sensitivity</code> (<span data-cfg="season.cloud.sensitivity"></span>) e limitato a <code>factor_range</code> (<span data-cfg="season.cloud.factor_range"></span>). Cosi' la media globale resta quella calibrata, e le zone nuvolose (medie latitudini) riescono meno delle zone serene (subtropici). Esempio ad aprile con limite 10%: circa 0,6 a 50&deg; di latitudine, 1,25 a 15&deg;.</li>
+<li>Il SAR non e' toccato dalle nuvole.</li>
+</ul>
+<h3>3. Illuminazione solare (<code>solar</code>)</h3>
+<ul>
+<li>L'elevazione del Sole al punto e all'ora solare locale della scena si calcola dalla declinazione del mese. Le scene EO <b>allineate a un passaggio</b> con elevazione sotto <code>min_sun_elevation_deg</code> (<span data-cfg="season.solar.min_sun_elevation_deg"></span>&deg;) risultano <i>Failed</i>. Ha effetto in pratica solo alle alte latitudini d'inverno; richiede le orbite accese (<code>orbit.enabled</code>), altrimenti gli orari sono uniformi e il controllo non si applica.</li>
+</ul>
+<h3>Cosa cambia nei risultati</h3>
+<ul>
+<li>Nuove colonne in <code>Scene_Production.csv</code>, solo per le scene EO e vuote se l'opzione e' spenta: <code>Sun_Elevation_Deg</code> e <code>Cloud_Climatology_pct</code>.</li>
+<li>Il flusso casuale non si sposta: la stagione cambia le <i>probabilita'</i> e i pesi, non il numero di numeri casuali estratti per scena. Gli orari e le finestre restano uguali; cambiano esiti e, con <code>events</code>, il numero e la posizione degli eventi.</li>
+<li><code>Run_Summary.json</code> ha il blocco <code>season</code> (mese, quota EO acquisita, eventi del mese per trigger). Lo scenario <code>stagione_aprile.yaml</code> accende tutto con aprile.</li>
+<li>Limiti: niente stagionalita' per la domanda pianificata (agricoltura, turismo) ne' per i trigger geopolitici; nuvolosita' per fasce e non da griglia reale (una griglia o un override per AOI si possono aggiungere); un solo mese per run.</li>
+</ul>
+</article>
+
 <article id="h-orbit" data-g="Modello" data-title="Orbite e ora del giorno">
 <h2>Orbite e ora del giorno</h2>
 <p>L'orbita serve <b>solo a dare orari realistici alle scene</b>: la domanda (quali richieste arrivano, le loro finestre, le quantita') non cambia. Si configura in <code>orbit.yaml</code> (tab <b>orbit</b>) e si spegne con <code>enabled: false</code>, che riporta all'orario uniforme nella finestra.</p>
@@ -129,7 +158,7 @@
 <h3>Cosa non fa</h3>
 <ul>
 <li>Non e' una propagazione orbitale: niente tracce a terra, visibilita' vera, satelliti per piano o conflitti tra richieste. L'accessibilita' di un punto e' approssimata con "un passaggio per piano al giorno, con la tolleranza di inclinazione".</li>
-<li>Usa l'ora solare <i>media</i> (nessuna equazione del tempo) e non verifica che il sole sia alto per le scene EO (la stagionalita' non e' ancora modellata).</li>
+<li>Usa l'ora solare <i>media</i> (nessuna equazione del tempo) e non verifica da solo che il sole sia alto per le scene EO: lo fa la <a href="#h-season">stagionalita'</a>, se accesa.</li>
 <li>Accendere o spegnere le orbite cambia solo gli orari delle scene: numero di AR e di scene, finestre e priorita' restano quelli del flusso casuale principale (le scelte dei passaggi usano flussi casuali separati).</li>
 </ul>
 <p>Le scene hanno due colonne in piu' in <code>Scene_Production.csv</code>: <code>Local_Solar_Time</code> (ora solare locale della scena, HH:MM) e <code>Pass_Aligned</code> (vero/falso, vuoto se le orbite sono spente).</p>
@@ -324,6 +353,7 @@
 <li><code>Series_ID</code>, <code>Series_Seq</code>, <code>Series_Len</code>: appartenenza a una serie (planned split, evento, recupero, cue).</li>
 <li><code>Parent_AR_ID</code>, <code>Parent_Scene_ID</code>: legame dei recuperi (AR precedente) e dei cue (AR e scena di coverage).</li>
 <li><code>Expected_Total_Scenes</code> = revisit &times; scene per revisit; il numero di scene effettive nel file coincide.</li>
+<li><code>Sun_Elevation_Deg</code> e <code>Cloud_Climatology_pct</code> (scene EO, solo con la <a href="#h-season">stagionalita'</a> accesa).</li>
 <li><code>Local_Solar_Time</code> e <code>Pass_Aligned</code> (scene): ora solare locale della scena e indicazione se coincide con un passaggio di un piano orbitale (<a href="#h-orbit">Orbite</a>).</li>
 </ul>
 <p>Tutti gli orari sono UTC e coincidono tra CSV, XLSX, KML ed Explorer.</p>
@@ -357,7 +387,7 @@
 <h2>Guida all'interfaccia</h2>
 <h3>Parametri</h3>
 <ul>
-<li>I <b>tab</b> (calendar, geometry, sensors, orbit, coverage, tipcue, events, planning, budget, output) corrispondono ai file in <code>config/</code>; ogni parametro ha la descrizione (dal commento del file).</li>
+<li>I <b>tab</b> (calendar, geometry, sensors, orbit, season, coverage, tipcue, events, planning, budget, output) corrispondono ai file in <code>config/</code>; ogni parametro ha la descrizione (dal commento del file).</li>
 <li>I campi cambiati rispetto alla base sono evidenziati; il riquadro "Modifiche rispetto alla base" li elenca.</li>
 <li><b>Aggiungere ed eliminare</b>: le mappe di voci omogenee (trigger, piani, modi, pesi) hanno "+ Aggiungi voce" e una &#10005; per eliminare; le liste di regole (come <code>aoi_rules</code>) hanno anche &uarr; &darr; e duplica, perche' l'ordine conta.</li>
 <li>La <b>validazione</b> parte da sola dopo ogni modifica e mostra errori e avvisi.</li>
@@ -391,6 +421,7 @@
 <tr><td>Eventi a grappoli (repliche, incendi)</td><td><code>events.clustering</code>: <code>follow_on_fraction</code>, <code>decay_h</code>, <code>radius_km</code>.</td></tr>
 <tr><td>Domanda uniforme nel tempo</td><td><code>planning.submission_rhythm.enabled: false</code> e <code>events.clustering.enabled: false</code>.</td></tr>
 <tr><td>Confrontare due ipotesi</td><td>salva due scenari con un solo parametro diverso e lancia due run con lo stesso seme: la differenza e' dovuta solo a quel parametro.</td></tr>
+<tr><td>Simulare un mese tipico (es. aprile) con stagioni e clima</td><td>tab <b>season</b>: <code>enabled</code> = vero e <code>month</code> = 4 (oppure carica lo scenario <code>stagione_aprile</code>); spegni i singoli effetti con <code>events.enabled</code>, <code>cloud.enabled</code>, <code>solar.enabled</code>.</td></tr>
 <tr><td>Orari di acquisizione diversi (altro piano orbitale)</td><td>tab <b>orbit</b>: modifica o aggiungi un piano in <code>eo_planes</code> / <code>sar_planes</code> (ora del nodo, passaggi, peso); <code>enabled: false</code> per orari uniformi.</td></tr>
 <tr><td>Un altro mese statisticamente equivalente</td><td><code>calendar.seed</code>.</td></tr>
 <tr><td>Un altro insieme di AOI</td><td>tab Mappa AOI: modifica, salva come set e selezionalo.</td></tr>

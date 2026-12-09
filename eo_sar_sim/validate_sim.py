@@ -212,6 +212,22 @@ if orb_cfg is not None and orb_cfg["enabled"]:
 else:
     if "Pass_Aligned" in sc.columns: chk("Orbite disattivate: Pass_Aligned vuoto", sc.Pass_Aligned.isna().all())
 
+# ---- seasonality and climate
+_sp = f"{O}/config_used/season.yaml"; sea = yaml.safe_load(open(_sp, encoding="utf-8")) if _os.path.exists(_sp) else None
+if "Sun_Elevation_Deg" in sc.columns:
+    eo_ = sc.Sensor_Type == "EO"
+    if sea is not None and sea["enabled"]:
+        if sea["solar"]["enabled"]:
+            chk("Stagione: ogni scena EO ha l'elevazione solare, nessuna scena SAR", sc[eo_].Sun_Elevation_Deg.notna().all() and sc[~eo_].Sun_Elevation_Deg.isna().all())
+            low = sc[eo_ & (sc.Pass_Aligned.astype(str) == "True") & (sc.Sun_Elevation_Deg < sea["solar"]["min_sun_elevation_deg"])]
+            chk("Stagione: scene EO allineate con Sole troppo basso sempre fallite", (low.Simulated_Outcome == "Failed").all(), f"{len(low)} scene con Sole basso")
+        if sea["cloud"]["enabled"]:
+            chk("Stagione: nuvolosita' climatologica nei limiti per tutte le scene EO", sc[eo_].Cloud_Climatology_pct.between(2, 98).all())
+            ok_ = sc[eo_].groupby(sc[eo_].Cloud_Climatology_pct > sea["cloud"]["reference_cloud_pct"]).Simulated_Outcome.apply(lambda x: (x == "Acquired").mean())
+            if len(ok_) == 2: chk("Stagione: le scene EO in zone piu' nuvolose riescono meno spesso", ok_[True] <= ok_[False], f"{100 * ok_[True]:.1f}% contro {100 * ok_[False]:.1f}%")
+    else:
+        chk("Stagione disattivata: colonne vuote", sc.Sun_Elevation_Deg.isna().all() and sc.Cloud_Climatology_pct.isna().all())
+
 for n, ok, d in res: print(("PASS " if ok else "FAIL ") + n + (f"  [{d}]" if d != "" else ""))
 
 print("\nFAILS:", sum(not r[1] for r in res))

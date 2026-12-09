@@ -73,3 +73,6 @@ Il pulsante **Help** apre una guida in stile wiki (19 pagine con indice, ricerca
 
 ## Orbite e ora del giorno (opzionale)
 `config/orbit.yaml` (tab `orbit`): orbita eliosincrona circolare (default 550 km, inclinazione ~97,6°). Piani EO: discendente 10:30 (peso 0,6) e 13:30 (0,4); SAR dawn/dusk con LTAN 18:00, passaggi ascendenti e discendenti. Il modello serve solo a dare orari di acquisizione realistici alle scene richieste: non modella i singoli satelliti né cambia il numero di scene. Se nella finestra non c'è un passaggio, la scena mantiene un orario uniforme e `Pass_Aligned=False`. Nuove colonne: `Local_Solar_Time`, `Pass_Aligned`. Si disattiva con `enabled: false`.
+
+## Stagionalita' e clima (opzionale)
+`config/season.yaml` (tab `season`), spento di default: i risultati restano quelli del mese generico. Acceso, con un mese di riferimento (default aprile) agisce su tre effetti separati: numero e posizione degli eventi (Flood, Wildfire, Cyclone per fascia di latitudine), nuvolosita' tipica del luogo che scala il successo delle scene EO, elevazione solare minima per le scene EO allineate a un passaggio. Nuove colonne EO: `Sun_Elevation_Deg`, `Cloud_Climatology_pct`. Lo scenario `scenarios/stagione_aprile.yaml` accende tutto.

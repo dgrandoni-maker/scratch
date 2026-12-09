@@ -13,6 +13,7 @@ import pandas as pd
 from .geo import wkt, rect_ring
 from .inputs import load_profiles
 from .orbit import Orbit, solar_time_h
+from .season import Season
 
 
 def iso(d):
@@ -63,6 +64,7 @@ def generate(cfg, geo, k, seed):
     succ = cfg["sensors"]["success_probability"]
 
     ars, ta_extra = [], []
+    ssn = Season(cfg["season"], cfg["calendar"])
     orb = Orbit(cfg["orbit"]); orng, orng_rec = np.random.default_rng([seed, 3141]), np.random.default_rng([seed, 3142])   # separate streams: pass choice never shifts other draws
 
     def t_uniform(): return T0 + timedelta(seconds=float(rng.uniform(0, span_s)))
@@ -84,10 +86,17 @@ def generate(cfg, geo, k, seed):
                  nominal_interval=None, series_id=None, seq=1, series_len=1, plan="SINGLE_SHOT")
         a.update(kw); ars.append(a); return a
 
-    def outcome(mode, priority, g=None):
-        if modes[mode]["sensor"] == "SAR": p = succ["SAR"]
-        else: p = succ["EO_by_cloud_cap_pct"][cloud_cap[priority]]
-        return "Acquired" if (g or rng).random() < p else "Failed"
+    def outcome(mode, priority, g, lat, lon, t, aoi, aligned):
+        """(Acquired/Failed, sun elevation, cloud climatology %) of one scene. The success draw is always one random number, so seasonality changes
+        probabilities but not the sequence of draws. EO: cloud climatology scales the probability; with the Sun below the minimum elevation the scene fails."""
+        if modes[mode]["sensor"] == "SAR": return ("Acquired" if (g or rng).random() < succ["SAR"] else "Failed"), None, None
+        cap = cloud_cap[priority]; p = succ["EO_by_cloud_cap_pct"][cap]; sun = cl = None
+        if ssn.cl_on: p = min(0.99, p * ssn.eo_factor(lat, aoi, cap)); cl = ssn.cloud_pct(lat, aoi)
+        ok = (g or rng).random() < p
+        if ssn.sun_on:
+            sun = ssn.sun_elevation(lat, solar_time_h(t, lon))
+            if aligned and sun < ssn.min_sun: ok = False
+        return ("Acquired" if ok else "Failed"), sun, cl
 
     def when(a, mode, lat, lon, t0, t1, t_uniform_, pad_min=0):
         """Acquisition time of a scene: a pass of the sun-synchronous planes over the point inside its sub-window [t0, t1] (orbit.yaml); if there is none,
@@ -109,16 +118,18 @@ def generate(cfg, geo, k, seed):
                 la1, la2, lo1, lo2 = cells[i]; clat, clon = (la1 + la2) / 2, (lo1 + lo2) / 2
                 t_u = a["ws"] + timedelta(hours=(i + u(0.1, 0.9, g)) / spr * win)
                 t, al = when(a, mode, clat, clon, a["ws"] + timedelta(hours=i / spr * win), a["ws"] + timedelta(hours=(i + 1) / spr * win), t_u)
+                oc, sun, cl = outcome(mode, a["priority"], g, clat, clon, t, a["aoi"], al)
                 a["scenes"].append(dict(uid=(a["uid"], i), rev=1, no=i + 1, t=t, lat=clat, lon=clon, aligned=al,
-                                        bbox=cells[i], outcome=outcome(mode, a["priority"], g)))
+                                        bbox=cells[i], outcome=oc, sun=sun, cloud=cl))
         else:
             slot = win / n_rev
             for r in range(n_rev):
                 t_u = a["ws"] + timedelta(hours=(r + u(0.1, 0.9, g)) * slot)
                 t_rev, al = when(a, mode, centre[0], centre[1], a["ws"] + timedelta(hours=r * slot), a["ws"] + timedelta(hours=(r + 1) * slot, minutes=-spr), t_u, spr)
                 for s in range(spr):
-                    a["scenes"].append(dict(uid=(a["uid"], r * spr + s), rev=r + 1, no=s + 1, t=t_rev + timedelta(minutes=s), aligned=al,
-                                            lat=centre[0], lon=centre[1], bbox=None, outcome=outcome(mode, a["priority"], g)))
+                    ts = t_rev + timedelta(minutes=s); oc, sun, cl = outcome(mode, a["priority"], g, centre[0], centre[1], ts, a["aoi"], al)
+                    a["scenes"].append(dict(uid=(a["uid"], r * spr + s), rev=r + 1, no=s + 1, t=ts, aligned=al,
+                                            lat=centre[0], lon=centre[1], bbox=None, outcome=oc, sun=sun, cloud=cl))
 
     # ------------------------------------------------------------ planned target series
     wp = pl["window_profiles"]; prof = None; grng = np.random.default_rng([seed, 4242])   # separate stream: profile draws do not shift other draws
@@ -194,8 +205,11 @@ def generate(cfg, geo, k, seed):
         for tg, w in prof.items(): pools.setdefault(tg, []).append((aoi_id, w))
     ev_counter, event_ta_n = 0, {}
     ev_items = []
+    pool_f = lambda tg: [ssn.event_factor(tg, float(A.Latitude_dd[a_])) for a_, _ in pools.get(tg, [])]      # seasonal factor of each AOI of a trigger pool
     for name, tr in ev["triggers"].items():
-        for _ in range(int(round(tr["monthly_count"] * k * factor))):
+        fm = 1.0
+        if ssn.ev_on and pools.get(name): fm = sum(w_ * f_ for (_, w_), f_ in zip(pools[name], pool_f(name))) / sum(w_ for _, w_ in pools[name])
+        for _ in range(int(round(tr["monthly_count"] * k * factor * fm))):
             ev_items.append(dict(trigger=name, tr=tr, event_time=t_uniform()))
     # correlated demand: a fraction of the events of a trigger are follow-ons (aftershocks, flood waves, fire spread) of another event of the
     # same type: same AOI, later time (exponential decay), nearby location. Totals per trigger stay unchanged.
@@ -216,6 +230,7 @@ def generate(cfg, geo, k, seed):
         name, tr = e["trigger"], e["tr"]; pr = _pick(rng, tr.get("priority_mix") or ev["priority_mix"])
         if name not in pools: raise ValueError(f"no AOI can host trigger {name}: check events.aoi_rules")
         names, w = zip(*pools[name]); w = np.array(w, float)
+        if ssn.ev_on: w = w * np.array(pool_f(name))
         aoi_id = names[rng.choice(len(names), p=w / w.sum())]
         par = e.get("parent")
         if par is not None and "aoi" in par: aoi_id = par["aoi"]     # follow-on: same AOI as the parent event
@@ -365,7 +380,8 @@ def finalize(cfg, geo, ars, ta_extra, per, k):
                 "Scene_Min_Lat": bb[0] if bb else None, "Scene_Max_Lat": bb[1] if bb else None,
                 "Scene_Min_Lon": bb[2] if bb else None, "Scene_Max_Lon": bb[3] if bb else None,
                 "Local_Solar_Time": "%02d:%02d" % divmod(int(solar_time_h(t, s["lon"]) * 60), 60), "Pass_Aligned": s.get("aligned"),
-                "Simulated_Outcome": s["outcome"], "In_Month": bool(M0 <= t < M1)})
+                "Sun_Elevation_Deg": None if s.get("sun") is None else round(s["sun"], 1),
+                "Cloud_Climatology_pct": None if s.get("cloud") is None else round(s["cloud"], 1), "Simulated_Outcome": s["outcome"], "In_Month": bool(M0 <= t < M1)})
     ar = pd.DataFrame(ar_rows); sc = pd.DataFrame(sc_rows)
     for c in ("Revisit_Interval_h", "Submission_Latency_Min", "Max_Cloud_Cover_pct"): ar[c] = ar[c].astype("Int64")
     return dict(ar=ar, scenes=sc, ta=pd.DataFrame(ta_rows), period=per, k=k)

@@ -33,6 +33,8 @@ TRIGGER = obj({
     "modes": mix(), "priority_mix": mix()}, required=["monthly_count", "latency_min", "revisits_total", "scenes_per_revisit", "nominal_interval_h",
                                                           "revisits_per_ar", "window_h", "short_window_probability", "modes"], extra=True)
 RULE = obj({"category": S, "subcategory_regex": S, "hazard_regex": S, "triggers": mix()}, required=["triggers"])
+MONTHS = {"type": "array", "items": num(0), "minItems": 12, "maxItems": 12}
+BAND = obj({"lat_min": num(0, 90), "lat_max": num(0, 90), "mean_pct": num(0, 100), "amplitude_pct": num(0, 100), "peak_month_north": num(1, 12, integer=True)})
 PLANE = obj({"name": S, "node": {"enum": ["ascending", "descending"]}, "local_time_h": num(0, xhi=24), "passes": {"enum": ["ascending", "descending", "both"]}, "weight": num(0)})
 PLAN = obj({"interval_h": num(xlo=0, nullable=True), "revisits": rng(1, integer=True), "materialization": {"enum": ["single", "split"]}})
 
@@ -48,6 +50,12 @@ SCHEMAS = {
         "target_allowed_modes": STRS, "coverage_allowed_modes": STRS,
         "max_cloud_cover_pct_by_priority": per_priority(num(0, 100)),
         "success_probability": obj({"SAR": num(0, 1), "EO_by_cloud_cap_pct": {"type": "object", "additionalProperties": num(0, 1), "minProperties": 1}})}),
+    "season": obj({
+        "enabled": B, "month": num(1, 12, integer=True, nullable=True),
+        "events": obj({"enabled": B, "tropic_deg": num(0, 90), "monthly_shape": {"type": "object", "additionalProperties": obj({"north": MONTHS, "tropics": MONTHS, "south": MONTHS})}}),
+        "cloud": obj({"enabled": B, "reference_cloud_pct": num(1, 99), "concentration": num(xlo=0), "sensitivity": num(0, 1), "factor_range": rng(0),
+                      "bands": {"type": "array", "minItems": 1, "items": BAND}, "aoi_override": {"type": "object", "additionalProperties": num(0, 100)}}),
+        "solar": obj({"enabled": B, "min_sun_elevation_deg": num(-10, 60)})}),
     "orbit": obj({"enabled": B, "altitude_km": num(300, 1500), "access_jitter_h": num(0, 3), "eo_planes": {"type": "array", "minItems": 1, "items": PLANE}, "sar_planes": {"type": "array", "minItems": 1, "items": PLANE}}),
     "coverage": obj({
         "overlap_fraction": num(0, xhi=0.5), "stripmap_max_scenes": num(1, integer=True), "scenes_per_day": num(xlo=0),
