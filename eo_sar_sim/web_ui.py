@@ -250,6 +250,13 @@ class H(BaseHTTPRequestHandler):
         if not self.guard(): return
         u = self.path.split("?")[0]
         if u == "/": return self.send(200, open(os.path.join(HERE, "web_ui.html"), "rb").read().replace(b"__CSRF_TOKEN__", TOKEN.encode()), "text/html; charset=utf-8")
+        if u.startswith("/brand/"):                         # theme and logos: fixed allowlist of names, never a path built from the request
+            n = u[7:]; d = os.path.join(HERE, "brand")
+            cands = {"brand.css": ["brand.css"], "logo_leonardo": ["logo_leonardo.svg", "logo_leonardo.png"], "logo_egeos": ["logo_egeos.svg", "logo_egeos.png"]}.get(n, [])
+            for f in cands:
+                p_ = os.path.join(d, f)
+                if os.path.isfile(p_): return self.send(200, open(p_, "rb").read(), mimetypes.guess_type(p_)[0] or "application/octet-stream")
+            return self.send(404, {"error": "not found"})
         if u == "/help": return self.send(200, open(os.path.join(HERE, "help.html"), "rb").read(), "text/html; charset=utf-8")
         if u == "/api/config": return self.send(200, base())
         if u == "/api/aoi":

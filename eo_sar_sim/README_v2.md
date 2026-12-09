@@ -76,3 +76,6 @@ Il pulsante **Help** apre una guida in stile wiki (19 pagine con indice, ricerca
 
 ## Stagionalita' e clima (opzionale)
 `config/season.yaml` (tab `season`), spento di default: i risultati restano quelli del mese generico. Acceso, con un mese di riferimento (default aprile) agisce su tre effetti separati: numero e posizione degli eventi (Flood, Wildfire, Cyclone per fascia di latitudine), nuvolosita' tipica del luogo che scala il successo delle scene EO, elevazione solare minima per le scene EO allineate a un passaggio. Nuove colonne EO: `Sun_Elevation_Deg`, `Cloud_Climatology_pct`. Lo scenario `scenarios/stagione_aprile.yaml` accende tutto.
+
+## Stile Leonardo / e-GEOS
+L'interfaccia usa un tema in `brand/brand.css` (colori approssimati, modificabili) e mostra in alto i loghi se in `brand/` ci sono `logo_leonardo.svg|png` e `logo_egeos.svg|png`. I loghi ufficiali non sono inclusi: copiali dalla comunicazione aziendale (vedi `brand/LEGGIMI.txt`).

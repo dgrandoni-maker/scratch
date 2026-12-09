@@ -1,0 +1,12 @@
+LOGHI E STILE (Leonardo / e-GEOS)
+
+L'interfaccia mostra in alto i loghi se trova questi file in questa cartella (il formato SVG e' preferibile, va bene anche PNG):
+
+   logo_leonardo.svg   (oppure logo_leonardo.png)
+   logo_egeos.svg      (oppure logo_egeos.png)
+
+I loghi ufficiali NON sono inclusi nel pacchetto: copia qui i file forniti dalla comunicazione aziendale / dal manuale di identita' visiva.
+Se un file manca, quel logo semplicemente non compare. Usa le versioni a colori su fondo bianco: in tema scuro vengono messe su una piastrina bianca.
+Dimensione consigliata: altezza di circa 70 px o piu' (si mostrano alti 34 px; l'SVG si adatta da solo).
+
+Colori e caratteri si cambiano in brand.css (variabili in cima al file). Dopo la modifica basta ricaricare la pagina.

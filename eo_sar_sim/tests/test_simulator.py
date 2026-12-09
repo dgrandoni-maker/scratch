@@ -99,6 +99,13 @@ class SecurityTests(unittest.TestCase):
             with urllib.request.urlopen(r, timeout=20) as x: return x.status, x.read()
         except urllib.error.HTTPError as e: return e.code, e.read()
 
+    def test_brand_route_is_allowlisted(self):
+        st, b = self.req("/brand/brand.css"); self.assertEqual(st, 200); self.assertIn(b"--acc", b)
+        for bad in ("/brand/../web_ui.py", "/brand/..%2Fweb_ui.py", "/brand/LEGGIMI.txt", "/brand/logo_leonardo.exe", "/brand/"):
+            self.assertEqual(self.req(bad)[0], 404, bad)
+        self.assertIn(self.req("/brand/logo_egeos")[0], (200, 404))          # 404 until the official logo file is added
+        st, b = self.req("/"); self.assertIn(b"/brand/brand.css", b)
+
     def good(self):
         return {"Content-Type": "application/json", "X-CSRF-Token": self.w.TOKEN, "Origin": self.base}
 
