@@ -65,13 +65,26 @@ short = (whT <= 8.02).mean()
 chk("Triggered: una parte minoritaria ma presente con finestra 6-8 h", 0.02 <= short <= 0.40, f"{100 * short:.1f}% delle triggered")
 chk("Planned: finestra inizia dopo la sottomissione", (pl.Acq_Window_Start_UTC_t >= pl.Submission_Time_UTC_t).all())
 plans, ss = cfg["planning"]["monitoring_plans"], cfg["planning"]["single_shot_window_h"]
+wpc = cfg["planning"]["window_profiles"]; PROF = None
+if wpc["enabled"]:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from simulator.inputs import load_profiles
+    PROF = load_profiles(os.path.join(os.path.dirname(os.path.abspath(__file__)), wpc["file"]))
 bad = []
 for r in pt.itertuples():
     pdef = plans[r.Monitoring_Plan]; w = (pd.Timestamp(r.Acq_Window_End_UTC) - pd.Timestamp(r.Acq_Window_Start_UTC)).total_seconds() / 3600
-    exp = ss["EO" if r.Sensor_Type == "EO" else "SAR"][r.Priority] if r.Planned_Revisits == 1 and r.Series_Len == 1 else (
-        pdef["interval_h"] if r.Series_Len > 1 else r.Planned_Revisits * pdef["interval_h"])
-    if abs(w - exp) > 0.02: bad.append((r.AR_ID, r.Monitoring_Plan, w, exp))
-chk("Planned target: finestra = f(piano, ripetizioni, sensore, priorita')", not bad, bad[:3])
+    iv, n1 = pdef["interval_h"], r.Planned_Revisits == 1 and r.Series_Len == 1
+    if PROF is None:
+        lo = hi = ss["EO" if r.Sensor_Type == "EO" else "SAR"][r.Priority] if n1 else (iv if r.Series_Len > 1 else r.Planned_Revisits * iv)
+    else:
+        sub = aoi.Subcategory.get(r.AOI_ID); sub = sub if isinstance(sub, str) else ""
+        t = PROF.get((r.AOI_Category, sub)) or (PROF.get((r.AOI_Category, None)) if wpc["fallback"] == "category_median" else None)
+        if t is None: t = (ss["EO" if r.Sensor_Type == "EO" else "SAR"][r.Priority],) * 3
+        if n1: lo, hi = t[0], t[2]
+        elif r.Series_Len > 1: lo, hi = min(t[0], iv), min(t[2], iv)
+        else: lo, hi = t[0] + (r.Planned_Revisits - 1) * iv, t[2] + (r.Planned_Revisits - 1) * iv
+    if not (lo - 0.02 <= w <= hi + 0.02): bad.append((r.AR_ID, r.Monitoring_Plan, round(w, 2), (lo, hi)))
+chk("Planned target: finestra entro i limiti del profilo (o della tabella) per piano/ripetizioni", not bad, bad[:3])
 sp = pt[pt.Series_Len > 1]
 chk("Serie 'split': AR di 1 revisit, Series_Seq 1..N completi", (sp.Planned_Revisits == 1).all() and (sp.groupby("Series_ID").Series_Seq.apply(lambda s: sorted(s) == list(range(1, len(s) + 1))).all()) and (sp.groupby("Series_ID").size() == sp.groupby("Series_ID").Series_Len.first()).all())
 # ---- coverage
@@ -150,8 +163,32 @@ chk("Trigger di evento coerente con il tipo di AOI", not bad, bad[:3])
 chk("Cue solo da AOI con coverage (mai su siti/disaster)", not cue.AOI_Category.eq("Disaster Monitoring").any())
 chk("Scene: esito simulato per tutte", sc.Simulated_Outcome.isin(["Acquired", "Failed"]).all())
 
+# ---- correlated demand and submission rhythm
+cl = cfg["events"]["clustering"]
+if cl["enabled"]:
+    e1 = ev[ev.Series_Seq == 1].copy(); e1["et"] = pd.to_datetime(e1.Event_Time_UTC)
+    for tname, cdef in cl["triggers"].items():
+        g = e1[e1.Trigger_Type == tname].sort_values("et")
+        if len(g) < 10: continue
+        near = 0
+        for r in g.itertuples():
+            prev = g[(g.et < r.et) & (g.AOI_ID == r.AOI_ID) & (g.et >= r.et - pd.Timedelta(hours=4 * cdef["decay_h"]))]
+            near += len(prev) > 0
+        share = near / len(g)
+        chk(f"Domanda correlata {tname}: quota di eventi con un evento precedente nella stessa AOI (entro 4x decay) >= meta' della quota attesa", share >= 0.5 * cdef["follow_on_fraction"] * 0.8, f"{100 * share:.0f}% (frazione configurata {100 * cdef['follow_on_fraction']:.0f}%)")
+sr = cfg["planning"]["submission_rhythm"]
+if sr["enabled"]:
+    p1 = pd.to_datetime(pt[pt.Series_Seq == 1].Submission_Time_UTC)
+    wk = (p1.dt.weekday >= 5).mean(); expw = sum(sr["weekday_weights"][5:]) / sum(sr["weekday_weights"])
+    chk("Ritmo di invio planned: quota nel fine settimana coerente con i pesi", abs(wk - expw) < 0.08, f"{100 * wk:.1f}% vs atteso {100 * expw:.1f}%")
+    hw = sr["hourly_weights"]; day = sum(hw[8:18]) / sum(hw); obs = ((p1.dt.hour >= 8) & (p1.dt.hour < 18)).mean()
+    chk("Ritmo di invio planned: quota 08-18 UTC coerente con i pesi", abs(obs - day) < 0.08, f"{100 * obs:.1f}% vs atteso {100 * day:.1f}%")
+
+
 for n, ok, d in res: print(("PASS " if ok else "FAIL ") + n + (f"  [{d}]" if d != "" else ""))
+
 print("\nFAILS:", sum(not r[1] for r in res))
 m_ar = ar[ar.In_Month_Catalog]
 print("\nMix priorita' AR del mese (%):", (100 * m_ar.Priority.value_counts(normalize=True).sort_index()).round(1).to_dict())
 print("Finestra mediana (h) per classe:", wh.groupby(ar.AR_Class).median().round(1).to_dict())
+

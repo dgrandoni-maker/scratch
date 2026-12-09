@@ -70,7 +70,28 @@ monitoring_plans:
     revisits: [2, 4]
     materialization: single
 
-# Finestra di acquisizione (ore) di una richiesta singola SENZA ripetizioni, per tipo di sensore e priorita'.
+# RITMO DI INVIO DELLE RICHIESTE PLANNED
+# Gli operatori inviano le richieste pianificate soprattutto in orario lavorativo e nei giorni feriali: l'istante di invio della prima richiesta di
+# ogni serie e' estratto con questi pesi relativi (ore 0-23 UTC, lunedi-domenica). Con enabled: false l'invio e' uniforme nel tempo.
+submission_rhythm:
+  enabled: true
+  hourly_weights: [0.3, 0.3, 0.3, 0.3, 0.4, 0.6, 1.0, 1.6, 2.2, 2.6, 2.8, 2.6, 2.2, 2.4, 2.6, 2.4, 2.0, 1.4, 0.9, 0.6, 0.5, 0.4, 0.3, 0.3]
+  weekday_weights: [1.0, 1.1, 1.1, 1.0, 0.9, 0.25, 0.2]
+
+# FINESTRE DI ACQUISIZIONE DAI PROFILI
+# La durata della finestra di una richiesta planned su Target dipende dal tipo di AOI: il file di profili da' per ogni categoria e
+# sottocategoria una durata minima, nominale e massima (ore) e la durata di ogni richiesta e' estratta con distribuzione triangolare.
+# Richiesta singola: durata del profilo. Serie con piano "split" (una richiesta per revisit): durata del profilo, al massimo la cadenza.
+# Piano ricorrente in una sola richiesta: durata del profilo + (revisit - 1) x cadenza, con ogni revisit entro la propria sotto-finestra.
+window_profiles:
+  # false = usa solo la tabella single_shot_window_h qui sotto e la regola precedente (finestra = revisit x cadenza).
+  enabled: true
+  # File dei profili (percorso relativo alla cartella eo_sar_sim).
+  file: ../input/Acquisition_Window_Profiles.csv
+  # Se manca il profilo di una sottocategoria: "category_median" usa la mediana dei profili della categoria; "table" usa single_shot_window_h.
+  fallback: category_median
+
+# Finestra di acquisizione (ore) di una richiesta singola SENZA ripetizioni, per tipo di sensore e priorita' (usata se i profili sono disattivati o come ripiego).
 # Per l'ottico e' piu' lunga (margine per le nuvole).
 single_shot_window_h:
   SAR:

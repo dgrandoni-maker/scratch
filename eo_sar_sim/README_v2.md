@@ -41,3 +41,12 @@ Ogni CA deve avere almeno una copertura completa (tutte le celle acquisite) entr
 
 ## Output e KML/KMZ
 Gli output stanno in `output/` (una sottocartella per esecuzione, regole in `config/output.yaml`; `run1` e `run2` sono le esecuzioni archiviate della v1). I file KML sopra la soglia `kml.max_kml_mb` (5 MB) vengono scritti come KMZ, che si apre direttamente in Google Earth. Con la configurazione attuale: `EO_SAR_Simulation.kml` (2,3 MB), `EO_SAR_AR_TimeBar.kmz` e `EO_SAR_Scenes_TimeBar.kmz`. In `EO_SAR_AR_TimeBar` ogni AR e' visibile dall'invio alla chiusura della finestra; in `EO_SAR_Scenes_TimeBar` ogni scena e' visibile all'istante di acquisizione e per 6 h (grigio = non acquisita). Orari in UTC, dagli stessi CSV.
+
+
+## Miglioramenti (run5)
+
+- **Validazione e schema degli input** – `simulator/schema.py` valida tutti gli YAML (errori di battitura, tipi, intervalli); `validate_inputs.py` controlla AOI CSV/KML e profili finestra (colonne, ID, coordinate, tier, regole trigger, categorie senza profilo) e viene eseguito da `run_all.sh`. `Run_Summary.json` registra gli checksum degli input; `config_used/` contiene la configurazione effettiva (base + scenario).
+- **Scenari** – file YAML con solo i parametri da cambiare (`scenarios/`), usati con `--scenario file.yaml` o `SCENARIO=file.yaml sh run_all.sh`.
+- **Finestre dai profili** – `planning.window_profiles`: durata della finestra delle richieste planned estratta (triangolare) da `Acquisition_Window_Profiles.csv` per categoria/sottocategoria. Singola = profilo; serie "split" = profilo, al massimo la cadenza; piano ricorrente in una richiesta = profilo + (revisit-1) x cadenza. `enabled: false` ripristina la regola precedente.
+- **Domanda correlata** – `events.clustering`: quota di eventi "successivi" (stessa AOI, decadimento esponenziale, posizione vicina) senza cambiare i totali; `planning.submission_rhythm`: invio planned con ritmo orario/settimanale.
+- **Interfaccia web** – `python3 -I web_ui.py` (http://127.0.0.1:8765): form generato dagli YAML con i commenti come aiuto, differenze rispetto alla base, validazione, salvataggio scenari, lancio run e elenco dei risultati con link.

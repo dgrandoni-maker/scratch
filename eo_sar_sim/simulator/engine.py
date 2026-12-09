@@ -11,6 +11,7 @@ from datetime import datetime, timedelta
 import numpy as np
 import pandas as pd
 from .geo import wkt, rect_ring
+from .inputs import load_profiles
 
 
 def iso(d):
@@ -65,6 +66,15 @@ def generate(cfg, geo, k, seed):
     def t_uniform(): return T0 + timedelta(seconds=float(rng.uniform(0, span_s)))
     def u(lo, hi, g=None): return float((g or rng).uniform(lo, hi))
 
+    # submission rhythm of planned requests: hour-of-day and weekday weights (rejection sampling on a separate stream)
+    sr = pl["submission_rhythm"]; rrng = np.random.default_rng([seed, 6161])
+    def t_planned():
+        if not sr["enabled"]: return t_uniform()
+        hw, dw = np.array(sr["hourly_weights"], float), np.array(sr["weekday_weights"], float); mx = hw.max() * dw.max()
+        while True:
+            t = T0 + timedelta(seconds=float(rrng.uniform(0, span_s)))
+            if rrng.random() * mx <= hw[t.hour] * dw[t.weekday()]: return t
+
     def add_ar(**kw):
         a = dict(uid=len(ars), scenes=[], trigger=None, event_time=None, parent_uid=None, parent_scene_uid=None,
                  nominal_interval=None, series_id=None, seq=1, series_len=1, plan="SINGLE_SHOT")
@@ -93,10 +103,25 @@ def generate(cfg, geo, k, seed):
                                             lat=centre[0], lon=centre[1], bbox=None, outcome=outcome(mode, a["priority"], g)))
 
     # ------------------------------------------------------------ planned target series
+    wp = pl["window_profiles"]; prof = None; grng = np.random.default_rng([seed, 4242])   # separate stream: profile draws do not shift other draws
+    if wp["enabled"]:
+        import os
+        prof = load_profiles(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), wp["file"]))
+
+    def profile_window(aoi_id, sensor, pr):
+        """Window length (h) of a single planned request: triangular(min, nominal, max) of the AOI's profile, else table fallback."""
+        if prof is not None:
+            r = A.loc[aoi_id]; sub = r.Subcategory if pd.notna(r.Subcategory) else ""
+            t = prof.get((r.Category, sub))
+            if t is None and wp["fallback"] == "category_median": t = prof.get((r.Category, None))
+            if t is not None:
+                lo, mo, hi = t
+                return float(grng.triangular(lo, mo, hi)) if hi > lo else lo
+        return float(pl["single_shot_window_h"][sensor][pr])
     n_series = int(round(pl["planned_target_series_per_month"] * k * factor))
     site_ids = geo.site_ta_ids
     tw = np.array([pl["tier_weights"][A.Tier[geo.ta_by_id[t]["AOI_ID"]]] for t in site_ids], float)
-    series = [dict(ta=site_ids[i], sub0=t_uniform()) for i in rng.choice(len(site_ids), size=n_series, p=tw / tw.sum())]
+    series = [dict(ta=site_ids[i], sub0=t_planned()) for i in rng.choice(len(site_ids), size=n_series, p=tw / tw.sum())]
     assign_priorities(rng, series, lambda s: A.Tier[geo.ta_by_id[s["ta"]]["AOI_ID"]], pl["priority_mix"])
     for si, s in enumerate(series):
         ta = geo.ta_by_id[s["ta"]]; pr = s["priority"]
@@ -111,18 +136,19 @@ def generate(cfg, geo, k, seed):
                       centre=(ta["Center_Lat"], ta["Center_Lon"]))
         sid = f"SER-PT-{si:06d}"
         if n == 1:
-            ws = s["sub0"] + timedelta(hours=lead()); win = pl["single_shot_window_h"][sensor][pr]
+            ws = s["sub0"] + timedelta(hours=lead()); win = profile_window(ta["AOI_ID"], sensor, pr)
             a = add_ar(**common, sub=s["sub0"], ws=ws, window_h=win, n_rev=1, series_id=sid, series_len=1)
             a["we"] = ws + timedelta(hours=win); make_scenes(a, common["centre"])
         elif mat == "split":
             ws0 = s["sub0"] + timedelta(hours=lead())
             for j in range(n):
+                wj = min(profile_window(ta["AOI_ID"], sensor, pr), interval) if prof is not None else interval
                 ws = ws0 + timedelta(hours=j * interval)
                 sub = s["sub0"] if j == 0 else ws - timedelta(hours=u(0.2, 0.8) * interval)
-                a = add_ar(**common, sub=sub, ws=ws, window_h=interval, n_rev=1, series_id=sid, seq=j + 1, series_len=n)
-                a["we"] = ws + timedelta(hours=interval); make_scenes(a, common["centre"])
+                a = add_ar(**common, sub=sub, ws=ws, window_h=wj, n_rev=1, series_id=sid, seq=j + 1, series_len=n)
+                a["we"] = ws + timedelta(hours=wj); make_scenes(a, common["centre"])
         else:
-            ws = s["sub0"] + timedelta(hours=lead()); win = n * interval
+            ws = s["sub0"] + timedelta(hours=lead()); win = (profile_window(ta["AOI_ID"], sensor, pr) + (n - 1) * interval) if prof is not None else n * interval
             a = add_ar(**common, sub=s["sub0"], ws=ws, window_h=win, n_rev=n, series_id=sid, series_len=1)
             a["we"] = ws + timedelta(hours=win); make_scenes(a, common["centre"])
 
@@ -153,16 +179,39 @@ def generate(cfg, geo, k, seed):
     for name, tr in ev["triggers"].items():
         for _ in range(int(round(tr["monthly_count"] * k * factor))):
             ev_items.append(dict(trigger=name, tr=tr, event_time=t_uniform()))
+    # correlated demand: a fraction of the events of a trigger are follow-ons (aftershocks, flood waves, fire spread) of another event of the
+    # same type: same AOI, later time (exponential decay), nearby location. Totals per trigger stay unchanged.
+    cl = ev["clustering"]; crng = np.random.default_rng([seed, 5151]); done = {}; n_follow = 0
+    if cl["enabled"]:
+        ev_items.sort(key=lambda e: e["event_time"])
+        for tname, cdef in cl["triggers"].items():
+            idx = [i for i, e in enumerate(ev_items) if e["trigger"] == tname]
+            if len(idx) < 2: continue
+            for i in idx:
+                e = ev_items[i]; prev = [j for j in idx if j < i and ev_items[j].get("parent") is None]
+                if prev and crng.random() < cdef["follow_on_fraction"]:
+                    par = ev_items[int(crng.choice(prev))]
+                    dt = float(crng.exponential(cdef["decay_h"]))
+                    t = par["event_time"] + timedelta(hours=dt)
+                    if t < T1: e["event_time"] = t; e["parent"] = par; e["radius_km"] = cdef["radius_km"]; n_follow += 1
     for e in ev_items:
         name, tr = e["trigger"], e["tr"]; pr = _pick(rng, tr.get("priority_mix") or ev["priority_mix"])
         if name not in pools: raise ValueError(f"no AOI can host trigger {name}: check events.aoi_rules")
         names, w = zip(*pools[name]); w = np.array(w, float)
         aoi_id = names[rng.choice(len(names), p=w / w.sum())]
+        par = e.get("parent")
+        if par is not None and "aoi" in par: aoi_id = par["aoi"]     # follow-on: same AOI as the parent event
+        e["aoi"] = aoi_id
         if A.Kind[aoi_id] == "coverage":                              # event TA inside the large AOI
             event_ta_n[aoi_id] = event_ta_n.get(aoi_id, 0) + 1
             area = cfg["geometry"]["event_ta_km2"].get(name, cfg["geometry"]["event_ta_km2"]["default"]); side = math.sqrt(area)
             r_ = A.loc[aoi_id]
             clat = u(r_.Min_Lat_dd, r_.Max_Lat_dd); clon = u(r_.Min_Lon_dd, r_.Max_Lon_dd)
+            if par is not None and "centre" in par:                    # follow-on: within radius_km of the parent, inside the AOI
+                rad = e["radius_km"] * math.sqrt(crng.random()); ang = crng.uniform(0, 2 * math.pi)
+                clat = min(max(par["centre"][0] + rad * math.sin(ang) / 111.195, r_.Min_Lat_dd), r_.Max_Lat_dd)
+                clon = min(max(par["centre"][1] + rad * math.cos(ang) / (111.195 * max(math.cos(math.radians(clat)), 0.05)), r_.Min_Lon_dd), r_.Max_Lon_dd)
+            e["centre"] = (clat, clon)
             dlat = side / 111.195 / 2; dlon = side / (111.195 * max(math.cos(math.radians(clat)), 0.05)) / 2
             ta = dict(TA_ID=f"TA-{aoi_id}-E{event_ta_n[aoi_id]:02d}", AOI_ID=aoi_id, TA_Type="EVENT", Monitoring_Mode="Triggered",
                       Target_Area_km2=area, Center_Lat=clat, Center_Lon=clon, Min_Lat=clat - dlat, Max_Lat=clat + dlat,
@@ -170,7 +219,7 @@ def generate(cfg, geo, k, seed):
                       Polygon_WKT=wkt(rect_ring(clat - dlat, clat + dlat, clon - dlon, clon + dlon)))
             ta_extra.append(ta); mode = ev["large_aoi_event_mode"]
         else:
-            ta = geo.ta_by_id[f"TA-{aoi_id}"]; mode = _pick(rng, tr["modes"])
+            ta = geo.ta_by_id[f"TA-{aoi_id}"]; mode = _pick(rng, tr["modes"]); e["centre"] = (ta["Center_Lat"], ta["Center_Lon"])
         spr = tr["scenes_per_revisit"]; rpa = tr["revisits_per_ar"]; step = rpa * tr["nominal_interval_h"]
         n_ar = math.ceil(tr["revisits_total"] / rpa)
         sub1 = e["event_time"] + timedelta(minutes=int(rng.integers(tr["latency_min"][0], tr["latency_min"][1] + 1)))

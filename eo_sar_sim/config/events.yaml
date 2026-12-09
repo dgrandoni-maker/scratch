@@ -10,6 +10,18 @@ priority_mix:
 # Modo usato per i trigger su AOI estese (il TA evento e' grande: Spotlight e VHR avrebbero una copertura minima).
 large_aoi_event_mode: STRIPMAP
 
+# DOMANDA CORRELATA: eventi che si innescano a catena
+# Una parte degli eventi di certi trigger sono "eventi successivi" di un altro evento dello stesso tipo (repliche sismiche, nuove ondate di piena,
+# propagazione di incendi): stessa AOI, istante successivo con decadimento esponenziale (media decay_h ore), posizione entro radius_km dal primo.
+# Il numero di eventi per trigger NON cambia: cambia solo la distribuzione nel tempo e nello spazio (eventi a grappoli invece che uniformi).
+clustering:
+  enabled: true
+  triggers:
+    Earthquake: {follow_on_fraction: 0.35, decay_h: 48, radius_km: 60}
+    Volcano:    {follow_on_fraction: 0.20, decay_h: 72, radius_km: 15}
+    Flood:      {follow_on_fraction: 0.25, decay_h: 72, radius_km: 80}
+    Wildfire:   {follow_on_fraction: 0.30, decay_h: 36, radius_km: 25}
+
 # Parametri per tipo di trigger. Il numero totale di richieste di una serie e' ceil(revisits_total / revisits_per_ar).
 triggers:
   Earthquake:

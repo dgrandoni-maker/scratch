@@ -1,0 +1,128 @@
+planned_target_series_per_month: 1800
+materialization_override: null
+tier_weights:
+  Tier 1: 3
+  Tier 2: 2
+  Tier 3: 1
+  UNSET: 1
+priority_mix:
+  P1: 0.12
+  P2: 0.43
+  P3: 0.28
+  P4: 0.17
+monitoring_plan_weights:
+  P1:
+    DAILY: 12
+    EVERY_48H: 22
+    TWICE_WEEKLY: 22
+    WEEKLY: 22
+    SINGLE_SHOT: 22
+  P2:
+    EVERY_48H: 8
+    TWICE_WEEKLY: 14
+    WEEKLY: 28
+    SINGLE_SHOT: 50
+  P3:
+    WEEKLY: 25
+    SINGLE_SHOT: 75
+  P4:
+    WEEKLY: 10
+    SINGLE_SHOT: 90
+monitoring_plans:
+  SINGLE_SHOT:
+    interval_h: null
+    revisits:
+    - 1
+    - 1
+    materialization: single
+  DAILY:
+    interval_h: 24
+    revisits:
+    - 3
+    - 10
+    materialization: split
+  EVERY_48H:
+    interval_h: 48
+    revisits:
+    - 3
+    - 8
+    materialization: split
+  TWICE_WEEKLY:
+    interval_h: 84
+    revisits:
+    - 3
+    - 6
+    materialization: single
+  WEEKLY:
+    interval_h: 168
+    revisits:
+    - 2
+    - 4
+    materialization: single
+submission_rhythm:
+  enabled: true
+  hourly_weights:
+  - 0.3
+  - 0.3
+  - 0.3
+  - 0.3
+  - 0.4
+  - 0.6
+  - 1.0
+  - 1.6
+  - 2.2
+  - 2.6
+  - 2.8
+  - 2.6
+  - 2.2
+  - 2.4
+  - 2.6
+  - 2.4
+  - 2.0
+  - 1.4
+  - 0.9
+  - 0.6
+  - 0.5
+  - 0.4
+  - 0.3
+  - 0.3
+  weekday_weights:
+  - 1.0
+  - 1.1
+  - 1.1
+  - 1.0
+  - 0.9
+  - 0.25
+  - 0.2
+window_profiles:
+  enabled: true
+  file: ../input/Acquisition_Window_Profiles.csv
+  fallback: category_median
+single_shot_window_h:
+  SAR:
+    P1: 24
+    P2: 48
+    P3: 72
+    P4: 120
+  EO:
+    P1: 72
+    P2: 120
+    P3: 168
+    P4: 240
+lead_time_h:
+  P1:
+  - 2
+  - 12
+  P2:
+  - 6
+  - 36
+  P3:
+  - 12
+  - 72
+  P4:
+  - 24
+  - 120
+target_mode_mix:
+  EO_VHR: 0.62
+  SPOTLIGHT: 0.26
+  STRIPMAP: 0.12

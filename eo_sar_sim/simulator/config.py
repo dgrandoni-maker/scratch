@@ -10,7 +10,26 @@ class ConfigError(ValueError):
     pass
 
 
-def load_config(cfg_dir):
+def deep_merge(base, over):
+    """Dicts merge key by key; any other value (lists, numbers) in `over` replaces the one in `base`."""
+    if isinstance(base, dict) and isinstance(over, dict):
+        out = dict(base)
+        for k, v in over.items(): out[k] = deep_merge(base[k], v) if k in base else v
+        return out
+    return over
+
+
+def load_scenario(path):
+    """A scenario is a YAML file with only the parameters that differ from config/: {file_name: {nested: values}}."""
+    if not path: return {}
+    with open(path, encoding="utf-8") as f: s = yaml.safe_load(f) or {}
+    bad = [k for k in s if k not in FILES and k != "scenario"]
+    if bad: raise ConfigError(f"scenario {path}: unknown sections {bad} (expected {FILES})")
+    return s
+
+
+def load_config(cfg_dir, scenario=None):
+    from .schema import schema_errors
     cfg = {}
     for name in FILES:
         path = os.path.join(cfg_dir, f"{name}.yaml")
@@ -18,14 +37,20 @@ def load_config(cfg_dir):
             raise ConfigError(f"missing configuration file: {path}")
         with open(path, encoding="utf-8") as f:
             cfg[name] = yaml.safe_load(f)
+    sc = load_scenario(scenario)
+    for name in FILES:
+        if name in sc: cfg[name] = deep_merge(cfg[name], sc[name])
+    errs = [m for name in FILES for m in schema_errors(name, cfg[name])]
+    if errs: raise ConfigError("configuration not valid:\n  " + "\n  ".join(errs))
     validate(cfg)
     return cfg
 
 
-def config_hash(cfg_dir):
+def config_hash(cfg_dir, scenario=None):
     h = hashlib.sha256()
     for name in FILES:
         h.update(open(os.path.join(cfg_dir, f"{name}.yaml"), "rb").read())
+    if scenario: h.update(open(scenario, "rb").read())
     return h.hexdigest()[:12]
 
 

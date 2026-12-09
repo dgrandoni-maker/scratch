@@ -11,15 +11,17 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from simulator.config import load_config, config_hash, FILES
 from simulator.geo import build_geo
+from simulator.inputs import sha
 from simulator.engine import generate
 
 ap = argparse.ArgumentParser()
 ap.add_argument("aoi_csv"); ap.add_argument("aoi_kml"); ap.add_argument("out_dir")
 ap.add_argument("--config", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "config"))
+ap.add_argument("--scenario", help="YAML file with parameter overrides (same structure as config/, only the keys to change)")
 ap.add_argument("--eligible-only", action="store_true", help="use only AOI with UDM_Eligible=True")
 args = ap.parse_args()
 
-cfg = load_config(args.config)
+cfg = load_config(args.config, args.scenario)
 geo = build_geo(args.aoi_csv, args.aoi_kml, cfg, args.eligible_only)
 os.makedirs(args.out_dir, exist_ok=True)
 seed = cfg["calendar"]["seed"]; b = cfg["budget"]; target = b["scene_target"]
@@ -49,7 +51,8 @@ pd.DataFrame(geo.ca_rows).to_csv(f"{args.out_dir}/Coverage_Areas.csv", index=Fal
 
 m_ar = ar[ar.In_Month_Catalog]; m_sc = sc[sc.In_Month]; per = res["period"]
 summary = {
-    "config_hash": config_hash(args.config), "seed": seed, "intensity_factor_k": round(k, 4),
+    "config_hash": config_hash(args.config, args.scenario), "scenario": os.path.basename(args.scenario) if args.scenario else None,
+    "input_checksums": {os.path.basename(f): sha(f) for f in [args.aoi_csv, args.aoi_kml] + ([os.path.join(os.path.dirname(os.path.abspath(__file__)), cfg["planning"]["window_profiles"]["file"])] if cfg["planning"]["window_profiles"]["enabled"] else [])}, "seed": seed, "intensity_factor_k": round(k, 4),
     "month": {"start": per["M0"].isoformat(), "end_exclusive": per["M1"].isoformat()},
     "simulated_period": {"start": per["T0"].isoformat(), "end": per["T1"].isoformat(),
                          "warmup_days": per["warmup_days"], "cooldown_days": per["cooldown_days"]},
@@ -62,5 +65,8 @@ summary = {
 }
 json.dump(summary, open(f"{args.out_dir}/Run_Summary.json", "w"), indent=2, default=int)
 cfg_out = os.path.join(args.out_dir, "config_used"); os.makedirs(cfg_out, exist_ok=True)
-for name in FILES: shutil.copy(os.path.join(args.config, f"{name}.yaml"), cfg_out)
+import yaml
+for name in FILES:   # the merged configuration actually used (base + scenario)
+    with open(os.path.join(cfg_out, f"{name}.yaml"), "w", encoding="utf-8") as f: yaml.safe_dump(cfg[name], f, sort_keys=False, allow_unicode=True)
+if args.scenario: shutil.copy(args.scenario, os.path.join(cfg_out, "scenario.yaml"))
 print(json.dumps({k_: v for k_, v in summary.items() if k_ not in ("calibration_trace",)}, indent=1, default=int))

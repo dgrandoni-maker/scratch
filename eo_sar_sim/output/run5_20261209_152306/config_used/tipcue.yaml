@@ -1,0 +1,31 @@
+trigger_name: Tip&Cue
+source_modes:
+- STRIPMAP
+- SCANSAR
+only_acquired_scenes: true
+cue_probability:
+  default: 0.5
+  by_category:
+    Telecom: 0.35
+detection_latency_min:
+- 10
+- 90
+window_h:
+- 12
+- 24
+short_window:
+  probability: 0.15
+  window_h:
+  - 6
+  - 8
+target_area_km2: 9
+modes:
+  default:
+    EO_VHR: 0.4
+    SPOTLIGHT: 0.4
+    STRIPMAP: 0.2
+  by_category:
+    Maritime:
+      EO_VHR: 0.35
+      SPOTLIGHT: 0.45
+      STRIPMAP: 0.2

@@ -159,6 +159,13 @@ che inizia all'invio della richiesta e dura al massimo 24 h. Il tip&cue e' confi
 | `priority_mix.P1` | 0.85 |  |
 | `priority_mix.P2` | 0.15 |  |
 | `large_aoi_event_mode` | STRIPMAP | Modo usato per i trigger su AOI estese (il TA evento e' grande: Spotlight e VHR avrebbero una copertura minima). |
+| `clustering` | (sezione) | DOMANDA CORRELATA: eventi che si innescano a catena Una parte degli eventi di certi trigger sono "eventi successivi" di un altro evento dello stesso tipo (repliche sismiche, nuove ondate di piena, propagazione di incendi): stessa AOI, istante successivo con decadimento esponenziale (media decay_h ore), posizione entro radius_km dal primo. Il numero di eventi per trigger NON cambia: cambia solo la distribuzione nel tempo e nello spazio (eventi a grappoli invece che uniformi). |
+| `clustering.enabled` | True |  |
+| `clustering.triggers` | (sezione) |  |
+| `clustering.triggers.Earthquake` | (sezione) |  |
+| `clustering.triggers.Volcano` | (sezione) |  |
+| `clustering.triggers.Flood` | (sezione) |  |
+| `clustering.triggers.Wildfire` | (sezione) |  |
 | `triggers` | (sezione) | Parametri per tipo di trigger. Il numero totale di richieste di una serie e' ceil(revisits_total / revisits_per_ar). |
 | `triggers.Earthquake` | (sezione) |  |
 | `triggers.Earthquake.monthly_count` | 45 | Numero di eventi al mese (prima della calibrazione globale, vedi budget.yaml). |
@@ -403,7 +410,15 @@ materializzazione del piano: "single" = una AR con tutti i revisit; "split" = un
 | `monitoring_plans.WEEKLY.interval_h` | 168 | Distanza nominale tra i revisit, in ore (null per un solo revisit). |
 | `monitoring_plans.WEEKLY.revisits` | [2, 4] | Numero di revisit: [min, max]. |
 | `monitoring_plans.WEEKLY.materialization` | single | "single" = una AR con N revisit e finestra = N x cadenza; "split" = N AR da 1 revisit con finestra = cadenza. |
-| `single_shot_window_h` | (sezione) | Finestra di acquisizione (ore) di una richiesta singola SENZA ripetizioni, per tipo di sensore e priorita'. Per l'ottico e' piu' lunga (margine per le nuvole). |
+| `submission_rhythm` | (sezione) | RITMO DI INVIO DELLE RICHIESTE PLANNED Gli operatori inviano le richieste pianificate soprattutto in orario lavorativo e nei giorni feriali: l'istante di invio della prima richiesta di ogni serie e' estratto con questi pesi relativi (ore 0-23 UTC, lunedi-domenica). Con enabled: false l'invio e' uniforme nel tempo. |
+| `submission_rhythm.enabled` | True |  |
+| `submission_rhythm.hourly_weights` | [0.3, 0.3, 0.3, 0.3, 0.4, 0.6, 1.0, 1.6, 2.2, 2.6, 2.8, 2... |  |
+| `submission_rhythm.weekday_weights` | [1.0, 1.1, 1.1, 1.0, 0.9, 0.25, 0.2] |  |
+| `window_profiles` | (sezione) | FINESTRE DI ACQUISIZIONE DAI PROFILI La durata della finestra di una richiesta planned su Target dipende dal tipo di AOI: il file di profili da' per ogni categoria e sottocategoria una durata minima, nominale e massima (ore) e la durata di ogni richiesta e' estratta con distribuzione triangolare. Richiesta singola: durata del profilo. Serie con piano "split" (una richiesta per revisit): durata del profilo, al massimo la cadenza. Piano ricorrente in una sola richiesta: durata del profilo + (revisit - 1) x cadenza, con ogni revisit entro la propria sotto-finestra. |
+| `window_profiles.enabled` | True | false = usa solo la tabella single_shot_window_h qui sotto e la regola precedente (finestra = revisit x cadenza). |
+| `window_profiles.file` | ../input/Acquisition_Window_Profiles.csv | File dei profili (percorso relativo alla cartella eo_sar_sim). |
+| `window_profiles.fallback` | category_median | Se manca il profilo di una sottocategoria: "category_median" usa la mediana dei profili della categoria; "table" usa single_shot_window_h. |
+| `single_shot_window_h` | (sezione) | Finestra di acquisizione (ore) di una richiesta singola SENZA ripetizioni, per tipo di sensore e priorita' (usata se i profili sono disattivati o come ripiego). Per l'ottico e' piu' lunga (margine per le nuvole). |
 | `single_shot_window_h.SAR` | (sezione) |  |
 | `single_shot_window_h.SAR.P1` | 24 |  |
 | `single_shot_window_h.SAR.P2` | 48 |  |

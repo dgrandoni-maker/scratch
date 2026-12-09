@@ -1,0 +1,382 @@
+priority_mix:
+  P1: 0.85
+  P2: 0.15
+large_aoi_event_mode: STRIPMAP
+clustering:
+  enabled: true
+  triggers:
+    Earthquake:
+      follow_on_fraction: 0.35
+      decay_h: 48
+      radius_km: 60
+    Volcano:
+      follow_on_fraction: 0.2
+      decay_h: 72
+      radius_km: 15
+    Flood:
+      follow_on_fraction: 0.25
+      decay_h: 72
+      radius_km: 80
+    Wildfire:
+      follow_on_fraction: 0.3
+      decay_h: 36
+      radius_km: 25
+triggers:
+  Earthquake:
+    monthly_count: 45
+    latency_min:
+    - 15
+    - 60
+    revisits_total: 6
+    scenes_per_revisit: 2
+    nominal_interval_h: 12
+    revisits_per_ar: 2
+    window_h:
+    - 12
+    - 24
+    short_window_probability: 0.3
+    priority_mix:
+      P1: 0.5
+      P2: 0.5
+    modes:
+      STRIPMAP: 1
+  Volcano:
+    monthly_count: 25
+    latency_min:
+    - 15
+    - 120
+    revisits_total: 6
+    scenes_per_revisit: 2
+    nominal_interval_h: 24
+    revisits_per_ar: 2
+    window_h:
+    - 12
+    - 24
+    short_window_probability: 0.1
+    priority_mix:
+      P1: 0.4
+      P2: 0.4
+      P3: 0.2
+    modes:
+      STRIPMAP: 1
+  Tsunami:
+    monthly_count: 10
+    latency_min:
+    - 10
+    - 60
+    revisits_total: 6
+    scenes_per_revisit: 2
+    nominal_interval_h: 12
+    revisits_per_ar: 2
+    window_h:
+    - 12
+    - 24
+    short_window_probability: 0.3
+    priority_mix:
+      P1: 0.6
+      P2: 0.4
+    modes:
+      STRIPMAP: 1
+  Flood:
+    monthly_count: 18
+    latency_min:
+    - 60
+    - 360
+    revisits_total: 4
+    scenes_per_revisit: 12
+    nominal_interval_h: 24
+    revisits_per_ar: 1
+    window_h:
+    - 12
+    - 24
+    short_window_probability: 0.1
+    priority_mix:
+      P1: 0.3
+      P2: 0.4
+      P3: 0.3
+    modes:
+      STRIPMAP: 1
+  Wildfire:
+    monthly_count: 18
+    latency_min:
+    - 10
+    - 120
+    revisits_total: 8
+    scenes_per_revisit: 6
+    nominal_interval_h: 12
+    revisits_per_ar: 2
+    window_h:
+    - 12
+    - 24
+    short_window_probability: 0.3
+    priority_mix:
+      P1: 0.2
+      P2: 0.5
+      P3: 0.3
+    modes:
+      STRIPMAP: 1
+  Cyclone:
+    monthly_count: 14
+    latency_min:
+    - 360
+    - 1440
+    revisits_total: 4
+    scenes_per_revisit: 12
+    nominal_interval_h: 24
+    revisits_per_ar: 1
+    window_h:
+    - 12
+    - 24
+    short_window_probability: 0.1
+    priority_mix:
+      P1: 0.3
+      P2: 0.4
+      P3: 0.3
+    modes:
+      STRIPMAP: 1
+  Military Escalation:
+    monthly_count: 70
+    latency_min:
+    - 30
+    - 720
+    revisits_total: 12
+    scenes_per_revisit: 1
+    nominal_interval_h: 12
+    revisits_per_ar: 2
+    window_h:
+    - 12
+    - 24
+    short_window_probability: 0.15
+    priority_mix:
+      P1: 0.2
+      P2: 0.5
+      P3: 0.3
+    modes:
+      EO_VHR: 1
+      SPOTLIGHT: 1
+  Naval Deployment:
+    monthly_count: 55
+    latency_min:
+    - 60
+    - 720
+    revisits_total: 10
+    scenes_per_revisit: 2
+    nominal_interval_h: 24
+    revisits_per_ar: 2
+    window_h:
+    - 12
+    - 24
+    short_window_probability: 0.1
+    priority_mix:
+      P1: 0.05
+      P2: 0.45
+      P3: 0.35
+      P4: 0.15
+    modes:
+      STRIPMAP: 1
+  Missile Launch:
+    monthly_count: 60
+    latency_min:
+    - 5
+    - 30
+    revisits_total: 8
+    scenes_per_revisit: 1
+    nominal_interval_h: 12
+    revisits_per_ar: 1
+    window_h:
+    - 12
+    - 12
+    short_window_probability: 0.7
+    priority_mix:
+      P1: 0.5
+      P2: 0.5
+    modes:
+      SPOTLIGHT: 1
+      EO_VHR: 1
+  Cable Cut:
+    monthly_count: 40
+    latency_min:
+    - 30
+    - 1440
+    revisits_total: 4
+    scenes_per_revisit: 4
+    nominal_interval_h: 24
+    revisits_per_ar: 1
+    window_h:
+    - 12
+    - 24
+    short_window_probability: 0.1
+    priority_mix:
+      P1: 0.1
+      P2: 0.4
+      P3: 0.35
+      P4: 0.15
+    modes:
+      STRIPMAP: 1
+  Oil Spill:
+    monthly_count: 15
+    latency_min:
+    - 30
+    - 360
+    revisits_total: 5
+    scenes_per_revisit: 8
+    nominal_interval_h: 24
+    revisits_per_ar: 1
+    window_h:
+    - 12
+    - 24
+    short_window_probability: 0.15
+    priority_mix:
+      P1: 0.05
+      P2: 0.35
+      P3: 0.45
+      P4: 0.15
+    modes:
+      STRIPMAP: 1
+  Port Disruption:
+    monthly_count: 30
+    latency_min:
+    - 60
+    - 720
+    revisits_total: 6
+    scenes_per_revisit: 1
+    nominal_interval_h: 24
+    revisits_per_ar: 2
+    window_h:
+    - 12
+    - 24
+    short_window_probability: 0.1
+    priority_mix:
+      P1: 0.03
+      P2: 0.3
+      P3: 0.42
+      P4: 0.25
+    modes:
+      SPOTLIGHT: 1
+      EO_VHR: 1
+aoi_rules:
+- category: Disaster Monitoring
+  hazard_regex: tsunami
+  triggers:
+    Tsunami: 0.6
+    Earthquake: 0.4
+- category: Disaster Monitoring
+  subcategory_regex: tsunami
+  triggers:
+    Tsunami: 0.6
+    Earthquake: 0.4
+- category: Disaster Monitoring
+  subcategory_regex: seismic
+  triggers:
+    Earthquake: 1
+- category: Disaster Monitoring
+  subcategory_regex: flood
+  triggers:
+    Flood: 1
+- category: Disaster Monitoring
+  subcategory_regex: wildfire
+  triggers:
+    Wildfire: 1
+- category: Disaster Monitoring
+  subcategory_regex: cyclone|hurricane
+  triggers:
+    Cyclone: 1
+- category: Disaster Monitoring
+  subcategory_regex: volcanic
+  triggers:
+    Volcano: 1
+- category: Military
+  subcategory_regex: submarine
+  triggers:
+    Naval Deployment: 0.5
+    Missile Launch: 0.3
+    Military Escalation: 0.2
+- category: Military
+  subcategory_regex: naval aviation
+  triggers:
+    Naval Deployment: 0.3
+    Military Escalation: 0.5
+    Missile Launch: 0.2
+- category: Military
+  subcategory_regex: naval base|navy
+  triggers:
+    Naval Deployment: 0.7
+    Military Escalation: 0.3
+- category: Military
+  subcategory_regex: spaceport|ballistic|early warning
+  triggers:
+    Missile Launch: 1
+- category: Military
+  subcategory_regex: \bair\b|aviation|bomber|aerospace
+  triggers:
+    Military Escalation: 0.6
+    Missile Launch: 0.4
+- category: Military
+  triggers:
+    Military Escalation: 1
+- category: Intelligence
+  subcategory_regex: naval
+  triggers:
+    Naval Deployment: 0.6
+    Military Escalation: 0.4
+- category: Intelligence
+  subcategory_regex: island|reef
+  triggers:
+    Naval Deployment: 0.5
+    Military Escalation: 0.5
+- category: Intelligence
+  triggers:
+    Military Escalation: 0.6
+    Missile Launch: 0.2
+    Naval Deployment: 0.2
+- category: Maritime
+  subcategory_regex: cable corridor
+  triggers:
+    Cable Cut: 1
+- category: Maritime
+  triggers:
+    Naval Deployment: 0.6
+    Oil Spill: 0.4
+- category: Telecom
+  triggers:
+    Cable Cut: 1
+- category: Energy
+  subcategory_regex: lng|fsru
+  triggers:
+    Port Disruption: 0.5
+- category: Energy
+  triggers:
+    Oil Spill: 0.8
+    Port Disruption: 0.2
+- category: Ports & Logistics
+  subcategory_regex: energy port
+  triggers:
+    Oil Spill: 0.6
+    Port Disruption: 0.4
+- category: Ports & Logistics
+  triggers:
+    Port Disruption: 0.8
+    Oil Spill: 0.2
+- category: Arctic & High North
+  subcategory_regex: air base
+  triggers:
+    Military Escalation: 0.6
+    Missile Launch: 0.4
+- category: Arctic & High North
+  subcategory_regex: lng
+  triggers:
+    Port Disruption: 0.5
+- category: Arctic & High North
+  subcategory_regex: logistics
+  triggers:
+    Port Disruption: 0.8
+    Oil Spill: 0.2
+- category: Arctic & High North
+  subcategory_regex: oil
+  triggers:
+    Oil Spill: 0.8
+    Port Disruption: 0.2
+- category: Arctic & High North
+  triggers:
+    Naval Deployment: 0.7
+    Oil Spill: 0.3
