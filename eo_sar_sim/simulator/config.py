@@ -10,11 +10,17 @@ class ConfigError(ValueError):
     pass
 
 
+DELETE = "__DELETE__"
+
+
 def deep_merge(base, over):
-    """Dicts merge key by key; any other value (lists, numbers) in `over` replaces the one in `base`."""
+    """Dicts merge key by key; any other value (lists, numbers) in `over` replaces the one in `base`.
+    A key whose value in `over` is the string "__DELETE__" is removed from the result (how a scenario drops an entry of the base configuration)."""
     if isinstance(base, dict) and isinstance(over, dict):
         out = dict(base)
-        for k, v in over.items(): out[k] = deep_merge(base[k], v) if k in base else v
+        for k, v in over.items():
+            if v == DELETE: out.pop(k, None)
+            else: out[k] = deep_merge(base[k], v) if k in base else v
         return out
     return over
 

@@ -32,6 +32,12 @@ a{color:var(--acc)}pre{background:var(--bg);border:1px solid var(--line);padding
 #side label{display:block;font-size:12px;color:var(--mut);margin-top:7px}#side input,#side select{width:100%;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
 #side input[type=checkbox]{width:auto}#side .bad{border-color:var(--bad)}#side .ro{font-size:12px;color:var(--mut);margin-top:8px}.btn.md.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 #smsg{margin-top:8px;font-size:12px}#bulk{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.mini{padding:0 7px;font-size:12px;margin-left:4px;line-height:1.6}.btn.add{margin:6px 0 4px 0;font-size:12px}.addrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0 6px 14px}
+.addrow input,.addrow select{padding:3px 6px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;font-size:12px}
+.pbar{padding:6px 0 10px;border-bottom:1px solid var(--line);margin-bottom:8px}.pbar code{font-size:12px;background:var(--bg);padding:1px 5px;border-radius:4px}
+#pmodal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:50;padding:3vh 3vw}#pbox{background:var(--card);height:94vh;border-radius:10px;display:flex;flex-direction:column;padding:12px 16px;max-width:1200px;margin:auto}
+#ptab{flex:1;overflow:auto;border:1px solid var(--line);border-radius:6px}#ptab table{width:100%}#ptab th{position:sticky;top:0;background:var(--card);z-index:1}#ptab input{width:100%;padding:3px 5px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;font-size:12.5px}
+#ptab input.bad{border-color:var(--bad);background:var(--chg)}#pmsgs{font-size:12px;max-height:110px;overflow:auto;margin:6px 0}
 </style></head><body>
 <header><h1>EO/SAR Simulator</h1><nav id="tabs"></nav><button class="btn" id="tmap">Mappa AOI</button><span style="flex:1"></span>
 <input class="name" id="sname" placeholder="nome scenario" value="mio_scenario">
@@ -64,38 +70,95 @@ a{color:var(--acc)}pre{background:var(--bg);border:1px solid var(--line);padding
 <div class="card"><h3>Modifiche rispetto alla base <span id="nchg"></span></h3><pre id="diff">nessuna</pre><div id="msg"></div></div>
 <div class="card"><h3>Run in corso</h3><div id="job">nessun run</div><pre id="log" style="display:none"></pre></div>
 <div class="card"><h3>Run precedenti</h3><div id="runs"></div></div></aside></main>
+<div id="pmodal"><div id="pbox">
+<div class="bar" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px"><b style="font-size:15px">Profili finestre di acquisizione</b><select id="pfile" class="name"></select><input class="name" id="pfilter" placeholder="filtra" style="width:150px">
+<button class="btn" id="padd">+ Riga</button><button class="btn" id="pmiss"></button><span style="flex:1"></span><button class="btn" id="pclose">Chiudi</button></div>
+<div id="ptab"></div><div id="pmsgs"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input class="name" id="pname" placeholder="nome nuovo set di profili" style="width:200px"><button class="btn p" id="psave">Salva e usa nel run</button><button class="btn" id="puse">Usa questo file nel run</button><button class="btn" id="pdel">Elimina set</button><span id="pstat" style="color:var(--mut)"></span></div>
+<div style="color:var(--mut);font-size:12px;margin-top:6px">Il file originale non viene mai modificato: le modifiche si salvano come nuovo set in profile_sets/ e il percorso si imposta in planning.window_profiles.file (scenario). Distribuzione triangolare: minimo, nominale (moda), massimo in ore.</div></div></div>
 <script>
 let BASE={},CUR={},TAB=null;const $=s=>document.querySelector(s);
 const clone=o=>JSON.parse(JSON.stringify(o)),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
-function diff(a,b){if(!isObj(a)||!isObj(b))return eq(a,b)?undefined:b;const o={};for(const k in b){const d=diff(a[k],b[k]);if(d!==undefined)o[k]=d}return Object.keys(o).length?o:undefined}
+function diff(a,b){
+ if(isObj(a)&&isObj(b)){const o={};for(const k in b){if(!(k in a)){o[k]=b[k];continue}const d=diff(a[k],b[k]);if(d!==undefined)o[k]=d}for(const k in a)if(!(k in b))o[k]='__DELETE__';return Object.keys(o).length?o:undefined}
+ return eq(a,b)?undefined:b}
 function scenario(){const s={};for(const f in CUR){const d=diff(BASE[f].values,CUR[f]);if(d!==undefined)s[f]=d}return s}
 function flat(o,p=''){let r=[];for(const k in o){const q=p?p+'.'+k:k;isObj(o[k])?r=r.concat(flat(o[k],q)):r.push([q,o[k]])}return r}
-function parse(txt,orig){if(typeof orig==='number'){const n=Number(txt);return txt.trim()===''||isNaN(n)?orig:n}
- if(Array.isArray(orig)){try{return JSON.parse('['+txt+']')}catch(e){return orig}}return txt}
-function render(){const f=TAB,box=$('#pform');box.innerHTML='';const card=document.createElement('div');card.className='card';box.append(card);
- const walk=(obj,orig,path,parent)=>{for(const k in obj){const p=path?path+'.'+k:k,v=obj[k],o=orig?orig[k]:undefined;
-  if(isObj(v)){const d=document.createElement('details');d.open=path===''||path.split('.').length<1;const s=document.createElement('summary');s.textContent=k;d.append(s);
-   const h=BASE[f].help[p];if(h){const x=document.createElement('div');x.className='help';x.style.marginLeft='4px';x.textContent=h;d.append(x)}
-   const kids=document.createElement('div');kids.className='kids';d.append(kids);walk(v,o,p,kids);if(!eq(v,BASE[f].values&&get(BASE[f].values,p)))d.open=true;parent.append(d)}
-  else{const row=document.createElement('div');row.className='row';const b=get(BASE[f].values,p);if(!eq(v,b))row.classList.add('chg');
-   const l=document.createElement('label');l.textContent=k;row.append(l);let inp;
-   if(typeof v==='boolean'){inp=document.createElement('input');inp.type='checkbox';inp.checked=v;inp.onchange=()=>{set(CUR[f],p,inp.checked);upd()}}
-   else{inp=document.createElement('input');inp.value=Array.isArray(v)?JSON.stringify(v).slice(1,-1):(v??'');inp.onchange=()=>{set(CUR[f],p,parse(inp.value,b));upd()}}
-   row.append(inp);const h=BASE[f].help[p];if(h){const x=document.createElement('div');x.className='help';x.textContent=h;row.append(x)}parent.append(row)}}};
- walk(CUR[f],BASE[f].values,'',card)}
-function get(o,p){return p.split('.').reduce((a,k)=>a&&a[k],o)}
-function set(o,p,v){const ks=p.split('.');const l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v}
+const getp=(o,ks)=>ks.reduce((a,k)=>a==null?undefined:a[k],o),setp=(o,ks,v)=>{getp(o,ks.slice(0,-1))[ks[ks.length-1]]=v},
+ delp=(o,ks)=>{const p=getp(o,ks.slice(0,-1)),k=ks[ks.length-1];Array.isArray(p)?p.splice(k,1):delete p[k]};
+function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function parseV(txt,cur){if(typeof cur==='number'){const n=Number(txt);return txt.trim()===''||isNaN(n)?cur:n}
+ if(Array.isArray(cur)){try{return JSON.parse('['+txt+']')}catch(e){return cur}}
+ if(cur===null||cur===undefined){if(txt.trim()==='')return null;const n=Number(txt);return isNaN(n)?txt:n}return txt}
+const isOpenMap=(o,ks)=>ks.length>0&&!Array.isArray(o)&&Object.keys(o).length>0&&(Object.values(o).every(x=>typeof x==='number')||Object.values(o).every(isObj));
+function brief(o){const v=Object.values(o).filter(x=>typeof x==='string'||typeof x==='number').slice(0,3).join(' | ');return v||'(vuoto)'}
+function render(){const f=TAB,box=$('#pform');box.innerHTML='';const card=mk('div','card');box.append(card);if(f==='planning')card.append(profBar());walk(CUR[f],[],card,f)}
+function btn(label,title,fn,cls){const b=mk('button','btn mini'+(cls?' '+cls:''),label);b.title=title;b.type='button';b.onclick=e=>{e.preventDefault();e.stopPropagation();fn()};return b}
+function walk(obj,ks,parent,f){
+ const isArr=Array.isArray(obj),keys=isArr?obj.map((_,i)=>i):Object.keys(obj),omap=isOpenMap(obj,ks);
+ for(const k of keys){const p=ks.concat([k]),v=obj[k],bv=getp(BASE[f].values,p),inArr=p.some(x=>typeof x==='number'),help=inArr?undefined:BASE[f].help[p.join('.')];
+  if(isObj(v)){const d=mk('details'),s=mk('summary',null,isArr?(k+1)+'. '+brief(v):String(k));d.append(s);d.open=ks.length===0||!eq(v,bv);
+   if(isArr){s.append(' ',btn('↑','Sposta su',()=>{if(k>0){[obj[k-1],obj[k]]=[obj[k],obj[k-1]];upd()}}),btn('↓','Sposta giu',()=>{if(k<obj.length-1){[obj[k+1],obj[k]]=[obj[k],obj[k+1]];upd()}}),btn('⧉','Duplica',()=>{obj.splice(k+1,0,clone(v));upd()}),btn('✕','Elimina questo elemento',()=>{if(obj.length>1){obj.splice(k,1);upd()}}))}
+   else if(omap&&Object.keys(obj).length>1){s.append(' ',btn('✕','Elimina questa voce',()=>{delete obj[k];upd()}))}
+   if(help){const x=mk('div','help',help);x.style.marginLeft='4px';d.append(x)}
+   const kids=mk('div','kids');d.append(kids);walk(v,p,kids,f);parent.append(d)}
+  else if(Array.isArray(v)&&v.length&&v.every(isObj)){const d=mk('details',null),s=mk('summary',null,k+' ('+v.length+' elementi)');d.append(s);d.open=!eq(v,bv);
+   const h2=help||'';if(h2||k==='aoi_rules'){d.append(mk('div','help',(h2+(k==='aoi_rules'?' L\'ordine conta: vale la prima regola che corrisponde.':'')).trim()))}
+   const kids=mk('div','kids');d.append(kids);walk(v,p,kids,f);kids.append(btn('+ Aggiungi elemento','Aggiunge una copia dell\'ultimo elemento',()=>{v.push(clone(v[v.length-1]));upd()},'add'));parent.append(d)}
+  else{const row=mk('div','row');if(!eq(v,bv))row.classList.add('chg');const l=mk('label',null,String(isArr?'#'+(k+1):k));row.append(l);let inp;
+   if(typeof v==='boolean'){inp=mk('input');inp.type='checkbox';inp.checked=v;inp.onchange=()=>{setp(CUR[f],p,inp.checked);upd()}}
+   else{inp=mk('input');inp.value=Array.isArray(v)?JSON.stringify(v).slice(1,-1):(v??'');inp.onchange=()=>{setp(CUR[f],p,parseV(inp.value,v));upd()}}
+   row.append(inp);if(omap&&Object.keys(obj).length>1){const x=btn('✕','Elimina questa voce',()=>{delete obj[k];upd()});x.style.marginLeft='6px';row.append(x)}
+   if(help){row.append(mk('div','help',help))}parent.append(row)}}
+ if(omap)parent.append(addRow(obj))}
+function addRow(obj){const r=mk('div','addrow'),nm=mk('input');nm.placeholder='nome nuova voce';r.append(nm);const allNum=Object.values(obj).every(x=>typeof x==='number');let ctl;
+ if(allNum){ctl=mk('input');ctl.placeholder='valore';ctl.value='0';ctl.style.width='70px'}else{ctl=mk('select');Object.keys(obj).forEach(k=>ctl.append(new Option('copia da '+k,k)))}r.append(ctl);
+ const b=btn('+ Aggiungi voce','Aggiunge una voce (poi la validazione segnala eventuali parametri collegati da aggiungere)',()=>{const n=nm.value.trim();if(!n||n in obj){nm.style.borderColor='var(--bad)';nm.placeholder=n?'nome gia\' presente':'scrivi un nome';return}
+  obj[n]=allNum?(Number(ctl.value)||0):clone(obj[ctl.value]);upd()},'add');r.append(b);return r}
+let vt=null;function autoval(){clearTimeout(vt);vt=setTimeout(async()=>{const s=scenario();if(!Object.keys(s).length){$('#msg').innerHTML='';return}show(await post('/api/validate',{scenario:s,aoi_set:CURSET}),'Configurazione valida')},500)}
 function upd(){const s=scenario(),fl=flat(s);$('#nchg').textContent='('+fl.length+')';
- $('#diff').textContent=fl.length?fl.map(([k,v])=>k+' = '+JSON.stringify(v)).join('\n'):'nessuna';render()}
+ $('#diff').textContent=fl.length?fl.map(([k,v])=>k+' = '+(v==='__DELETE__'?'(eliminato)':JSON.stringify(v))).join('\n'):'nessuna';render();autoval()}
 async function post(u,b){return (await fetch(u,{method:'POST',body:JSON.stringify(b)})).json()}
 function show(r,okmsg){$('#msg').innerHTML=r.errors&&r.errors.length?'<div class="err">'+r.errors.map(e=>e.replace(/</g,'&lt;')).join('<br>')+'</div>':'<div class="ok">'+okmsg+'</div>'}
-$('#bval').onclick=async()=>show(await post('/api/validate',{scenario:scenario()}),'Configurazione valida');
-$('#bsave').onclick=async()=>{const r=await post('/api/save',{name:$('#sname').value,scenario:scenario()});show(r,'Salvato in scenarios/'+r.saved+'.yaml');loadScen()};
+$('#bval').onclick=async()=>show(await post('/api/validate',{scenario:scenario(),aoi_set:CURSET}),'Configurazione valida');
+$('#bsave').onclick=async()=>{const r=await post('/api/save',{name:$('#sname').value,scenario:scenario(),aoi_set:CURSET});show(r,'Salvato in scenarios/'+r.saved+'.yaml');loadScen()};
 $('#brun').onclick=async()=>{const r=await post('/api/run',{name:$('#sname').value,scenario:scenario(),aoi_set:CURSET});show(r,'Run avviato');poll()};
 $('#sload').onchange=async e=>{if(!e.target.value)return;const s=SC[e.target.value];CUR=clone(Object.fromEntries(Object.entries(BASE).map(([k,v])=>[k,v.values])));
- const mg=(a,b)=>{for(const k in b)isObj(b[k])&&isObj(a[k])?mg(a[k],b[k]):a[k]=b[k]};for(const f in s)mg(CUR[f],s[f]);$('#sname').value=e.target.value;upd()};
+ const mg=(a,b)=>{for(const k in b){if(b[k]==='__DELETE__')delete a[k];else if(isObj(b[k])&&isObj(a[k]))mg(a[k],b[k]);else a[k]=b[k]}};for(const f in s)mg(CUR[f],s[f]);$('#sname').value=e.target.value;upd()};
 let SC={};async function loadScen(){SC=await (await fetch('/api/scenarios')).json();$('#sload').innerHTML='<option value="">carica scenario…</option>'+Object.keys(SC).map(k=>`<option>${k}</option>`).join('')}
+let PROF=null,PDIRTY=false,PT=null;
+function profBar(){const d=mk('div','pbar');d.innerHTML='<b>Profili finestre di acquisizione</b> &middot; file in uso: <code>'+esc(CUR.planning.window_profiles.file)+'</code> ';const b=mk('button','btn p','Apri editor profili');b.type='button';b.onclick=openProf;d.append(b);return d}
+function nextPid(){const n=PROF.rows.map(r=>parseInt(String(r.Profile_ID).replace(/\D/g,''),10)||0);return 'AW'+String(Math.max(0,...n)+1).padStart(3,'0')}
+async function loadProf(file){const d=await (await fetch('/api/profiles?file='+encodeURIComponent(file))).json();if(d.error)throw new Error(d.error);PROF=d;PDIRTY=false;$('#pfile').innerHTML=d.files.map(x=>`<option value="${esc(x)}">${x.startsWith('profile_sets/')?esc(x):'originale (input)'}</option>`).join('');$('#pfile').value=file;$('#pdel').style.display=file.startsWith('profile_sets/')?'inline-block':'none';drawProf();checkProf()}
+async function openProf(){$('#pmodal').style.display='block';try{await loadProf(CUR.planning.window_profiles.file)}catch(e){$('#pmsgs').innerHTML='<span class="err">'+esc(e.message)+'</span>'}}
+const pnum=v=>v===''||v==null?NaN:Number(v);
+function rowBad(r,dup){const a=pnum(r.Window_Min_Hours),n=pnum(r.Window_Nominal_Hours),b=pnum(r.Window_Max_Hours);return{id:!r.Profile_ID||dup,cat:!r.Category,min:!(a>0),nom:!(n>=a),max:!(b>=n)}}
+function drawProf(){const q=$('#pfilter').value.toLowerCase(),keys={};PROF.rows.forEach(r=>{const k=r.Category+'|'+r.Subcategory;keys[k]=(keys[k]||0)+1});
+ const ids={};PROF.rows.forEach(r=>ids[r.Profile_ID]=(ids[r.Profile_ID]||0)+1);
+ let h=`<datalist id="pl_cat">${PROF.categories.map(c=>`<option>${esc(c)}`).join('')}</datalist><datalist id="pl_sub">${[...new Set(Object.values(PROF.subcategories).flat())].map(c=>`<option>${esc(c)}`).join('')}</datalist><table><tr><th style="width:80px">ID</th><th>Categoria</th><th>Sottocategoria</th><th style="width:90px">Min (h)</th><th style="width:90px">Nominale (h)</th><th style="width:90px">Max (h)</th><th style="width:70px"></th></tr>`;
+ PROF.rows.forEach((r,i)=>{if(q&&!(r.Category+' '+r.Subcategory+' '+r.Profile_ID).toLowerCase().includes(q))return;const bd=rowBad(r,ids[r.Profile_ID]>1),dupk=keys[r.Category+'|'+r.Subcategory]>1;
+  const c=(k,cls,extra='')=>`<td><input data-i="${i}" data-k="${k}" value="${esc(r[k])}" ${extra} class="${cls?'bad':''}"></td>`;
+  h+=`<tr>${c('Profile_ID',bd.id)}${c('Category',bd.cat,'list="pl_cat"')}${c('Subcategory',dupk,'list="pl_sub"')}${c('Window_Min_Hours',bd.min,'type="number" step="any"')}${c('Window_Nominal_Hours',bd.nom,'type="number" step="any"')}${c('Window_Max_Hours',bd.max,'type="number" step="any"')}<td><button class="btn mini" data-act="dup" data-i="${i}" title="Duplica">&#10697;</button><button class="btn mini" data-act="del" data-i="${i}" title="Elimina">&#10005;</button></td></tr>`});
+ $('#ptab').innerHTML=h+'</table>';$('#pstat').textContent=PROF.rows.length+' profili'+(PDIRTY?' (modificati, non salvati)':'')}
+async function checkProf(){clearTimeout(PT);PT=setTimeout(async()=>{const r=await post('/api/profiles/check',{rows:PROF.rows,aoi_set:typeof CURSET!=='undefined'?CURSET:'base'});if(r.errors&&r.errors.length){$('#pmsgs').innerHTML='<span class="err">'+r.errors.map(esc).join('<br>')+'</span>';return}
+  PROF.missing=r.missing;PROF.medians=r.medians;$('#pmiss').textContent='Aggiungi profili mancanti ('+r.missing.length+')';$('#pmiss').style.display=r.missing.length?'inline-block':'none';
+  $('#pmsgs').innerHTML=r.checks.map(c=>`<div class="${c[0]==='ERRORE'?'err':''}">[${esc(c[0])}] ${esc(c[2])}</div>`).join('')||'<span class="ok">Controlli OK: tutte le categorie/sottocategorie delle AOI hanno un profilo valido.</span>'},350)}
+$('#ptab').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;PROF.rows[i][e.target.dataset.k]=e.target.value;PDIRTY=true;drawProf();checkProf()});
+$('#ptab').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const i=+b.dataset.i;if(b.dataset.act==='del')PROF.rows.splice(i,1);else{const r=Object.assign({},PROF.rows[i]);r.Profile_ID=nextPid();PROF.rows.splice(i+1,0,r)}PDIRTY=true;drawProf();checkProf()});
+$('#pfilter').oninput=()=>drawProf();
+$('#padd').onclick=()=>{PROF.rows.push({Profile_ID:nextPid(),Category:'',Subcategory:'',AR_Mode:'Planned',Window_Min_Hours:24,Window_Nominal_Hours:48,Window_Max_Hours:72,Distribution:'Triangular'});PDIRTY=true;drawProf();checkProf();$('#ptab').scrollTop=1e9};
+$('#pmiss').onclick=()=>{(PROF.missing||[]).forEach(([c,s])=>{const m=(PROF.medians||{})[c]||[24,48,72];PROF.rows.push({Profile_ID:nextPid(),Category:c,Subcategory:s,AR_Mode:'Planned',Window_Min_Hours:m[0],Window_Nominal_Hours:m[1],Window_Max_Hours:m[2],Distribution:'Triangular'})});PDIRTY=true;drawProf();checkProf()};
+$('#pfile').onchange=async e=>{if(PDIRTY&&!confirm('Le modifiche non salvate andranno perse. Continuare?')){e.target.value=PROF.file;return}await loadProf(e.target.value)};
+$('#pclose').onclick=()=>{if(PDIRTY&&!confirm('Chiudere senza salvare le modifiche?'))return;$('#pmodal').style.display='none'};
+function useProfFile(rel){CUR.planning.window_profiles.file=rel;CUR.planning.window_profiles.enabled=true;upd()}
+$('#puse').onclick=()=>{if(PDIRTY){$('#pstat').innerHTML='<span class="err">Ci sono modifiche non salvate: usa "Salva e usa nel run".</span>';return}useProfFile(PROF.file);$('#pmodal').style.display='none'};
+$('#psave').onclick=async()=>{const bad=PROF.rows.filter((r,i)=>{const b=rowBad(r,PROF.rows.filter(x=>x.Profile_ID===r.Profile_ID).length>1);return b.id||b.cat||b.min||b.nom||b.max});if(bad.length){$('#pstat').innerHTML=`<span class="err">${bad.length} righe non valide (evidenziate): serve 0 &lt; min &le; nominale &le; max, ID univoco e categoria.</span>`;return}
+ const name=$('#pname').value.trim()||(PROF.file.startsWith('profile_sets/')?PROF.file.slice(13,-4):'');if(!name){$('#pstat').innerHTML='<span class="err">Scrivi un nome per il nuovo set.</span>';return}
+ const r=await post('/api/profiles/save',{name,rows:PROF.rows,aoi_set:typeof CURSET!=='undefined'?CURSET:'base'});if(r.errors&&r.errors.length){$('#pstat').innerHTML='<span class="err">'+r.errors.map(esc).join('<br>')+'</span>';return}
+ useProfFile(r.saved);PDIRTY=false;await loadProf(r.saved);$('#pstat').innerHTML='<span class="ok">Salvato in '+esc(r.saved)+' e impostato nello scenario.</span>'};
+$('#pdel').onclick=async()=>{if(!confirm('Eliminare il set di profili '+PROF.file+'?'))return;const r=await post('/api/profiles/delete',{file:PROF.file});if(r.errors&&r.errors.length){$('#pstat').innerHTML='<span class="err">'+r.errors.map(esc).join('<br>')+'</span>';return}
+ if(CUR.planning.window_profiles.file===PROF.file){CUR.planning.window_profiles.file=BASE.planning.values.window_profiles.file;upd()}PDIRTY=false;await loadProf(BASE.planning.values.window_profiles.file)};
 async function loadRuns(){const r=await (await fetch('/api/runs')).json();$('#runs').innerHTML='<table><tr><th>run</th><th>scene</th><th>AR</th><th></th></tr>'+r.map(x=>`<tr><td>${x.run.split('_')[0]}<br><small>${x.scenario||'base'}</small></td><td>${x.scenes_in_month}<br><small>${x.deviation_pct}%</small></td><td>${x.ar_in_month}</td><td>${Object.entries(x.links).map(([k,v])=>`<a href="${v}" target="_blank">${k}</a>`).join('<br>')}</td></tr>`).join('')+'</table>'}
 async function poll(){const j=await (await fetch('/api/job')).json();const lg=$('#log');
  if(j.state==='idle'){$('#job').textContent='nessun run';lg.style.display='none';return}

@@ -45,6 +45,10 @@ def check_aoi(aoi_csv, aoi_kml, cfg):
         prof = aoi_trigger_profiles(aoi, cfg["events"]["aoi_rules"]); nomatch = sorted(set(aoi.AOI_ID) - set(prof))
     except Exception as e:
         nomatch = []; out.append(("ERRORE", name, f"regole events.aoi_rules non applicabili: {e}"))
+    else:
+        hosted = {t for p in prof.values() for t in p}
+        lost = sorted(t for t, d in cfg["events"]["triggers"].items() if d["monthly_count"] > 0 and t not in hosted)
+        if lost: out.append(("ERRORE", name, f"trigger senza AOI che possa ospitarli (aggiungi una regola in events.aoi_rules o metti monthly_count a 0): {lost}"))
     if nomatch: out.append(("ATTENZIONE", name, f"{len(nomatch)} AOI senza regola events.aoi_rules (non avranno trigger): {nomatch[:5]}"))
     if aoi_kml:
         from .geo import read_kml_polygons

@@ -33,14 +33,21 @@ def base():
     return {n: dict(values=yaml.safe_load(open(os.path.join(CFG, f"{n}.yaml"), encoding="utf-8")), help=comments(n)) for n in FILES}
 
 
-def check(scenario):
+def check(scenario, aoi_set=None):
+    """Configuration errors (schema + cross-field) and, with a valid configuration, the blocking errors of the input checks run before every simulation."""
     with tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False, dir=SCEN) as f:
         yaml.safe_dump(scenario, f); p = f.name
     try:
-        load_config(CFG, p); return []
+        cfg = load_config(CFG, p)
     except ConfigError as e: return str(e).split("\n")
     except Exception as e: return [f"{type(e).__name__}: {e}"]
     finally: os.unlink(p)
+    try:
+        from simulator.inputs import check_aoi, check_profiles
+        csv_, kml_ = set_paths(aoi_set); msgs = check_aoi(csv_, kml_, cfg)
+        if cfg["planning"]["window_profiles"]["enabled"]: msgs += check_profiles(os.path.join(HERE, cfg["planning"]["window_profiles"]["file"]), csv_, cfg)
+        return [f"{c}: {m}" for lv, c, m in msgs if lv == "ERRORE"]
+    except Exception as e: return [f"controllo input: {type(e).__name__}: {e}"]
 
 
 BASE_AOI = (os.path.join(HERE, "..", "input", "AOI_Master_UDM_384.csv"), os.path.join(HERE, "..", "input", "AOI_Master_UDM_384.kml"))
@@ -98,6 +105,74 @@ def delete_set(body):
     shutil.rmtree(os.path.join(SETS, name)); return {"errors": [], "deleted": name}
 
 
+PROF_BASE = "../input/Acquisition_Window_Profiles.csv"; PSETS = os.path.join(HERE, "profile_sets")
+PCOLS = ["Profile_ID", "Category", "Subcategory", "AR_Mode", "Window_Min_Hours", "Window_Nominal_Hours", "Window_Max_Hours", "Distribution"]
+
+
+def prof_path(rel):
+    """Only the master profile file or a file inside profile_sets/ can be read or written from the UI."""
+    rel = (rel or PROF_BASE).replace("\\", "/")
+    if rel == PROF_BASE: return os.path.join(HERE, rel)
+    m = re.fullmatch(r"profile_sets/([A-Za-z0-9_-]+)\.csv", rel)
+    if not m: raise ValueError(f"file profili non consentito: {rel}")
+    return os.path.join(PSETS, m.group(1) + ".csv")
+
+
+def prof_files():
+    return [PROF_BASE] + (["profile_sets/" + f for f in sorted(os.listdir(PSETS)) if f.endswith(".csv")] if os.path.isdir(PSETS) else [])
+
+
+def aoi_pairs(aoi_set=None):
+    import pandas as pd
+    a = pd.read_csv(set_paths(aoi_set)[0]); a["Subcategory"] = a.Subcategory.fillna("")
+    return sorted(set(zip(a.Category, a.Subcategory)))
+
+
+def prof_rows(rel):
+    import pandas as pd
+    w = pd.read_csv(prof_path(rel)).fillna("")
+    return [{c: (r[c] if c in r else "") for c in PCOLS} for r in w.to_dict("records")]
+
+
+def prof_check(rows, aoi_set=None):
+    """Messages from the same checks run before every simulation + the list of AOI (category, subcategory) pairs without a profile."""
+    import pandas as pd
+    from simulator.inputs import check_profiles
+    cfg = load_config(CFG)
+    with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, dir=HERE, encoding="utf-8", newline="") as f:
+        pd.DataFrame(rows, columns=PCOLS).to_csv(f, index=False); p = f.name
+    try: msgs = check_profiles(p, set_paths(aoi_set)[0], cfg)
+    except Exception as e: msgs = [("ERRORE", "profili", f"{type(e).__name__}: {e}")]
+    finally: os.unlink(p)
+    df = pd.DataFrame(rows, columns=PCOLS); df["Subcategory"] = df.Subcategory.fillna("")
+    have = set(zip(df.Category, df.Subcategory)); missing = [list(x) for x in aoi_pairs(aoi_set) if x not in have]
+    med = {}
+    for cat, g in df.groupby("Category"):
+        try: med[cat] = [float(pd.to_numeric(g[c], errors="coerce").median()) for c in ("Window_Min_Hours", "Window_Nominal_Hours", "Window_Max_Hours")]
+        except Exception: pass
+    return dict(checks=[list(m) for m in msgs], missing=missing, medians=med)
+
+
+def prof_save(body):
+    name = re.sub(r"[^A-Za-z0-9_-]", "_", body.get("name") or "")
+    rows = body.get("rows") or []
+    if not name: return {"errors": ["scegli un nome per il set di profili"]}
+    if not rows: return {"errors": ["la tabella dei profili e' vuota"]}
+    import pandas as pd
+    os.makedirs(PSETS, exist_ok=True)
+    pd.DataFrame(rows, columns=PCOLS).to_csv(os.path.join(PSETS, name + ".csv"), index=False)
+    rel = f"profile_sets/{name}.csv"; res = prof_check(rows, body.get("aoi_set"))
+    return dict(errors=[], saved=rel, **res)
+
+
+def prof_delete(body):
+    rel = body.get("file") or ""
+    if rel == PROF_BASE or not rel.startswith("profile_sets/"): return {"errors": ["il file originale non si puo' eliminare"]}
+    p = prof_path(rel)
+    if not os.path.exists(p): return {"errors": ["file non trovato"]}
+    os.remove(p); return {"errors": [], "deleted": rel}
+
+
 def parse_kml(body):
     from simulator.aoiedit import parse_kml_text
     try: feats, notes = parse_kml_text(body.get("text") or "")
@@ -152,6 +227,14 @@ class H(BaseHTTPRequestHandler):
             q = dict(x.split("=", 1) for x in (self.path.split("?", 1)[1].split("&") if "?" in self.path else []) if "=" in x)
             try: return self.send(200, aoi_layer(q.get("set")))
             except Exception as e: return self.send(200, {"error": f"{type(e).__name__}: {e}"})
+        if u == "/api/profiles":
+            q = dict(x.split("=", 1) for x in (self.path.split("?", 1)[1].split("&") if "?" in self.path else []) if "=" in x)
+            try:
+                from urllib.parse import unquote
+                rel = unquote(q.get("file", "")) or PROF_BASE
+                return self.send(200, dict(file=rel, rows=prof_rows(rel), files=prof_files(), aoi_pairs=aoi_pairs(), categories=sorted({c for c, _ in aoi_pairs()}),
+                                           subcategories={c: sorted({s for cc, s in aoi_pairs() if cc == c and s}) for c in {c for c, _ in aoi_pairs()}}))
+            except Exception as e: return self.send(200, {"error": f"{type(e).__name__}: {e}"})
         if u == "/api/aoisets": return self.send(200, set_names())
         if u == "/api/runs": return self.send(200, runs())
         if u == "/api/job":
@@ -168,12 +251,17 @@ class H(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length", 0)); body = json.loads(self.rfile.read(n) or b"{}"); u = self.path
         sc = body.get("scenario") or {}
         if u == "/api/aoi/save": return self.send(200, save_set(body))
+        try:
+            if u == "/api/profiles/check": return self.send(200, prof_check(body.get("rows") or [], body.get("aoi_set")))
+            if u == "/api/profiles/save": return self.send(200, prof_save(body))
+            if u == "/api/profiles/delete": return self.send(200, prof_delete(body))
+        except Exception as e: return self.send(200, {"errors": [f"{type(e).__name__}: {e}"]})
         if u == "/api/aoi/delete": return self.send(200, delete_set(body))
         if u == "/api/kml/parse": return self.send(200, parse_kml(body))
-        if u == "/api/validate": return self.send(200, {"errors": check(sc)})
+        if u == "/api/validate": return self.send(200, {"errors": check(sc, body.get("aoi_set"))})
         if u == "/api/save" or u == "/api/run":
             name = re.sub(r"[^A-Za-z0-9_-]", "_", body.get("name") or "scenario")
-            errs = check(sc)
+            errs = check(sc, body.get("aoi_set"))
             if errs: return self.send(200, {"errors": errs})
             path = os.path.join(SCEN, f"{name}.yaml") if sc else None
             if sc:

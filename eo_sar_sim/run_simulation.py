@@ -69,4 +69,6 @@ import yaml
 for name in FILES:   # the merged configuration actually used (base + scenario)
     with open(os.path.join(cfg_out, f"{name}.yaml"), "w", encoding="utf-8") as f: yaml.safe_dump(cfg[name], f, sort_keys=False, allow_unicode=True)
 if args.scenario: shutil.copy(args.scenario, os.path.join(cfg_out, "scenario.yaml"))
+if cfg["planning"]["window_profiles"]["enabled"]:
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), cfg["planning"]["window_profiles"]["file"]), os.path.join(cfg_out, "Acquisition_Window_Profiles.csv"))
 print(json.dumps({k_: v for k_, v in summary.items() if k_ not in ("calibration_trace",)}, indent=1, default=int))
