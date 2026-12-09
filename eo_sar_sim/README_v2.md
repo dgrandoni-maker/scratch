@@ -23,7 +23,7 @@ Servono pandas, numpy, PyYAML, xlsxwriter. Con lo stesso seme e la stessa config
 - **Trigger di evento**: tipo coerente con l'AOI (`events.aoi_rules`, vince la prima regola). Ogni evento e' una catena di AR collegate, con finestra dall'invio, al massimo 24 h.
 - **Planned su siti**: DAILY e EVERY_48H sono materializzati come una AR per revisit (finestra = cadenza); WEEKLY, TWICE_WEEKLY e SINGLE_SHOT come una AR sola con finestra proporzionale a tipo di sensore, priorita' e ripetizioni. Il confronto A/B si fa con `planning.materialization_override`.
 
-## Risultato di riferimento (`output/run3_20261207_094159`, seme della config)
+## Risultato di riferimento (seme della config; i run non sono piu' nel repository, vedi `tests/golden.json`)
 18.114 scene nel mese (+0,6% sul target), 6.668 AR; priorita' 26/42/21/11 (P1-P4); 0 controlli falliti su `validate_sim.py`.
 
 ## Limiti
@@ -64,3 +64,9 @@ La scheda "Mappa AOI" mostra le AOI di un *set* (di default i file originali in 
 ## Help (wiki) nell'interfaccia web
 
 Il pulsante **Help** apre una guida in stile wiki (19 pagine con indice, ricerca e link incrociati) che spiega la logica del simulatore: classi di richiesta, periodo simulato, sensori ed esiti, planned sui siti, coverage e recupero, eventi e clustering, tip&cue, priorita', calibrazione, casualita', file prodotti, validazione, uso dell'interfaccia, esempi e glossario. I numeri in azzurro sono i **valori attuali della configurazione aperta** (evidenziati in giallo se diversi dalla base). Il testo sta in `help.html` (una `<article>` per pagina) ed e' servito da `/help`: per aggiornare la guida basta modificare quel file.
+
+## Test automatici e sicurezza dell'interfaccia locale
+
+- **Test**: `python3 -I run_tests.py -v` (solo libreria standard, circa 16 s; su Windows `TEST.bat` nel pacchetto). Verificano: determinismo (stesso seme = stessi risultati), confronto con i valori di riferimento in `tests/golden.json` (KPI e hash dei file; il confronto esatto e' saltato se cambia la versione di numpy, perche' numpy non garantisce gli stessi flussi casuali tra versioni), tolleranza del budget, `validate_sim.py` senza fallimenti, schema e `__DELETE__` degli scenari, e la sicurezza dell'interfaccia. Dopo una modifica *voluta* dei risultati si rigenera il riferimento con `python3 -I tests/make_golden.py`. Su GitHub i test girano a ogni push (`.github/workflows/tests.yml`).
+- **Sicurezza** (`web_ui.py`): il server ascolta solo su 127.0.0.1 e inoltre (1) accetta solo richieste con `Host` localhost (blocca il DNS rebinding); (2) per ogni POST richiede `Content-Type: application/json`, un token di sessione nell'intestazione `X-CSRF-Token` (inserito solo nella pagina servita, quindi non leggibile da altri siti), un `Origin` uguale alla pagina e nessun `Sec-Fetch-Site` cross-site; il preflight CORS non e' mai concesso; (3) limita la dimensione del corpo (20 MB) e risponde 400 a JSON non valido; (4) aggiunge `X-Frame-Options: DENY`, `nosniff` e `no-store`; (5) uno scenario salvato dall'interfaccia non puo' indicare un file profili fuori da `profile_sets/` o dal file originale, e un run accetta solo set di AOI esistenti. Il token cambia a ogni avvio: dopo un riavvio del server ricarica la pagina (F5).
+- **Output fuori dal repository**: `eo_sar_sim/output/` e' in `.gitignore` (i run restano sul disco ma non vengono piu' versionati).

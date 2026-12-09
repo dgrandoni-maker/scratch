@@ -1,0 +1,10 @@
+{
+ "numpy": "2.5.3",
+ "kpis": {
+  "scenes_in_month": 17597,
+  "ar_total": 9458,
+  "scenes_total": 25914,
+  "ar_catalog_sha256": "c0d30e855f29cf3bfa31f4cc714e27dc383c59acc9430372f9b84b1e22f02d9d",
+  "scene_sha256": "e56677e255d1c42dc30b8a322bbf8410d50b591d04091fa27efa5c71390a7812"
+ }
+}

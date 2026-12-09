@@ -1,9 +1,0 @@
-reference_month_start: '2027-01-01'
-month_days: 31
-warmup_days:
-- 5
-- 10
-cooldown_days:
-- 5
-- 10
-seed: 20270201

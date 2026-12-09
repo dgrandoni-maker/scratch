@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Local web interface for the simulator: edit parameters (with the YAML comments as help), save scenarios, launch runs, browse results.
 Usage: python3 -I web_ui.py [--port 8765]   then open http://127.0.0.1:8765  (listens on localhost only)."""
-import argparse, csv, json, os, re, subprocess, sys, tempfile, threading, time
+import argparse, csv, hmac, json, os, re, secrets, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import mimetypes, yaml
 sys.dont_write_bytecode = True
@@ -9,6 +9,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from simulator.config import load_config, ConfigError, FILES, deep_merge
 CFG = os.path.join(HERE, "config"); SCEN = os.path.join(HERE, "scenarios")
 OUT = os.path.join(HERE, yaml.safe_load(open(os.path.join(CFG, "output.yaml")))["output_root"])
+TOKEN = secrets.token_urlsafe(24)      # sent only inside the page we serve: a page of another site cannot read it
+MAX_BODY = 20 * 1024 * 1024
 JOB = dict(state="idle", name=None, log=[], started=None, run=None)
 LOCK = threading.Lock()
 
@@ -44,6 +46,9 @@ def check(scenario, aoi_set=None):
     finally: os.unlink(p)
     try:
         from simulator.inputs import check_aoi, check_profiles
+        if cfg["planning"]["window_profiles"]["enabled"]:
+            try: prof_path(cfg["planning"]["window_profiles"]["file"])
+            except ValueError: return [f"planning.window_profiles.file: file non consentito dall'interfaccia ({cfg['planning']['window_profiles']['file']}): usa il file originale o un set in profile_sets/"]
         csv_, kml_ = set_paths(aoi_set); msgs = check_aoi(csv_, kml_, cfg)
         if cfg["planning"]["window_profiles"]["enabled"]: msgs += check_profiles(os.path.join(HERE, cfg["planning"]["window_profiles"]["file"]), csv_, cfg)
         return [f"{c}: {m}" for lv, c, m in msgs if lv == "ERRORE"]
@@ -199,6 +204,7 @@ def run_job(name, path, aoi_set=None):
 
 
 def _run_job(name, path, aoi_set=None):
+    if aoi_set and aoi_set not in set_names(): raise ValueError(f"set di AOI sconosciuto: {aoi_set}")
     env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8"); env.pop("SCENARIO", None)
     if path: env["SCENARIO"] = path
     cmd = [sys.executable, "-u", os.path.join(HERE, "run_all.py")] + (["--aoi-set", aoi_set] if aoi_set and aoi_set != "base" else [])
@@ -217,11 +223,33 @@ class H(BaseHTTPRequestHandler):
 
     def send(self, code, body, ctype="application/json"):
         b = body if isinstance(body, bytes) else (body if isinstance(body, str) else json.dumps(body, default=str)).encode()
-        self.send_response(code); self.send_header("Content-Type", ctype); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
+        self.send_response(code); self.send_header("Content-Type", ctype); self.send_header("Content-Length", str(len(b)))
+        self.send_header("X-Content-Type-Options", "nosniff"); self.send_header("X-Frame-Options", "DENY"); self.send_header("Cache-Control", "no-store")
+        self.end_headers(); self.wfile.write(b)
+
+    def allowed_hosts(self):
+        port = self.server.server_address[1]
+        return {f"127.0.0.1:{port}", f"localhost:{port}"}
+
+    def guard(self, post=False):
+        """Protection of the local server against other web pages and other machines. Returns True if the request may proceed.
+        - Host must be localhost: blocks DNS rebinding (a hostile site resolving its own name to 127.0.0.1) and access by name from the network.
+        - POST: Origin (if sent) must be this page; Content-Type JSON and the per-session token in a custom header, which a cross-site page
+          can neither add without a CORS preflight (never granted: OPTIONS is not implemented) nor read from our page."""
+        host = (self.headers.get("Host") or "").lower()
+        if host not in self.allowed_hosts(): self.send(403, {"error": "host non consentito"}); return False
+        if not post: return True
+        origin = self.headers.get("Origin")
+        if origin is not None and origin.lower() not in {"http://" + h for h in self.allowed_hosts()}: self.send(403, {"error": "origine non consentita"}); return False
+        if self.headers.get("Sec-Fetch-Site", "same-origin") not in ("same-origin", "none"): self.send(403, {"error": "richiesta da un altro sito"}); return False
+        if not (self.headers.get("Content-Type") or "").lower().startswith("application/json"): self.send(415, {"error": "serve Content-Type application/json"}); return False
+        if not hmac.compare_digest(self.headers.get("X-CSRF-Token") or "", TOKEN): self.send(403, {"error": "token mancante o non valido: ricarica la pagina"}); return False
+        return True
 
     def do_GET(self):
+        if not self.guard(): return
         u = self.path.split("?")[0]
-        if u == "/": return self.send(200, open(os.path.join(HERE, "web_ui.html"), "rb").read(), "text/html; charset=utf-8")
+        if u == "/": return self.send(200, open(os.path.join(HERE, "web_ui.html"), "rb").read().replace(b"__CSRF_TOKEN__", TOKEN.encode()), "text/html; charset=utf-8")
         if u == "/help": return self.send(200, open(os.path.join(HERE, "help.html"), "rb").read(), "text/html; charset=utf-8")
         if u == "/api/config": return self.send(200, base())
         if u == "/api/aoi":
@@ -249,7 +277,14 @@ class H(BaseHTTPRequestHandler):
         self.send(404, {"error": "not found"})
 
     def do_POST(self):
-        n = int(self.headers.get("Content-Length", 0)); body = json.loads(self.rfile.read(n) or b"{}"); u = self.path
+        if not self.guard(post=True): return
+        try: n = int(self.headers.get("Content-Length", 0))
+        except ValueError: return self.send(400, {"error": "Content-Length non valido"})
+        if n < 0 or n > MAX_BODY: return self.send(413, {"error": "richiesta troppo grande"})
+        try: body = json.loads(self.rfile.read(n) or b"{}")
+        except ValueError: return self.send(400, {"error": "JSON non valido"})
+        if not isinstance(body, dict): return self.send(400, {"error": "il corpo deve essere un oggetto JSON"})
+        u = self.path
         sc = body.get("scenario") or {}
         if u == "/api/aoi/save": return self.send(200, save_set(body))
         try:
