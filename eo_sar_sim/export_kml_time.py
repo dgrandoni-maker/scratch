@@ -17,7 +17,11 @@ ta = pd.read_csv(f"{OUT}/Target_Areas.csv"); ca = pd.read_csv(f"{OUT}/Coverage_A
 CLASSES = ["PLANNED_COVERAGE", "PLANNED_TARGET", "EVENT", "CUE"]
 LABEL = {"PLANNED_COVERAGE": "Planned coverage", "PLANNED_TARGET": "Planned target", "EVENT": "Eventi", "CUE": "Tip&Cue"}
 COLOR = {"PLANNED_COVERAGE": "ffb27200", "PLANNED_TARGET": "ff6b8900", "EVENT": "ff005ed5", "CUE": "ff8f4ab6"}  # aabbggrr
-iso = lambda x: pd.to_datetime(x, utc=True).strftime("%Y-%m-%dT%H:%M:%SZ")
+FMT = "%Y-%m-%dT%H:%M:%SZ"
+iso_col = lambda s: pd.to_datetime(s, utc=True, format="ISO8601").dt.strftime(FMT)       # whole column at once: parsing row by row was ~90% of the run time
+for c_ in ("Submission_Time_UTC", "Acq_Window_Start_UTC", "Acq_Window_End_UTC"): ar[c_ + "_iso"] = iso_col(ar[c_])
+_t = pd.to_datetime(sc.Planned_Acq_Time_UTC, utc=True, format="ISO8601")
+sc["t0_iso"] = _t.dt.strftime(FMT); sc["t1_iso"] = (_t + pd.Timedelta(hours=VIS_H)).dt.strftime(FMT)
 
 def styles():
     out = []
@@ -36,7 +40,8 @@ def poly(b):  # b = (minlat, maxlat, minlon, maxlon)
 geo = {}
 for r in ta.itertuples(): geo[r.TA_ID] = (r.Min_Lat, r.Max_Lat, r.Min_Lon, r.Max_Lon)
 for r in ca.itertuples(): geo[r.CA_ID] = (r.Min_Lat, r.Max_Lat, r.Min_Lon, r.Max_Lon)
-scn = sc.groupby("AR_ID").agg(n=("Scene_ID", "count"), ok=("Simulated_Outcome", lambda x: int((x == "Acquired").sum())))
+_g = sc.assign(_ok=(sc.Simulated_Outcome == "Acquired").astype(int)).groupby("AR_ID")
+ar["kml_ns"] = ar.AR_ID.map(_g.size()).fillna(0).astype(int); ar["kml_nok"] = ar.AR_ID.map(_g._ok.sum()).fillna(0).astype(int)
 parts = ['<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document>\n<name>AR - time bar (UTC)</name>\n'
          '<description>Ogni AR e\' visibile dall\'invio alla chiusura della finestra di acquisizione. Orari in UTC.</description>\n', styles()]
 n_ar = 0
@@ -44,14 +49,14 @@ for c in CLASSES:
     sub = ar[ar.AR_Class == c]; parts.append(f"<Folder><name>{escape(LABEL[c])} ({len(sub)})</name>\n")
     for r in sub.itertuples():
         b = geo[r.TA_ID if isinstance(r.TA_ID, str) else r.CA_ID]; lat, lon = (b[0] + b[1]) / 2, (b[2] + b[3]) / 2
-        k = scn.loc[r.AR_ID] if r.AR_ID in scn.index else None; ns, nok = (int(k.n), int(k.ok)) if k is not None else (0, 0)
+        ns, nok = r.kml_ns, r.kml_nok
         trig = f" | {r.Trigger_Type}" if isinstance(r.Trigger_Type, str) else f" | {r.Monitoring_Plan}"
         desc = (f"{r.AOI_ID} {r.AOI_Name} ({r.AOI_Category}) | {r.Priority} | {r.Acquisition_Mode} ({r.Sensor_Type}){trig} | "
-                f"Invio {iso(r.Submission_Time_UTC)} | Finestra {iso(r.Acq_Window_Start_UTC)} - {iso(r.Acq_Window_End_UTC)} ({r.Acq_Window_Hours} h) | "
+                f"Invio {r.Submission_Time_UTC_iso} | Finestra {r.Acq_Window_Start_UTC_iso} - {r.Acq_Window_End_UTC_iso} ({r.Acq_Window_Hours} h) | "
                 f"Scene {ns} ({nok} acquisite)" + (f" | Parent {r.Parent_AR_ID}" if isinstance(r.Parent_AR_ID, str) else "")
                 + (f" | Serie {int(r.Series_Seq)}/{int(r.Series_Len)}" if r.Series_Len > 1 else ""))
         parts.append(f'<Placemark><name>{r.AR_ID} {escape(r.AOI_Name)}</name><description>{escape(desc)}</description><styleUrl>#{c}</styleUrl>'
-                     f'<TimeSpan><begin>{iso(r.Submission_Time_UTC)}</begin><end>{iso(r.Acq_Window_End_UTC)}</end></TimeSpan>'
+                     f'<TimeSpan><begin>{r.Submission_Time_UTC_iso}</begin><end>{r.Acq_Window_End_UTC_iso}</end></TimeSpan>'
                      f'<MultiGeometry><Polygon><outerBoundaryIs><LinearRing><coordinates>{poly((b[0], b[1], b[2], b[3]))}</coordinates></LinearRing></outerBoundaryIs></Polygon>'
                      f'<Point><coordinates>{lon:.5f},{lat:.5f},0</coordinates></Point></MultiGeometry></Placemark>\n')
         n_ar += 1
@@ -67,16 +72,15 @@ n_sc = 0
 for c in CLASSES:
     sub = sc[sc.AR_Class == c]; parts.append(f"<Folder><name>{escape(LABEL[c])} ({len(sub)})</name>\n")
     for r in sub.itertuples():
-        t0 = pd.to_datetime(r.Planned_Acq_Time_UTC, utc=True); t1 = t0 + pd.Timedelta(hours=VIS_H)
         if not math.isnan(r.Scene_Min_Lat): b = (r.Scene_Min_Lat, r.Scene_Max_Lat, r.Scene_Min_Lon, r.Scene_Max_Lon)
         else:
             half = math.sqrt(SIDE[r.Acquisition_Mode]) / 2; dlat = half / 111.32; dlon = half / (111.32 * max(0.05, math.cos(math.radians(r.Center_Lat))))
             b = (r.Center_Lat - dlat, r.Center_Lat + dlat, r.Center_Lon - dlon, r.Center_Lon + dlon)
         ok = r.Simulated_Outcome == "Acquired"; style = c if ok else "FAILED"
         desc = (f"{r.AR_ID} | {r.AOI_ID} ({r.AOI_Category}) | {r.Priority} | {r.Acquisition_Mode} ({r.Sensor_Type}) | "
-                f"{iso(r.Planned_Acq_Time_UTC)} | {'acquisita' if ok else 'non acquisita'}")
+                f"{r.t0_iso} | {'acquisita' if ok else 'non acquisita'}")
         parts.append(f'<Placemark><name>{r.Scene_ID}</name><description>{escape(desc)}</description><styleUrl>#{style}</styleUrl>'
-                     f'<TimeSpan><begin>{t0.strftime("%Y-%m-%dT%H:%M:%SZ")}</begin><end>{t1.strftime("%Y-%m-%dT%H:%M:%SZ")}</end></TimeSpan>'
+                     f'<TimeSpan><begin>{r.t0_iso}</begin><end>{r.t1_iso}</end></TimeSpan>'
                      f'<MultiGeometry><Polygon><outerBoundaryIs><LinearRing><coordinates>{poly(b)}</coordinates></LinearRing></outerBoundaryIs></Polygon>'
                      f'<Point><coordinates>{r.Center_Lon:.5f},{r.Center_Lat:.5f},0</coordinates></Point></MultiGeometry></Placemark>\n')
         n_sc += 1
@@ -90,8 +94,8 @@ for p, n, label in ((p_ar, len(ar), "AR"), (p_sc, len(sc), "scene")):
     root = ET.fromstring(read_geo(p[:-4]).encode("utf-8")); pm = root.findall(".//k:Placemark", ns)
     if len(pm) != n: errs.append(f"{label}: {len(pm)} placemark != {n} righe CSV")
     for e in pm:
-        b = pd.Timestamp(e.find("k:TimeSpan/k:begin", ns).text); f = pd.Timestamp(e.find("k:TimeSpan/k:end", ns).text)
-        if not b <= f: errs.append(f"{label}: TimeSpan invertito in {e.find('k:name', ns).text}"); break
+        b = e.find("k:TimeSpan/k:begin", ns).text; f = e.find("k:TimeSpan/k:end", ns).text     # same fixed ISO format in UTC: string order = time order
+        if not (len(b) == len(f) == 20 and b <= f): errs.append(f"{label}: TimeSpan invertito in {e.find('k:name', ns).text}"); break
 ids = {e.find("k:name", ns).text.split()[0] for e in ET.fromstring(read_geo(p_ar[:-4]).encode("utf-8")).findall(".//k:Placemark", ns)}
 if ids != set(ar.AR_ID): errs.append("AR KML: ID diversi dal catalogo")
 print(f"AR: {n_ar} placemark -> {os.path.basename(p_ar)} ({os.path.getsize(p_ar) / 1e6:.1f} MB) | scene: {n_sc} placemark -> {os.path.basename(p_sc)} ({os.path.getsize(p_sc) / 1e6:.1f} MB); soglia KML {THR:g} MB")
