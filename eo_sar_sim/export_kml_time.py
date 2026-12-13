@@ -65,7 +65,10 @@ parts.append("</Document></kml>\n")
 THR = kml_threshold_mb(OUT); p_ar = write_geo(f"{OUT}/EO_SAR_AR_TimeBar", "".join(parts), THR)
 
 # ---------- scene ----------
-SIDE = {"EO_VHR": 64, "SPOTLIGHT": 100, "STRIPMAP": 900, "SCANSAR": 10000}
+_sp = os.path.join(OUT, "config_used", "sensors.yaml")          # scene area per mode from the run's sensors.yaml (new modes included)
+import yaml
+SIDE = {m: v.get("scene_km2") or 100 for m, v in ((yaml.safe_load(open(_sp, encoding="utf-8")) or {}).get("modes") or {}).items()} if os.path.exists(_sp) else {}
+SIDE = {**{"EO_VHR": 64, "SPOTLIGHT": 100, "STRIPMAP": 900, "SCANSAR": 10000}, **SIDE}
 parts = ['<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document>\n<name>Scene - time bar (UTC)</name>\n'
          f"<description>Ogni scena e' visibile all'istante di acquisizione e per {VIS_H:g} h. Grigio = non acquisita. Orari in UTC.</description>\n", styles()]
 n_sc = 0

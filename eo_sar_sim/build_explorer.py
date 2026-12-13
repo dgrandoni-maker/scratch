@@ -5,6 +5,7 @@ Writes <output_dir>/EO_SAR_Explorer.html (standalone, data embedded) and <output
 Every number shown by the explorer comes from the same CSV files as the XLSX and KML exports.
 """
 import json, os, re, sys
+import yaml
 import pandas as pd
 
 AOI_CSV, OUT = sys.argv[1], sys.argv[2]
@@ -17,7 +18,8 @@ T0, T1, M0, M1 = (nz(run["simulated_period"]["start"]), nz(run["simulated_period
 mins = lambda x: ((pd.to_datetime(x).dt.tz_localize(None) - T0) / pd.Timedelta(minutes=1)).round().astype(int)
 classes = ["PLANNED_COVERAGE", "PLANNED_TARGET", "EVENT", "CUE"]; pri = ["P1", "P2", "P3", "P4"]
 aoi_ids = list(aoi.AOI_ID); aoi_i = {k: i for i, k in enumerate(aoi_ids)}
-trigs = sorted(a.Trigger_Type.dropna().unique()); modes = ["EO_VHR", "SPOTLIGHT", "STRIPMAP", "SCANSAR"]
+trigs = sorted(a.Trigger_Type.dropna().unique()); sens_cfg = (yaml.safe_load(open(f"{OUT}/config_used/sensors.yaml", encoding="utf-8")) if os.path.exists(f"{OUT}/config_used/sensors.yaml") else {}).get("modes") or {}
+modes = list(sens_cfg) + sorted(set(a.Acquisition_Mode) - set(sens_cfg))          # modes of the run's sensors.yaml (a new mode shows up by itself)
 plans = sorted(a.Monitoring_Plan.unique()); cats = sorted(aoi.Category.unique())
 g_ids, geoms = {}, []
 for r in ta.itertuples():
@@ -45,6 +47,14 @@ AOI = dict(id=aoi_ids, name=aoi.AOI_Name.tolist(), cat=aoi.Category.map(cats.ind
 meta = dict(classes=classes, pri=pri, trigs=trigs, modes=modes, plans=plans, cats=cats, t0=T0.strftime("%Y-%m-%dT%H:%M:%SZ"),
   tEnd=int((T1 - T0) / pd.Timedelta(minutes=1)), m0=int((M0 - T0) / pd.Timedelta(minutes=1)), m1=int((M1 - T0) / pd.Timedelta(minutes=1)),
   target=run["scene_target"], scenesMonth=int(s.In_Month.sum()), arMonth=int(a.In_Month_Catalog.sum()))
+# budget view: target vs actual mix per mode (from Run_Summary) and scenes of the month by mode x class (from the CSV)
+sm_ = s[s.In_Month]; xt = sm_.groupby(["Acquisition_Mode", "AR_Class"]).size()
+meta["modeInfo"] = [dict(name=m, sensor=(sens_cfg.get(m) or {}).get("sensor") or str(s[s.Acquisition_Mode == m].Sensor_Type.iloc[0] if (s.Acquisition_Mode == m).any() else ""),
+                         km2=(sens_cfg.get(m) or {}).get("scene_km2"), gsd=(sens_cfg.get(m) or {}).get("gsd_m"),
+                         byClass=[int(xt.get((m, c), 0)) for c in classes]) for m in modes]
+meta["budget"] = dict(target=run.get("scene_target"), actual=run.get("scenes_in_month"), dev=run.get("deviation_from_target_pct"), tol=run.get("tolerance"),
+                      k=run.get("intensity_factor_k"), mix=run.get("mode_mix"), trace=run.get("calibration_trace"))
+mix_ok = not run.get("mode_mix") or all(run["mode_mix"]["modes"][m]["actual_scenes"] == int((sm_.Acquisition_Mode == m).sum()) for m in run["mode_mix"]["modes"])
 sea = (run.get("season") or {}); meta["seasonMonth"] = sea.get("month") if sea.get("enabled") else None
 data = json.dumps(dict(meta=meta, AR=AR, SC=SC, AOI=AOI, G=geoms), separators=(",", ":"))
 
@@ -110,6 +120,7 @@ def xlsx_quick(path, summary_sheet, ids_sheet=None):
 # ---- consistency checks: explorer data vs CSV vs XLSX vs KML
 errs = []
 chk = lambda ok, msg: ok or errs.append(msg)
+chk(mix_ok, "Run_Summary mode_mix != Scene_Production.csv")
 d = json.loads(data)
 chk(len(d["AR"]["id"]) == len(a) and len(d["SC"]["t"]) == len(s), "explorer rows != CSV rows")
 chk(d["AR"]["id"] == a.AR_ID.tolist(), "AR ids differ from CSV")

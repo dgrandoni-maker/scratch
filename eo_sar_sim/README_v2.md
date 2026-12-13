@@ -85,3 +85,6 @@ Nell'editor AOI, "Importa KML" confronta ogni poligono nuovo con le AOI del set 
 
 ## Statistiche nell'Explorer
 Pannello sulla mappa con AR aperte, scene, quota acquisita, ripartizione per classe e sensore e AOI con piu' scene, calcolato su intervallo e filtri. Si puo' restringere all'area inquadrata ("Area visibile") e passare da barre a torte.
+
+## Mix dei modi nel budget
+`budget.mode_mix.pct`: quota % delle scene del mese per ogni modo di `sensors.yaml` (somma 100); un modo nuovo compare da solo in tutti i tab che elencano modi. Il tab budget mostra le scene obiettivo per modo e i km2 ottici equivalenti. Con `calibrate: true` la calibrazione corregge i pesi dei modi (e l'intensita' della coverage per ScanSAR) oltre al totale. Il risultato (obiettivo, effettivo, scostamento, limiti strutturali) e' in `Run_Summary.json` e nella vista Budget dell'Explorer, che ha anche una Help propria.

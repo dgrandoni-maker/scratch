@@ -78,7 +78,9 @@ SCHEMAS = {
         "window_profiles": obj({"enabled": B, "file": S, "fallback": {"enum": ["category_median", "table"]}}),
         "single_shot_window_h": obj({"SAR": per_priority(num(xlo=0)), "EO": per_priority(num(xlo=0))}),
         "lead_time_h": per_priority(rng(0)), "target_mode_mix": mix()}),
-    "budget": obj({"scene_target": num(xlo=0), "tolerance": num(xlo=0, xhi=1), "calibration": obj({"enabled": B, "max_iterations": num(1, integer=True), "stop_tolerance": num(xlo=0, xhi=1)})}),
+    "budget": obj({"scene_target": num(xlo=0), "tolerance": num(xlo=0, xhi=1), "calibration": obj({"enabled": B, "max_iterations": num(1, integer=True), "stop_tolerance": num(xlo=0, xhi=1)}),
+                       "mode_mix": obj({"pct": {"type": "object", "additionalProperties": num(0, 100)}, "calibrate": B, "tolerance_pp": num(xlo=0, xhi=100),
+                                        "max_iterations": num(1, integer=True)})}),
     "output": obj({"output_root": S, "run_dir_pattern": S, "timezone": S, "kml": obj({"max_kml_mb": num(xlo=0)})}),
 }
 

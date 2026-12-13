@@ -14,6 +14,8 @@ main{display:grid;grid-template-columns:1fr 340px;gap:16px;padding:16px 20px;max
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:12px}
 .card h3{margin:0 0 8px;font-size:14px}
 details{margin:4px 0 4px 0}summary{cursor:pointer;font-weight:600;padding:3px 0}
+.mixp{border:1px solid var(--line);border-radius:4px;padding:8px 10px;margin:4px 0 12px;background:var(--bg)}.mixp table{border-collapse:collapse;margin:6px 0;font-size:13px}.mixp th{text-align:right;font-weight:500;color:var(--mut);font-size:11.5px;padding:3px 10px}.mixp th:first-child,.mixp th:nth-child(2){text-align:left}.mixp td{padding:3px 10px;border-top:1px solid var(--line)}.mixp td.n{text-align:right;font-variant-numeric:tabular-nums}.mixp tr.tot td{font-weight:600}.mixp .bad{color:var(--bad)}.mixp .mut{color:var(--mut);font-size:12px}
+.mchk{display:flex;flex-wrap:wrap;gap:4px 14px}.mchk label{display:flex;align-items:center;gap:4px;font-size:13px}.mchk label.bad{color:var(--bad)}.row.badrow label{color:var(--bad)}
 .row{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:4px 12px;padding:5px 0;border-top:1px solid var(--line);align-items:start}
 .row.chg{background:var(--chg)}.row label{font-family:ui-monospace,monospace;font-size:12.5px;word-break:break-all}
 .row input,.row select{width:100%;max-width:420px;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
@@ -116,12 +118,24 @@ function parseV(txt,cur){if(typeof cur==='number'){const n=Number(txt);return tx
  if(cur===null||cur===undefined){if(txt.trim()==='')return null;const n=Number(txt);return isNaN(n)?txt:n}return txt}
 const isOpenMap=(o,ks)=>ks.length>0&&!Array.isArray(o)&&Object.keys(o).length>0&&(Object.values(o).every(x=>typeof x==='number')||Object.values(o).every(isObj));
 function brief(o){const v=Object.values(o).filter(x=>typeof x==='string'||typeof x==='number').slice(0,3).join(' | ');return v||'(vuoto)'}
-function render(){const f=TAB,box=$('#pform');box.innerHTML='';const card=mk('div','card');box.append(card);if(f==='planning')card.append(profBar());walk(CUR[f],[],card,f)}
+// Modes of acquisition are defined in sensors.yaml: every map or list of modes in the other tabs follows that list (a new mode shows up everywhere)
+const MODES=()=>Object.keys(((CUR||{}).sensors||{}).modes||{});
+function modeMap(f,ks){const p=ks.join('.');return (f==='planning'&&p==='target_mode_mix')||(f==='tipcue'&&(p==='modes.default'||/^modes\.by_category\.[^.]+$/.test(p)))||(f==='events'&&/^triggers\.[^.]+\.modes$/.test(p))||(f==='budget'&&p==='mode_mix.pct')}
+function modeList(f,ks){const p=ks.join('.');return (f==='sensors'&&(p==='target_allowed_modes'||p==='coverage_allowed_modes'))||(f==='tipcue'&&p==='source_modes')}
+function modeOne(f,ks){return f==='events'&&ks.join('.')==='large_aoi_event_mode'}
+function render(){const f=TAB,box=$('#pform');box.innerHTML='';const card=mk('div','card');box.append(card);if(f==='planning')card.append(profBar());if(f==='budget')card.append(mixPanel());walk(CUR[f],[],card,f)}
+function mixPanel(){const b=CUR.budget,mm=b.mode_mix||{pct:{}},md=CUR.sensors.modes,tot=b.scene_target,d=mk('div','mixp'),pct=m=>Number(mm.pct[m]||0),sum=MODES().reduce((a,m)=>a+pct(m),0),nf=x=>String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+ const rows=MODES().map(m=>{const n=tot*pct(m)/100,eo=md[m].sensor==='EO';return `<tr><td><b>${esc(m)}</b></td><td>${esc(md[m].sensor)}</td><td class="n">${pct(m).toLocaleString('it-IT')}%</td><td class="n">${nf(n)}</td><td class="n">${nf(md[m].scene_km2)}</td><td class="n">${eo?nf(n*md[m].scene_km2)+' km&sup2;':'<span class="mut">&ndash;</span>'}</td></tr>`}).join('');
+ const eoKm=MODES().filter(m=>md[m].sensor==='EO').reduce((a,m)=>a+tot*pct(m)/100*md[m].scene_km2,0),bad=Math.abs(sum-100)>0.5;
+ d.innerHTML=`<b>Mix dei modi: scene obiettivo calcolate</b> <span class="mut">(sola lettura: cambia <code>scene_target</code> e le % in <code>mode_mix.pct</code> qui sotto)</span>
+ <table><tr><th>Modo</th><th>Sensore</th><th>Quota</th><th>Scene/mese</th><th>km&sup2; per scena</th><th>Area ottica equivalente</th></tr>${rows}
+ <tr class="tot"><td>Totale</td><td></td><td class="n ${bad?'bad':''}">${sum.toLocaleString('it-IT')}%</td><td class="n">${nf(tot*sum/100)}</td><td></td><td class="n">${nf(eoKm)} km&sup2;</td></tr></table>
+ ${bad?'<div class="bad">La somma delle quote deve essere 100%.</div>':''}<div class="mut">A fine run la distribuzione effettiva e lo scostamento sono nella vista <b>Budget</b> dell'Explorer e in <code>Run_Summary.json</code>. I modi si aggiungono nel tab <b>sensors</b> (<code>modes</code>).</div>`;return d}
 function btn(label,title,fn,cls){const b=mk('button','btn mini'+(cls?' '+cls:''),label);b.title=title;b.type='button';b.onclick=e=>{e.preventDefault();e.stopPropagation();fn()};return b}
 function walk(obj,ks,parent,f){
- const isArr=Array.isArray(obj),keys=isArr?obj.map((_,i)=>i):Object.keys(obj),omap=isOpenMap(obj,ks);
+ const isArr=Array.isArray(obj),mmap=!isArr&&modeMap(f,ks),keys=isArr?obj.map((_,i)=>i):mmap?[...new Set([...MODES(),...Object.keys(obj)])]:Object.keys(obj),omap=!mmap&&isOpenMap(obj,ks);
  for(const k of keys){const p=ks.concat([k]),v=obj[k],bv=getp(BASE[f].values,p),inArr=p.some(x=>typeof x==='number'),help=inArr?undefined:BASE[f].help[p.join('.')];
-  if(isObj(v)){const d=mk('details'),s=mk('summary',null,isArr?(k+1)+'. '+brief(v):String(k));d.append(s);d.open=ks.length===0||!eq(v,bv);
+  if(isObj(v)){const d=mk('details'),s=mk('summary',null,isArr?(k+1)+'. '+brief(v):String(k));d.append(s);d.open=ks.length===0||!eq(v,bv)||(f==='budget'&&p.join('.').startsWith('mode_mix'));
    if(isArr){s.append(' ',btn('↑','Sposta su',()=>{if(k>0){[obj[k-1],obj[k]]=[obj[k],obj[k-1]];upd()}}),btn('↓','Sposta giu',()=>{if(k<obj.length-1){[obj[k+1],obj[k]]=[obj[k],obj[k+1]];upd()}}),btn('⧉','Duplica',()=>{obj.splice(k+1,0,clone(v));upd()}),btn('✕','Elimina questo elemento',()=>{if(obj.length>1){obj.splice(k,1);upd()}}))}
    else if(omap&&Object.keys(obj).length>1){s.append(' ',btn('✕','Elimina questa voce',()=>{delete obj[k];upd()}))}
    if(help){const x=mk('div','help',help);x.style.marginLeft='4px';d.append(x)}
@@ -129,10 +143,15 @@ function walk(obj,ks,parent,f){
   else if(Array.isArray(v)&&v.length&&v.every(isObj)){const d=mk('details',null),s=mk('summary',null,k+' ('+v.length+' elementi)');d.append(s);d.open=!eq(v,bv);
    const h2=help||'';if(h2||k==='aoi_rules'){d.append(mk('div','help',(h2+(k==='aoi_rules'?' L\'ordine conta: vale la prima regola che corrisponde.':'')).trim()))}
    const kids=mk('div','kids');d.append(kids);walk(v,p,kids,f);kids.append(btn('+ Aggiungi elemento','Aggiunge una copia dell\'ultimo elemento',()=>{v.push(clone(v[v.length-1]));upd()},'add'));parent.append(d)}
-  else{const row=mk('div','row');if(!eq(v,bv))row.classList.add('chg');const l=mk('label',null,String(isArr?'#'+(k+1):k));row.append(l);let inp;
+  else if(Array.isArray(v)&&modeList(f,p)){const row=mk('div','row');if(!eq(v,bv))row.classList.add('chg');row.append(mk('label',null,String(k)));const g=mk('span','mchk');
+   [...new Set([...MODES(),...v])].forEach(m=>{const lb=mk('label'),c=mk('input');c.type='checkbox';c.checked=v.includes(m);c.onchange=()=>{const nv=MODES().filter(x=>x===m?c.checked:v.includes(x));setp(CUR[f],p,nv);upd()};lb.append(c,' '+m);if(!MODES().includes(m))lb.classList.add('bad');g.append(lb)});
+   row.append(g);if(help)row.append(mk('div','help',help));parent.append(row)}
+  else if(modeOne(f,p)){const row=mk('div','row');if(!eq(v,bv))row.classList.add('chg');row.append(mk('label',null,String(k)));const sel=mk('select');[...new Set([...MODES(),v])].forEach(m=>sel.append(new Option(m,m,false,m===v)));sel.onchange=()=>{setp(CUR[f],p,sel.value);upd()};row.append(sel);if(help)row.append(mk('div','help',help));parent.append(row)}
+  else if(mmap&&v===undefined){const row=mk('div','row'),inp=mk('input');row.append(mk('label',null,String(k)));inp.placeholder='0 (non usato)';inp.onchange=()=>{const n=Number(inp.value);if(inp.value.trim()!==''&&!isNaN(n)){obj[k]=n;upd()}};row.append(inp);row.append(mk('div','help','modo definito in sensors.yaml e non ancora usato qui: inserisci un peso per usarlo'));parent.append(row)}
+  else{const row=mk('div','row');if(!eq(v,bv))row.classList.add('chg');const l=mk('label',null,String(isArr?'#'+(k+1):k));row.append(l);if(mmap&&!MODES().includes(k))row.classList.add('badrow');let inp;
    if(typeof v==='boolean'){inp=mk('input');inp.type='checkbox';inp.checked=v;inp.onchange=()=>{setp(CUR[f],p,inp.checked);upd()}}
    else{inp=mk('input');inp.value=Array.isArray(v)?JSON.stringify(v).slice(1,-1):(v??'');inp.onchange=()=>{setp(CUR[f],p,parseV(inp.value,v));upd()}}
-   row.append(inp);if(omap&&Object.keys(obj).length>1){const x=btn('✕','Elimina questa voce',()=>{delete obj[k];upd()});x.style.marginLeft='6px';row.append(x)}
+   row.append(inp);if((omap||mmap)&&Object.keys(obj).length>1){const x=btn('✕','Elimina questa voce',()=>{delete obj[k];upd()});x.style.marginLeft='6px';row.append(x)}
    if(help){row.append(mk('div','help',help))}parent.append(row)}}
  if(omap)parent.append(addRow(obj))}
 function addRow(obj){const r=mk('div','addrow'),nm=mk('input');nm.placeholder='nome nuova voce';r.append(nm);const allNum=Object.values(obj).every(x=>typeof x==='number');let ctl;

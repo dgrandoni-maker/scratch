@@ -312,6 +312,17 @@
 </ol>
 <p>Nel log del passo "Simulazione e calibrazione" si vede ogni iterazione ("iteration 2: k=0.888 scenes in month=19181 (+6.6%)"). Con <code>calibration.enabled: false</code> si usa <i>k</i> = 1.</p>
 <div class="note"><b>Cosa significa per i parametri.</b> Se aumenti, per esempio, <code>monthly_count</code> di un trigger, la calibrazione ridimensionera' <i>tutto</i> per restare al budget: cambia il <i>mix</i> della domanda, non il totale delle scene. Per cambiare il totale modifica <code>scene_target</code>.</div>
+<h3>Mix dei modi di acquisizione</h3>
+<p>In <code>budget.mode_mix.pct</code> si indica la quota % delle scene del mese per ogni modo (somma 100). I modi sono quelli di <code>sensors.yaml</code>: un modo aggiunto li' compare da solo in questo tab (con 0) e in tutti gli altri che elencano modi (mix dei target, modi dei trigger, mix dei cue, modi ammessi). In cima al tab <b>budget</b> una tabella di sola lettura mostra le scene obiettivo per modo (<code>scene_target</code> &times; quota) e, per i modi ottici, l'area equivalente in km&sup2; (scene &times; area della scena).</p>
+<p>Con <code>mode_mix.calibrate</code> (ora <span data-cfg="budget.mode_mix.calibrate"></span>) la calibrazione diventa congiunta, al massimo <span data-cfg="budget.mode_mix.max_iterations"></span> iterazioni:</p>
+<ol>
+<li>ogni modo ha un fattore che moltiplica il suo peso in <i>tutte</i> le scelte di modo (mix dei target, modi dei trigger, mix dei cue): se un modo e' sotto quota il suo fattore cresce, se e' sopra cala (correzione smorzata, esponente 0,75);</li>
+<li>i modi che nascono solo dalla coverage (ScanSAR) non hanno una scelta da pesare: si corregge invece l'intensita' dei passaggi di coverage;</li>
+<li>il fattore globale <i>k</i> continua a riportare il totale a <code>scene_target</code>;</li>
+<li>ci si ferma quando totale e ogni modo sono in tolleranza (<span data-cfg="budget.mode_mix.tolerance_pp"></span> punti percentuali); altrimenti si tiene l'iterazione migliore.</li>
+</ol>
+<p><b>Limiti strutturali.</b> Le richieste che hanno un solo modo possibile (per esempio gli eventi configurati solo STRIPMAP, o le aree estese che vanno in ScanSAR) fissano una quota minima: se l'obiettivo e' sotto quel minimo il mix resta fuori tolleranza, e il riepilogo lo segnala come "limite strutturale". Per scendere davvero bisogna dare alternative nei modi dei trigger o cambiare <code>coverage.stripmap_max_scenes</code>. Con <code>calibrate: false</code> il mix e' solo confrontato con l'obiettivo.</p>
+<p>A fine run <code>Run_Summary.json</code> (blocco <code>mode_mix</code>) e la vista <b>Budget</b> dell'Explorer riportano, per modo, quota e scene obiettivo ed effettive, scostamento, scene acquisite e km&sup2; ottici, con le iterazioni della calibrazione. Il validatore controlla che i conteggi coincidano con <code>Scene_Production.csv</code>.</p>
 </article>
 
 <article id="h-random" data-g="Modello" data-title="Casualita' e riproducibilita'">
@@ -341,7 +352,7 @@
 <tr><td><code>Coverage_Areas.csv</code></td><td>CA con modo, scene per passaggio e poligono.</td></tr>
 <tr><td><code>Run_Summary.json</code></td><td>KPI, periodo simulato, traccia di calibrazione, hash della config, checksum degli input.</td></tr>
 <tr><td><code>EO_SAR_Simulation.xlsx</code> / <code>.kml</code></td><td>Riepiloghi per categoria, classe, trigger, AOI; poligoni di AOI, TA e CA.</td></tr>
-<tr><td><code>EO_SAR_Explorer.html</code></td><td>Mappa interattiva con time bar, filtri per classe, sensore (EO/SAR), modo SAR, priorita', e pannello <b>Statistiche</b> (vedi sotto).</td></tr>
+<tr><td><code>EO_SAR_Explorer.html</code></td><td>Mappa interattiva con time bar, filtri per classe, sensore (EO/SAR), modo SAR, priorita', e pannello <b>Statistiche</b> (vedi sotto); viste <b>Budget</b> (obiettivo contro effettivo per modo) e <b>Help</b>.</td></tr>
 <tr><td><code>EO_SAR_AR_TimeBar.kmz</code>, <code>EO_SAR_Scenes_TimeBar.kmz</code></td><td>Per Google Earth: AR visibili dall'invio alla fine finestra; scene all'istante di acquisizione per 6 h (grigio = non acquisita).</td></tr>
 <tr><td><code>config_used/</code>, <code>aoi_used/</code></td><td>Copia della configurazione e delle AOI usate (e del file profili).</td></tr>
 <tr><td><code>run.log</code></td><td>Log completo del run con i marcatori dei passi.</td></tr>

@@ -537,6 +537,15 @@ Il numero di AR e' un risultato della simulazione, non un vincolo.
 | `calibration.enabled` | True | Se false, usa il fattore 1. |
 | `calibration.max_iterations` | 8 | Iterazioni massime. |
 | `calibration.stop_tolerance` | 0.03 | La calibrazione si ferma quando lo scarto dall'obiettivo e' sotto questa frazione. |
+| `mode_mix` | (sezione) | MIX DEI MODI DI ACQUISIZIONE: quota % delle scene del mese per ogni modo definito in sensors.yaml (somma = 100). Un modo aggiunto in sensors.yaml compare qui con 0. Le scene obiettivo per modo = scene_target x quota; per i modi ottici l'interfaccia mostra anche i km2 equivalenti (scene x area della scena). A fine run Run_Summary.json e l'Explorer (vista Budget) riportano la distribuzione effettiva e lo scostamento. |
+| `mode_mix.pct` | (sezione) | Quota % per modo. |
+| `mode_mix.pct.EO_VHR` | 19 |  |
+| `mode_mix.pct.SPOTLIGHT` | 14 |  |
+| `mode_mix.pct.STRIPMAP` | 41 |  |
+| `mode_mix.pct.SCANSAR` | 26 |  |
+| `mode_mix.calibrate` | True | Se true, la calibrazione corregge anche i pesi dei modi: moltiplica i pesi di ogni modo in tutte le scelte (target, eventi, tip&cue) e, per i modi che nascono solo dalla coverage (ScanSAR), l'intensita' dei passaggi di coverage. Se false, il mix resta quello che risulta dai pesi configurati e viene solo confrontato con l'obiettivo. |
+| `mode_mix.tolerance_pp` | 2 | Scostamento accettato per ogni modo, in punti percentuali. |
+| `mode_mix.max_iterations` | 14 | Iterazioni massime della calibrazione congiunta (totale + mix). |
 
 ## `output.yaml`
 

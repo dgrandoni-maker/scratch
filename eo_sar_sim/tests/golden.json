@@ -1,10 +1,10 @@
 {
  "numpy": "2.5.3",
  "kpis": {
-  "scenes_in_month": 17541,
-  "ar_total": 9558,
-  "scenes_total": 26066,
-  "ar_catalog_sha256": "28cab91ab01ae36b09425c93dfbe77f8a39903bafe683dbafefb44f7c0b2f8e7",
-  "scene_sha256": "21fcf00f801ad528edf4441bd99e21ba1d5ed68709b952118a201809c01d1058"
+  "scenes_in_month": 18341,
+  "ar_total": 9775,
+  "scenes_total": 26471,
+  "ar_catalog_sha256": "0f1dada83621cdf8b0c6c214360701b7a043e3ffc8fc6998e72cd9d69550d876",
+  "scene_sha256": "c839ac2fe1e76447fe22cd42540f8f2a7e1044e7693a287ec0b548161d55ad73"
  }
 }

@@ -95,7 +95,7 @@ cc = ca.set_index("CA_ID")
 REC = "COVERAGE_RECOVERY"; cov_pass = cov[cov.Monitoring_Plan != REC]; cov_rec = cov[cov.Monitoring_Plan == REC]
 chk("Coverage: scene per passaggio e modo come da CA", (cov_pass.Expected_Scenes_Per_Revisit == cov_pass.CA_ID.map(cc.Scenes_Per_Pass)).all() and (cov.Acquisition_Mode == cov.CA_ID.map(cc.Coverage_Mode)).all() and (cov.Planned_Revisits == 1).all())
 cvc = cfg["coverage"]
-chk("Coverage: stripmap solo se CA piccolo (<= soglia scene)", (cc[cc.Coverage_Mode == "STRIPMAP"].Coverage_Area_km2 / (900 * (1 - cvc["overlap_fraction"]))).le(cvc["stripmap_max_scenes"] + 1e-9).all())
+chk("Coverage: stripmap solo se CA piccolo (<= soglia scene)", (cc[cc.Coverage_Mode == "STRIPMAP"].Coverage_Area_km2 / (cfg["sensors"]["modes"]["STRIPMAP"]["scene_km2"] * (1 - cvc["overlap_fraction"]))).le(cvc["stripmap_max_scenes"] + 1e-9).all())
 chk("Coverage: finestra tra min e max (min dei recuperi: coverage.recovery.tight_min_window_h)", wh[cov_pass.index].between(cvc["min_window_h"] - 0.02, cvc["max_window_h"] + 0.02).all() and (wh[cov_rec.index].between(cvc["recovery"]["tight_min_window_h"] - 0.02, cvc["max_window_h"] + 0.02).all() if len(cov_rec) else True))
 cs = sc[sc.AR_Class == "PLANNED_COVERAGE"].merge(cc[["Min_Lat", "Max_Lat", "Min_Lon", "Max_Lon"]], left_on=sc[sc.AR_Class == "PLANNED_COVERAGE"].Target_ID, right_index=True, suffixes=("", "_ca"))
 chk("Scene coverage dentro il CA", ((cs.Scene_Min_Lat >= cs.Min_Lat - 1e-6) & (cs.Scene_Max_Lat <= cs.Max_Lat + 1e-6) & (cs.Scene_Min_Lon >= cs.Min_Lon - 1e-6) & (cs.Scene_Max_Lon <= cs.Max_Lon + 1e-6)).all())
@@ -211,6 +211,16 @@ if orb_cfg is not None and orb_cfg["enabled"]:
     chk("Orbite: le AR con finestra >= 48 h hanno sempre un passaggio", (sc.merge(ar[["AR_ID", "Acq_Window_Hours"]], on="AR_ID").query("Acq_Window_Hours >= 48").Pass_Aligned.astype(str) == "True").all())
 else:
     if "Pass_Aligned" in sc.columns: chk("Orbite disattivate: Pass_Aligned vuoto", sc.Pass_Aligned.isna().all())
+
+# ---- mode mix (budget.mode_mix)
+_rs = json.load(open(f"{O}/Run_Summary.json", encoding="utf-8")).get("mode_mix") if _os.path.exists(f"{O}/Run_Summary.json") else None
+if _rs:
+    _m = sc[sc.In_Month]; _vc = _m.Acquisition_Mode.value_counts()
+    chk("Mix dei modi: scene effettive in Run_Summary = Scene_Production", all(v["actual_scenes"] == int(_vc.get(m, 0)) for m, v in _rs["modes"].items()))
+    chk("Mix dei modi: ogni modo delle scene e' definito in sensors.yaml", set(_vc.index) <= set(cfg["sensors"]["modes"]), str(sorted(set(_vc.index) - set(cfg["sensors"]["modes"]))))
+    chk("Mix dei modi: quote obiettivo con somma 100", abs(sum(v["target_pct"] for v in _rs["modes"].values()) - 100) <= 0.5)
+    _out = [f"{m} {v['actual_pct']:.1f}% (obiettivo {v['target_pct']:g}%)" for m, v in _rs["modes"].items() if not v["within_tolerance"]]
+    if _out: print("WARNING: mix dei modi fuori tolleranza: " + "; ".join(_out))
 
 # ---- seasonality and climate
 _sp = f"{O}/config_used/season.yaml"; sea = yaml.safe_load(open(_sp, encoding="utf-8")) if _os.path.exists(_sp) else None

@@ -28,6 +28,40 @@ body{background:var(--bg);color:var(--fg);font:13px/1.4 var(--sans);padding-left
 button,select,input{font:inherit;color:inherit}
 .app{display:grid;gap:10px;height:100%;min-height:0;grid-template-columns:240px minmax(0,1fr) 300px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"head head head" "side map det" "time time time"}
 header{grid-area:head;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px}
+nav.views{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;align-self:center}
+nav.views button{border:0;background:var(--panel2);padding:5px 14px;cursor:pointer;color:var(--fg);font:inherit;font-size:13px}
+nav.views button+button{border-left:1px solid var(--line)}
+nav.views button.on{background:var(--accent);color:#fff}
+.view{grid-row:2 / 4;grid-column:1 / 4;z-index:20;overflow:auto;padding:16px 22px}
+.view h2{font-size:16px;margin:0 0 6px;text-transform:none;letter-spacing:0;color:var(--fg)}
+.view h3{font-size:13px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.view p,.view li{max-width:900px;line-height:1.5}
+.view .note{color:var(--muted);font-size:12.5px}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0 4px;max-width:1100px}
+.bk div{background:var(--panel2);border-radius:4px;padding:9px 12px}
+.bk span{display:block;font-size:11.5px;color:var(--muted)}
+.bk b{display:block;font-size:22px;font-family:var(--mono);font-weight:500;margin:2px 0}
+.bk i{font-style:normal;font-size:12px;color:var(--muted)}
+.bt{border-collapse:collapse;font-size:13px;margin:4px 0}
+.bt th{font-size:11.5px;font-weight:500;color:var(--muted);text-align:right;padding:4px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.bt th:first-child,.bt td:first-child{text-align:left}
+.bt td{padding:5px 10px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.bt td:first-child{font-family:inherit;font-weight:600}
+.bt tr.tot td{font-weight:600;border-top:2px solid var(--line)}
+.good{color:#18794e} .badv{color:#b3261e} .warnv{color:#b86e00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .good{color:#5fd39a} :root:not([data-theme="light"]) .badv{color:#ff8a80} :root:not([data-theme="light"]) .warnv{color:#f0b35a}}
+:root[data-theme="dark"] .good{color:#5fd39a} :root[data-theme="dark"] .badv{color:#ff8a80} :root[data-theme="dark"] .warnv{color:#f0b35a}
+.cmp{display:grid;grid-template-columns:110px minmax(0,1fr) 120px;gap:5px 10px;align-items:center;max-width:760px;font-size:12.5px;margin-top:6px}
+.cmp .tr{position:relative;height:22px;background:var(--panel2);border-radius:3px}
+.cmp .tr i{position:absolute;left:0;top:3px;height:16px;border-radius:2px;background:var(--accent)}
+.cmp .tr u{position:absolute;top:0;width:2px;height:22px;background:var(--fg)}
+.cmp .v{font-family:var(--mono);font-size:12px}
+.lgd{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:6px}
+.lgd i{display:inline-block;width:14px;height:9px;background:var(--accent);border-radius:2px;margin-right:5px}
+.lgd u{display:inline-block;width:2px;height:12px;background:var(--fg);margin-right:6px;vertical-align:-2px}
+.hlp{columns:2 420px;column-gap:40px}
+.hlp section{break-inside:avoid;margin-bottom:6px}
+.hlp ul{padding-left:18px;margin:4px 0}
 h1{font-size:17px;margin:0;font-weight:600;letter-spacing:.01em}
 .kpis{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--muted);font-size:12px}
 .kpis b{color:var(--fg);font-family:var(--mono);font-weight:500}
@@ -128,8 +162,11 @@ details>summary{cursor:pointer;color:var(--muted);font-size:11px;text-transform:
 <div class="app">
   <header>
     <h1>Esplora AR</h1>
+    <nav class="views" aria-label="Viste"><button class="on" data-v="map">Mappa</button><button data-v="budget">Budget</button><button data-v="help">Help</button></nav>
     <div class="kpis" id="kpis">Caricamento dati…</div>
   </header>
+  <section class="panel view" id="vBudget" aria-label="Budget" hidden></section>
+  <section class="panel view" id="vHelp" aria-label="Help" hidden></section>
 
   <aside class="panel" id="side" aria-label="Filtri">
     <h2>Classe di AR</h2>
@@ -193,7 +230,7 @@ const CLS = [
   {k:"PLANNED_TARGET",   name:"Planned target",   v:"--c-tgt"},
   {k:"EVENT",            name:"Eventi",           v:"--c-evt"},
   {k:"CUE",              name:"Tip&cue",          v:"--c-cue"}];
-const SCENE_KM2 = {EO_VHR:64, SPOTLIGHT:100, STRIPMAP:900, SCANSAR:10000};
+const SCENE_KM2 = {};      // area della scena per modo, dal sensors.yaml del run (riempita in init)
 const WIDTHS = [["6 h",360],["1 g",1440],["3 g",4320],["7 g",10080],["Mese",null]];
 const BIN = 360;
 const pad = n => String(n).padStart(2, "0");
@@ -718,7 +755,7 @@ function buildUI(){
   $("#priBox").innerHTML = M.pri.map((p, k) => `<button class="chip" id="pri${k}" aria-pressed="true">${p}</button>`).join("");
   M.pri.forEach((p, k) => $("#pri" + k).onclick = e => { const on = st.pri.has(k); on ? st.pri.delete(k) : st.pri.add(k); e.currentTarget.setAttribute("aria-pressed", String(!on)); refresh(true); });
   // sensore (EO/SAR) e, per il SAR, modo di acquisizione; il sensore di ogni modo si ricava dai dati
-  const modeSens = M.modes.map((m, k) => { const i = AR.mode.indexOf(k); return i >= 0 ? AR.sens[i] : (m === "EO_VHR" ? 0 : 1); });
+  const modeSens = M.modes.map((m, k) => { const i = AR.mode.indexOf(k); return i >= 0 ? AR.sens[i] : ((M.modeInfo || []).find(x => x.name === m) || {}).sensor === "EO" ? 0 : 1; });
   const MODE_LABEL = {SPOTLIGHT:"Spotlight", STRIPMAP:"Stripmap", SCANSAR:"ScanSAR", EO_VHR:"EO VHR"};
   $("#senBox").innerHTML = [["EO", 0], ["SAR", 1]].map(([n, s]) => `<button class="chip cls" id="sen${s}" aria-pressed="true">${n}<span class="n"></span></button>`).join("");
   const syncMod = () => M.modes.forEach((m, k) => { const b = $("#mod" + k); if(b){ b.disabled = !st.sens.has(modeSens[k]); b.style.opacity = b.disabled ? ".25" : ""; } });
@@ -762,6 +799,7 @@ async function loadBasemap(){
 async function init(){
   D = window.__DATA || await (await fetch("data.json")).json();
   ({meta:M, AR, SC, AOI, G} = D); N = AR.cls.length; NS = SC.t.length;
+  for(const m of (M.modeInfo || [])) SCENE_KM2[m.name] = m.km2 || 100;
   childrenOf = new Map(); serMap = new Map(); scByAr = new Array(N);
   for(let i = 0; i < N; i++){
     if(AR.par[i] >= 0){ const l = childrenOf.get(AR.par[i]) || []; l.push(i); childrenOf.set(AR.par[i], l); }
@@ -774,7 +812,64 @@ async function init(){
   buildUI(); resize();
   const d = 3; setRange(M.m0 + (d - 1)*1440, 1440, true); markWidth();
   globalFit(); refresh(true); updateDetail(); setBaseNote(); loadBasemap();
+  if(/^#(budget|help)$/.test(location.hash)) setView(location.hash.slice(1));
 }
+/* ---------- viste: Mappa / Budget / Help ---------- */
+const pp = x => (x > 0 ? "+" : x < 0 ? "−" : "±") + Math.abs(x).toFixed(1).replace(".", ",");
+const pc = x => x.toFixed(1).replace(".", ",") + "%";
+function renderBudget(){
+  const B = M.budget || {}, mx = B.mix, info = M.modeInfo || [];
+  if(!mx){ $("#vBudget").innerHTML = `<h2>Budget</h2><p class="note">Questo run non ha il mix dei modi nel riepilogo (run generato con una versione precedente del simulatore).</p>`; return; }
+  const ms = info.map(m => ({...m, ...(mx.modes[m.name] || {target_pct:0, actual_pct:0, deviation_pp:0, target_scenes:0, actual_scenes:0, deviation_scenes:0, acquired_scenes:0, within_tolerance:true})}));
+  const worst = Math.max(...ms.map(m => Math.abs(m.deviation_pp))), devOk = Math.abs(B.dev) <= 100*B.tol, mixOk = mx.within_tolerance;
+  const st_ = m => m.within_tolerance ? `<span class="good">✓ in tolleranza</span>` : m.structural_limit ? `<span class="warnv" title="La calibrazione ha gia' portato i pesi di questo modo al limite: parte delle richieste ha un solo modo possibile">fuori tolleranza · limite strutturale</span>` : `<span class="badv">fuori tolleranza</span>`;
+  const eo = ms.filter(m => m.sensor === "EO"), km = (a, k) => a.reduce((s, m) => s + (m[k] || 0), 0);
+  const max = Math.max(1, ...ms.map(m => Math.max(m.actual_pct, m.target_pct)));
+  const its = B.trace || [];
+  $("#vBudget").innerHTML = `<h2>Budget: scene del mese e mix dei modi</h2>
+  <p class="note">Obiettivi da <code>budget.yaml</code> (<code>scene_target</code>, <code>mode_mix</code>); effettivo = scene pianificate con orario nel mese di riferimento (come per il budget totale), acquisite o no.</p>
+  <div class="bk">
+   <div><span>Scene nel mese</span><b>${nf.format(B.actual)}</b><i>obiettivo ${nf.format(B.target)} · <span class="${devOk ? "good" : "badv"}">${pp(B.dev)}%</span> (tolleranza ±${Math.round(100*B.tol)}%)</i></div>
+   <div><span>Mix dei modi</span><b class="${mixOk ? "good" : "badv"}">${mixOk ? "in tolleranza" : "fuori tolleranza"}</b><i>scostamento massimo ${worst.toFixed(1).replace(".", ",")} pp (tolleranza ±${mx.tolerance_pp} pp)</i></div>
+   <div><span>Area ottica (${eo.map(m => esc(m.name)).join(", ") || "nessun modo EO"})</span><b>${nf.format(km(eo, "actual_km2"))} km²</b><i>obiettivo ${nf.format(km(eo, "target_km2"))} km²</i></div>
+   <div><span>Calibrazione</span><b>${mx.calibrated ? "totale + mix" : "solo totale"}</b><i>${its.length} iterazioni · k = ${(B.k || 0).toFixed(3).replace(".", ",")}${mx.calibrated ? " · coverage × " + mx.coverage_factor.toFixed(2).replace(".", ",") : ""}</i></div>
+  </div>
+  <h3>Per modo di acquisizione</h3>
+  <table class="bt"><tr><th>Modo</th><th>Sensore</th><th>Obiettivo</th><th>Effettivo</th><th>Scost.</th><th>Scene obiettivo</th><th>Scene effettive</th><th>Scost. scene</th><th>Acquisite</th><th>km² obiettivo</th><th>km² effettivi</th><th style="text-align:left">Stato</th></tr>
+  ${ms.map(m => `<tr><td>${esc(m.name)}</td><td>${esc(m.sensor || "")}</td><td>${pc(m.target_pct)}</td><td>${pc(m.actual_pct)}</td><td class="${m.within_tolerance ? "" : "badv"}">${pp(m.deviation_pp)} pp</td><td>${nf.format(m.target_scenes)}</td><td>${nf.format(m.actual_scenes)}</td><td>${(m.deviation_scenes > 0 ? "+" : "") + nf.format(m.deviation_scenes).replace(/^-/, "−")}</td><td>${nf.format(m.acquired_scenes)} <span class="note">(${m.actual_scenes ? Math.round(100*m.acquired_scenes/m.actual_scenes) : 0}%)</span></td><td>${m.sensor === "EO" ? nf.format(m.target_km2) : "–"}</td><td>${m.sensor === "EO" ? nf.format(m.actual_km2) : "–"}</td><td style="text-align:left;font-family:inherit">${st_(m)}</td></tr>`).join("")}
+  <tr class="tot"><td>Totale</td><td></td><td>${pc(ms.reduce((s, m) => s + m.target_pct, 0))}</td><td>${pc(ms.reduce((s, m) => s + m.actual_pct, 0))}</td><td></td><td>${nf.format(B.target)}</td><td>${nf.format(B.actual)}</td><td>${(B.actual - B.target > 0 ? "+" : "") + nf.format(B.actual - B.target).replace(/^-/, "−")}</td><td>${nf.format(ms.reduce((s, m) => s + m.acquired_scenes, 0))}</td><td></td><td></td><td></td></tr></table>
+  <div class="cmp">${ms.map(m => `<span>${esc(m.name)}</span><div class="tr"><i style="width:${100*m.actual_pct/max}%"></i><u style="left:calc(${100*m.target_pct/max}% - 1px)"></u></div><span class="v">${pc(m.actual_pct)} / ${pc(m.target_pct)}</span>`).join("")}</div>
+  <div class="lgd"><span><i></i>effettivo</span><span><u></u>obiettivo</span></div>
+  <h3>Scene del mese per modo e classe di AR</h3>
+  <table class="bt"><tr><th>Modo</th>${CLS.map(c => `<th>${esc(c.name)}</th>`).join("")}<th>Totale</th></tr>
+  ${ms.map(m => `<tr><td>${esc(m.name)}</td>${m.byClass.map(v => `<td>${v ? nf.format(v) : "–"}</td>`).join("")}<td>${nf.format(m.byClass.reduce((a, b) => a + b, 0))}</td></tr>`).join("")}</table>
+  <p class="note">Da dove vengono i modi: ScanSAR solo dalla coverage delle aree estese; Stripmap da coverage piccole, eventi e cue; Spotlight e ottico da target, eventi e cue. Le richieste con un solo modo possibile (es. eventi solo Stripmap) fissano una quota minima che la calibrazione non puo' spostare.</p>
+  ${its.length ? `<h3>Iterazioni della calibrazione</h3><table class="bt"><tr><th>#</th><th>k</th><th>Scene nel mese</th><th>Scost. totale</th>${mx.calibrated ? "<th>Scost. max mix</th><th>Coverage ×</th>" : ""}</tr>
+   ${its.map(t => `<tr><td>${t.iteration}</td><td>${t.k.toFixed(3).replace(".", ",")}</td><td>${nf.format(t.scenes_in_month)}</td><td>${pp(t.deviation_pct)}%</td>${mx.calibrated ? `<td>${t.mode_dev_pp ? Math.max(...Object.values(t.mode_dev_pp).map(Math.abs)).toFixed(1).replace(".", ",") + " pp" : ""}</td><td>${t.coverage_factor != null ? t.coverage_factor.toFixed(2).replace(".", ",") : ""}</td>` : ""}</tr>`).join("")}</table>
+   <p class="note">Il run usa l'iterazione piu' vicina agli obiettivi (totale e mix).</p>` : ""}`;
+}
+function renderHelp(){
+  $("#vHelp").innerHTML = `<h2>Help dell'Explorer</h2><p class="note">L'Explorer mostra le richieste di acquisizione (AR) e le scene di un run del simulatore EO/SAR. Tutti i dati sono dentro questo file: si puo' inviare e aprire senza il simulatore.</p>
+  <div class="hlp">
+  <section><h3>Le tre viste</h3><ul><li><b>Mappa</b>: AR e scene nello spazio e nel tempo.</li><li><b>Budget</b>: scene del mese e mix dei modi, obiettivo contro effettivo.</li><li><b>Help</b>: questa pagina.</li></ul></section>
+  <section><h3>Mappa e simboli</h3><ul><li>Rettangoli: target e aree di copertura delle AR aperte nell'intervallo, colorati per classe.</li><li>Cerchio = scena ottica (EO), quadrato = scena SAR; punto vuoto = scena non acquisita.</li><li>Linea tratteggiata: dalla scena di coverage che ha generato il tip alla richiesta di cue.</li><li>Rotella o + / − per lo zoom, trascinamento per spostarsi, ⌂ per la vista globale. Clic su un simbolo per il dettaglio.</li></ul></section>
+  <section><h3>Classi di AR</h3><ul><li><b>Planned coverage</b>: copertura ripetuta delle aree estese (Stripmap o ScanSAR).</li><li><b>Planned target</b>: monitoraggio pianificato di siti.</li><li><b>Eventi</b>: serie di richieste dopo un evento (naturale, di sicurezza, infrastrutturale).</li><li><b>Tip&amp;cue</b>: richieste ad alta risoluzione nate da una scena di coverage acquisita.</li></ul></section>
+  <section><h3>Filtri (colonna sinistra)</h3><ul><li>Classe, priorita', sensore, modo SAR, tipo di trigger, categoria AOI e ricerca per AR, AOI o nome.</li><li>I numeri accanto ai filtri contano le AR dell'intervallo con gli altri filtri attivi.</li><li>"Solo AR inviate nel mese" esclude quelle dei giorni prima e dopo.</li><li>Livelli: mappa di base, scene, scene non acquisite, collegamenti tip&amp;cue, footprint delle AOI.</li></ul></section>
+  <section><h3>Time bar</h3><ul><li>Barre: scene ogni 6 h per classe; linea: AR con finestra aperta.</li><li>Il riquadro e' l'intervallo mostrato sulla mappa: trascinalo, allargalo dai bordi o scegli l'ampiezza (6 h … mese). Frecce della tastiera per spostarlo.</li><li>▶ Avvia scorre il mese alla velocita' scelta.</li><li>Il periodo comprende alcuni giorni prima e dopo il mese (zone grigie): servono a rappresentare le richieste a cavallo.</li></ul></section>
+  <section><h3>Pannello Statistiche</h3><ul><li>AR aperte, scene, quota acquisita, ripartizione per classe e sensore, AOI con piu' scene: calcolati su intervallo e filtri.</li><li><b>Tutta la mappa / Area visibile</b>: con "Area visibile" contano solo AR e scene col centro nell'inquadratura.</li><li><b>Barre / Torte</b>: stessi dati, due grafici. ▴ chiude il pannello.</li></ul></section>
+  <section><h3>Dettaglio (colonna destra)</h3><ul><li>Senza selezione: elenco delle AR nell'intervallo (prime 80, ordinate per inizio finestra).</li><li>Con un'AR selezionata: finestra, priorita', modo, scene con esito, serie di appartenenza, AR origine e cue collegati.</li></ul></section>
+  <section><h3>Vista Budget</h3><ul><li>Scene del mese contro <code>scene_target</code>, e per ogni modo quota obiettivo, quota effettiva, scostamento in punti percentuali, scene e area ottica (km²) obiettivo ed effettive.</li><li>"Limite strutturale": la calibrazione ha gia' spinto al massimo i pesi, ma una parte delle richieste ha un solo modo possibile.</li><li>Tabella modo × classe e iterazioni della calibrazione.</li></ul></section>
+  <section><h3>Da sapere</h3><ul><li>Orari in UTC, uguali in CSV, XLSX, KML ed Explorer.</li><li>Le scene sono quelle <i>pianificate</i> dalla simulazione della domanda; l'esito (acquisita o no) e' simulato.</li><li>Quando viene generato, l'Explorer e' confrontato con CSV, XLSX e KML del run (controllo di coerenza).</li><li>La mappa di base richiede internet; senza, restano reticolo e footprint.</li></ul></section>
+  </div>`;
+}
+function setView(v){
+  document.querySelectorAll("nav.views button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  $("#vBudget").hidden = v !== "budget"; $("#vHelp").hidden = v !== "help";
+  if(v === "budget") renderBudget(); if(v === "help") renderHelp();
+  if(v === "map") resize();
+  try { history.replaceState(null, "", v === "map" ? location.pathname : "#" + v); } catch(e){}
+}
+document.querySelectorAll("nav.views button").forEach(b => b.onclick = () => setView(b.dataset.v));
 window.addEventListener("resize", () => { resize(); });
 new ResizeObserver(() => resize()).observe($("#mapwrap"));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { tokens(); drawMap(); drawTl(); });

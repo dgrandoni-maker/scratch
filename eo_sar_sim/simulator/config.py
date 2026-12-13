@@ -135,6 +135,11 @@ def validate(cfg):
         for tg in r["triggers"]: _need(tg in e["triggers"], f"events.aoi_rules[{i}]: unknown trigger {tg}")
     _need(cfg["tipcue"]["trigger_name"] not in e["triggers"], "tipcue.trigger_name clashes with an event trigger")
 
+    mm = cfg["budget"]["mode_mix"]; md_ = cfg["sensors"]["modes"]
+    for m_ in mm["pct"]: _need(m_ in md_, f"budget.mode_mix.pct: modo {m_} non definito in sensors.yaml (modi: {', '.join(md_)})")
+    _need(abs(sum(mm["pct"].values()) - 100) <= 0.5, f"budget.mode_mix.pct: la somma deve essere 100 (ora {sum(mm['pct'].values()):g})")
+    for m_ in md_: mm["pct"].setdefault(m_, 0)                    # a mode added in sensors.yaml and not yet in the mix counts as 0
+
     sn = cfg["season"]; ev_ = sn["events"]
     for t_, bands in ev_["monthly_shape"].items():
         _need(t_ in e["triggers"], f"season.events.monthly_shape: unknown trigger {t_}")

@@ -34,6 +34,12 @@ class UISmoke(unittest.TestCase):
                 self.assertNotIn("Errore di disegno", pg.inner_text("#mnote"))
                 st = pg.evaluate("__aoiWiz().rows.map(r => r.status)"); self.assertEqual(st, ["duplicate", "none"])    # T_DUP: same area as AOI001, no category -> duplicate
                 pg.click("#wcancel"); time.sleep(0.3); self.assertNotIn("Errore di disegno", pg.inner_text("#mnote"))
+                # modes follow sensors.yaml in every tab: add one and look for it in the budget table and in the target mix
+                pg.evaluate("CUR.sensors.modes.EO_HR={sensor:'EO',gsd_m:1,swath_km:20,scene_km2:400,scenes_per_revisit_target:1};upd()")
+                pg.click('#tabs button[data-k="budget"]'); time.sleep(0.3)
+                self.assertIn("EO_HR", pg.eval_on_selector_all(".mixp td b", "e => e.map(x => x.textContent)"))
+                pg.click('#tabs button[data-k="planning"]'); time.sleep(0.3)
+                self.assertTrue(pg.evaluate("[...document.querySelectorAll('#pform .row label')].some(l => l.textContent === 'EO_HR')"))
                 self.assertEqual(errs, []); b.close()
         finally:
             os.unlink(kml.name); srv.shutdown(); srv.server_close()
@@ -66,6 +72,10 @@ class UISmoke(unittest.TestCase):
                 pg.click('#stat .seg button[data-p="1"]'); time.sleep(0.3)
                 self.assertGreaterEqual(len(pg.query_selector_all("#stat .pie svg")), 4)
                 pg.click('#stat .seg button[data-p="0"]'); time.sleep(0.2); self.assertIsNone(pg.query_selector("#stat .pie"))
+                pg.click('nav.views button[data-v="budget"]'); time.sleep(0.3)
+                self.assertIn("per modo di acquisizione", pg.inner_text("#vBudget").lower()); self.assertGreaterEqual(len(pg.query_selector_all("#vBudget .cmp .tr")), 4)
+                pg.click('nav.views button[data-v="help"]'); time.sleep(0.2); self.assertIn("vista budget", pg.inner_text("#vHelp").lower())
+                pg.click('nav.views button[data-v="map"]'); time.sleep(0.2); self.assertTrue(pg.is_hidden("#vHelp"))
                 self.assertEqual(errs, []); b.close()
 
 

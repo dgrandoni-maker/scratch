@@ -69,8 +69,14 @@ def tier_rank(tier):
     return {"Tier 1": 0, "Tier 2": 1, "Tier 3": 2}.get(tier, 1.5)
 
 
-def generate(cfg, geo, k, seed):
+def generate(cfg, geo, k, seed, mode_f=None, cov_f=1.0):
+    """k: global demand intensity (budget calibration). mode_f: weight multiplier per acquisition mode, applied to every mode choice
+    (target mix, event modes, cue mix); cov_f: extra intensity of coverage passes. Both come from the mode-mix calibration (budget.yaml)."""
     rng = np.random.default_rng(seed)
+    def wm(d):
+        if not mode_f: return d
+        w = {m: v * mode_f.get(m, 1.0) for m, v in d.items()}
+        return w if sum(w.values()) > 0 else d                     # all allowed modes switched off: keep the configured weights
     per = period_from_calendar(cfg, seed)
     M0, M1, T0, T1 = per["M0"], per["M1"], per["T0"], per["T1"]
     span_s = (T1 - T0).total_seconds()
@@ -174,7 +180,7 @@ def generate(cfg, geo, k, seed):
         ta = geo.ta_by_id[s["ta"]]; pr = s["priority"]
         plan = _pick(rng, pl["monitoring_plan_weights"][pr]); pdef = pl["monitoring_plans"][plan]
         n = int(rng.integers(pdef["revisits"][0], pdef["revisits"][1] + 1))
-        mode = _pick(rng, pl["target_mode_mix"]); sensor = modes[mode]["sensor"]
+        mode = _pick(rng, wm(pl["target_mode_mix"])); sensor = modes[mode]["sensor"]
         spr = modes[mode]["scenes_per_revisit_target"]; interval = pdef["interval_h"]
         mat = pl["materialization_override"] or pdef["materialization"]
         lead = lambda: u(*pl["lead_time_h"][pr])
@@ -203,7 +209,7 @@ def generate(cfg, geo, k, seed):
     passes = []
     for ca in geo.ca_rows:
         tier = A.Tier[ca["AOI_ID"]]
-        expected = cv["passes_per_ca_per_month"][tier] * k * factor
+        expected = cv["passes_per_ca_per_month"][tier] * k * cov_f * factor
         m = int(expected) + (1 if rng.random() < expected - int(expected) else 0)
         for i in range(m):                                          # stratified in time: repeated coverage, not clumped
             passes.append(dict(ca=ca["CA_ID"], sub0=T0 + timedelta(seconds=(i + u(0.1, 0.9)) / m * span_s)))
@@ -270,7 +276,7 @@ def generate(cfg, geo, k, seed):
                       Polygon_WKT=wkt(rect_ring(clat - dlat, clat + dlat, clon - dlon, clon + dlon)))
             ta_extra.append(ta); mode = ev["large_aoi_event_mode"]
         else:
-            ta = geo.ta_by_id[f"TA-{aoi_id}"]; mode = _pick(rng, tr["modes"]); e["centre"] = (ta["Center_Lat"], ta["Center_Lon"])
+            ta = geo.ta_by_id[f"TA-{aoi_id}"]; mode = _pick(rng, wm(tr["modes"])); e["centre"] = (ta["Center_Lat"], ta["Center_Lon"])
         spr = tr["scenes_per_revisit"]; rpa = tr["revisits_per_ar"]; step = rpa * tr["nominal_interval_h"]
         n_ar = math.ceil(tr["revisits_total"] / rpa)
         sub1 = e["event_time"] + timedelta(minutes=int(rng.integers(tr["latency_min"][0], tr["latency_min"][1] + 1)))
@@ -334,7 +340,7 @@ def generate(cfg, geo, k, seed):
                       Min_Lon=clon - dlon, Max_Lon=clon + dlon, Parent_Scene_ID=sc["uid"],
                       Polygon_WKT=wkt(rect_ring(clat - dlat, clat + dlat, clon - dlon, clon + dlon)))
             ta_extra.append(ta)
-            mode = _pick(rng, mix)
+            mode = _pick(rng, wm(mix))
             sub = sc["t"] + timedelta(minutes=u(*tc["detection_latency_min"]))
             win = u(*tc["short_window"]["window_h"]) if rng.random() < tc["short_window"]["probability"] else u(*tc["window_h"])
             a = add_ar(cls="CUE", mode_ar="Triggered", ctype="Target", target_id=ta["TA_ID"], aoi=par["aoi"], priority=par["priority"],
