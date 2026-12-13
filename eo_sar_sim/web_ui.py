@@ -7,8 +7,10 @@ import mimetypes, yaml
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from simulator.config import load_config, ConfigError, FILES, deep_merge
-CFG = os.path.join(HERE, "config"); SCEN = os.path.join(HERE, "scenarios")
-OUT = os.path.join(HERE, yaml.safe_load(open(os.path.join(CFG, "output.yaml")))["output_root"])
+from simulator.paths import data, resolve, version as prog_version
+CFG = os.path.join(HERE, "config"); SCEN = data("scenarios"); SCEN_EX = os.path.join(HERE, "scenarios")    # user scenarios / examples shipped with the program
+os.makedirs(SCEN, exist_ok=True)
+OUT = data(yaml.safe_load(open(os.path.join(CFG, "output.yaml")))["output_root"])
 TOKEN = secrets.token_urlsafe(24)      # sent only inside the page we serve: a page of another site cannot read it
 MAX_BODY = 20 * 1024 * 1024
 JOB = dict(state="idle", name=None, log=[], started=None, run=None)
@@ -50,13 +52,13 @@ def check(scenario, aoi_set=None):
             try: prof_path(cfg["planning"]["window_profiles"]["file"])
             except ValueError: return [f"planning.window_profiles.file: file non consentito dall'interfaccia ({cfg['planning']['window_profiles']['file']}): usa il file originale o un set in profile_sets/"]
         csv_, kml_ = set_paths(aoi_set); msgs = check_aoi(csv_, kml_, cfg)
-        if cfg["planning"]["window_profiles"]["enabled"]: msgs += check_profiles(os.path.join(HERE, cfg["planning"]["window_profiles"]["file"]), csv_, cfg)
+        if cfg["planning"]["window_profiles"]["enabled"]: msgs += check_profiles(resolve(cfg["planning"]["window_profiles"]["file"]), csv_, cfg)
         return [f"{c}: {m}" for lv, c, m in msgs if lv == "ERRORE"]
     except Exception as e: return [f"controllo input: {type(e).__name__}: {e}"]
 
 
 BASE_AOI = (os.path.join(HERE, "..", "input", "AOI_Master_UDM_384.csv"), os.path.join(HERE, "..", "input", "AOI_Master_UDM_384.kml"))
-SETS = os.path.join(HERE, "aoi_sets")
+SETS = data("aoi_sets")
 
 
 def set_paths(name):
@@ -98,7 +100,7 @@ def save_set(body):
     write_set(bcsv, bkml, feats, os.path.join(SETS, name))
     csv_, kml_ = set_paths(name); cfg = load_config(CFG)
     msgs = check_aoi(csv_, kml_, cfg)
-    if cfg["planning"]["window_profiles"]["enabled"]: msgs += check_profiles(os.path.join(HERE, cfg["planning"]["window_profiles"]["file"]), csv_, cfg)
+    if cfg["planning"]["window_profiles"]["enabled"]: msgs += check_profiles(resolve(cfg["planning"]["window_profiles"]["file"]), csv_, cfg)
     return {"errors": [], "saved": name, "checks": [f"[{a}] {c}: {m}" for a, c, m in msgs]}
 
 
@@ -110,7 +112,7 @@ def delete_set(body):
     shutil.rmtree(os.path.join(SETS, name)); return {"errors": [], "deleted": name}
 
 
-PROF_BASE = "../input/Acquisition_Window_Profiles.csv"; PSETS = os.path.join(HERE, "profile_sets")
+PROF_BASE = "../input/Acquisition_Window_Profiles.csv"; PSETS = data("profile_sets")
 PCOLS = ["Profile_ID", "Category", "Subcategory", "AR_Mode", "Window_Min_Hours", "Window_Nominal_Hours", "Window_Max_Hours", "Distribution"]
 
 
@@ -144,7 +146,7 @@ def prof_check(rows, aoi_set=None):
     import pandas as pd
     from simulator.inputs import check_profiles
     cfg = load_config(CFG)
-    with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, dir=HERE, encoding="utf-8", newline="") as f:
+    with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, dir=data(), encoding="utf-8", newline="") as f:
         pd.DataFrame(rows, columns=PCOLS).to_csv(f, index=False); p = f.name
     try: msgs = check_profiles(p, set_paths(aoi_set)[0], cfg)
     except Exception as e: msgs = [("ERRORE", "profili", f"{type(e).__name__}: {e}")]
@@ -261,7 +263,7 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.guard(): return
         u = self.path.split("?")[0]
-        if u == "/": return self.send(200, open(os.path.join(HERE, "web_ui.html"), "rb").read().replace(b"__CSRF_TOKEN__", TOKEN.encode()), "text/html; charset=utf-8")
+        if u == "/": return self.send(200, open(os.path.join(HERE, "web_ui.html"), "rb").read().replace(b"__CSRF_TOKEN__", TOKEN.encode()).replace(b"__VERSION__", prog_version().encode()), "text/html; charset=utf-8")
         if u.startswith("/brand/"):                         # theme and logos: fixed allowlist of names, never a path built from the request
             n = u[7:]; d = os.path.join(HERE, "brand")
             cands = {"brand.css": ["brand.css"], "logo_leonardo": ["logo_leonardo.svg", "logo_leonardo.png"], "logo_egeos": ["logo_egeos.svg", "logo_egeos.png"]}.get(n, [])
@@ -288,7 +290,10 @@ class H(BaseHTTPRequestHandler):
         if u == "/api/job":
             with LOCK: return self.send(200, dict(JOB, log=JOB["log"][-3000:], now=time.time()))
         if u == "/api/scenarios":
-            return self.send(200, {f[:-5]: yaml.safe_load(open(os.path.join(SCEN, f))) for f in sorted(os.listdir(SCEN)) if f.endswith(".yaml")})
+            out_ = {}
+            for d_ in (SCEN_EX, SCEN):                               # examples first, then the user's (same name: the user's wins)
+                if os.path.isdir(d_): out_.update({f[:-5]: yaml.safe_load(open(os.path.join(d_, f), encoding="utf-8")) for f in sorted(os.listdir(d_)) if f.endswith(".yaml")})
+            return self.send(200, out_)
         if u.startswith("/out/"):
             p = os.path.realpath(os.path.join(OUT, u[5:]))
             if p.startswith(os.path.realpath(OUT) + os.sep) and os.path.isfile(p):

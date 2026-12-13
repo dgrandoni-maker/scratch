@@ -88,3 +88,9 @@ Pannello sulla mappa con AR aperte, scene, quota acquisita, ripartizione per cla
 
 ## Mix dei modi nel budget
 `budget.mode_mix.pct`: quota % delle scene del mese per ogni modo di `sensors.yaml` (somma 100); un modo nuovo compare da solo in tutti i tab che elencano modi. Il tab budget mostra le scene obiettivo per modo e i km2 ottici equivalenti. Con `calibrate: true` la calibrazione corregge i pesi dei modi (e l'intensita' della coverage per ScanSAR) oltre al totale. Il risultato (obiettivo, effettivo, scostamento, limiti strutturali) e' in `Run_Summary.json` e nella vista Budget dell'Explorer, che ha anche una Help propria.
+
+## Versioni, aggiornamenti e dati (dalla 2.14)
+- `VERSION` e `CHANGELOG.md`; ogni versione ha un tag git `vX.Y` e un pacchetto completo `EO_SAR_Simulator_vX.Y.zip` (`python3 -I windows/make_package.py [dest]`, con `MANIFEST.json`).
+- Dati dell'utente separati dal programma (`simulator/paths.py`): `$EO_SAR_DATA`, altrimenti `../dati` se esiste (pacchetto Windows), altrimenti la cartella del programma (sviluppo). Contiene `output`, `scenarios`, `aoi_sets`, `profile_sets`.
+- `tools/datamgr.py`: `migrate` (sposta in `dati` i dati della vecchia struttura), `import` (copia da un'altra installazione, run rinumerati se serve), `manifest`, `changed`.
+- Windows: `AGGIORNA.bat` (backup in `versioni\` e aggiornamento da zip), `RIPRISTINA.bat`, `IMPORTA_DATI.bat`.

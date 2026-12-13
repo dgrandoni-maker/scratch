@@ -1,9 +1,22 @@
 EO/SAR Simulator - pacchetto portatile per Windows (non servono privilegi di amministratore)
 
-1. Estrai lo zip in una cartella tua (es. Documenti\eo_sar).
+PRIMA INSTALLAZIONE
+1. Estrai lo zip in una cartella tua (es. Documenti\EO_SAR_Simulator).
 2. Doppio clic su SETUP.bat (una sola volta, serve internet: scarica Python portatile e le librerie dentro questa cartella).
+   Se hai gia' una vecchia installazione, invece di SETUP usa IMPORTA_DATI.bat: copia Python e i tuoi dati da quella.
 3. Doppio clic su START.bat: si apre il browser su http://127.0.0.1:8765. Chiudi la finestra nera per fermare l'interfaccia.
-4. Nell'interfaccia modifica i parametri e premi "Salva e lancia run". I risultati sono in eo_sar\eo_sar_sim\output\runN_... (apri EO_SAR_Explorer.html con doppio clic).
 
-Da riga di comando (PowerShell), nella cartella eo_sar_sim:  ..\python\python.exe run_all.py [--scenario scenarios\nome.yaml]
+CARTELLE
+  eo_sar_sim\   programma (sostituito dagli aggiornamenti)        dati\       run, scenari, set di AOI e di profili (mai toccati)
+  input\        AOI e profili di base                             versioni\   copie delle versioni sostituite
+  python\       Python portatile
+I risultati dei run sono in dati\output\runN_... (apri EO_SAR_Explorer.html con doppio clic).
+
+AGGIORNARE / TORNARE INDIETRO / COPIARE DATI
+  AGGIORNA.bat      trascinaci sopra il nuovo EO_SAR_Simulator_vX.zip: salva la versione attuale in versioni\ e installa la nuova.
+  RIPRISTINA.bat    rimette una versione salvata in versioni\.
+  IMPORTA_DATI.bat  copia run, scenari e set da un'altra installazione (che resta com'e').
+Chiudi START.bat prima di AGGIORNA e RIPRISTINA. Le novita' di ogni versione sono in CHANGELOG.md.
+
+Da riga di comando (PowerShell), nella cartella eo_sar_sim:  ..\python\python.exe run_all.py [--scenario ..\dati\scenarios\nome.yaml]
 Se il proxy aziendale blocca il download, scarica a mano python-3.12.8-embed-amd64.zip e get-pip.py e chiedi aiuto.

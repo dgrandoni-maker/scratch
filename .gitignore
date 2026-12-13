@@ -3,3 +3,6 @@ __pycache__/
 # risultati dei run: generati, pesanti e con dati su siti sensibili; non vanno nel repository
 eo_sar_sim/output/*
 !eo_sar_sim/output/.gitkeep
+/dist/
+/dati/
+/versioni/

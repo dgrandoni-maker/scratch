@@ -14,6 +14,7 @@ from simulator.geo import build_geo
 from simulator.inputs import sha
 from simulator.engine import generate
 from simulator.orbit import sso_inclination_deg
+from simulator.paths import resolve, version as prog_version
 
 ap = argparse.ArgumentParser()
 ap.add_argument("aoi_csv"); ap.add_argument("aoi_kml"); ap.add_argument("out_dir")
@@ -107,8 +108,8 @@ pd.DataFrame(geo.ca_rows).to_csv(f"{args.out_dir}/Coverage_Areas.csv", index=Fal
 
 m_ar = ar[ar.In_Month_Catalog]; m_sc = sc[sc.In_Month]; per = res["period"]
 summary = {
-    "config_hash": config_hash(args.config, args.scenario), "scenario": os.path.basename(args.scenario) if args.scenario else None,
-    "input_checksums": {os.path.basename(f): sha(f) for f in [args.aoi_csv, args.aoi_kml] + ([os.path.join(os.path.dirname(os.path.abspath(__file__)), cfg["planning"]["window_profiles"]["file"])] if cfg["planning"]["window_profiles"]["enabled"] else [])}, "seed": seed, "intensity_factor_k": round(k, 4),
+    "simulator_version": prog_version(), "config_hash": config_hash(args.config, args.scenario), "scenario": os.path.basename(args.scenario) if args.scenario else None,
+    "input_checksums": {os.path.basename(f): sha(f) for f in [args.aoi_csv, args.aoi_kml] + ([resolve(cfg["planning"]["window_profiles"]["file"])] if cfg["planning"]["window_profiles"]["enabled"] else [])}, "seed": seed, "intensity_factor_k": round(k, 4),
     "month": {"start": per["M0"].isoformat(), "end_exclusive": per["M1"].isoformat()},
     "simulated_period": {"start": per["T0"].isoformat(), "end": per["T1"].isoformat(),
                          "warmup_days": per["warmup_days"], "cooldown_days": per["cooldown_days"]},
@@ -132,5 +133,5 @@ for name in FILES:   # the merged configuration actually used (base + scenario)
     with open(os.path.join(cfg_out, f"{name}.yaml"), "w", encoding="utf-8") as f: yaml.safe_dump(cfg[name], f, sort_keys=False, allow_unicode=True)
 if args.scenario: shutil.copy(args.scenario, os.path.join(cfg_out, "scenario.yaml"))
 if cfg["planning"]["window_profiles"]["enabled"]:
-    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), cfg["planning"]["window_profiles"]["file"]), os.path.join(cfg_out, "Acquisition_Window_Profiles.csv"))
+    shutil.copy(resolve(cfg["planning"]["window_profiles"]["file"]), os.path.join(cfg_out, "Acquisition_Window_Profiles.csv"))
 print(json.dumps({k_: v for k_, v in summary.items() if k_ not in ("calibration_trace",)}, indent=1, default=int))

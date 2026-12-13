@@ -462,6 +462,27 @@
 <p>Nella baseline 87 delle 95 coppie "una dentro l'altra" sono tra categorie diverse, cioe' compatibili. Tre coppie Military sono quasi identiche (AOI235/AOI201, AOI247/AOI234, AOI310/AOI307): probabili doppioni da verificare.</p>
 </article>
 
+<article id="h-versions" data-g="Uso" data-title="Versioni, aggiornamenti e dati">
+<h2>Versioni, aggiornamenti e dati</h2>
+<p>La versione installata e' scritta sotto il titolo dell'interfaccia e nel file <code>eo_sar_sim\VERSION</code>; le novita' di ogni versione sono in <code>CHANGELOG.md</code>. Ogni run registra la versione che l'ha prodotto (<code>Run_Summary.json</code>, foglio Summary dell'XLSX, intestazione dell'Explorer).</p>
+<h3>Programma e dati sono separati</h3>
+<table>
+<tr><th>Cartella</th><th>Contenuto</th><th>Aggiornamenti e ripristini</th></tr>
+<tr><td><code>eo_sar_sim\</code>, <code>input\</code></td><td>programma, configurazione di base, Help, loghi, esempi</td><td>sostituite (la versione precedente va in <code>versioni\</code>)</td></tr>
+<tr><td><code>dati\</code></td><td><code>output</code> (run), <code>scenarios</code>, <code>aoi_sets</code>, <code>profile_sets</code></td><td>mai toccata</td></tr>
+<tr><td><code>python\</code></td><td>Python portatile e librerie</td><td>mai toccata (si aggiungono solo librerie mancanti)</td></tr>
+<tr><td><code>versioni\</code></td><td>copie delle versioni sostituite</td><td>si aggiungono</td></tr>
+</table>
+<p>Al primo avvio di una versione 2.14 o successiva, START.bat sposta in <code>dati\</code> i run, gli scenari e i set rimasti dentro <code>eo_sar_sim\</code>.</p>
+<p>Non modificare a mano i file in <code>config\</code>: le modifiche si fanno con gli scenari (pulsante Salva), che stanno in <code>dati\scenarios</code> e sopravvivono agli aggiornamenti. AGGIORNA elenca comunque i file del programma cambiati a mano rispetto all'installazione (confronto con <code>MANIFEST.json</code>), e li conserva nel backup.</p>
+<h3>Aggiornare</h3>
+<ol><li>Chiudi la finestra di START.bat.</li><li>Trascina il nuovo <code>EO_SAR_Simulator_vX.zip</code> sopra <code>AGGIORNA.bat</code> (oppure mettilo nella cartella del simulatore o in Download e fai doppio clic su AGGIORNA.bat).</li><li>Lo script salva la versione installata in <code>versioni\</code>, sostituisce il programma, installa eventuali librerie nuove e mostra le novita'.</li></ol>
+<h3>Tornare indietro</h3>
+<p><code>RIPRISTINA.bat</code> elenca le versioni salvate e rimette quella scelta (salvando prima quella attuale). I dati restano in <code>dati\</code>; per le versioni precedenti alla 2.14 vengono collegati dentro <code>eo_sar_sim\</code> senza copiarli. Uno scenario salvato con una versione piu' nuova puo' contenere parametri che una versione vecchia non conosce: la validazione lo segnala.</p>
+<h3>Copiare i dati da un'altra installazione</h3>
+<p><code>IMPORTA_DATI.bat</code> chiede la cartella della vecchia installazione (o la si trascina sopra lo script) e copia in <code>dati\</code> run, scenari, set di AOI e di profili; se manca Python, copia anche quello. La vecchia installazione non viene modificata. Un run gia' presente (stesso <code>Run_Summary.json</code>) viene saltato; un run con un numero gia' usato prende il primo numero libero (le date nel nome restano); scenari e set con lo stesso nome ma contenuto diverso diventano <code>..._importato</code>.</p>
+</article>
+
 <article id="h-recipes" data-g="Uso" data-title="Esempi: come ottenere un effetto">
 <h2>Esempi: come ottenere un effetto</h2>
 <table>

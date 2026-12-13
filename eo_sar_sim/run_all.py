@@ -2,12 +2,13 @@
 """Full workflow in a new run folder (cross-platform replacement of run_all.sh): check inputs -> simulate -> validate -> XLSX + KML/KMZ -> explorer -> time-bar KML/KMZ.
 Usage: python run_all.py [output_dir] [--scenario file.yaml]"""
 import argparse, os, subprocess, sys, time
-HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
+HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); sys.path.insert(0, HERE)
+from simulator.paths import data as data_path, version as prog_version
 ap = argparse.ArgumentParser(); ap.add_argument("out", nargs="?"); ap.add_argument("--scenario", default=os.environ.get("SCENARIO")); ap.add_argument("--aoi-set", help="name of a set in aoi_sets/ (default: the master files in ../input)")
 a = ap.parse_args()
 PY = [sys.executable, "-I"]; AOI = "../input/AOI_Master_UDM_384.csv"; KML = "../input/AOI_Master_UDM_384.kml"
 if a.aoi_set and a.aoi_set != "base":
-    AOI, KML = f"aoi_sets/{a.aoi_set}/AOI.csv", f"aoi_sets/{a.aoi_set}/AOI.kml"
+    AOI, KML = data_path("aoi_sets", a.aoi_set, "AOI.csv"), data_path("aoi_sets", a.aoi_set, "AOI.kml")
     if not os.path.exists(AOI): sys.exit(f"AOI set non trovato: {AOI}")
 
 
@@ -36,7 +37,7 @@ def run(*args, capture=False):
 
 out = a.out or run("new_run_dir.py", capture=True)
 os.makedirs(out, exist_ok=True); LOG = open(os.path.join(out, "run.log"), "w", encoding="utf-8")
-say(f"Run folder: {out}")
+say(f"Run folder: {out}"); say(f"Simulatore versione {prog_version()}")
 sc = ["--scenario", a.scenario] if a.scenario else []
 
 

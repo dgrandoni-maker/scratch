@@ -55,6 +55,7 @@ meta["modeInfo"] = [dict(name=m, sensor=(sens_cfg.get(m) or {}).get("sensor") or
 meta["budget"] = dict(target=run.get("scene_target"), actual=run.get("scenes_in_month"), dev=run.get("deviation_from_target_pct"), tol=run.get("tolerance"),
                       k=run.get("intensity_factor_k"), mix=run.get("mode_mix"), trace=run.get("calibration_trace"))
 mix_ok = not run.get("mode_mix") or all(run["mode_mix"]["modes"][m]["actual_scenes"] == int((sm_.Acquisition_Mode == m).sum()) for m in run["mode_mix"]["modes"])
+meta["version"] = run.get("simulator_version")
 sea = (run.get("season") or {}); meta["seasonMonth"] = sea.get("month") if sea.get("enabled") else None
 data = json.dumps(dict(meta=meta, AR=AR, SC=SC, AOI=AOI, G=geoms), separators=(",", ":"))
 

@@ -15,6 +15,7 @@ from .geo import wkt, rect_ring
 from .inputs import load_profiles
 from .orbit import Orbit, solar_time_h
 from .season import Season
+from .paths import resolve
 
 
 def iso(d):
@@ -159,7 +160,7 @@ def generate(cfg, geo, k, seed, mode_f=None, cov_f=1.0):
     wp = pl["window_profiles"]; prof = None; grng = np.random.default_rng([seed, 4242])   # separate stream: profile draws do not shift other draws
     if wp["enabled"]:
         import os
-        prof = load_profiles(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), wp["file"]))
+        prof = load_profiles(resolve(wp["file"]))
 
     def profile_window(aoi_id, sensor, pr):
         """Window length (h) of a single planned request: triangular(min, nominal, max) of the AOI's profile, else table fallback."""

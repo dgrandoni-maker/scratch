@@ -40,6 +40,7 @@ win = ar.groupby("AR_Class").Acq_Window_Hours.describe()[["count", "min", "50%",
 by_day = sc.groupby(["Day", "AR_Class"]).size().unstack(fill_value=0).reset_index(); by_day["Total"] = by_day.drop(columns="Day").sum(axis=1)
 cue = ar_all[ar_all.AR_Class == "CUE"]
 summary = pd.DataFrame([
+    ("Versione del simulatore", run.get("simulator_version") or "precedente al versioning"),
     ("Input AOI", f"AOI_Master_UDM_384 ({len(aoi)} AOI)"), ("Mese simulato", f"mese generico di {(pd.Timestamp(run['month']['end_exclusive']) - pd.Timestamp(run['month']['start'])).days} giorni (nessuna stagionalita': illuminazione, meteo, eventi naturali non modellati)"),
     ("Periodo simulato", f"mese + {run['simulated_period']['warmup_days']} giorni prima e {run['simulated_period']['cooldown_days']} giorni dopo"),
     ("Obiettivo scene / scostamento", f"{run['scene_target']} / {run['deviation_from_target_pct']:+.1f}% (tolleranza {100 * run['tolerance']:.0f}%)"),

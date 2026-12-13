@@ -5,6 +5,8 @@ is written here independently of events.aoi_rules."""
 import json, os, sys
 import pandas as pd
 import yaml
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from simulator.paths import resolve
 
 AOI_CSV, O = sys.argv[1], sys.argv[2]
 cfg = {n: yaml.safe_load(open(f"{O}/config_used/{n}.yaml", encoding="utf-8")) for n in
@@ -72,7 +74,8 @@ wpc = cfg["planning"]["window_profiles"]; PROF = None
 if wpc["enabled"]:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from simulator.inputs import load_profiles
-    PROF = load_profiles(os.path.join(os.path.dirname(os.path.abspath(__file__)), wpc["file"]))
+    _cp = f"{O}/config_used/Acquisition_Window_Profiles.csv"
+    PROF = load_profiles(_cp if os.path.exists(_cp) else resolve(wpc["file"]))      # the copy the run used
 bad = []
 for r in pt.itertuples():
     pdef = plans[r.Monitoring_Plan]; w = (r.Acq_Window_End_UTC_t - r.Acq_Window_Start_UTC_t).total_seconds() / 3600
