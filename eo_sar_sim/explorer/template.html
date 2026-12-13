@@ -61,6 +61,40 @@ select,input[type=search]{width:100%;background:var(--panel2);border:1px solid v
 .maptools .btn{width:30px;height:30px;padding:0;background:var(--panel);font-size:16px;line-height:1}
 .stat{position:absolute;left:8px;top:8px;background:color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:12px;max-width:calc(100% - 60px)}
 .stat b{font-family:var(--mono);font-weight:500}
+.stat.card{width:318px;max-height:calc(100% - 16px);overflow:auto;max-width:calc(100% - 60px);padding:0;box-shadow:0 2px 10px rgba(0,0,0,.12);z-index:4}
+.stat .sh{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.stat .sh h3{margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);flex:1}
+.stat .seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.stat .seg button{white-space:nowrap;border:0;background:var(--panel2);font-size:11px;padding:2px 7px;cursor:pointer;color:var(--fg)}
+.stat .seg button.on{background:var(--accent);color:#fff}
+.stat .tg{border:0;background:none;cursor:pointer;color:var(--muted);font-size:13px;padding:0 2px}
+.stat .sb{padding:7px 9px 8px}
+.stat.closed .sb,.stat.closed .sh2{display:none}
+.stat .sh2{justify-content:space-between;padding:5px 8px}
+.stat .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.stat .kp div{background:var(--panel2);border-radius:3px;padding:4px 6px}
+.stat .kp span{display:block;font-size:10.5px;color:var(--muted)}
+.stat .kp b{font-size:16px;display:block;line-height:1.2}
+.stat .kp i{font-style:normal;font-size:10.5px;color:var(--muted)}
+.stat table{width:100%;border-collapse:collapse;font-size:11.5px}
+.stat th{font-weight:500;color:var(--muted);font-size:10.5px;text-align:right;padding:0 3px 2px}
+.stat th:first-child{text-align:left}
+.stat td{padding:2px 3px;text-align:right;font-family:var(--mono);font-size:11px;white-space:nowrap}
+.stat td:first-child{text-align:left;font-family:inherit;font-size:11.5px;white-space:normal}
+.stat td.bar{width:70px}
+.stat .bb{height:7px;background:var(--panel2);border-radius:2px;overflow:hidden;display:flex}
+.stat .bb i{display:block;height:100%}
+.stat .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
+.stat .sq{border-radius:1px}
+.stat h4{margin:9px 0 3px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stat .pies{display:flex;justify-content:space-around;gap:6px;margin:2px 0 4px}
+.stat .pie{display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:var(--muted)}
+.stat .pie svg{display:block}
+.stat .pie text{font-family:var(--mono);fill:var(--fg)}
+.stat .lg{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:11px;margin-top:2px}
+.stat .lg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.stat .pies .lg{min-width:0;flex:1}
+.stat .foot{margin-top:7px;font-size:10.5px;color:var(--muted)}
 .base-note{position:absolute;left:8px;bottom:6px;font-size:11px;color:var(--muted);background:color-mix(in srgb,var(--panel) 80%,transparent);padding:1px 5px;border-radius:3px}
 #tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:5px 8px;font-size:12px;max-width:260px;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:5}
 .mono{font-family:var(--mono);font-size:12px}
@@ -127,7 +161,7 @@ details>summary{cursor:pointer;color:var(--muted);font-size:11px;text-transform:
   <section class="panel" id="mapwrap" aria-label="Mappa">
     <div id="basemap" aria-hidden="true"></div>
     <canvas id="map"></canvas>
-    <div class="stat" id="stat"></div>
+    <div class="stat card" id="stat"></div>
     <div class="maptools">
       <button class="btn" id="zin" aria-label="Zoom avanti">+</button>
       <button class="btn" id="zout" aria-label="Zoom indietro">−</button>
@@ -168,6 +202,8 @@ const nf = {format: n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, 
 let D, M, AR, SC, AOI, G, N, NS;
 let childrenOf, serMap, scByAr;
 let pass, vis = [], visSc = [], stat = {};
+const stUI = {area:false, open:true, pie:false, key:"", t:0};
+try { stUI.pie = localStorage.getItem("eoSarStatPie") === "1"; } catch(e){}      // scelta barre/torte ricordata dal browser      // pannello statistiche: tutta la mappa o solo area visibile, aperto/chiuso
 const st = {cls:new Set([0,1,2,3]), pri:new Set([0,1,2,3]), sens:new Set([0,1]), mode:new Set([0,1,2,3]), trig:-2, cat:-1, q:"", r0:0, r1:1440, sel:-1, playing:false, hover:null};
 let view = {cx:.5, cy:.5, s:600};
 let land = [];
@@ -334,7 +370,7 @@ function drawTiles(ctx){
 }
 let hits = [];
 function drawMap(){
-  if(!AR) return; const ctx = mctx; ctx.setTransform(DPR,0,0,DPR,0,0); if(!css) tokens();
+  if(!AR) return; statOnView(); const ctx = mctx; ctx.setTransform(DPR,0,0,DPR,0,0); if(!css) tokens();
   const vec = $("#lyOsm").checked && PROVIDERS[prov].vector && !provDead(prov);
   $("#basemap").style.display = vec ? "block" : "none";
   if(vec) ctx.clearRect(0,0,W,H); else { ctx.fillStyle = css.sea; ctx.fillRect(0,0,W,H); }
@@ -539,9 +575,49 @@ function updateList(){
   ul.innerHTML = rows.map(i => `<li><button data-ar="${i}"><span class="dot" style="background:${css.cls[AR.cls[i]]}"></span><span class="t">${esc(AOI.name[AR.aoi[i]])}</span><span class="m">${M.pri[AR.pri[i]]} · ${AR.n[i]} sc</span></button></li>`).join("")
     + (vis.length > 80 ? `<li class="empty" style="padding:6px 2px">… altre ${nf.format(vis.length - 80)}: restringi con i filtri o l'intervallo</li>` : "");
 }
+function inView(lat, lon){ const x = sx(mx(lon)), y = sy(my(lat)); return x >= 0 && x <= W && y >= 0 && y <= H; }
+function donut(vals, cols, size, label, sub){
+  // anello SVG: una fetta per valore, etichetta al centro; title con valore e percentuale per il passaggio del mouse
+  const tot = vals.reduce((a, b) => a + b, 0), r = size/2 - 2, w = size*0.2, c = 2*Math.PI*(r - w/2); let off = 0;
+  const arcs = tot ? vals.map((v, k) => { if(!v) return ""; const l = c*v/tot, a = `<circle r="${r - w/2}" cx="${size/2}" cy="${size/2}" fill="none" stroke="${cols[k]}" stroke-width="${w}" stroke-dasharray="${l} ${c - l}" stroke-dashoffset="${-off}" transform="rotate(-90 ${size/2} ${size/2})"><title>${nf.format(v)} (${Math.round(100*v/tot)}%)</title></circle>`; off += l; return a; }).join("")
+    : `<circle r="${r - w/2}" cx="${size/2}" cy="${size/2}" fill="none" stroke="var(--panel2)" stroke-width="${w}"/>`;
+  return `<div class="pie"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(sub)}: ${nf.format(tot)}">${arcs}<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="${size > 70 ? 13 : 11}">${label}</text></svg>${esc(sub)}</div>`;
+}
 function updateStat(){
-  const n = vis.length, s = visSc.length;
-  $("#stat").innerHTML = `<b>${nf.format(n)}</b> AR aperte · <b>${nf.format(s)}</b> scene (<b>${nf.format(stat.ok)}</b> acquisite)`;
+  // AR e scene nell'intervallo con i filtri attivi; con "Area visibile" solo quelle col centro dentro la mappa inquadrata
+  const ar = stUI.area ? vis.filter(i => { const g = G[AR.g[i]]; return inView((g[1] + g[2])/2, (g[3] + g[4])/2); }) : vis;
+  const sc = stUI.area ? visSc.filter(j => inView(SC.lat[j], SC.lon[j])) : visSc;
+  const cA = [0,0,0,0], cS = [0,0,0,0], sen = [[0,0],[0,0]], pri = M.pri.map(() => 0), byAoi = new Map(); let ok = 0;
+  for(const i of ar){ cA[AR.cls[i]]++; pri[AR.pri[i]]++; }
+  for(const j of sc){ const i = SC.ar[j], o = SC.ok[j] ? 1 : 0; cS[AR.cls[i]]++; sen[AR.sens[i]][o]++; ok += o; const a = AR.aoi[i]; byAoi.set(a, (byAoi.get(a) || 0) + 1); }
+  const nA = ar.length, nS = sc.length, mS = Math.max(1, ...cS), pct = x => nS ? Math.round(100*x/nS) + "%" : "–";
+  const top = [...byAoi].sort((a, b) => b[1] - a[1]).slice(0, 5), mT = top.length ? top[0][1] : 1;
+  const hrs = Math.max(1, (st.r1 - st.r0)/60), rate = nS/hrs;
+  const bar = (w, col) => `<div class="bb"><i style="width:${w}%;background:${col}"></i></div>`;
+  const sbar = (a, f) => { const t = Math.max(1, a + f); return `<div class="bb"><i style="width:${100*a/t}%;background:var(--accent)"></i><i style="width:${100*f/t}%;background:color-mix(in srgb,var(--muted) 55%,transparent)"></i></div>`; };
+  const cc = CLS.map((c, k) => css.cls[k]), grey = "color-mix(in srgb,var(--muted) 55%,transparent)", pal = ["var(--accent)", "#1B74D1", "#6AA6E8", "#A9CBF1", "#D4E4F7", grey];
+  const restN = nS - top.reduce((a, t) => a + t[1], 0);
+  const pies = `<div class="pies">${donut(cA, cc, 84, nf.format(nA), "AR per classe")}${donut(cS, cc, 84, nf.format(nS), "Scene per classe")}</div>
+   <div class="lg">${CLS.map((c, k) => `<span><span class="dot" style="background:${cc[k]}"></span>${esc(c.name)}</span>`).join("")}</div>
+   <h4>Sensore · acquisite / non acquisite</h4><div class="pies">${["EO", "SAR"].map((n, s) => donut([sen[s][1], sen[s][0]], ["var(--accent)", grey], 64, sen[s][0] + sen[s][1] ? Math.round(100*sen[s][1]/(sen[s][0] + sen[s][1])) + "%" : "–", n + " · " + nf.format(sen[s][0] + sen[s][1]))).join("")}</div>
+   <div class="lg"><span><span class="dot" style="background:var(--accent)"></span>acquisite</span><span><span class="dot" style="background:${grey}"></span>non acquisite</span></div>
+   ${top.length ? `<h4>Scene per AOI</h4><div class="pies" style="justify-content:flex-start;gap:12px;align-items:center">${donut([...top.map(t => t[1]), restN], pal, 84, Math.round(100*(nS - restN)/Math.max(1, nS)) + "%", "nelle prime " + top.length)}<div class="lg" style="flex-direction:column">${top.map(([a, n], k) => `<span title="${esc(AOI.name[a])}"><span class="dot" style="background:${pal[k]}"></span>${esc(AOI.name[a])} · ${nf.format(n)}</span>`).join("")}${restN > 0 ? `<span><span class="dot" style="background:${grey}"></span>altre AOI · ${nf.format(restN)}</span>` : ""}</div></div>` : ""}`;
+  $("#stat").className = "stat card" + (stUI.open ? "" : " closed");
+  $("#stat").innerHTML = `<div class="sh"><h3>Statistiche</h3><button class="tg" id="stTg" aria-label="${stUI.open ? "Chiudi" : "Apri"} statistiche">${stUI.open ? "▴" : "▾"}</button></div>
+  <div class="sh sh2"><span class="seg" role="group" aria-label="Ambito"><button data-a="0" class="${stUI.area ? "" : "on"}">Tutta la mappa</button><button data-a="1" class="${stUI.area ? "on" : ""}">Area visibile</button></span><span class="seg" role="group" aria-label="Tipo di grafico"><button data-p="0" class="${stUI.pie ? "" : "on"}">Barre</button><button data-p="1" class="${stUI.pie ? "on" : ""}">Torte</button></span></div>
+  <div class="sb"><div class="kp"><div><span>AR aperte</span><b>${nf.format(nA)}</b><i>${nf.format(pri[0] || 0)} ${esc(M.pri[0] || "")}</i></div><div><span>Scene</span><b>${nf.format(nS)}</b><i>${rate < 10 ? rate.toFixed(1).replace(".", ",") : nf.format(rate)} / h</i></div><div><span>Acquisite</span><b>${pct(ok)}</b><i>${nf.format(ok)} scene</i></div></div>
+  ${stUI.pie ? pies : `  <table><tr><th>Classe</th><th>AR</th><th>Scene</th><th></th></tr>${CLS.map((c, k) => `<tr><td><span class="dot" style="background:${css.cls[k]}"></span>${esc(c.name)}</td><td>${nf.format(cA[k])}</td><td>${nf.format(cS[k])}</td><td class="bar">${bar(100*cS[k]/mS, css.cls[k])}</td></tr>`).join("")}</table>
+  <h4>Sensore · acquisite / non acquisite</h4>
+  <table>${["EO", "SAR"].map((n, s) => `<tr><td><span class="dot${s ? " sq" : ""}" style="background:var(--fg)"></span>${n}</td><td>${nf.format(sen[s][1])}</td><td>${nf.format(sen[s][0])}</td><td class="bar">${sbar(sen[s][1], sen[s][0])}</td></tr>`).join("")}</table>
+  ${top.length ? `<h4>AOI con piu' scene</h4><table>${top.map(([a, n]) => `<tr><td>${esc(AOI.name[a])}</td><td>${nf.format(n)}</td><td class="bar">${bar(100*n/mT, "var(--accent)")}</td></tr>`).join("")}</table>` : ""}`}
+  <div class="foot">${fmtT(st.r0)} → ${fmtT(st.r1)} · filtri attivi${stUI.area ? " · area inquadrata" : ""}</div></div>`;
+  $("#stat").querySelectorAll(".seg button").forEach(b => b.dataset.a && (b.onclick = () => { stUI.area = b.dataset.a === "1"; updateStat(); }));
+  $("#stat").querySelectorAll(".seg button[data-p]").forEach(b => b.onclick = () => { stUI.pie = b.dataset.p === "1"; try { localStorage.setItem("eoSarStatPie", stUI.pie ? "1" : "0"); } catch(e){} updateStat(); });
+  $("#stTg").onclick = () => { stUI.open = !stUI.open; updateStat(); };
+}
+function statOnView(){ // con "Area visibile" aggiorna le statistiche quando la mappa si sposta (al massimo ~6 volte al secondo)
+  if(!stUI.area || !AR) return; const k = [view.cx, view.cy, view.s, W, H].join(); if(k === stUI.key) return; stUI.key = k;
+  clearTimeout(stUI.t); stUI.t = setTimeout(updateStat, 160);
 }
 function updateClsCounts(){
   CLS.forEach((c, k) => { const el = document.querySelector(`#cls${k} .n`); if(el) el.textContent = `${nf.format(stat.cnt[k])} AR`; });

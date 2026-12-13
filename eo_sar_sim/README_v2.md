@@ -82,3 +82,6 @@ L'interfaccia usa un tema in `brand/brand.css` (colori approssimati, modificabil
 
 ## Import KML con controllo delle sovrapposizioni
 Nell'editor AOI, "Importa KML" confronta ogni poligono nuovo con le AOI del set aperto e con gli altri del file (`simulator/overlap.py`, Python puro). Se ci sono duplicati, AOI contenute, contenitori, sovrapposizioni parziali o ID gia' usati, un wizard mostra il riepilogo e propone per ciascuna un'azione modificabile: mantieni entrambe, mantieni come figlia (`Parent_AOI_ID`), scarta la nuova, sostituisci la geometria dell'esistente. Niente si salva finche' non premi "Salva set AOI".
+
+## Statistiche nell'Explorer
+Pannello sulla mappa con AR aperte, scene, quota acquisita, ripartizione per classe e sensore e AOI con piu' scene, calcolato su intervallo e filtri. Si puo' restringere all'area inquadrata ("Area visibile") e passare da barre a torte.

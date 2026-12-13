@@ -39,4 +39,34 @@ class UISmoke(unittest.TestCase):
             os.unlink(kml.name); srv.shutdown(); srv.server_close()
 
 
+    def test_explorer_stats_panel(self):
+        """Statistics card of the explorer: totals match the visible AR and scenes, 'Area visibile' narrows them, the pie view renders."""
+        import subprocess, tempfile
+        from test_simulator import simulate, AOI_CSV, ENV
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "run"); simulate(out)
+            for script in ("export_sim.py", "build_explorer.py"):
+                r = subprocess.run([sys.executable, "-I", os.path.join(ROOT, script), AOI_CSV, out], cwd=ROOT, env=ENV, capture_output=True, text=True, encoding="utf-8")
+                self.assertEqual(r.returncode, 0, r.stdout[-500:] + r.stderr[-1000:])
+            with sync_playwright() as p:
+                try: b = p.chromium.launch()
+                except Exception as e: self.skipTest(f"Chromium non disponibile: {e}")
+                pg = b.new_page(viewport={"width": 1400, "height": 900}); errs = []
+                pg.on("pageerror", lambda e: errs.append(str(e)))
+                pg.route("**/*", lambda r: r.abort() if not r.request.url.startswith("file:") else r.continue_())
+                pg.add_init_script("try{localStorage.removeItem('eoSarStatPie')}catch(e){}")
+                pg.goto("file://" + os.path.join(out, "EO_SAR_Explorer.html")); pg.wait_for_selector("#stat .kp", timeout=30000)
+                pg.click('button[data-w="4320"]'); time.sleep(0.3)
+                nums = lambda: [int(x.replace(".", "")) for x in pg.eval_on_selector_all("#stat .kp b", "e => e.slice(0, 2).map(x => x.textContent)")]
+                nA, nS = nums(); self.assertEqual((nA, nS), tuple(pg.evaluate("[vis.length, visSc.length]")))
+                self.assertGreater(nS, 0)
+                pg.click('#stat .seg button[data-a="1"]')
+                for _ in range(4): pg.mouse.move(700, 380); pg.mouse.wheel(0, -300); time.sleep(0.25)
+                time.sleep(0.5); zA, zS = nums(); self.assertLessEqual(zA, nA); self.assertLess(zS, nS)
+                pg.click('#stat .seg button[data-p="1"]'); time.sleep(0.3)
+                self.assertGreaterEqual(len(pg.query_selector_all("#stat .pie svg")), 4)
+                pg.click('#stat .seg button[data-p="0"]'); time.sleep(0.2); self.assertIsNone(pg.query_selector("#stat .pie"))
+                self.assertEqual(errs, []); b.close()
+
+
 if __name__ == "__main__": unittest.main(verbosity=2)

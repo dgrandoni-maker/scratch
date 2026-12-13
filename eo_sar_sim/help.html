@@ -341,7 +341,7 @@
 <tr><td><code>Coverage_Areas.csv</code></td><td>CA con modo, scene per passaggio e poligono.</td></tr>
 <tr><td><code>Run_Summary.json</code></td><td>KPI, periodo simulato, traccia di calibrazione, hash della config, checksum degli input.</td></tr>
 <tr><td><code>EO_SAR_Simulation.xlsx</code> / <code>.kml</code></td><td>Riepiloghi per categoria, classe, trigger, AOI; poligoni di AOI, TA e CA.</td></tr>
-<tr><td><code>EO_SAR_Explorer.html</code></td><td>Mappa interattiva con time bar, filtri per classe, sensore (EO/SAR), modo SAR, priorita'.</td></tr>
+<tr><td><code>EO_SAR_Explorer.html</code></td><td>Mappa interattiva con time bar, filtri per classe, sensore (EO/SAR), modo SAR, priorita', e pannello <b>Statistiche</b> (vedi sotto).</td></tr>
 <tr><td><code>EO_SAR_AR_TimeBar.kmz</code>, <code>EO_SAR_Scenes_TimeBar.kmz</code></td><td>Per Google Earth: AR visibili dall'invio alla fine finestra; scene all'istante di acquisizione per 6 h (grigio = non acquisita).</td></tr>
 <tr><td><code>config_used/</code>, <code>aoi_used/</code></td><td>Copia della configurazione e delle AOI usate (e del file profili).</td></tr>
 <tr><td><code>run.log</code></td><td>Log completo del run con i marcatori dei passi.</td></tr>
@@ -357,6 +357,13 @@
 <li><code>Local_Solar_Time</code> e <code>Pass_Aligned</code> (scene): ora solare locale della scena e indicazione se coincide con un passaggio di un piano orbitale (<a href="#h-orbit">Orbite</a>).</li>
 </ul>
 <p>Tutti gli orari sono UTC e coincidono tra CSV, XLSX, KML ed Explorer.</p>
+<h3>Statistiche nell'Explorer</h3>
+<p>In alto a sinistra sulla mappa il pannello <b>Statistiche</b> riassume le AR aperte e le scene dell'intervallo scelto nella time bar, con i filtri attivi: AR aperte (e quante P1), scene e ritmo orario, quota acquisita; poi AR e scene per classe, scene EO e SAR acquisite e non acquisite, e le AOI con piu' scene.</p>
+<ul>
+<li><b>Tutta la mappa / Area visibile</b>: con "Area visibile" contano solo AR e scene con il centro dentro l'inquadratura, e i numeri seguono zoom e spostamenti. Un'AOI estesa conta se il suo centro e' visibile.</li>
+<li><b>Barre / Torte</b>: stessi dati come barre o come anelli (passando il mouse su uno spicchio si leggono valore e percentuale). La scelta resta memorizzata nel browser.</li>
+<li>Il pannello si chiude con &#9652; per liberare la mappa; si aggiorna anche durante la riproduzione della time bar.</li>
+</ul>
 </article>
 
 <article id="h-validation" data-g="Risultati" data-title="Validazione">
